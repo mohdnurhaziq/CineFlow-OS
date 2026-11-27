@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { TestHarness } from "./test-harness";
 import { transform } from "../../scripts/theme/codemod.mjs";
+import { blend, contrastRatio, themeValues } from "@/lib/theme/contrast";
 
 const read = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const slash = (p: string) => p.split(path.sep).join("/");
@@ -38,6 +39,39 @@ const PREFIX = "(?:bg|text|border(?:-[trblxyse])?|ring|ring-offset|divide(?:-[xy
 const HUES = "amber|yellow|orange|emerald|green|teal|red|rose|blue|sky|cyan|indigo|violet|purple";
 
 const t = (cls: string) => transform(`const a = "${cls}";`).code.slice('const a = "'.length, -2);
+
+/** An oklch() colour as the browser shows it in sRGB, as hex. */
+function oklchHex(lightness: number, chroma: number, hue: number): string {
+  const a = chroma * Math.cos((hue * Math.PI) / 180);
+  const b = chroma * Math.sin((hue * Math.PI) / 180);
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const linear = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707601701 * s,
+  ];
+  const gamma = (x: number) => (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055);
+  return "#" + linear.map((x) => Math.round(255 * Math.min(1, Math.max(0, gamma(x)))).toString(16).padStart(2, "0")).join("");
+}
+
+/** The test's colour fixture: the Tailwind colours that ship, read from the installed package. "amber-400" → hex. */
+const PALETTE: Record<string, string> = Object.fromEntries(
+  [...readFileSync("node_modules/tailwindcss/theme.css", "utf8").matchAll(/--color-([a-z]+-\d+): oklch\(([\d.]+)% ([\d.]+) ([\d.]+)\);/g)].map(
+    (m) => [m[1] ?? "", oklchHex(Number(m[2]) / 100, Number(m[3]), Number(m[4]))],
+  ),
+);
+
+/** The 500 shade is too pale or deep for small text in one theme or the other: icons, checkboxes and big text only. */
+const small500 = (line: string) =>
+  new RegExp(`text-ink-(?:${HUES})-500`).test(line) && !/(?<![\w-])(?:size|h|w)-\d|(?<![\w-])fill-|focus:ring-|(?<![\w-])text-(?:lg|[2-9]?xl)\b/.test(line);
+
+const LIGHT_SELECTORS = `html:has([data-theme-user="light"]):not(:has([data-theme-lock])),
+html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-theme-lock])),
+[data-theme-scope="light"] {`;
+const SYSTEM_SELECTOR = `@media (prefers-color-scheme: light) {
+  html:has([data-theme-user="system"]):not(:has([data-theme-lock])) {`;
 
 export async function runTier53ThemeTests(harness: TestHarness) {
   harness.setSuite("Tier 53", "Light and dark themes");
@@ -90,5 +124,55 @@ export async function runTier53ThemeTests(harness: TestHarness) {
     harness.assert(used.size > 20, `Screens use the names (${used.size} found)`);
     harness.assertDeepEqual([...used].filter((n) => !css.includes(`--color-${n}:`)), [], "Every name used is in app/theme.css");
     harness.assert(read("app/globals.css").includes('@import "./theme.css";'), "globals.css loads the names");
+  });
+
+  // ── Light values ────────────────────────────────────────────────────────────────────────
+  await harness.test("T53-LIGHT-01: every dark value has a light one, the same for 'Light' and 'Match my device'", async () => {
+    const css = read("app/theme.css");
+    harness.assert(css.includes(LIGHT_SELECTORS), "Light applies for a person's choice, a studio's website, or a part kept light");
+    harness.assert(css.includes(SYSTEM_SELECTOR), "…and follows the device only when the person chose that");
+    const v = themeValues(css, PALETTE);
+    harness.assert(Object.keys(v.dark).length > 80, `The dark values are read (${Object.keys(v.dark).length})`);
+    harness.assertDeepEqual(v.system, v.light, "Both light blocks are identical");
+    harness.assertDeepEqual(Object.keys(v.dark).filter((n) => !v.light[n]), [], "No name is left without a light value");
+    harness.assertEqual((css.match(/color-scheme: light;/g) ?? []).length, 2, "Browser-drawn controls follow");
+  });
+
+  await harness.test("T53-LIGHT-02: text is readable in both themes", async () => {
+    harness.assertEqual(Math.round(contrastRatio("#ffffff", "#000000")), 21, "The measure: black on white is 21");
+    harness.assertEqual(contrastRatio("#777777", "#777777"), 1, "…and a colour on itself is 1");
+    harness.assertEqual(blend("#000000", "#ffffff", 0.1), "#e6e6e6", "A 10% tint");
+    const v = themeValues(read("app/theme.css"), PALETTE);
+    for (const [theme, values] of [["dark", v.dark], ["light", v.light]] as const) {
+      const poor: string[] = [];
+      const value = (name: string) => values[name] ?? ""; // a missing name measures as unreadable
+      const check = (ink: string, over: string, background: string) => {
+        const ratio = contrastRatio(value(ink), background);
+        if (!(ratio >= 4.5)) poor.push(`${ink} on ${over}: ${ratio.toFixed(2)}`);
+      };
+      for (const ink of ["ink", "ink-soft", "ink-mid", "ink-muted"])
+        for (const bg of ["page", "sunken", "panel", "raised", "hover", "control"]) check(ink, bg, value(bg));
+      for (const ink of ["ink", "ink-soft"]) check(ink, "control-strong", value("control-strong"));
+      for (const hue of HUES.split("|"))
+        for (const level of [100, 200, 300, 400])
+          for (const bg of ["page", "panel", "raised"]) {
+            check(`ink-${hue}-${level}`, bg, value(bg));
+            check(`ink-${hue}-${level}`, `${hue} tint on ${bg}`, blend(PALETTE[`${hue}-500`] ?? "", value(bg), 0.1));
+          }
+      harness.assertDeepEqual(poor, [], `Everything reaches 4.5:1 in ${theme}`);
+    }
+  });
+
+  await harness.test("T53-LIGHT-03: the 500 accent text is only on icons, checkboxes and big text", async () => {
+    harness.assert(small500('<p className="text-xs text-ink-amber-500">'), "The check catches small text");
+    harness.assert(!small500('<Heart className="size-4 text-ink-red-500" />'), "…and lets an icon through");
+    const offenders = SCREENS()
+      .filter((f) => f !== "app/not-found.tsx") // always dark
+      .flatMap((f) => read(f).split("\n").flatMap((l, i) => (small500(l) ? [`${f}:${i + 1}`] : [])));
+    harness.assertDeepEqual(offenders, [], "No small 500 text");
+  });
+
+  await harness.test("T53-LIGHT-04: scrollbars follow the theme", async () => {
+    harness.assert(read("app/globals.css").includes("scrollbar-color: var(--line-strong) transparent;"), "Scrollbar colour is a name");
   });
 }

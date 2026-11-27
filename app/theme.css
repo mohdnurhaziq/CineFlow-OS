@@ -96,6 +96,194 @@
   --ink-purple-500: var(--color-purple-500);
 }
 
+/*
+ * Light. A person's own choice beats the studio's website theme, and a locked page (the landing page,
+ * not found) beats both. The two blocks below are the same values (the test compares them).
+ */
+html:has([data-theme-user="light"]):not(:has([data-theme-lock])),
+html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-theme-lock])),
+[data-theme-scope="light"] {
+  color-scheme: light;
+  --page: #f4f4f5;
+  --sunken: #ececee;
+  --panel: #ffffff;
+  --raised: #f4f4f5;
+  --hover: #ececee;
+  --control: #e4e4e7;
+  --control-strong: #d4d4d8;
+  --dot: #a1a1aa;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+  --line-bold: #a1a1aa;
+  --ink: #09090b;
+  --ink-soft: #18181b;
+  --ink-mid: #27272a;
+  --ink-muted: #52525b;
+  --ink-faint: #a1a1aa;
+  --ink-amber-100: var(--color-amber-800);
+  --ink-amber-200: var(--color-amber-800);
+  --ink-amber-300: var(--color-amber-800);
+  --ink-amber-400: var(--color-amber-800);
+  --ink-amber-500: var(--color-amber-700);
+  --ink-yellow-100: var(--color-yellow-800);
+  --ink-yellow-200: var(--color-yellow-800);
+  --ink-yellow-300: var(--color-yellow-800);
+  --ink-yellow-400: var(--color-yellow-800);
+  --ink-yellow-500: var(--color-yellow-700);
+  --ink-orange-100: var(--color-orange-800);
+  --ink-orange-200: var(--color-orange-800);
+  --ink-orange-300: var(--color-orange-800);
+  --ink-orange-400: var(--color-orange-800);
+  --ink-orange-500: var(--color-orange-700);
+  --ink-emerald-100: var(--color-emerald-800);
+  --ink-emerald-200: var(--color-emerald-800);
+  --ink-emerald-300: var(--color-emerald-800);
+  --ink-emerald-400: var(--color-emerald-800);
+  --ink-emerald-500: var(--color-emerald-700);
+  --ink-green-100: var(--color-green-800);
+  --ink-green-200: var(--color-green-800);
+  --ink-green-300: var(--color-green-800);
+  --ink-green-400: var(--color-green-800);
+  --ink-green-500: var(--color-green-700);
+  --ink-teal-100: var(--color-teal-800);
+  --ink-teal-200: var(--color-teal-800);
+  --ink-teal-300: var(--color-teal-800);
+  --ink-teal-400: var(--color-teal-800);
+  --ink-teal-500: var(--color-teal-700);
+  --ink-red-100: var(--color-red-800);
+  --ink-red-200: var(--color-red-800);
+  --ink-red-300: var(--color-red-700);
+  --ink-red-400: var(--color-red-700);
+  --ink-red-500: var(--color-red-700);
+  --ink-rose-100: var(--color-rose-800);
+  --ink-rose-200: var(--color-rose-800);
+  --ink-rose-300: var(--color-rose-700);
+  --ink-rose-400: var(--color-rose-700);
+  --ink-rose-500: var(--color-rose-700);
+  --ink-blue-100: var(--color-blue-800);
+  --ink-blue-200: var(--color-blue-800);
+  --ink-blue-300: var(--color-blue-700);
+  --ink-blue-400: var(--color-blue-700);
+  --ink-blue-500: var(--color-blue-700);
+  --ink-sky-100: var(--color-sky-800);
+  --ink-sky-200: var(--color-sky-800);
+  --ink-sky-300: var(--color-sky-700);
+  --ink-sky-400: var(--color-sky-700);
+  --ink-sky-500: var(--color-sky-700);
+  --ink-cyan-100: var(--color-cyan-800);
+  --ink-cyan-200: var(--color-cyan-800);
+  --ink-cyan-300: var(--color-cyan-800);
+  --ink-cyan-400: var(--color-cyan-800);
+  --ink-cyan-500: var(--color-cyan-700);
+  --ink-indigo-100: var(--color-indigo-800);
+  --ink-indigo-200: var(--color-indigo-800);
+  --ink-indigo-300: var(--color-indigo-700);
+  --ink-indigo-400: var(--color-indigo-700);
+  --ink-indigo-500: var(--color-indigo-700);
+  --ink-violet-100: var(--color-violet-800);
+  --ink-violet-200: var(--color-violet-800);
+  --ink-violet-300: var(--color-violet-700);
+  --ink-violet-400: var(--color-violet-700);
+  --ink-violet-500: var(--color-violet-700);
+  --ink-purple-100: var(--color-purple-800);
+  --ink-purple-200: var(--color-purple-800);
+  --ink-purple-300: var(--color-purple-700);
+  --ink-purple-400: var(--color-purple-700);
+  --ink-purple-500: var(--color-purple-700);
+}
+
+@media (prefers-color-scheme: light) {
+  html:has([data-theme-user="system"]):not(:has([data-theme-lock])) {
+    color-scheme: light;
+    --page: #f4f4f5;
+    --sunken: #ececee;
+    --panel: #ffffff;
+    --raised: #f4f4f5;
+    --hover: #ececee;
+    --control: #e4e4e7;
+    --control-strong: #d4d4d8;
+    --dot: #a1a1aa;
+    --line: #e4e4e7;
+    --line-strong: #d4d4d8;
+    --line-bold: #a1a1aa;
+    --ink: #09090b;
+    --ink-soft: #18181b;
+    --ink-mid: #27272a;
+    --ink-muted: #52525b;
+    --ink-faint: #a1a1aa;
+    --ink-amber-100: var(--color-amber-800);
+    --ink-amber-200: var(--color-amber-800);
+    --ink-amber-300: var(--color-amber-800);
+    --ink-amber-400: var(--color-amber-800);
+    --ink-amber-500: var(--color-amber-700);
+    --ink-yellow-100: var(--color-yellow-800);
+    --ink-yellow-200: var(--color-yellow-800);
+    --ink-yellow-300: var(--color-yellow-800);
+    --ink-yellow-400: var(--color-yellow-800);
+    --ink-yellow-500: var(--color-yellow-700);
+    --ink-orange-100: var(--color-orange-800);
+    --ink-orange-200: var(--color-orange-800);
+    --ink-orange-300: var(--color-orange-800);
+    --ink-orange-400: var(--color-orange-800);
+    --ink-orange-500: var(--color-orange-700);
+    --ink-emerald-100: var(--color-emerald-800);
+    --ink-emerald-200: var(--color-emerald-800);
+    --ink-emerald-300: var(--color-emerald-800);
+    --ink-emerald-400: var(--color-emerald-800);
+    --ink-emerald-500: var(--color-emerald-700);
+    --ink-green-100: var(--color-green-800);
+    --ink-green-200: var(--color-green-800);
+    --ink-green-300: var(--color-green-800);
+    --ink-green-400: var(--color-green-800);
+    --ink-green-500: var(--color-green-700);
+    --ink-teal-100: var(--color-teal-800);
+    --ink-teal-200: var(--color-teal-800);
+    --ink-teal-300: var(--color-teal-800);
+    --ink-teal-400: var(--color-teal-800);
+    --ink-teal-500: var(--color-teal-700);
+    --ink-red-100: var(--color-red-800);
+    --ink-red-200: var(--color-red-800);
+    --ink-red-300: var(--color-red-700);
+    --ink-red-400: var(--color-red-700);
+    --ink-red-500: var(--color-red-700);
+    --ink-rose-100: var(--color-rose-800);
+    --ink-rose-200: var(--color-rose-800);
+    --ink-rose-300: var(--color-rose-700);
+    --ink-rose-400: var(--color-rose-700);
+    --ink-rose-500: var(--color-rose-700);
+    --ink-blue-100: var(--color-blue-800);
+    --ink-blue-200: var(--color-blue-800);
+    --ink-blue-300: var(--color-blue-700);
+    --ink-blue-400: var(--color-blue-700);
+    --ink-blue-500: var(--color-blue-700);
+    --ink-sky-100: var(--color-sky-800);
+    --ink-sky-200: var(--color-sky-800);
+    --ink-sky-300: var(--color-sky-700);
+    --ink-sky-400: var(--color-sky-700);
+    --ink-sky-500: var(--color-sky-700);
+    --ink-cyan-100: var(--color-cyan-800);
+    --ink-cyan-200: var(--color-cyan-800);
+    --ink-cyan-300: var(--color-cyan-800);
+    --ink-cyan-400: var(--color-cyan-800);
+    --ink-cyan-500: var(--color-cyan-700);
+    --ink-indigo-100: var(--color-indigo-800);
+    --ink-indigo-200: var(--color-indigo-800);
+    --ink-indigo-300: var(--color-indigo-700);
+    --ink-indigo-400: var(--color-indigo-700);
+    --ink-indigo-500: var(--color-indigo-700);
+    --ink-violet-100: var(--color-violet-800);
+    --ink-violet-200: var(--color-violet-800);
+    --ink-violet-300: var(--color-violet-700);
+    --ink-violet-400: var(--color-violet-700);
+    --ink-violet-500: var(--color-violet-700);
+    --ink-purple-100: var(--color-purple-800);
+    --ink-purple-200: var(--color-purple-800);
+    --ink-purple-300: var(--color-purple-700);
+    --ink-purple-400: var(--color-purple-700);
+    --ink-purple-500: var(--color-purple-700);
+  }
+}
+
 /* A part kept in one theme also sets its own text colour, not the one it would inherit. */
 [data-theme-scope] {
   color: var(--ink);
