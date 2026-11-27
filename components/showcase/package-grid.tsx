@@ -5,6 +5,7 @@ import { Check, Calendar, Clock, Sparkles, Frame } from "lucide-react";
 import { disciplineLabel, humanize } from "@/lib/labels";
 import { studioPath } from "@/lib/domain-name";
 import { formatMoney } from "@/lib/money";
+import { brandVars } from "@/lib/theme/brand";
 
 export interface ServicePackageItem {
   id: string;
@@ -136,9 +137,9 @@ export function PackageGrid({
               <div className="pt-6">
                 <Link
                   href={studioPath(tenantSlug, `/book?category=${pkg.category}&packageId=${pkg.id}`)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-on-accent transition-all active:scale-[0.98] shadow-md"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-brand text-brand-on transition-all active:scale-[0.98] shadow-md"
                   style={{
-                    backgroundColor: brandColor || "#f59e0b",
+                    ...brandVars(brandColor),
                     boxShadow: `0 4px 14px ${brandColor || "#f59e0b"}25`,
                   }}
                 >

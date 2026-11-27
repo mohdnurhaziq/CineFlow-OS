@@ -3,6 +3,7 @@
 import { Play, Volume2 } from "lucide-react";
 import { useDialog } from "@/lib/use-dialog";
 import { DialogCloseButton } from "@/components/ui/dialog-close-button";
+import { brandVars } from "@/lib/theme/brand";
 
 export interface VideoItem {
   id: string;
@@ -34,10 +35,10 @@ export function VideoReelModal({ item, onClose, brandColor }: VideoReelModalProp
         <div className="px-5 py-3.5 border-b border-line flex items-center justify-between bg-panel">
           <div className="flex items-center gap-2">
             <span
-              className="text-xs font-mono font-bold px-2 py-0.5 rounded uppercase"
+              className="text-brand-ink text-xs font-mono font-bold px-2 py-0.5 rounded uppercase"
               style={{
-                backgroundColor: `${brandColor || "#f59e0b"}20`,
-                color: brandColor || "#f59e0b",
+                ...brandVars(brandColor),
+                backgroundColor: `${brandVars(brandColor)["--brand"]}20`,
               }}
             >
               {item.category}

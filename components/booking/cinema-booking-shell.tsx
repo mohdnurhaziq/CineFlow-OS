@@ -13,6 +13,7 @@ import { holdBookingSlot, releaseBookingSlot } from "@/lib/actions/booking";
 import { formatSlotDate, slotDateKey } from "@/lib/slot-time";
 import { formatMoney, packagesFor, type BookingPackageOption } from "./package-picker";
 import { randomId } from "@/lib/random-id";
+import { brandVars } from "@/lib/theme/brand";
 
 interface TenantData {
   id: string;
@@ -362,8 +363,8 @@ export function CinemaBookingShell({
             {/* Slot Info (announced to screen readers, since no pop-up repeats it) */}
             <div role="status" className="flex items-center gap-4">
               <div
-                className="size-10 rounded-xl flex items-center justify-center font-bold text-on-accent shrink-0"
-                style={{ backgroundColor: tenant.brandColor || "#f59e0b" }}
+                className="size-10 rounded-xl flex items-center justify-center font-bold bg-brand text-brand-on shrink-0"
+                style={brandVars(tenant.brandColor)}
               >
                 <Calendar className="size-5" />
               </div>
@@ -400,8 +401,8 @@ export function CinemaBookingShell({
               <button
                 type="button"
                 onClick={() => setIntakeOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-on-accent shadow-lg shadow-amber-500/25 active:scale-[0.98] transition-all"
-                style={{ backgroundColor: tenant.brandColor || "#f59e0b" }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-brand text-brand-on shadow-lg shadow-amber-500/25 active:scale-[0.98] transition-all"
+                style={brandVars(tenant.brandColor)}
               >
                 <span>Proceed to Booking</span>
                 <ArrowRight className="size-4" />

@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "app/(saas)/create-studio/page.tsx": {
-    "mtime": 1795738835.1989994,
-    "seen": 1795757003.9633129,
-    "ast_hash": "2f2858112521d2763c8d0f74c1d726ba",
+    "mtime": 1795797344.3655112,
+    "seen": 1795797568.184573,
+    "ast_hash": "19ca59a1f17b341b24f703de7064577f",
     "semantic_hash": ""
   },
   "app/(saas)/error.tsx": {
@@ -576,9 +576,9 @@
     "semantic_hash": ""
   },
   "components/booking/cinema-booking-shell.tsx": {
-    "mtime": 1795738836.0770237,
-    "seen": 1795757003.9838629,
-    "ast_hash": "9172164fea434414ba9c9ea4521d4e00",
+    "mtime": 1795797329.7627907,
+    "seen": 1795797568.2239034,
+    "ast_hash": "776c6433750ef647c1a4adb884065099",
     "semantic_hash": ""
   },
   "components/booking/cinema-slot-grid.tsx": {
@@ -750,9 +750,9 @@
     "semantic_hash": ""
   },
   "components/showcase/category-filter-bar.tsx": {
-    "mtime": 1795738836.2921147,
-    "seen": 1795757003.9896214,
-    "ast_hash": "101dfc6bc33eddf03da0d17f0e1229a9",
+    "mtime": 1795797344.3542812,
+    "seen": 1795797568.2356944,
+    "ast_hash": "28d253293faa29c95f56820e2aa7f368",
     "semantic_hash": ""
   },
   "components/showcase/client-testimonials.tsx": {
@@ -762,21 +762,21 @@
     "semantic_hash": ""
   },
   "components/showcase/media-lightbox-modal.tsx": {
-    "mtime": 1795738836.300563,
-    "seen": 1795757003.9896257,
-    "ast_hash": "2700ff95d02ca5f6626165f13800649b",
+    "mtime": 1795797344.355872,
+    "seen": 1795797568.2358983,
+    "ast_hash": "e76ee8d8e00152035797ef4e05d05427",
     "semantic_hash": ""
   },
   "components/showcase/package-grid.tsx": {
-    "mtime": 1795738836.3045669,
-    "seen": 1795757003.9896283,
-    "ast_hash": "b7cab619bf9c6de66fc0d1c4fbbdcb09",
+    "mtime": 1795797344.3575034,
+    "seen": 1795797568.2359004,
+    "ast_hash": "e1a01ab9030d774ee20c8fb6e9a09b32",
     "semantic_hash": ""
   },
   "components/showcase/portfolio-grid.tsx": {
-    "mtime": 1795738836.3284955,
-    "seen": 1795757003.9896302,
-    "ast_hash": "4e91d7a21a038bb3e3cf1a35c8a066ce",
+    "mtime": 1795797344.3586,
+    "seen": 1795797568.2359028,
+    "ast_hash": "de3f1d92114576b0c7cb9facf50e7d4c",
     "semantic_hash": ""
   },
   "components/showcase/showcase-footer.tsx": {
@@ -786,9 +786,9 @@
     "semantic_hash": ""
   },
   "components/showcase/showcase-nav.tsx": {
-    "mtime": 1795738836.3466356,
-    "seen": 1795757003.9896398,
-    "ast_hash": "040e9786bdec7c6515573d99ae9f372a",
+    "mtime": 1795797344.362519,
+    "seen": 1795797568.2363055,
+    "ast_hash": "daf1d6c1a27e1a4a64e02c4243030053",
     "semantic_hash": ""
   },
   "components/showcase/showcase-shell.tsx": {
@@ -804,9 +804,9 @@
     "semantic_hash": ""
   },
   "components/showcase/video-reel-modal.tsx": {
-    "mtime": 1795738836.3536055,
-    "seen": 1795757003.9896462,
-    "ast_hash": "d0f9f15f5e0a7978084793fac3d12328",
+    "mtime": 1795797344.355872,
+    "seen": 1795797568.2367082,
+    "ast_hash": "aaafa132fabff4cba12bb9de79d4cd18",
     "semantic_hash": ""
   },
   "components/super-admin/super-admin-view.tsx": {
@@ -2622,9 +2622,9 @@
     "semantic_hash": ""
   },
   "components/account/client-account-header.tsx": {
-    "mtime": 1795738835.523094,
-    "seen": 1795757003.9811554,
-    "ast_hash": "1a6912b61362c5bab180542689de8a58",
+    "mtime": 1795797329.7548184,
+    "seen": 1795797568.2039587,
+    "ast_hash": "ced506f2fda0f86971bd19958de1977b",
     "semantic_hash": ""
   },
   "components/account/client-nav-bar.tsx": {
@@ -3912,9 +3912,9 @@
     "semantic_hash": ""
   },
   "components/showcase/showcase-big-slider.tsx": {
-    "mtime": 1795738836.3382995,
-    "seen": 1795757003.9896326,
-    "ast_hash": "2627c718bce99f079c1eb072ce861520",
+    "mtime": 1795797344.361542,
+    "seen": 1795797568.2359056,
+    "ast_hash": "2f4a5a9b2c6ba52c5210f1ba266187b5",
     "semantic_hash": ""
   },
   "lib/bookings/calendar-invites.ts": {
@@ -3978,15 +3978,15 @@
     "semantic_hash": ""
   },
   "app/[tenantSlug]/admin/schedule/[bookingId]/page.tsx": {
-    "mtime": 1795738835.4510012,
-    "seen": 1795757003.9756362,
-    "ast_hash": "c4bf2fa38fad32224cc76df6a05a6d10",
+    "mtime": 1795797329.7607682,
+    "seen": 1795797568.1942277,
+    "ast_hash": "d011b02b675e8b21f12c738c9f04061e",
     "semantic_hash": ""
   },
   "components/account/client-booking-detail-view.tsx": {
-    "mtime": 1795738835.5579805,
-    "seen": 1795757003.9811625,
-    "ast_hash": "c00e4b8b39ac6452ef9780ac8382748b",
+    "mtime": 1795797329.7578204,
+    "seen": 1795797568.204161,
+    "ast_hash": "f919b3f5cc0f7ad18a350948abc952c2",
     "semantic_hash": ""
   },
   "components/admin/calendar/month-view.tsx": {
@@ -4002,9 +4002,9 @@
     "semantic_hash": ""
   },
   "components/admin/schedule/shoot-details-dialog.tsx": {
-    "mtime": 1795738835.9214938,
-    "seen": 1795757003.9827187,
-    "ast_hash": "78233d320bf4357334294e4354b1e239",
+    "mtime": 1795797329.7593164,
+    "seen": 1795797568.216696,
+    "ast_hash": "c6d6d50c1e6d5612b7e75e945a6c1f48",
     "semantic_hash": ""
   },
   "components/navigation-nudge.tsx": {
@@ -5064,15 +5064,15 @@
     "semantic_hash": ""
   },
   "tests/e2e/tier53-theme.test.ts": {
-    "mtime": 1795796945.9564903,
-    "seen": 1795797174.2322547,
-    "ast_hash": "767619e128d0c6f0d551d8cc79248475",
+    "mtime": 1795797265.3573475,
+    "seen": 1795797568.3091881,
+    "ast_hash": "4feae96a972dfab02cb92092ff8f2d2f",
     "semantic_hash": ""
   },
   "lib/theme/contrast.ts": {
-    "mtime": 1795757254.625279,
-    "seen": 1795757302.2369113,
-    "ast_hash": "bd3ebe78478b0cf3e6e65fe558619bfc",
+    "mtime": 1795797290.749563,
+    "seen": 1795797568.2802482,
+    "ast_hash": "5cead21a4daa7e54daad77a1416849c9",
     "semantic_hash": ""
   },
   "components/theme/area-theme-marker.tsx": {
@@ -5124,15 +5124,27 @@
     "semantic_hash": ""
   },
   "components/admin/settings/site-theme-preview.tsx": {
-    "mtime": 1795796974.2567608,
-    "seen": 1795797174.1413682,
-    "ast_hash": "251656ddf3fe4825cea685b1abe0f61b",
+    "mtime": 1795797344.366519,
+    "seen": 1795797568.21873,
+    "ast_hash": "760c1944856eb380f8beed80201696ce",
     "semantic_hash": ""
   },
   "tests/e2e/tier53-site.ts": {
     "mtime": 1795796945.3697782,
     "seen": 1795797174.2320092,
     "ast_hash": "8ede42a52d75dc31cfc21f5e577730cd",
+    "semantic_hash": ""
+  },
+  "lib/theme/brand.ts": {
+    "mtime": 1795797289.1929202,
+    "seen": 1795797568.280045,
+    "ast_hash": "3dd1e4416a9a135d290e8ad6c7782cf7",
+    "semantic_hash": ""
+  },
+  "tests/e2e/tier53-brand.ts": {
+    "mtime": 1795797384.850146,
+    "seen": 1795797568.308619,
+    "ast_hash": "8e9afdb8a6c4f9216bc353c8ce6788bc",
     "semantic_hash": ""
   },
   "pnpm-lock.yaml": {

@@ -5,6 +5,7 @@ import { Camera, Aperture, Sliders, ChevronLeft, ChevronRight } from "lucide-rea
 import { useDialog } from "@/lib/use-dialog";
 import { showcaseCover } from "@/lib/showcase/cover";
 import { DialogCloseButton } from "@/components/ui/dialog-close-button";
+import { brandVars } from "@/lib/theme/brand";
 
 export interface LightboxItem {
   id: string;
@@ -74,10 +75,10 @@ export function MediaLightboxModal({ item, onClose, brandColor }: MediaLightboxM
         <div className="px-5 py-3.5 border-b border-line flex items-center justify-between bg-panel">
           <div className="flex items-center gap-2">
             <span
-              className="text-xs font-mono font-bold px-2 py-0.5 rounded uppercase"
+              className="text-brand-ink text-xs font-mono font-bold px-2 py-0.5 rounded uppercase"
               style={{
-                backgroundColor: `${brandColor || "#f59e0b"}20`,
-                color: brandColor || "#f59e0b",
+                ...brandVars(brandColor),
+                backgroundColor: `${brandVars(brandColor)["--brand"]}20`,
               }}
             >
               {item.category}

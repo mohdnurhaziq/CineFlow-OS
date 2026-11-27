@@ -6,6 +6,8 @@
 :root,
 [data-theme-scope="dark"] {
   color-scheme: dark;
+  --if-dark: initial;
+  --if-light: ;
   --page: #09090b;
   --sunken: #0d0d10;
   --panel: #121215;
@@ -104,6 +106,8 @@ html:has([data-theme-user="light"]):not(:has([data-theme-lock])),
 html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-theme-lock])),
 [data-theme-scope="light"] {
   color-scheme: light;
+  --if-dark: ;
+  --if-light: initial;
   --page: #f4f4f5;
   --sunken: #ececee;
   --panel: #ffffff;
@@ -195,6 +199,8 @@ html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-
 @media (prefers-color-scheme: light) {
   html:has([data-theme-user="system"]):not(:has([data-theme-lock])) {
     color-scheme: light;
+    --if-dark: ;
+    --if-light: initial;
     --page: #f4f4f5;
     --sunken: #ececee;
     --panel: #ffffff;
@@ -291,6 +297,8 @@ html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-
   html:has([data-theme-user="system"]):not(:has([data-theme-lock])),
   [data-theme-scope="light"] {
     color-scheme: dark;
+    --if-dark: initial;
+    --if-light: ;
     --page: #09090b;
     --sunken: #0d0d10;
     --panel: #121215;
@@ -383,6 +391,21 @@ html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-
 /* A part kept in one theme also sets its own text colour, not the one it would inherit. */
 [data-theme-scope] {
   color: var(--ink);
+}
+
+/*
+ * A studio's accent colour (lib/theme/brand.ts puts its shades on the element). As text, each theme
+ * picks its own shade: of the two --if values, the one that is "initial" lets its fallback through.
+ */
+@utility text-brand-ink {
+  --brand-ink: var(--if-dark, var(--brand-ink-dark)) var(--if-light, var(--brand-ink-light));
+  color: var(--brand-ink);
+}
+@utility bg-brand {
+  background-color: var(--brand);
+}
+@utility text-brand-on {
+  color: var(--brand-on);
 }
 
 @theme inline {

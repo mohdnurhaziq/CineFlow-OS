@@ -30,6 +30,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import type { ScheduleSession } from "@/lib/bookings/schedule";
 import { DialogCloseButton } from "@/components/ui/dialog-close-button";
+import { brandVars } from "@/lib/theme/brand";
 
 interface ShootDetailsDialogProps {
   session: ScheduleSession;
@@ -157,11 +158,11 @@ ${session.brief ? `📝 *Client Notes:* "${session.brief}"\n` : ""}${session.oth
         <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-line/80 bg-panel">
           <div className="flex items-center gap-2.5 flex-wrap">
             <span
-              className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider"
+              className="text-brand-ink px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider"
               style={{
-                backgroundColor: `${accentColor}20`,
-                color: accentColor,
-                border: `1px solid ${accentColor}40`,
+                ...brandVars(accentColor),
+                backgroundColor: `${brandVars(accentColor)["--brand"]}20`,
+                border: `1px solid ${brandVars(accentColor)["--brand"]}40`,
               }}
             >
               {session.category.replace(/_/g, " ")}
@@ -478,9 +479,9 @@ ${session.brief ? `📝 *Client Notes:* "${session.brief}"\n` : ""}${session.oth
               href={studioPath(tenantSlug, `/admin/bookings/${session.bookingId}`)}
               className={cn(
                 buttonVariants({ size: "sm" }),
-                "h-8 text-xs font-mono font-bold"
+                "h-8 text-xs font-mono font-bold bg-brand text-brand-on hover:bg-brand"
               )}
-              style={{ backgroundColor: accentColor, color: "#000" }}
+              style={brandVars(accentColor)}
             >
               <Eye className="size-3.5" />
               <span>Full Booking Record</span>

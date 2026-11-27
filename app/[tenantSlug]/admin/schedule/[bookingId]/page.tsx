@@ -39,6 +39,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { formatMoney } from "@/lib/money";
 import { formatDay } from "@/lib/slot-time";
 import { cn } from "@/lib/utils";
+import { brandVars } from "@/lib/theme/brand";
 
 interface ShootPageProps {
   params: Promise<{ tenantSlug: string; bookingId: string }>;
@@ -210,11 +211,11 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
             <div className="space-y-2">
               <div className="flex items-center gap-2 flex-wrap">
                 <span
-                  className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider"
+                  className="text-brand-ink px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider"
                   style={{
-                    backgroundColor: `${accentColor}20`,
-                    color: accentColor,
-                    border: `1px solid ${accentColor}40`,
+                    ...brandVars(accentColor),
+                    backgroundColor: `${brandVars(accentColor)["--brand"]}20`,
+                    border: `1px solid ${brandVars(accentColor)["--brand"]}40`,
                   }}
                 >
                   {booking.category.replace(/_/g, " ")}
@@ -463,8 +464,8 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
                 <div className="pt-2 flex flex-col gap-2">
                   <Link
                     href={studioPath(tenant.slug, `/admin/projects/${booking.project.id}`)}
-                    className={cn(buttonVariants({ size: "sm" }), "w-full justify-center text-xs font-mono font-bold")}
-                    style={{ backgroundColor: accentColor, color: "#000" }}
+                    className={cn(buttonVariants({ size: "sm" }), "w-full justify-center text-xs font-mono font-bold bg-brand text-brand-on hover:bg-brand")}
+                    style={brandVars(accentColor)}
                   >
                     <Images className="size-3.5" />
                     <span>Upload & Manage Deliverables</span>

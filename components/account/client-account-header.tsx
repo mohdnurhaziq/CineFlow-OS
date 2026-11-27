@@ -9,6 +9,7 @@ import { disciplineLabel } from "@/lib/labels";
 import { ToastAnchor } from "@/components/ui/toast-anchor";
 import { studioPath } from "@/lib/domain-name";
 import type { SwitcherEntry } from "@/lib/auth/switcher";
+import { brandVars } from "@/lib/theme/brand";
 
 interface ClientAccountHeaderProps {
   tenant: {
@@ -50,8 +51,8 @@ export function ClientAccountHeader({ tenant, client, badges, switcher = [] }: C
               title="Client Hub Overview"
             >
               <div
-                className="size-8 rounded-lg flex items-center justify-center font-bold text-on-accent text-xs shadow-md group-hover:scale-105 transition-transform flex-shrink-0"
-                style={{ backgroundColor: brandColor }}
+                className="size-8 rounded-lg flex items-center justify-center font-bold bg-brand text-brand-on text-xs shadow-md group-hover:scale-105 transition-transform flex-shrink-0"
+                style={brandVars(brandColor)}
               >
                 {tenant.name.slice(0, 1)}
               </div>

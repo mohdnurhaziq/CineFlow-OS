@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { siteThemeFrom } from "@/lib/theme/choice";
+import { brandVars } from "@/lib/theme/brand";
 
 /**
  * A small studio header and button in the chosen website theme, whatever theme the admin is in, so
@@ -13,13 +14,13 @@ export function SiteThemePreview({ theme, name, logoUrl, brandColor }: { theme: 
           {logoUrl ? (
             <img src={logoUrl} alt="" className="size-9 shrink-0 rounded-lg object-contain" />
           ) : (
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-on-accent" style={{ backgroundColor: brandColor }}>
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold bg-brand text-brand-on" style={brandVars(brandColor)}>
               {name.trim().charAt(0).toUpperCase()}
             </span>
           )}
           <span className="truncate text-sm font-semibold text-ink">{name}</span>
         </span>
-        <span className="shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold text-on-accent" style={{ backgroundColor: brandColor }}>
+        <span className="shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold bg-brand text-brand-on" style={brandVars(brandColor)}>
           Book Session
         </span>
       </div>

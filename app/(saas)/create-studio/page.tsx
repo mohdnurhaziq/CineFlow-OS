@@ -31,6 +31,7 @@ import { PLANS } from "@/lib/billing/plans";
 import { slugFromName } from "@/lib/studio-slug";
 import { draftToStore, isFullEmail, parseDraft, reachableStep, stepForField } from "@/lib/onboarding/wizard-draft";
 import { ReviewSummary } from "@/components/onboarding/review-summary";
+import { brandVars } from "@/lib/theme/brand";
 
 /** "Continue with Google" for the owner step: to the platform's Google start, then back here with a ticket. */
 const GOOGLE_SIGNUP_HREF = `${platformUrl("/auth/google/start")}?intent=signup`;
@@ -1076,8 +1077,8 @@ export default function CreateStudioPage() {
                     </div>
                   ) : (
                     <div
-                      className="size-12 rounded-xl flex items-center justify-center font-bold text-on-accent text-lg shadow-md"
-                      style={{ backgroundColor: formData.brandColor || "#f59e0b" }}
+                      className="size-12 rounded-xl flex items-center justify-center font-bold bg-brand text-brand-on text-lg shadow-md"
+                      style={brandVars(formData.brandColor)}
                     >
                       {formData.name.slice(0, 1).toUpperCase() || "C"}
                     </div>
@@ -1105,11 +1106,11 @@ export default function CreateStudioPage() {
                 {/* Badges */}
                 <div className="flex items-center gap-2">
                   <span
-                    className="text-[11px] font-mono px-2 py-0.5 rounded-full border"
+                    className="text-brand-ink text-[11px] font-mono px-2 py-0.5 rounded-full border"
                     style={{
                       borderColor: `${formData.brandColor}50`,
                       backgroundColor: `${formData.brandColor}15`,
-                      color: formData.brandColor,
+                      ...brandVars(formData.brandColor),
                     }}
                   >
                     {disciplineLabel(formData.discipline)}
@@ -1133,8 +1134,8 @@ export default function CreateStudioPage() {
                   <button
                     type="button"
                     disabled
-                    className="w-full py-2.5 rounded-lg text-xs font-bold text-on-accent shadow-md opacity-80 cursor-default"
-                    style={{ backgroundColor: formData.brandColor || "#f59e0b" }}
+                    className="w-full py-2.5 rounded-lg text-xs font-bold bg-brand text-brand-on shadow-md opacity-80 cursor-default"
+                    style={brandVars(formData.brandColor)}
                   >
                     Sample Booking CTA
                   </button>

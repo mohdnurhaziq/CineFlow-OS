@@ -1,5 +1,7 @@
 "use client";
 
+import { brandVars } from "@/lib/theme/brand";
+
 interface CategoryItem {
   id: string;
   name: string;
@@ -33,12 +35,12 @@ export function CategoryFilterBar({
           onClick={() => onSelectCategory("all")}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all active:scale-[0.97] border ${
             selectedCategory === "all"
-              ? "bg-amber-500 text-on-accent border-amber-500 shadow-md shadow-amber-500/20"
+              ? "bg-brand text-brand-on shadow-md shadow-amber-500/20"
               : "bg-panel text-ink-muted border-line hover:text-ink hover:border-line-strong"
           }`}
           style={
             selectedCategory === "all"
-              ? { backgroundColor: activeColor, borderColor: activeColor }
+              ? { ...brandVars(activeColor), borderColor: activeColor }
               : {}
           }
         >
@@ -46,7 +48,7 @@ export function CategoryFilterBar({
           {counts["all"] !== undefined && (
             <span
               className={`text-[11px] font-mono px-1.5 py-0.2 rounded ${
-                selectedCategory === "all" ? "bg-scrim/20 text-on-accent font-bold" : "bg-control text-ink-muted"
+                selectedCategory === "all" ? "bg-scrim/20 text-brand-on font-bold" : "bg-control text-ink-muted"
               }`}
             >
               {counts["all"]}
@@ -66,13 +68,13 @@ export function CategoryFilterBar({
               onClick={() => onSelectCategory(cat.slug)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all active:scale-[0.97] border ${
                 isSelected
-                  ? "text-on-accent font-bold shadow-md"
+                  ? "bg-brand text-brand-on font-bold shadow-md"
                   : "bg-panel text-ink-muted border-line hover:text-ink hover:border-line-strong"
               }`}
               style={
                 isSelected
                   ? {
-                      backgroundColor: activeColor,
+                      ...brandVars(activeColor),
                       borderColor: activeColor,
                       boxShadow: `0 4px 14px ${activeColor}30`,
                     }
@@ -85,7 +87,7 @@ export function CategoryFilterBar({
                 <span
                   className={`text-[11px] font-mono px-1.5 py-0.2 rounded ${
                     isSelected
-                      ? "bg-scrim/20 text-on-accent font-bold"
+                      ? "bg-scrim/20 text-brand-on font-bold"
                       : count === 0
                         ? "bg-raised text-ink-muted"
                         : "bg-control text-ink-muted"

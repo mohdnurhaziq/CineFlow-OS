@@ -11,6 +11,7 @@ import { blend, contrastRatio, themeValues } from "@/lib/theme/contrast";
 import { runTier53PageTests } from "./tier53-pages";
 import { runTier53SwitchTests } from "./tier53-switch";
 import { runTier53SiteTests } from "./tier53-site";
+import { runTier53BrandTests } from "./tier53-brand";
 
 const read = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const slash = (p: string) => p.split(path.sep).join("/");
@@ -137,7 +138,7 @@ export async function runTier53ThemeTests(harness: TestHarness) {
     const v = themeValues(css, PALETTE);
     harness.assert(Object.keys(v.dark).length > 80, `The dark values are read (${Object.keys(v.dark).length})`);
     harness.assertDeepEqual(v.system, v.light, "Both light blocks are identical");
-    harness.assertDeepEqual(Object.keys(v.dark).filter((n) => !v.light[n]), [], "No name is left without a light value");
+    harness.assertDeepEqual(Object.keys(v.dark).filter((n) => !(n in v.light)), [], "No name is left without a light value");
     harness.assertEqual((css.match(/color-scheme: light;/g) ?? []).length, 2, "Browser-drawn controls follow");
   });
 
@@ -183,4 +184,5 @@ export async function runTier53ThemeTests(harness: TestHarness) {
   await runTier53PageTests(harness);
   await runTier53SwitchTests(harness);
   await runTier53SiteTests(harness);
+  await runTier53BrandTests(harness);
 }

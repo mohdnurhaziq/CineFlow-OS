@@ -7,6 +7,7 @@ import type { VideoItem } from "./video-reel-modal";
 import { categoryName } from "@/lib/bookings/category-name";
 import { showcaseCover } from "@/lib/showcase/cover";
 import { formatMoney } from "@/lib/money";
+import { brandVars } from "@/lib/theme/brand";
 
 export interface ShowcasePortfolioItem {
   id: string;
@@ -60,12 +61,14 @@ function CoverImage({ src, alt, isVideo, brandColor }: { src: string; alt: strin
       <div
         role="img"
         aria-label={alt}
+        data-theme-scope="dark"
         className="w-full h-full flex items-center justify-center"
         style={{
+          ...brandVars(brandColor),
           background: `radial-gradient(120% 90% at 30% 20%, ${brandColor}33 0%, transparent 60%), linear-gradient(160deg, #1c1c22 0%, #0c0c0f 100%)`,
         }}
       >
-        <Icon className="size-10 opacity-40" style={{ color: brandColor }} aria-hidden="true" />
+        <Icon className="size-10 opacity-40 text-brand-ink" aria-hidden="true" />
       </div>
     );
   }
@@ -143,8 +146,8 @@ export function PortfolioGrid({
               {/* Center Play/Inspect Overlay */}
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                 <div
-                  className="size-12 rounded-full flex items-center justify-center text-on-accent font-bold shadow-xl transition-transform group-hover:scale-110"
-                  style={{ backgroundColor: brandColor || "#f59e0b" }}
+                  className="size-12 rounded-full flex items-center justify-center bg-brand text-brand-on font-bold shadow-xl transition-transform group-hover:scale-110"
+                  style={brandVars(brandColor)}
                 >
                   {isVideo ? <Play className="size-5 ml-0.5" /> : <Eye className="size-5" />}
                 </div>

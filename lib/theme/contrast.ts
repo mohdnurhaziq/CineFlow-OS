@@ -35,7 +35,7 @@ function declarations(css: string, selector: string): Record<string, string> {
   const start = css.indexOf(`${selector} {`);
   if (start < 0) return {};
   const body = css.slice(css.indexOf("{", start) + 1, css.indexOf("}", start));
-  return Object.fromEntries([...body.matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)].map((m) => [m[1] ?? "", (m[2] ?? "").trim()]));
+  return Object.fromEntries([...body.matchAll(/--([a-z0-9-]+):\s*([^;]*);/g)].map((m) => [m[1] ?? "", (m[2] ?? "").trim()]));
 }
 
 /**

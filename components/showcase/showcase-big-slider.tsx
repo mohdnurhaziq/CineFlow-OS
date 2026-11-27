@@ -18,6 +18,7 @@ import { categoryName } from "@/lib/bookings/category-name";
 import { disciplineLabel } from "@/lib/labels";
 import { formatMoney } from "@/lib/money";
 import { SHOWCASE_PLACEHOLDER, showcaseCover } from "@/lib/showcase/cover";
+import { brandVars } from "@/lib/theme/brand";
 
 interface ShowcaseBigSliderProps {
   items: ShowcasePortfolioItem[];
@@ -245,11 +246,11 @@ export function ShowcaseBigSlider({
             </span>
 
             <span
-              className="px-3 py-1 rounded-full text-xs font-mono font-bold backdrop-blur-md border shadow-lg uppercase tracking-wider"
+              className="text-brand-ink px-3 py-1 rounded-full text-xs font-mono font-bold backdrop-blur-md border shadow-lg uppercase tracking-wider"
               style={{
                 backgroundColor: `${accentColor}25`,
                 borderColor: `${accentColor}50`,
-                color: accentColor,
+                ...brandVars(accentColor),
               }}
             >
               {catObj?.badgeIcon ? `${catObj.badgeIcon} ` : ""}
@@ -293,12 +294,12 @@ export function ShowcaseBigSlider({
           <button
             type="button"
             onClick={handleActionClick}
-            className="pointer-events-auto opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-90 group-hover:scale-100 size-16 sm:size-20 rounded-full flex items-center justify-center text-on-accent font-bold shadow-2xl backdrop-blur-md hover:scale-110 active:scale-95"
-            style={{ backgroundColor: accentColor }}
+            className="pointer-events-auto opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-90 group-hover:scale-100 size-16 sm:size-20 rounded-full flex items-center justify-center bg-brand text-brand-on font-bold shadow-2xl backdrop-blur-md hover:scale-110 active:scale-95"
+            style={brandVars(accentColor)}
             aria-label={isVideo ? "Watch Video Reel" : "View Full Portfolio Photos"}
           >
             {isVideo ? (
-              <Play className="size-7 sm:size-8 ml-1 fill-scrim" />
+              <Play className="size-7 sm:size-8 ml-1 fill-current" />
             ) : (
               <Eye className="size-7 sm:size-8" />
             )}
@@ -349,8 +350,8 @@ export function ShowcaseBigSlider({
               <div className="inline-flex items-center gap-2 text-xs font-mono text-ink-mid pt-1">
                 <span>Featured Package:</span>
                 <span
-                  className="font-bold underline decoration-amber-500/50 underline-offset-4"
-                  style={{ color: accentColor }}
+                  className="text-brand-ink font-bold underline decoration-amber-500/50 underline-offset-4"
+                  style={brandVars(accentColor)}
                 >
                   {currentSlide.servicePackage.name} ({formatMoney(currency, currentSlide.servicePackage.price)})
                 </span>
@@ -362,12 +363,12 @@ export function ShowcaseBigSlider({
             <button
               type="button"
               onClick={handleActionClick}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-on-accent transition-all duration-200 shadow-xl hover:scale-105 active:scale-95"
-              style={{ backgroundColor: accentColor }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-brand text-brand-on transition-all duration-200 shadow-xl hover:scale-105 active:scale-95"
+              style={brandVars(accentColor)}
             >
               {isVideo ? (
                 <>
-                  <Play className="size-4 fill-scrim" />
+                  <Play className="size-4 fill-current" />
                   <span>Watch Reel</span>
                 </>
               ) : (

@@ -7,6 +7,7 @@ import { disciplineLabel } from "@/lib/labels";
 import { ToastAnchor } from "@/components/ui/toast-anchor";
 import { studioPath } from "@/lib/domain-name";
 import type { SwitcherEntry } from "@/lib/auth/switcher";
+import { brandVars } from "@/lib/theme/brand";
 
 interface ShowcaseNavProps {
   tenant: {
@@ -44,8 +45,8 @@ export function ShowcaseNav({ tenant, studioLead, client = null, staff = null, s
         <div className="flex items-center gap-3">
           <Link href={studioPath(tenant.slug)} className="flex items-center gap-2.5 group">
             <div
-              className="size-8 rounded-lg flex items-center justify-center font-bold text-on-accent text-sm shadow-md transition-transform group-hover:scale-105"
-              style={{ backgroundColor: brandColor }}
+              className="size-8 rounded-lg flex items-center justify-center font-bold bg-brand text-brand-on text-sm shadow-md transition-transform group-hover:scale-105"
+              style={brandVars(brandColor)}
             >
               {tenant.name.slice(0, 1)}
             </div>
@@ -55,11 +56,11 @@ export function ShowcaseNav({ tenant, studioLead, client = null, staff = null, s
                   {tenant.name}
                 </span>
                 <span
-                  className="hidden sm:inline text-[11px] font-mono px-1.5 py-0.2 rounded border"
+                  className="text-brand-ink hidden sm:inline text-[11px] font-mono px-1.5 py-0.2 rounded border"
                   style={{
                     borderColor: `${brandColor}40`,
                     backgroundColor: `${brandColor}15`,
-                    color: brandColor,
+                    ...brandVars(brandColor),
                   }}
                 >
                   {disciplineLabel(tenant.discipline)}
@@ -98,9 +99,9 @@ export function ShowcaseNav({ tenant, studioLead, client = null, staff = null, s
           <Link
             href={studioPath(tenant.slug, "/book")}
             aria-label={`Book production session with ${tenant.name}`}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-11 sm:min-h-0 rounded-lg text-xs sm:text-sm font-bold text-on-accent shadow-lg active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-amber-500"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-11 sm:min-h-0 rounded-lg text-xs sm:text-sm font-bold bg-brand text-brand-on shadow-lg active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-amber-500"
             style={{
-              backgroundColor: brandColor,
+              ...brandVars(brandColor),
               boxShadow: `0 4px 14px ${brandColor}30`,
             }}
           >

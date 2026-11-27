@@ -37,6 +37,7 @@ import { categoryName } from "@/lib/bookings/category-name";
 import { studioPath } from "@/lib/domain-name";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { brandVars } from "@/lib/theme/brand";
 
 export interface ClientBookingDetailProps {
   tenant: {
@@ -354,9 +355,9 @@ export function ClientBookingDetailView({
               href={studioPath(tenant.slug, `/vault/${booking.project.id}`)}
               className={cn(
                 buttonVariants({ size: "sm" }),
-                "h-8 text-xs font-mono font-bold shadow-sm"
+                "h-8 text-xs font-mono font-bold shadow-sm bg-brand text-brand-on hover:bg-brand"
               )}
-              style={{ backgroundColor: accentColor, color: "#000" }}
+              style={brandVars(accentColor)}
             >
               <Eye className="size-3.5" />
               <span>Open Photo Vault</span>
@@ -373,11 +374,11 @@ export function ClientBookingDetailView({
           <div className="space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
               <span
-                className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider"
+                className="text-brand-ink px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider"
                 style={{
-                  backgroundColor: `${accentColor}20`,
-                  color: accentColor,
-                  border: `1px solid ${accentColor}40`,
+                  ...brandVars(accentColor),
+                  backgroundColor: `${brandVars(accentColor)["--brand"]}20`,
+                  border: `1px solid ${brandVars(accentColor)["--brand"]}40`,
                 }}
               >
                 {categoryName(categories, booking.category)}
@@ -955,9 +956,9 @@ export function ClientBookingDetailView({
                             href={studioPath(tenant.slug, `/checkout?invoiceId=${inv.id}`)}
                             className={cn(
                               buttonVariants({ size: "sm" }),
-                              "h-7 text-xs font-mono font-bold"
+                              "h-7 text-xs font-mono font-bold bg-brand text-brand-on hover:bg-brand"
                             )}
-                            style={{ backgroundColor: accentColor, color: "#000" }}
+                            style={brandVars(accentColor)}
                           >
                             <CreditCard className="size-3" />
                             <span>Pay Now</span>
