@@ -236,7 +236,7 @@ export function SignaturePad({ onSignatureChange, disabled = false }: SignatureP
             type="button"
             onClick={handleClear}
             disabled={!hasSignature || disabled}
-            className="px-2.5 py-1 rounded-md bg-raised border border-line text-ink-muted hover:text-ink-red-400 hover:bg-red-950/20 text-xs flex items-center gap-1 transition-colors disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1 rounded-md bg-raised border border-line text-ink-muted hover:text-ink-red-400 hover:bg-wash-red/20 text-xs flex items-center gap-1 transition-colors disabled:opacity-40 cursor-pointer"
           >
             <Trash2 className="size-3" />
             <span>Clear</span>

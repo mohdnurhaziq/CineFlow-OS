@@ -445,7 +445,7 @@ export function ShotListHud({
                         className={`min-h-[48px] min-w-[48px] px-3.5 py-2.5 rounded-xl text-xs font-mono font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer select-none active:scale-95 ${
                           isCompleted
                             ? "bg-emerald-500 text-on-accent border-2 border-emerald-400 shadow-emerald-500/30 shadow-lg font-bold"
-                            : "bg-raised hover:bg-emerald-950/30 text-ink-muted hover:text-ink-emerald-400 border border-line"
+                            : "bg-raised hover:bg-wash-emerald/30 text-ink-muted hover:text-ink-emerald-400 border border-line"
                         }`}
                       >
                         <Check className="size-4 shrink-0 stroke-[3]" />

@@ -548,7 +548,7 @@ export function ProjectWorkspace({
               e.target.value === "SESSION" ? "Now a session: planning tools hidden." : "Now a production: planning tools shown."
             )
           }
-          className="px-2.5 py-1.5 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500"
+          className="min-w-0 max-w-full px-2.5 py-1.5 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500"
         >
           <option value="SESSION">Session: photos and payments</option>
           <option value="PRODUCTION">Production: adds shoot days, shot list and gear</option>

@@ -61,7 +61,7 @@ export function SignedAcceptanceView({
   return (
     <div className="rounded-2xl border border-emerald-500/30 bg-panel overflow-hidden shadow-2xl space-y-6 animate-fadeIn">
       {/* Top Banner */}
-      <div className="p-8 text-center space-y-3 bg-gradient-to-b from-emerald-950/20 to-transparent border-b border-emerald-500/20">
+      <div className="p-8 text-center space-y-3 bg-gradient-to-b from-wash-emerald/20 to-transparent border-b border-emerald-500/20">
         <div className="size-16 rounded-full bg-emerald-500/20 border border-emerald-500 text-ink-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
           <CheckCircle2 className="size-8" />
         </div>

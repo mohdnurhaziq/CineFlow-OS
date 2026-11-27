@@ -110,7 +110,7 @@ export function MonthView({ shown, onShowMonth, summaries, selectedDay, onSelect
                         : s
                           ? "border-line bg-raised/60 hover:border-line-bold"
                           : "border-transparent hover:border-line",
-                      past && !selected && "opacity-50"
+                      past && !selected && "opacity-(--faded-day)"
                     )}
                   >
                     <span

@@ -246,7 +246,7 @@ export function CallSheetShell({
         </div>
 
         {/* Card 3: Emergency Medical Hospital */}
-        <div className="rounded-2xl border border-red-500/20 bg-red-950/10 p-4 sm:p-5 shadow-xl flex flex-col justify-between">
+        <div className="rounded-2xl border border-red-500/20 bg-wash-red/10 p-4 sm:p-5 shadow-xl flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-ink-red-400 mb-2">
               <HeartPulse className="size-4" />

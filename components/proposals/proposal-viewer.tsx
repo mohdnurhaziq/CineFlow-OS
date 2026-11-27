@@ -311,7 +311,7 @@ export function ProposalViewer({ tenant, proposal, viewerIsClient = false }: Pro
 
           {/* Dynamically Injected Addenda */}
           {hasDrone && (
-            <div className="p-3.5 rounded-xl border border-amber-500/30 bg-amber-950/20 text-ink-amber-200 space-y-1 animate-fadeIn">
+            <div className="p-3.5 rounded-xl border border-amber-500/30 bg-wash-amber/20 text-ink-amber-200 space-y-1 animate-fadeIn">
               <span className="font-mono text-[11px] uppercase font-bold text-ink-amber-400 block">
                 Addendum A (FAA Airspace &amp; Drone Flight Clearance)
               </span>
@@ -322,7 +322,7 @@ export function ProposalViewer({ tenant, proposal, viewerIsClient = false }: Pro
           )}
 
           {hasRawSsd && (
-            <div className="p-3.5 rounded-xl border border-blue-500/30 bg-blue-950/20 text-ink-blue-200 space-y-1 animate-fadeIn">
+            <div className="p-3.5 rounded-xl border border-blue-500/30 bg-wash-blue/20 text-ink-blue-200 space-y-1 animate-fadeIn">
               <span className="font-mono text-[11px] uppercase font-bold text-ink-blue-400 block">
                 Addendum B (Archival Negatives &amp; Data Custody)
               </span>
@@ -333,7 +333,7 @@ export function ProposalViewer({ tenant, proposal, viewerIsClient = false }: Pro
           )}
 
           {hasSecondCam && (
-            <div className="p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-950/20 text-ink-emerald-200 space-y-1 animate-fadeIn">
+            <div className="p-3.5 rounded-xl border border-emerald-500/30 bg-wash-emerald/20 text-ink-emerald-200 space-y-1 animate-fadeIn">
               <span className="font-mono text-[11px] uppercase font-bold text-ink-emerald-400 block">
                 Addendum C (Second Unit Cinematographer Operations)
               </span>
@@ -344,7 +344,7 @@ export function ProposalViewer({ tenant, proposal, viewerIsClient = false }: Pro
           )}
 
           {hasRush && (
-            <div className="p-3.5 rounded-xl border border-purple-500/30 bg-purple-950/20 text-ink-purple-200 space-y-1 animate-fadeIn">
+            <div className="p-3.5 rounded-xl border border-purple-500/30 bg-wash-purple/20 text-ink-purple-200 space-y-1 animate-fadeIn">
               <span className="font-mono text-[11px] uppercase font-bold text-ink-purple-400 block">
                 Addendum D (Faster editing turnaround)
               </span>

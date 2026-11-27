@@ -30,7 +30,7 @@ export function PaywallBanner({
   );
 
   return (
-    <div className="relative rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-950/30 via-panel to-panel p-6 sm:p-7 shadow-2xl overflow-hidden animate-fadeIn">
+    <div className="relative rounded-2xl border border-amber-500/30 bg-gradient-to-r from-wash-amber/30 via-panel to-panel p-6 sm:p-7 shadow-2xl overflow-hidden animate-fadeIn">
       {/* Background Ambient Glow */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
 

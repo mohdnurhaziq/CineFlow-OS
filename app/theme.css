@@ -8,6 +8,14 @@
   color-scheme: dark;
   --if-dark: initial;
   --if-light: ;
+  --placeholder: color-mix(in oklab, currentcolor 50%, transparent);
+  --faded-day: 0.5;
+  --wash-amber: var(--color-amber-950);
+  --wash-blue: var(--color-blue-950);
+  --wash-emerald: var(--color-emerald-950);
+  --wash-indigo: var(--color-indigo-950);
+  --wash-purple: var(--color-purple-950);
+  --wash-red: var(--color-red-950);
   --page: #09090b;
   --sunken: #0d0d10;
   --panel: #121215;
@@ -108,8 +116,16 @@ html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-
   color-scheme: light;
   --if-dark: ;
   --if-light: initial;
+  --placeholder: var(--ink-muted);
+  --faded-day: 0.8;
+  --wash-amber: var(--color-amber-200);
+  --wash-blue: var(--color-blue-200);
+  --wash-emerald: var(--color-emerald-200);
+  --wash-indigo: var(--color-indigo-200);
+  --wash-purple: var(--color-purple-200);
+  --wash-red: var(--color-red-200);
   --page: #f4f4f5;
-  --sunken: #ececee;
+  --sunken: #fafafa;
   --panel: #ffffff;
   --raised: #f4f4f5;
   --hover: #ececee;
@@ -201,8 +217,16 @@ html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-
     color-scheme: light;
     --if-dark: ;
     --if-light: initial;
+    --placeholder: var(--ink-muted);
+    --faded-day: 0.8;
+    --wash-amber: var(--color-amber-200);
+    --wash-blue: var(--color-blue-200);
+    --wash-emerald: var(--color-emerald-200);
+    --wash-indigo: var(--color-indigo-200);
+    --wash-purple: var(--color-purple-200);
+    --wash-red: var(--color-red-200);
     --page: #f4f4f5;
-    --sunken: #ececee;
+    --sunken: #fafafa;
     --panel: #ffffff;
     --raised: #f4f4f5;
     --hover: #ececee;
@@ -299,6 +323,14 @@ html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-
     color-scheme: dark;
     --if-dark: initial;
     --if-light: ;
+    --placeholder: color-mix(in oklab, currentcolor 50%, transparent);
+    --faded-day: 0.5;
+    --wash-amber: var(--color-amber-950);
+    --wash-blue: var(--color-blue-950);
+    --wash-emerald: var(--color-emerald-950);
+    --wash-indigo: var(--color-indigo-950);
+    --wash-purple: var(--color-purple-950);
+    --wash-red: var(--color-red-950);
     --page: #09090b;
     --sunken: #0d0d10;
     --panel: #121215;
@@ -385,6 +417,14 @@ html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-
     --ink-purple-300: var(--color-purple-300);
     --ink-purple-400: var(--color-purple-400);
     --ink-purple-500: var(--color-purple-500);
+  }
+}
+
+/* Hint text in fields. */
+@layer base {
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--placeholder);
   }
 }
 
@@ -498,6 +538,12 @@ html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-
   --color-ink-purple-300: var(--ink-purple-300);
   --color-ink-purple-400: var(--ink-purple-400);
   --color-ink-purple-500: var(--ink-purple-500);
+  --color-wash-amber: var(--wash-amber);
+  --color-wash-blue: var(--wash-blue);
+  --color-wash-emerald: var(--wash-emerald);
+  --color-wash-indigo: var(--wash-indigo);
+  --color-wash-purple: var(--wash-purple);
+  --color-wash-red: var(--wash-red);
 
   /* The same in both themes: text on colour or pictures, veils over pictures, and white paper. */
   --color-on-accent: #000000;

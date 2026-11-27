@@ -119,7 +119,7 @@ export function OrderSummaryCard({
 
             {/* Nudge when the reservation is about to run out */}
             {isUrgent && secondsLeft !== null && secondsLeft > 0 && (
-              <div className="p-3 rounded-lg border border-red-500/30 bg-red-950/20 text-ink-red-300 text-xs flex items-start gap-2">
+              <div className="p-3 rounded-lg border border-red-500/30 bg-wash-red/20 text-ink-red-300 text-xs flex items-start gap-2">
                 <AlertCircle className="size-4 text-ink-red-400 shrink-0 mt-0.5" />
                 <p className="leading-snug">
                   Please complete your payment soon to keep this time slot.
@@ -128,7 +128,7 @@ export function OrderSummaryCard({
             )}
 
             {secondsLeft === 0 && (
-              <div className="p-3 rounded-lg border border-red-500/30 bg-red-950/30 text-ink-red-300 text-xs flex items-start gap-2">
+              <div className="p-3 rounded-lg border border-red-500/30 bg-wash-red/30 text-ink-red-300 text-xs flex items-start gap-2">
                 <AlertCircle className="size-4 text-ink-red-400 shrink-0 mt-0.5" />
                 <p className="leading-snug">
                   This time slot is no longer reserved for you. It may have been taken by someone else.

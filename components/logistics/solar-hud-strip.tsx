@@ -76,7 +76,7 @@ export function SolarHudStrip({
           <div className="text-sm sm:text-base font-bold text-ink-amber-400 font-mono tracking-tight">
             {solarTimes.goldenHourMorning}
           </div>
-          <div className="text-[11px] text-ink-amber-400/70 mt-0.5">Warm low-angle sidelight</div>
+          <div className="text-[11px] text-ink-amber-400/90 mt-0.5">Warm low-angle sidelight</div>
         </div>
 
         {/* Evening Golden Hour */}
@@ -91,7 +91,7 @@ export function SolarHudStrip({
           <div className="text-sm sm:text-base font-bold text-ink-amber-400 font-mono tracking-tight">
             {solarTimes.goldenHourEvening}
           </div>
-          <div className="text-[11px] text-ink-amber-400/70 mt-0.5">Dramatic sunset rimlight</div>
+          <div className="text-[11px] text-ink-amber-400/90 mt-0.5">Dramatic sunset rimlight</div>
         </div>
 
         {/* Sunset */}

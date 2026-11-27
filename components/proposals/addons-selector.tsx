@@ -59,7 +59,7 @@ export function AddonsSelector({
                 isReadOnly ? "cursor-default" : "cursor-pointer active:scale-[0.99]"
               } ${
                 isSelected
-                  ? "bg-gradient-to-r from-amber-950/20 via-panel to-panel border-amber-500/60 shadow-lg shadow-amber-500/5"
+                  ? "bg-gradient-to-r from-wash-amber/20 via-panel to-panel border-amber-500/60 shadow-lg shadow-amber-500/5"
                   : "bg-panel border-line hover:border-line-strong hover:bg-panel"
               }`}
             >

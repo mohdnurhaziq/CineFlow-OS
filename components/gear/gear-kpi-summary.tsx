@@ -48,7 +48,7 @@ export function GearKpiSummary({
       )}
 
       {/* On Shoot Active */}
-      <div className="rounded-2xl border border-indigo-500/20 bg-indigo-950/10 p-4 sm:p-5 shadow-xl">
+      <div className="rounded-2xl border border-indigo-500/20 bg-wash-indigo/10 p-4 sm:p-5 shadow-xl">
         <div className="flex items-center justify-between text-ink-indigo-300 text-xs font-mono mb-2">
           <span>On a shoot</span>
           <Camera className="size-4 text-ink-indigo-400" />
@@ -56,13 +56,13 @@ export function GearKpiSummary({
         <div className="text-2xl sm:text-3xl font-extrabold text-ink-indigo-400 font-mono tracking-tight">
           {onShootCount}
         </div>
-        <div className="text-[11px] text-ink-indigo-300/70 mt-1">Checked out right now</div>
+        <div className="text-[11px] text-ink-indigo-300/90 mt-1">Checked out right now</div>
       </div>
 
       {/* Maintenance Needed */}
       <div className={`rounded-2xl border p-4 sm:p-5 shadow-xl ${totalDailyValue === null ? "col-span-2 lg:col-span-1" : ""} ${
         maintenanceCount > 0
-          ? "border-amber-500/30 bg-amber-950/10"
+          ? "border-amber-500/30 bg-wash-amber/10"
           : "border-line bg-sunken"
       }`}>
         <div className="flex items-center justify-between text-xs font-mono mb-2 text-ink-muted">

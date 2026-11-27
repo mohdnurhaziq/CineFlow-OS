@@ -64,7 +64,7 @@ export function PricingBreakdown({
       {/* 2-Tier Milestone Card Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
         {/* Milestone 1: 50% Deposit Due Now */}
-        <div className="p-4 rounded-xl border border-amber-500/40 bg-gradient-to-br from-amber-950/20 via-panel to-panel space-y-2 relative overflow-hidden">
+        <div className="p-4 rounded-xl border border-amber-500/40 bg-gradient-to-br from-wash-amber/20 via-panel to-panel space-y-2 relative overflow-hidden">
           <div className="flex items-center justify-between text-xs">
             <span className="font-mono text-[11px] uppercase font-bold text-ink-amber-400">
               Payment 1 · When you sign

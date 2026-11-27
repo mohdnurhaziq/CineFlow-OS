@@ -29,7 +29,7 @@ export function CashPaymentForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Walk-in Notice Banner */}
-      <div className="p-5 rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-950/20 via-panel to-panel space-y-3">
+      <div className="p-5 rounded-xl border border-amber-500/30 bg-gradient-to-r from-wash-amber/20 via-panel to-panel space-y-3">
         <div className="flex items-center gap-2.5 text-ink-amber-400 font-bold text-sm">
           <Banknote className="size-5" />
           <span>Pay cash at the studio</span>
