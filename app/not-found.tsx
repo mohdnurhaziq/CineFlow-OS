@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Film, ArrowLeft } from "lucide-react";
 import { platformUrl } from "@/lib/domain-name";
+import { ThemeMarker } from "@/components/theme/theme-marker";
 
 export default function NotFound() {
   return (
     <div className="min-h-screen bg-page text-ink flex items-center justify-center p-6 selection:bg-amber-500/20 selection:text-ink-amber-400">
+      <ThemeMarker lock />
       <div className="max-w-md w-full text-center space-y-6">
         <div className="size-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-ink-amber-400 flex items-center justify-center mx-auto">
           <Film className="size-8" />

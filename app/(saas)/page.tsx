@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ThemeMarker } from "@/components/theme/theme-marker";
+import { themeColor } from "@/lib/theme/choice";
 import { studioSignupStatus } from "@/lib/actions/onboarding";
 import { landingMode } from "@/lib/landing/mode";
 import { publicContactEmail } from "@/lib/landing/contact";
@@ -29,11 +31,16 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/landing/og.jpg"] },
 };
 
+// The landing page has no light version: the lock beats the visitor's own choice.
+export const viewport = { themeColor: themeColor("dark") };
+
 export default async function SaasLandingPage() {
   const mode = landingMode(await studioSignupStatus());
   // Google lines appear only once Google sign-in is set up for this environment.
   const googleOn = googleConfigured();
   return (
+    <>
+      <ThemeMarker lock />
     <LandingMotion>
       <main>
         <Hero mode={mode} video={landingVideo("hero")} />
@@ -45,5 +52,6 @@ export default async function SaasLandingPage() {
         <InviteSection mode={mode} />
       </main>
     </LandingMotion>
+    </>
   );
 }

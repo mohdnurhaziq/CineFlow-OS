@@ -48,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} font-sans bg-page text-ink antialiased selection:bg-amber-500/20 selection:text-ink-amber-400 min-h-screen flex flex-col`}
@@ -75,9 +75,9 @@ export default function RootLayout({
           mobileOffset={{ top: "var(--toast-top, 16px)" }}
           toastOptions={{
             style: {
-              background: "#121215",
-              border: "1px solid #27272a",
-              color: "#fafafa",
+              background: "var(--panel)",
+              border: "1px solid var(--line)",
+              color: "var(--ink)",
             },
           }}
         />

@@ -1,8 +1,10 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { AreaThemeMarker } from "@/components/theme/area-theme-marker";
 
 export default function TenantShowcaseLoading() {
   return (
     <div className="min-h-screen bg-page text-ink">
+      <AreaThemeMarker />
       {/* Studio Header Nav Skeleton */}
       <header className="h-16 border-b border-line/80 bg-panel/80 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex items-center justify-between">
         <div className="flex items-center gap-3">

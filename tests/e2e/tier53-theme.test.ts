@@ -8,6 +8,7 @@ import path from "node:path";
 import { TestHarness } from "./test-harness";
 import { transform } from "../../scripts/theme/codemod.mjs";
 import { blend, contrastRatio, themeValues } from "@/lib/theme/contrast";
+import { runTier53PageTests } from "./tier53-pages";
 
 const read = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const slash = (p: string) => p.split(path.sep).join("/");
@@ -175,4 +176,7 @@ export async function runTier53ThemeTests(harness: TestHarness) {
   await harness.test("T53-LIGHT-04: scrollbars follow the theme", async () => {
     harness.assert(read("app/globals.css").includes("scrollbar-color: var(--line-strong) transparent;"), "Scrollbar colour is a name");
   });
+
+  // ── Which theme each page gets ──────────────────────────────────────────────────────────
+  await runTier53PageTests(harness);
 }

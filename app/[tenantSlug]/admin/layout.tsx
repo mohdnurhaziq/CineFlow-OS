@@ -1,5 +1,8 @@
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/lib/db";
+import { ThemeMarker } from "@/components/theme/theme-marker";
+import { themeColor } from "@/lib/theme/choice";
+import { themeChoiceOfRequest } from "@/lib/theme/server";
 import { AdminHeader } from "@/components/admin/admin-header";
 import { getCurrentUser } from "@/lib/auth/session";
 import { expireUnpaidDeposits } from "@/lib/bookings/expiry";
@@ -10,6 +13,10 @@ import { loadPlanStatus, platformContactEmail } from "@/lib/billing/guard";
 interface AdminLayoutProps {
   children: React.ReactNode;
   params: Promise<{ tenantSlug: string }>;
+}
+
+export async function generateViewport() {
+  return { themeColor: themeColor(await themeChoiceOfRequest()) };
 }
 
 export default async function AdminLayout({ children, params }: AdminLayoutProps) {
@@ -45,6 +52,7 @@ export default async function AdminLayout({ children, params }: AdminLayoutProps
 
   return (
     <div className="min-h-screen bg-page text-ink flex flex-col selection:bg-amber-500/20 selection:text-ink-amber-400 print:bg-paper print:min-h-0">
+      <ThemeMarker user={await themeChoiceOfRequest()} />
       <AdminHeader tenant={tenant} user={currentUser} />
       {/* The studio's plan: a heads-up when it is ending, the stop notice when paused (never for platform staff). */}
       {currentUser.role !== "SUPER_ADMIN" && (

@@ -1,5 +1,8 @@
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/lib/db";
+import { ThemeMarker } from "@/components/theme/theme-marker";
+import { themeColor } from "@/lib/theme/choice";
+import { themeChoiceOfRequest } from "@/lib/theme/server";
 import { getCurrentUser } from "@/lib/auth/session";
 import { expireUnpaidDeposits } from "@/lib/bookings/expiry";
 import { ClientAccountHeader } from "@/components/account/client-account-header";
@@ -10,6 +13,10 @@ import { loadSwitcher } from "@/lib/auth/switcher";
 interface ClientAccountLayoutProps {
   children: React.ReactNode;
   params: Promise<{ tenantSlug: string }>;
+}
+
+export async function generateViewport() {
+  return { themeColor: themeColor(await themeChoiceOfRequest()) };
 }
 
 export default async function ClientAccountLayout({ children, params }: ClientAccountLayoutProps) {
@@ -59,6 +66,7 @@ export default async function ClientAccountLayout({ children, params }: ClientAc
 
   return (
     <div className="min-h-screen bg-page text-ink flex flex-col selection:bg-amber-500/20 selection:text-ink-amber-400 print:bg-paper print:min-h-0">
+      <ThemeMarker user={await themeChoiceOfRequest()} />
       <ClientAccountHeader
         tenant={tenant}
         client={client}
