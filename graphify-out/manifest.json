@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "app/(saas)/loading.tsx": {
-    "mtime": 1795738835.210559,
-    "seen": 1795757003.9633222,
-    "ast_hash": "fdaec896e81f056a3ddd79003be7a610",
+    "mtime": 1795803148.10692,
+    "seen": 1795822160.4590034,
+    "ast_hash": "caa4419a3c3d57e56bc3179f24634136",
     "semantic_hash": ""
   },
   "app/(saas)/page.tsx": {
@@ -5064,9 +5064,9 @@
     "semantic_hash": ""
   },
   "tests/e2e/tier53-theme.test.ts": {
-    "mtime": 1795799169.7855604,
-    "seen": 1795802112.1792035,
-    "ast_hash": "a0e24a3fd18b1cea803017c699734bd6",
+    "mtime": 1795803119.857665,
+    "seen": 1795822160.9184508,
+    "ast_hash": "10161aca1ade9f017e5474c7e7fbf9d5",
     "semantic_hash": ""
   },
   "lib/theme/contrast.ts": {
@@ -5076,9 +5076,9 @@
     "semantic_hash": ""
   },
   "components/theme/area-theme-marker.tsx": {
-    "mtime": 1795758046.1534886,
-    "seen": 1795796899.228234,
-    "ast_hash": "ece783cc068d48e71627feae38b1eac6",
+    "mtime": 1795803148.105917,
+    "seen": 1795822160.6628206,
+    "ast_hash": "e2566f8508a21fcc5b4c5e293df4cc76",
     "semantic_hash": ""
   },
   "components/theme/theme-marker.tsx": {
@@ -5136,15 +5136,15 @@
     "semantic_hash": ""
   },
   "lib/theme/brand.ts": {
-    "mtime": 1795797289.1929202,
-    "seen": 1795797568.280045,
-    "ast_hash": "3dd1e4416a9a135d290e8ad6c7782cf7",
+    "mtime": 1795803148.1089194,
+    "seen": 1795822160.817686,
+    "ast_hash": "8bd9a5dae2d83e01aa45327aac890885",
     "semantic_hash": ""
   },
   "tests/e2e/tier53-brand.ts": {
-    "mtime": 1795797384.850146,
-    "seen": 1795797568.308619,
-    "ast_hash": "8e9afdb8a6c4f9216bc353c8ce6788bc",
+    "mtime": 1795803148.1104295,
+    "seen": 1795822160.9153202,
+    "ast_hash": "d29e3d8b15d705bb2fd5b62b988b824e",
     "semantic_hash": ""
   },
   "tests/e2e/tier53-keep.ts": {
@@ -5157,6 +5157,12 @@
     "mtime": 1795799168.4849176,
     "seen": 1795802112.1783724,
     "ast_hash": "bc756b3b0b446909ccab0ed91e1aa5ac",
+    "semantic_hash": ""
+  },
+  "tests/e2e/tier53-final.ts": {
+    "mtime": 1795803119.1077733,
+    "seen": 1795822160.9160316,
+    "ast_hash": "106b97080c3c7cce39715dc47797f54d",
     "semantic_hash": ""
   },
   "pnpm-lock.yaml": {

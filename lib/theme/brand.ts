@@ -8,7 +8,9 @@ import { blend, contrastRatio } from "./contrast";
 
 const AMBER = "#f59e0b";
 const DARK_CARD = "#121215";
-// The least forgiving light background the colour is used as text on: its own tint over the light page.
+// The least forgiving backgrounds the colour is used as text on: its own tint, over a dark card or
+// the light page.
+const darkSurface = (brand: string) => blend(brand, DARK_CARD, 0.15);
 const lightSurface = (brand: string) => blend(brand, "#f4f4f5", 0.15);
 
 /** "#F59E0B" or "#fff" as six lowercase digits; anything else is CineFlow's amber. */
@@ -42,7 +44,7 @@ export function brandVars(color: string | null | undefined): BrandVars & CSSProp
   const brand = hexOr(color);
   return {
     "--brand": brand,
-    "--brand-ink-dark": readableInk(brand, DARK_CARD),
+    "--brand-ink-dark": readableInk(brand, darkSurface(brand)),
     "--brand-ink-light": readableInk(brand, lightSurface(brand)),
     "--brand-on": textOn(brand),
   };

@@ -1,8 +1,10 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { LandingThemeLock } from "@/components/theme/area-theme-marker";
 
 export default function SaasLoading() {
   return (
     <div className="min-h-screen bg-page text-ink">
+      <LandingThemeLock />
       {/* Hero Skeleton */}
       <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col items-center text-center space-y-6">
         <Skeleton className="h-7 w-48 rounded-full bg-control/80" />

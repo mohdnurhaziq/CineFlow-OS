@@ -420,6 +420,17 @@ html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-
   }
 }
 
+/* Toast messages. The library colours the second line and the button itself, and adds its styles
+   after these: ":root" makes each rule here the more specific one. */
+:root [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: var(--panel);
+  --normal-text: var(--ink);
+  --normal-border: var(--line);
+}
+:root [data-sonner-toaster][data-sonner-theme] [data-sonner-toast] [data-description] {
+  color: var(--ink-soft);
+}
+
 /* Hint text in fields. */
 @layer base {
   input::placeholder,

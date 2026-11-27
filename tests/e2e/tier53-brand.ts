@@ -41,12 +41,10 @@ export async function runTier53BrandTests(harness: TestHarness) {
     for (const preset of PRESETS) {
       const v = brandVars(preset);
       harness.assertEqual(v["--brand"], preset, `${preset} is the colour used for fills`);
-      if (preset === "#8b5cf6") {
-        // Violet is just under 4.5:1 on a dark card (4.42), so as text only it is lightened by a hair.
-        harness.assertEqual(v["--brand-ink-dark"], "#8d5ff6", "Violet as text on dark changes too little to see");
-      } else {
-        harness.assertEqual(v["--brand-ink-dark"], preset, `${preset} as text on dark is untouched`);
-      }
+      // As text on its own tint, four presets are under 4.5:1 on dark (violet 3.8), so as text only
+      // they are lightened a little. The others are untouched.
+      const lightened: Record<string, string> = { "#f43f5e": "#f44764", "#8b5cf6": "#9970f7", "#ef4444": "#f04f4f", "#3b82f6": "#4387f6" };
+      harness.assertEqual(v["--brand-ink-dark"], lightened[preset] ?? preset, `${preset} as text on dark`);
       harness.assertEqual(v["--brand-on"], "#000000", `${preset} keeps black text on it`);
     }
     harness.assertEqual(brandVars("#0a0a0a")["--brand-on"], "#ffffff", "A near-black accent gets white text");

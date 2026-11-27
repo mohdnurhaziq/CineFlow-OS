@@ -25,3 +25,11 @@ export function AreaThemeMarker() {
   const pathname = usePathname();
   return pathname && isPersonalArea(pathname) ? <ThemeMarker user={choice} /> : null;
 }
+
+/**
+ * CineFlow's pages share one loading screen, and the landing page's own lock arrives with the page.
+ * On the way there the screen is locked dark too, so the person's theme doesn't flash first.
+ */
+export function LandingThemeLock() {
+  return usePathname() === "/" ? <ThemeMarker lock /> : null;
+}
