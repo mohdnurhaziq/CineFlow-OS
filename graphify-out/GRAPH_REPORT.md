@@ -1,45 +1,45 @@
 # Graph Report - CineFlow-OS  (2026-11-28)
 
 ## Corpus Check
-- 810 files · ~1,412,597 words
+- 813 files · ~1,413,656 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: (none) 15, .css 11, .example 3)
 
 ## Summary
-- 6154 nodes · 19982 edges · 325 communities (314 shown, 11 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 953 edges (avg confidence: 0.91)
+- 6158 nodes · 20030 edges · 321 communities (308 shown, 13 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 957 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `58f9ce74`
+- Built from commit: `4584de35`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - .agents/skills/design-taste-frontend/scripts/assets.mjs
-- frames-manager.tsx
-- runner.ts
+- studioPath
+- db.ts
 - .agents/skills/design-taste-frontend/scripts/draw.mjs
-- actions/checkout.ts
+- actions/proposals.ts
 - .claude/skills/design-taste-frontend/scripts/assets.mjs
 - .agents/skills/design-taste-frontend/scripts/inspect.mjs
 - tier20-print-orders.test.ts
-- middleware.ts
+- domain-name.ts
 - package.json
 - domain-name.ts
 - client-dashboard.tsx
 - action-error.ts
 - .agents/skills/design-taste-frontend/assets/charts.js
 - .claude/skills/design-taste-frontend/scripts/scenes.mjs
-- formatSlotDate
-- account/invoices/[invoiceId]/page.tsx
+- start.ts
+- account/page.tsx
 - production-settings.ts
 - .claude/skills/design-taste-frontend/scripts/lint.mjs
-- client-tour.tsx
-- time-picker.tsx
-- db.ts
+- dashboard-tour.tsx
+- actions/admin-team.ts
+- checklist.ts
 - Design
-- tier24-team-access.test.ts
+- Team, Roles, Access and Shoot Assignments Implementation Plan
 - compilerOptions
 - Animation Recipes
 - billing/guard.ts
@@ -50,7 +50,7 @@
 - enums.ts
 - tier20-print-orders.test.ts
 - components.json
-- slot-time.ts
+- tier49-studio-dates.test.ts
 - Animation Recipes
 - 6. Recipes
 - .claude/skills/design-taste-frontend/assets/charts.js
@@ -71,7 +71,7 @@
 - Stage
 - 2026-11-05: Owner walkthrough, remaining items (9–20)
 - visualizer-shell.tsx
-- client-directory.ts
+- admin-clients.ts
 - CineFlow OS README (Complete OS for Photographers, Videographers and Studios)
 - System Documentation Suite (docs/)
 - invite-requests.ts
@@ -80,7 +80,7 @@
 - tier34-beta-security.test.ts
 - errorMessageOf
 - 10-Minute Slot Holding Engine (atomic conditional hold)
-- settings/page.tsx
+- admin-nav-items.ts
 - allowBuilds
 - Milestone M5 m5_admin_crud_production_verification (DONE)
 - 50% Final Balance Paywall (Project.isFinalBalancePaid)
@@ -105,7 +105,7 @@
 - support
 - wallet
 - workspace
-- auth/session.ts
+- tier41-one-login.test.ts
 - interface
 - One login across studios, and Google sign-in — design
 - Systematic Debugging & Error Triage Skill
@@ -153,7 +153,7 @@
 - The run
 - Component Building Principles
 - Commands
-- google.ts
+- actions/onboarding.ts
 - Forms & Inputs
 - Step 4: Map Tokens to the Theme
 - 1. The Client Journey: From Discovery to Master Delivery
@@ -178,16 +178,16 @@
 - 8. Forms and settings
 - Core Philosophy
 - Debugging Animations
-- requireAccess
+- errorMessageOf
 - Critical Rules
 - 2026-11-17: Full access check of every role and permission
-- admin-calendar.ts
+- codemod.mjs
 - .agents/skills/design-taste-frontend/scripts/lint.mjs
 - tier31-go-live.test.ts
 - runTier39LandingPageTests
 - Accessible UI Component Design & Styling Skill
-- tier47-new-studio.test.ts
-- admin-projects.ts
+- [tenantSlug]/page.tsx
+- tier24-team-access.test.ts
 - Database Schema Design & Migrations Skill
 - Find Skills
 - Customization & Theming
@@ -215,8 +215,8 @@
 - Build Awwwards-Quality Sites
 - 2. The run for an app screen
 - Critique — judging the render
-- deliverables/route.ts
-- Review Focus
+- tier50-readable-ui.test.ts
+- tier30-environments.test.ts
 - Design Engineering
 - notifications.ts
 - Base vs Radix
@@ -224,8 +224,8 @@
 - Component Building Principles
 - Foundations
 - Critical Rules
-- settle.ts
-- PageHeader
+- admin-bookings.ts
+- projects/page.tsx
 - tasteskill v2 (`design-taste-frontend`)
 - .claude/skills/design-taste-frontend/library/app.json
 - 9. Type and colour
@@ -233,8 +233,8 @@
 - clip-path for Animation
 - Performance Rules
 - Gesture and Drag Interactions
-- tier26-access-matrix.test.ts
-- Review Focus
+- tier16-onboarding-guide.test.ts
+- The design
 - kinds
 - 3. The shell
 - 4. The canvas and the page title
@@ -259,10 +259,10 @@
 - Core Philosophy
 - Debugging Animations
 - Admin onboarding guide: design
-- runTier24TeamAccessTests
+- requireOwner
 - Dev, staging and production
 - .claude/skills/design-taste-frontend/scripts/lib/app-draw.mjs
-- manual/page.tsx
+- auth/guard.ts
 - app/layout.tsx
 - .agents/skills/design-taste-frontend/scripts/scenes.mjs
 - bookings-console.tsx
@@ -270,13 +270,13 @@
 - Project page: header, upload, notify — design
 - Team, roles, access and shoot assignments: design
 - New booking from the Bookings page: design
-- studioPath
+- admin-header.tsx
 - Review Focus
-- actions/admin-settings.ts
-- register/page.tsx
-- @prisma/client
+- create-studio/page.tsx
+- .agents/skills/shadcn/assets/showcase/color-pair.tsx
+- Review Focus
 - isSlotInPast
-- actions/logistics.ts
+- admin-payments.ts
 - steps
 - B. Consistency debt
 - Every booking gets a gallery — design
@@ -285,24 +285,23 @@
 - 2026-11-06: Page audit, client records need a signed-in owner
 - environment
 - system-health.ts
-- Review Focus
+- class-variance-authority
 - (saas)/page.tsx
 - cn
 - tier25-assignments.test.ts
-- hold.ts
-- actions/admin-cms.ts
-- auth/guard.ts
+- reviewer-m4-adversarial.ts
+- client-testimonials.tsx
+- onboarding-guide.ts
 - backup
 - lucide-react
 - super-admin.ts
-- admin-proposals.ts
+- tenant.ts
 - Review Focus
 - domain-tunnel
 - New Booking from Bookings Implementation Plan
 - mailpit
 - 2026-11-05: Studio owner walkthrough (admin suite)
 - Light and dark mode
-- admin-booking-lifecycle.ts
 - tier53-theme.test.ts
 - getCurrentUser
 - Colour names (used by Tasks 2 and 3)
@@ -310,7 +309,6 @@
 - args
 - tunnel
 - backup.sh
-- projects/page.tsx
 - empirical-challenger-m1.ts
 - CineFlow OS — Deployment & Configuration Guide
 - healthcheck
@@ -319,7 +317,7 @@
 - print-order-preview-dialog.tsx
 - 08. Go-live checklist for the 24/7 PC
 - .agents/skills/design-taste-frontend/scripts/scenes.mjs
-- [clientId]/page.tsx
+- labels.ts
 - .claude/skills/design-taste-frontend/scripts/scenes.mjs
 - .claude/skills/design-taste-frontend/scripts/lib/rules.mjs
 - CineFlow OS — Design System & UI Guidelines ("Nocturne Cine")
@@ -327,10 +325,8 @@
 - File map
 - 2026-11-18: Client walkthrough
 - .agents/skills/shadcn/scripts/showcase-coverage.mjs
-- tier20-print-orders.test.ts
 - Approving invite requests
 - states.ts
-- calculateGoldenHour
 - compare.mjs
 - account/page.tsx
 - 2. Cinema-Style Booking Actions (`src/server/actions/booking.ts`)
@@ -338,20 +334,20 @@
 ## God Nodes (most connected - your core abstractions)
 1. `next` - 230 edges
 2. `studioPath()` - 206 edges
-3. `db` - 204 edges
+3. `db` - 205 edges
 4. `lucide-react` - 180 edges
 5. `errorMessageOf()` - 170 edges
-6. `react` - 169 edges
+6. `react` - 170 edges
 7. `buttonVariants` - 168 edges
 8. `formatMoney()` - 129 edges
 9. `cn()` - 120 edges
 10. `requireAccess()` - 102 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `BUG-20261117-04: A deleted account's cookie still signed in` --references--> `getCurrentUser()`  [INFERRED]
-  docs/BUG_FIX_LOG.md → lib/auth/session.ts
-- `The main action (call: C)` --references--> `studioSignupStatus()`  [INFERRED]
-  docs/superpowers/specs/2026-11-24-landing-page-redesign-design.md → lib/actions/onboarding.ts
+- `Review Focus` --references--> `AuthorizationError`  [INFERRED]
+  docs/superpowers/plans/2026-11-16-team-roles-and-assignments.md → lib/auth/guard.ts
+- `BUG-20261105-02: Online payments charged ringgit for every currency` --references--> `getCheckoutGateway()`  [INFERRED]
+  docs/BUG_FIX_LOG.md → lib/payments/settle.ts
 - `BUG-20261118-05: The account called an unpaid booking "Confirmed" and the balance "settled"` --references--> `clientPayState()`  [INFERRED]
   docs/BUG_FIX_LOG.md → lib/invoices/client-status.ts
 - ``MilestoneInvoice`` --references--> `clientId()`  [INFERRED]
@@ -367,27 +363,27 @@
 - **Final Balance Paywall Delivery Flow** — project_payment_verification_console, project_payment_paywall_contract, project_final_balance_paywall, project_download_route, project_delivery_vault [EXTRACTED 0.95]
 - **graphify Knowledge Graph Workflow** — claude_graphify_rules, claude_graphify_query_first, claude_graphify_update, claude_graphify_out, _claude_claude_graphify [INFERRED 0.85]
 
-## Communities (325 total, 11 thin omitted)
+## Communities (321 total, 13 thin omitted)
 
 ### Community 0 - ".agents/skills/design-taste-frontend/scripts/assets.mjs"
 Cohesion: 0.07
 Nodes (85): AIC_FIELDS, AIC_HEADERS, applyThumb(), ARCHIVE_LICENCE, args, argv, base(), clock() (+77 more)
 
-### Community 1 - "frames-manager.tsx"
-Cohesion: 0.13
-Nodes (26): FrameDesignRow, FramesManagerProps, PrintSizeRow, ShippingZoneRow, ProposalAddOnTemplateRow, AddOnTemplateTable(), AddOnTemplateTableProps, ProposalAdminDashboard() (+18 more)
-
-### Community 2 - "runner.ts"
+### Community 1 - "studioPath"
 Cohesion: 0.06
-Nodes (100): POST(), generateMetadata(), lookupMyBooking(), TRACKING_ALPHABET, InviteEvent, slotTimes(), DEFAULT_NO_AUTH_FROM, formatFrom() (+92 more)
+Nodes (37): ClientBookingPage(), ClientBookingPageProps, dynamic, ForgotPasswordPage(), ForgotPasswordPageProps, MyBookingPage(), MyBookingPageProps, ProposalPage() (+29 more)
+
+### Community 2 - "db.ts"
+Cohesion: 0.04
+Nodes (115): BookingPage(), BookingPageProps, dynamic, revalidate, Task 6: Payment hooks, cancel and void, Task 7: Payment slips, visualizer data, slots (fixes 8, 9, 10), Task 4: Paused studios close online booking; locked public pages, approvePaymentVerification() (+107 more)
 
 ### Community 3 - ".agents/skills/design-taste-frontend/scripts/draw.mjs"
 Cohesion: 0.06
 Nodes (63): adjustments(), argv, assetQueries(), ASSETS_PATH, briefStop(), briefWords(), deal(), dealHero() (+55 more)
 
-### Community 4 - "actions/checkout.ts"
-Cohesion: 0.05
-Nodes (94): GET(), BookingPage(), BookingPageProps, dynamic, revalidate, dynamic, PageProps, revalidate (+86 more)
+### Community 4 - "actions/proposals.ts"
+Cohesion: 0.23
+Nodes (13): Task 1: Landing data — mode, contact, content, Claims (each must be true; the builder checks each against the code before shipping), acceptProposal(), closedProposalMessage(), declineProposal(), safeRevalidate(), signAndAcceptProposal, DeclineProposalInput (+5 more)
 
 ### Community 5 - ".claude/skills/design-taste-frontend/scripts/assets.mjs"
 Cohesion: 0.07
@@ -398,28 +394,28 @@ Cohesion: 0.07
 Nodes (29): allow, appMode, args, asJson, dealtFonts, fails, film, HEIGHT (+21 more)
 
 ### Community 7 - "tier20-print-orders.test.ts"
-Cohesion: 0.10
-Nodes (31): MOVE_LABELS, PrintOrderActions(), PrintOrderActionsProps, appendNote(), cancelPrintOrder(), Fail, failFrom(), loadOrderProject() (+23 more)
-
-### Community 8 - "middleware.ts"
 Cohesion: 0.06
-Nodes (47): dynamic, metadata, SuperAdminPage(), Task 1: The switch, the helpers and the reserved names, Task 3: Middleware redirects and the sign-in target, Task 6: Search engines per host, Sign-in cookie, releaseBookingSlot() (+39 more)
+Nodes (58): Global Constraints, Review Focus, Task 1: Schema and pricing/zone helpers, Task 3: Booking snapshot, launch backfill, manual grants, Task 7: Client experience (gallery section, project-scoped Wall Art, cart), Task 8: Admin print orders, status updates, emails, staff ordering, Wall Art Print Orders Implementation Plan, fail() (+50 more)
+
+### Community 8 - "domain-name.ts"
+Cohesion: 0.07
+Nodes (58): PRIVATE, robots(), sitemap(), ShowcaseFooter(), ShowcaseFooterProps, Global Constraints, Review Focus, Studio Subdomains Implementation Plan (+50 more)
 
 ### Community 9 - "package.json"
 Cohesion: 0.07
-Nodes (28): devDependencies, eslint@^9.19.0, eslint-config-next@^15.1.0, postcss@^8.5.1, prisma@^6.3.0, tailwindcss@^4.0.0, @tailwindcss/postcss@^4.0.0, tsx@^4.19.2 (+20 more)
+Nodes (37): next-themes@^0.4.4, devDependencies, eslint@^9.19.0, eslint-config-next@^15.1.0, postcss@^8.5.1, prisma@^6.3.0, tailwindcss@^4.0.0, @tailwindcss/postcss@^4.0.0 (+29 more)
 
 ### Community 10 - "domain-name.ts"
-Cohesion: 0.09
-Nodes (45): COLOR_PRESETS, CreateStudioPage(), AccountLoginPage(), dynamic, metadata, CheckoutPage(), CheckoutPageProps, ClientAuthPanel() (+37 more)
+Cohesion: 0.16
+Nodes (26): AccountLoginPage(), dynamic, metadata, ClientAuthPanel(), ClientAuthPanelProps, Field(), GoogleButton(), GoogleMark() (+18 more)
 
 ### Community 11 - "client-dashboard.tsx"
-Cohesion: 0.12
-Nodes (32): ClientBookingDetailProps, ClientBookingDetailView(), getInvoiceStatusBadge(), getPaymentMethodLabel(), humanize(), STATUS_CONFIG, BOOKING_STATUS_TEXT, BookingRow (+24 more)
+Cohesion: 0.08
+Nodes (50): ClientInvoicePage(), ClientInvoicePageProps, AdminInvoicePage(), AdminInvoicePageProps, generateMetadata(), BOOKING_STATUS_TEXT, BookingRow, ClientDashboard() (+42 more)
 
 ### Community 12 - "action-error.ts"
-Cohesion: 0.11
-Nodes (45): DraftZone, ShippingZonesForm(), ShippingZonesFormProps, toDraft(), ZonesEditor(), submit(), ZonesList(), CopyButton() (+37 more)
+Cohesion: 0.15
+Nodes (34): DraftZone, ShippingZonesForm(), ShippingZonesFormProps, toDraft(), ZonesEditor(), ZonesList(), DeliveryTab(), FramedPrintsSwitch() (+26 more)
 
 ### Community 13 - ".agents/skills/design-taste-frontend/assets/charts.js"
 Cohesion: 0.21
@@ -429,41 +425,41 @@ Nodes (24): axes(), bars(), dayHeads(), diverging(), frame(), hits(), kindStyle(
 Cohesion: 0.19
 Nodes (6): alive(), Browser, findChrome(), Page, sleep(), sweepProfiles()
 
-### Community 15 - "formatSlotDate"
-Cohesion: 0.09
-Nodes (39): NewBookingDialogProps, BatchGeneratorDialogProps, BookForCustomerDialog(), BookForCustomerDialogProps, ClientOption, CalendarAdminDashboard(), CalendarAdminDashboardProps, ForceReleaseDialogProps (+31 more)
+### Community 15 - "start.ts"
+Cohesion: 0.11
+Nodes (21): appEnvFrom(), upgradeDemoUploads(), r, shadow, d, dir, r, shadow (+13 more)
 
-### Community 16 - "account/invoices/[invoiceId]/page.tsx"
-Cohesion: 0.18
-Nodes (15): ClientInvoicePage(), ClientInvoicePageProps, copyFor(), PaymentConfirmationBanner(), PaymentConfirmationBannerProps, day(), InvoiceDocumentView(), invoiceStatus() (+7 more)
+### Community 16 - "account/page.tsx"
+Cohesion: 0.13
+Nodes (18): AccountPageProps, ClientAccountPage(), dynamic, metadata, dynamic, metadata, PaymentReturnPage(), Props (+10 more)
 
 ### Community 17 - "production-settings.ts"
-Cohesion: 0.15
-Nodes (20): GET(), RFC-2606, Task 2: `APP_ENV`, the production settings check, the Staging bar and the health check, DEV_FALLBACK_AUTH_SECRET, smtpConfigFromEnv(), EmailSetup, emailSetup(), isLiveAddress() (+12 more)
+Cohesion: 0.23
+Nodes (12): RFC-2606, Task 2: `APP_ENV`, the production settings check, the Staging bar and the health check, Task 7: Docs, settings, and a real run with subdomains on, DEV_FALLBACK_AUTH_SECRET, smtpConfigFromEnv(), EmailSetup, emailSetup(), isLiveAddress() (+4 more)
 
 ### Community 18 - ".claude/skills/design-taste-frontend/scripts/lint.mjs"
 Cohesion: 0.14
 Nodes (13): APP_LEVEL, appMode, args, asJson, byId, EXT, files, findings (+5 more)
 
-### Community 19 - "client-tour.tsx"
-Cohesion: 0.18
-Nodes (11): ClientTour(), ClientTourProps, STOPS, DashboardTourProps, STOPS, GuidedTour(), GuidedTourProps, TourStop (+3 more)
+### Community 19 - "dashboard-tour.tsx"
+Cohesion: 0.32
+Nodes (5): DashboardTourProps, STOPS, GuidedTour(), GuidedTourProps, TourStop
 
-### Community 20 - "time-picker.tsx"
-Cohesion: 0.25
-Nodes (9): BASE_MINUTES, fromParts(), HOURS, Parts, TimePickerProps, toParts(), formatMinutesToTime(), parseTimeToMinutes() (+1 more)
+### Community 20 - "actions/admin-team.ts"
+Cohesion: 0.13
+Nodes (22): EmailDelivery, sessionDay(), TEAM_INVITE_TTL_MINUTES, AccessInput, AreaLevel, CreateTeamRoleInput, CreateTeamRoleSchema, DeleteTeamRoleInput (+14 more)
 
-### Community 21 - "db.ts"
-Cohesion: 0.05
-Nodes (48): dynamic, AdminDashboardPage(), AdminPageProps, onboardingFor(), ForgotPasswordPage(), ForgotPasswordPageProps, BookingActionsProps, BookingDetailsDialogProps (+40 more)
+### Community 21 - "checklist.ts"
+Cohesion: 0.50
+Nodes (4): getSetupChecklist(), isSet(), SetupStep, SetupStepId
 
 ### Community 22 - "Design"
 Cohesion: 0.10
 Nodes (19): Anti-goals (would be a failure even if it works), Approaches considered, Cart, Client experience, Current state (what exists today), Data, Design, Goals (+11 more)
 
-### Community 23 - "tier24-team-access.test.ts"
-Cohesion: 0.10
-Nodes (28): dynamic, generateMetadata(), MySchedulePage(), SchedulePageProps, AdminNavBar(), topLinkClass(), File structure, Global Constraints (+20 more)
+### Community 23 - "Team, Roles, Access and Shoot Assignments Implementation Plan"
+Cohesion: 0.29
+Nodes (6): Global Constraints, Phase 1: Team, roles and access, Review Focus, Task 1: Schema, Task 2: The access model, Team, Roles, Access and Shoot Assignments Implementation Plan
 
 ### Community 24 - "compilerOptions"
 Cohesion: 0.09
@@ -474,8 +470,8 @@ Cohesion: 0.06
 Nodes (31): Accordion / collapse, Animation Recipes, Button press, Drag to dismiss, Drawer / sheet, Dropdown, popover, menu, select, Hold to confirm, Masking a crossfade that won't settle (+23 more)
 
 ### Community 26 - "billing/guard.ts"
-Cohesion: 0.10
-Nodes (26): AdminHeader(), AdminHeaderProps, UpgradePanel(), StudioPageHeader(), StudioPageHeaderProps, ShowcaseNav(), ShowcaseNavProps, ToastAnchor() (+18 more)
+Cohesion: 0.21
+Nodes (12): UpgradePanel(), assertNotPaused(), FEATURE_LABEL_HEAD, featureLockedMessage(), isSuper(), loadPlanStatus(), PAUSED_MESSAGE, PlanLockCode (+4 more)
 
 ### Community 27 - "6. Recipes"
 Cohesion: 0.06
@@ -490,24 +486,24 @@ Cohesion: 0.10
 Nodes (41): adjustments(), argv, assetQueries(), ASSETS_PATH, briefStop(), briefWords(), deal(), dealHero() (+33 more)
 
 ### Community 30 - "client-booking-detail-view.tsx"
-Cohesion: 0.12
-Nodes (31): CmsManagerProps, CategoryOption, DISCIPLINES, PackageOption, ShowcaseDiscipline, ShowcaseItemDialogProps, ShowcaseItemRow, CategoryFilterBar() (+23 more)
+Cohesion: 0.11
+Nodes (36): CmsManager(), CmsManagerProps, CategoryOption, DISCIPLINES, PackageOption, ShowcaseDiscipline, ShowcaseItemDialog(), ShowcaseItemDialogProps (+28 more)
 
 ### Community 31 - "enums.ts"
 Cohesion: 0.11
 Nodes (18): BookingStatus, DeliverableItemType, DeliverableStatus, InventoryCondition, InventoryStatus, InvoiceStatus, MilestoneType, PaymentMethod (+10 more)
 
 ### Community 32 - "tier20-print-orders.test.ts"
-Cohesion: 0.12
-Nodes (27): ClientBookingPage(), ClientBookingPageProps, dynamic, ProjectVaultPage(), VaultPageProps, VisualizerPage(), VisualizerPageProps, FramedPrintsSectionProps (+19 more)
+Cohesion: 0.16
+Nodes (20): VisualizerPage(), VisualizerPageProps, ClientAccountHeader(), FramedPrintsSectionProps, Task 4: Shipping zones in Settings → Delivery, loadClientHeaderBadges(), filesReleased(), loadProjectEntitlements() (+12 more)
 
 ### Community 33 - "components.json"
 Cohesion: 0.11
 Nodes (17): aliases, components, hooks, lib, ui, utils, iconLibrary, rsc (+9 more)
 
-### Community 34 - "slot-time.ts"
-Cohesion: 0.10
-Nodes (35): formatDate(), MyBookingPage(), MyBookingPageProps, dayLabel(), PlanBanner(), humanize(), MyBookingLookup(), MyBookingLookupProps (+27 more)
+### Community 34 - "tier49-studio-dates.test.ts"
+Cohesion: 0.23
+Nodes (17): dayLabel(), PlanBanner(), A4. "Today" is the UTC date in several places (back-end and UI, dates) — DONE (27 November), dayOf(), nextPrintOrderNumber(), isPastDue(), studioDateKey(), studioNow() (+9 more)
 
 ### Community 35 - "Animation Recipes"
 Cohesion: 0.06
@@ -526,8 +522,8 @@ Cohesion: 0.22
 Nodes (9): env_file, environment, ports, restart, volumes, APP_ENV, DATABASE_URL, NODE_ENV (+1 more)
 
 ### Community 39 - "prints/pricing.ts"
-Cohesion: 0.19
-Nodes (17): ConfiguratorPanel(), ConfiguratorPanelProps, FrameDesignOption, PhotoOption, PrintSizeOption, FrameCanvas(), FrameCanvasProps, RoomScene() (+9 more)
+Cohesion: 0.17
+Nodes (17): ConfiguratorPanelProps, FrameCanvas(), FrameCanvasProps, RoomScene(), RoomSceneProps, WALL_COLORS, WallColorKey, WallColorOption (+9 more)
 
 ### Community 40 - ".claude/skills/design-taste-frontend/scripts/inspect.mjs"
 Cohesion: 0.09
@@ -550,32 +546,32 @@ Cohesion: 0.25
 Nodes (8): Color roles, Elevation, Foundations, Motion and icons, Palette, Radius, Spacing, Typography
 
 ### Community 45 - "calendar-invites.ts"
-Cohesion: 0.15
-Nodes (23): RFC-5545, AssigneeEmailSummary, AssignmentChange, DATE_FORMAT, notifyAssigneesDetailed(), summariseDelivery(), BookingForInvite, clientInviteFor() (+15 more)
+Cohesion: 0.07
+Nodes (43): AssignDialog(), BookingTeamSection(), RFC-5545, Phase 2: Assigning shoots, Task 10: Manual, to-do list and final checks, Task 8: Assigning in the Bookings screens, Task 9: My schedule, landing and the Overview flag, Calendar Invites Implementation Plan (+35 more)
 
 ### Community 46 - "tier21-admin-manual.test.ts"
-Cohesion: 0.11
-Nodes (66): BookingsManualPage(), BookingsManualPageProps, metadata, SECTIONS, ClientsManualPage(), ClientsManualPageProps, metadata, SECTIONS (+58 more)
+Cohesion: 0.09
+Nodes (77): BookingsManualPage(), BookingsManualPageProps, metadata, SECTIONS, ClientsManualPage(), ClientsManualPageProps, metadata, SECTIONS (+69 more)
 
 ### Community 47 - "Imagery"
 Cohesion: 0.09
 Nodes (22): 10. Markup and credits, 11. Video, 12. Where pictures and footage go, 1. What the study measured, 2. Decide what imagery exists, 3. Real pictures from the open collections, 4. The dealt photographs, 5. Cropping and placing (+14 more)
 
 ### Community 48 - "admin-booking-lifecycle.ts"
-Cohesion: 0.21
-Nodes (22): BookingActions(), Mode, quiet, Task 7: Assign and unassign, with emails, Base, cancelBooking(), CancelSchema, fail() (+14 more)
+Cohesion: 0.09
+Nodes (44): BookingActions(), Mode, quiet, CalendarAdminDashboard(), Task 1: `loadBookableSlots`, Task 7: Assign and unassign, with emails, Task 3: The client's invite, Base (+36 more)
 
 ### Community 49 - "tier38-studio-subscriptions.test.ts"
-Cohesion: 0.12
-Nodes (49): Task 3: Feature locks and the team limit in actions, checkBundleAvailability(), createEquipmentReservation(), createGearItem(), createKitBundle(), deleteGearItem(), logPostShootInspection(), logPreShootInspection() (+41 more)
+Cohesion: 0.10
+Nodes (61): SetHudPage(), SetHudPageProps, checkBundleAvailability(), createEquipmentReservation(), createGearItem(), createKitBundle(), deleteGearItem(), logPostShootInspection() (+53 more)
 
 ### Community 50 - "Design Systems from DESIGN.md"
 Cohesion: 0.15
 Nodes (13): Contents, Coverage check, Design Systems from DESIGN.md, Inputs to Confirm, Known traps, Picking a style, Report Back, Step 1: Scaffold (+5 more)
 
 ### Community 51 - "PageShell"
-Cohesion: 0.06
-Nodes (91): AdminBookingPage(), BookingPageProps, generateMetadata(), AdminBookingsPage(), BookingsPageProps, dynamic, generateMetadata(), AdminCalendarPage() (+83 more)
+Cohesion: 0.04
+Nodes (125): AdminBookingPage(), BookingPageProps, generateMetadata(), AdminBookingsPage(), BookingsPageProps, dynamic, generateMetadata(), AdminCalendarPage() (+117 more)
 
 ### Community 53 - "2026-11-05: Owner walkthrough, remaining items (9–20)"
 Cohesion: 0.17
@@ -583,11 +579,11 @@ Nodes (12): 2026-11-05: Owner walkthrough, remaining items (9–20), BUG-2026110
 
 ### Community 54 - "visualizer-shell.tsx"
 Cohesion: 0.19
-Nodes (21): CartLine, cartStorageKey(), Catalog, CartDrawer(), CartDrawerProps, IncludedLineOption, loadCart(), priceLabel() (+13 more)
+Nodes (25): CartLine, cartStorageKey(), Catalog, CartDrawer(), CartDrawerProps, IncludedLineOption, loadCart(), OrderingContext (+17 more)
 
-### Community 55 - "client-directory.ts"
-Cohesion: 0.29
-Nodes (11): bookingSelect, clientAccountStatus(), ClientMoneySummary, ClientProfile, latest(), loadClientDirectory(), OUTSTANDING_INVOICE_STATUSES, studioIsoDate() (+3 more)
+### Community 55 - "admin-clients.ts"
+Cohesion: 0.14
+Nodes (23): save(), exportCsv(), RFC-4180, ActionResult, ClientDetailsSchema, ClientNotesSchema, QuickClientProfile, safeRevalidate() (+15 more)
 
 ### Community 56 - "CineFlow OS README (Complete OS for Photographers, Videographers and Studios)"
 Cohesion: 0.24
@@ -598,20 +594,20 @@ Cohesion: 0.20
 Nodes (10): docs/01 Product Requirements Specification, docs/02 System Architecture and Data Flows, docs/03 Database Schema and Data Models, docs/04 Server Actions and API Specification, docs/05 Design System and UI Guidelines, docs/06 User Journey and Operations Manual, docs/07 Deployment and Configuration Guide, docs/ARCHITECTURE_PLAN Detailed Architecture Plan (+2 more)
 
 ### Community 58 - "invite-requests.ts"
-Cohesion: 0.12
-Nodes (31): InviteForm(), KINDS, Submit(), KIND, Notice, ORDER, STATUS, Task 2: Invite requests — model and actions (+23 more)
+Cohesion: 0.11
+Nodes (36): InviteForm(), KINDS, Submit(), InviteRequestsPanel(), KIND, Notice, ORDER, STATUS (+28 more)
 
 ### Community 59 - "Systematic Debugging & Error Triage Skill"
 Cohesion: 0.11
 Nodes (18): 1. Objectives, 2. Triggers, 3. Inputs & Prerequisites, 4. Step-by-Step Triage Procedure (5-Step Framework), 5.1 React Hydration Mismatches, 5.2 Database Connection Pool Exhaustion, 5.3 Next.js Server Action State Desynchronization, 5. Common Full-Stack Failure Modes & Remediation Guide (+10 more)
 
 ### Community 60 - "tier32-running-24-7.test.ts"
-Cohesion: 0.09
-Nodes (30): appEnvFrom(), main(), prisma, DEMO_UPLOADS, demoPhoto(), DemoUpload, JPEG_BUFFER, MP4_BUFFER (+22 more)
+Cohesion: 0.12
+Nodes (19): main(), prisma, DEMO_UPLOADS, demoPhoto(), DemoUpload, JPEG_BUFFER, MP4_BUFFER, PNG_BUFFER (+11 more)
 
 ### Community 61 - "tier34-beta-security.test.ts"
-Cohesion: 0.19
-Nodes (10): rateLimiterSize(), PaymentProofUrl, ProcessBookingCheckoutInput, ProcessBookingCheckoutSchema, ProcessInvoicePaymentInput, ProcessInvoicePaymentSchema, nextConfig, headersOf() (+2 more)
+Cohesion: 0.08
+Nodes (38): ALLOWED_FOLDERS, ANONYMOUS_FOLDERS, ANONYMOUS_TYPES, EXTENSION_BY_TYPE, FOLDER_ACCESS, MAX_BYTES_BY_KIND, maxBytesFor(), POST() (+30 more)
 
 ### Community 62 - "errorMessageOf"
 Cohesion: 0.16
@@ -621,9 +617,9 @@ Nodes (21): frameInUse(), IN_USE, sizeInUse(), CreateFrameDesignInput, CreateFra
 Cohesion: 0.25
 Nodes (7): Milestone M1 m1_scaffolding_database (DONE), Milestone M2 m2_saas_onboarding_showcase (DONE), Milestone M3 m3_checkout_proposals_vault (DONE), Milestone M4 m4_logistics_gear_wall (DONE), Slot Countdown Timer UI, Slot Holding Contract (HoldSlotInput, HoldSlotResult), Cinema-Style 10-Minute Slot Holding Engine
 
-### Community 64 - "settings/page.tsx"
-Cohesion: 0.27
-Nodes (10): AdminSettingsPage(), generateMetadata(), SettingsPageProps, SETTINGS_TABS, SettingsTabId, parseAccess(), TEAM_ACCOUNT_ROLES, hasFeature() (+2 more)
+### Community 64 - "admin-nav-items.ts"
+Cohesion: 0.20
+Nodes (14): AdminNavBar(), AdminNavBarProps, NavGroup, topLinkClass(), AdminNavEntry, can(), Icon, NavBadge (+6 more)
 
 ### Community 65 - "allowBuilds"
 Cohesion: 0.29
@@ -721,9 +717,9 @@ Nodes (4): wallet, note, screens, styles
 Cohesion: 0.50
 Nodes (4): workspace, note, screens, styles
 
-### Community 90 - "auth/session.ts"
-Cohesion: 0.05
-Nodes (116): dynamic, metadata, YourStudiosPage(), dynamic, ResetPasswordPage(), ResetPasswordPageProps, Task 3: Guest booking and client registration (fix 1), Global Constraints (+108 more)
+### Community 90 - "tier41-one-login.test.ts"
+Cohesion: 0.10
+Nodes (48): dynamic, ResetPasswordPage(), ResetPasswordPageProps, Task 3: Guest booking and client registration (fix 1), Task 1: The `Login` model and joining, Task 3: "Set up" means a password or a login, Task 3: Accepting a team invite with Google, How it works today (+40 more)
 
 ### Community 91 - "interface"
 Cohesion: 0.33
@@ -758,8 +754,8 @@ Cohesion: 0.20
 Nodes (9): 1. High-Level System Architecture, 2. Multi-Tenant Custom Domain & Slug Resolution, 3. Core Transactional Sequence Flows, CineFlow OS — System Architecture & Data Flows, Flow 1: Cinema-Style Real-Time Slot Holding & Deposit Checkout, Flow 2: Interactive Proposal Customization & Retainer Milestone Billing, Flow 3: Direct-to-Client Delivery & Milestone Paywall Unlock, Flow 4: QR Code & Cash Manual Studio Verification Flow (+1 more)
 
 ### Community 102 - "auth/access.ts"
-Cohesion: 0.09
-Nodes (34): AdminNavBarProps, NavGroup, AdminNavEntry, can(), Icon, NavBadge, NavSubItem, Rule (+26 more)
+Cohesion: 0.08
+Nodes (41): levelsFor(), OWN_AREAS, InviteLinkDialog(), InviteLinkPanel(), InviteSent, ModalShell(), TeamMemberDialog(), submit() (+33 more)
 
 ### Community 103 - "The Design System Page"
 Cohesion: 0.15
@@ -905,9 +901,9 @@ Nodes (8): Animate enter states with @starting-style, Buttons must feel responsi
 Cohesion: 0.12
 Nodes (17): `add` — Add components, `apply` — Apply a preset to an existing project, `build` — Build a custom registry, Commands, Contents, `diff` — Check for updates, `docs` — Get component documentation URLs, Dry-Run Mode (+9 more)
 
-### Community 139 - "google.ts"
-Cohesion: 0.14
-Nodes (31): dynamic, GET(), sameText(), dynamic, GET(), Task 1: The Google client, the signed flow cookie, and the settings, clientId(), clientSecret() (+23 more)
+### Community 139 - "actions/onboarding.ts"
+Cohesion: 0.06
+Nodes (83): dynamic, GET(), sameText(), dynamic, GET(), dynamic, GET(), save() (+75 more)
 
 ### Community 140 - "Forms & Inputs"
 Cohesion: 0.25
@@ -930,8 +926,8 @@ Cohesion: 0.12
 Nodes (15): 10. Booking slots can't be hijacked or flooded, 11. Production can't start as a demo site by mistake, 1. Guest booking can't open someone else's account (critical), 2. No script injection through studio text (critical), 3. Super-admin password guessing is limited (high), 4. Uploads can't fill the disk (high), 5. Studio sign-up needs an invite code (medium), 6. Pages can't be framed by other sites (+7 more)
 
 ### Community 145 - "tier53-pages.ts"
-Cohesion: 0.10
-Nodes (42): NotFound(), display, generateViewport(), metadata, SaasLayout(), ClientAccountLayout(), ClientAccountLayoutProps, generateViewport() (+34 more)
+Cohesion: 0.09
+Nodes (48): NotFound(), display, generateViewport(), metadata, SaasLayout(), ClientAccountLayout(), ClientAccountLayoutProps, generateViewport() (+40 more)
 
 ### Community 146 - "docs/README.md"
 Cohesion: 0.25
@@ -1005,9 +1001,9 @@ Nodes (4): Beauty is leverage, Core Philosophy, Taste is trained, not innate, Un
 Cohesion: 0.50
 Nodes (4): Debugging Animations, Frame-by-frame inspection, Slow motion testing, Test on real devices
 
-### Community 164 - "requireAccess"
-Cohesion: 0.19
-Nodes (50): 7. Dynamic Settings CRUD Actions (`src/server/actions/settings.ts`), Task 2: Package included prints (admin) and delete-protection, actionErrorMessage(), deleteBookingSlot(), forceReleaseHeldSlot(), toggleBlockBookingSlot(), batchCreateShowcaseItems(), createShowcaseItem() (+42 more)
+### Community 164 - "errorMessageOf"
+Cohesion: 0.08
+Nodes (102): SlotTable(), 7. Dynamic Settings CRUD Actions (`src/server/actions/settings.ts`), Task 2: Package included prints (admin) and delete-protection, actionErrorMessage(), errorMessageOf(), batchDeleteBookingSlots(), batchGenerateBookingSlots(), checkSlotTimes() (+94 more)
 
 ### Community 165 - "Critical Rules"
 Cohesion: 0.25
@@ -1017,17 +1013,17 @@ Nodes (8): Chat & Messaging → [chat.md](./rules/chat.md), CLI, Component Struc
 Cohesion: 0.25
 Nodes (8): 2026-11-17: Full access check of every role and permission, BUG-20261117-01: Booking showed "Upload photos" to people who can't open the gallery, BUG-20261117-02: "Record payment" offered on a slip the person can't approve, BUG-20261117-03: Gear kit availability said "check failed" when access was refused, BUG-20261117-04: A deleted account's cookie still signed in, BUG-20261118-01: A booking's print order sat outside its bill, and "All settled" showed while a slip was under review, BUG-20261118-02: Overview "Billing & Receipts" listed invoices one by one, BUG-20261118-03: Dates changed day between the server and the browser
 
-### Community 167 - "admin-calendar.ts"
-Cohesion: 0.14
-Nodes (31): batchDeleteBookingSlots(), batchGenerateBookingSlots(), checkSlotTimes(), cleanupExpiredHolds(), createSingleBookingSlot(), findOverlap(), noRunningHold(), overlapMessage() (+23 more)
+### Community 167 - "codemod.mjs"
+Cohesion: 0.17
+Nodes (15): ACCENTS, applies(), context(), HEX, isLineUtil(), LINE, parse(), rename() (+7 more)
 
 ### Community 168 - ".agents/skills/design-taste-frontend/scripts/lint.mjs"
 Cohesion: 0.14
 Nodes (13): APP_LEVEL, appMode, args, asJson, byId, EXT, files, findings (+5 more)
 
 ### Community 169 - "tier31-go-live.test.ts"
-Cohesion: 0.13
-Nodes (16): dynamic, metadata, PlatformLoginPage(), dynamic, LoginPageProps, revalidate, StudioLoginPage(), PlatformLoginForm() (+8 more)
+Cohesion: 0.06
+Nodes (41): dynamic, metadata, PlatformLoginPage(), CheckoutPage(), CheckoutPageProps, dynamic, LoginPageProps, revalidate (+33 more)
 
 ### Community 170 - "runTier39LandingPageTests"
 Cohesion: 0.12
@@ -1037,13 +1033,13 @@ Nodes (16): Anti-goals (a failure even if it "works"), Approaches considered, Ar
 Cohesion: 0.13
 Nodes (14): 1. Objectives, 2. Triggers, 3. Inputs & Prerequisites, 4. Architectural Rules & Best Practices, 5. Step-by-Step Component Creation Procedure, 6. Tool Synergies (Playwright MCP Integration), 7. Concrete Prompt Examples, Accessible UI Component Design & Styling Skill (+6 more)
 
-### Community 172 - "tier47-new-studio.test.ts"
-Cohesion: 0.27
-Nodes (7): ShowcaseFooterProps, isSet(), PaymentWays, paymentWaysFor(), h, Mail, read()
+### Community 172 - "[tenantSlug]/page.tsx"
+Cohesion: 0.14
+Nodes (18): dynamic, generateMetadata(), PageProps, revalidate, TenantShowcasePage(), ShowcaseIntro(), ShowcaseIntroProps, gearNotes() (+10 more)
 
-### Community 173 - "admin-projects.ts"
-Cohesion: 0.08
-Nodes (56): DeliverItem, DeliverPanel(), JobBooking, JobHeader(), JobPayment, SESSION_STEPS, Stage, PHOTO_TYPES (+48 more)
+### Community 173 - "tier24-team-access.test.ts"
+Cohesion: 0.04
+Nodes (112): findOrCreateAlbum(), PHOTO_TYPES, POST(), titleFrom(), VIDEO_TYPES, GET(), submit(), BUG-20261106-01: Proposals could be read and signed by anyone (+104 more)
 
 ### Community 174 - "Database Schema Design & Migrations Skill"
 Cohesion: 0.14
@@ -1086,8 +1082,8 @@ Cohesion: 0.17
 Nodes (11): 1. What a scene is, 2. Putting a scene on a page, 3. Filling it, 4. Fitting it to the page, 5. The phone, reduced motion, no script, 6. Checking it, 7. Rules for scenes, 8. When no scene in the library fits (+3 more)
 
 ### Community 184 - "publicContactEmail"
-Cohesion: 0.14
-Nodes (26): metadata, PrivacyPage(), SECTIONS, metadata, SECTIONS, TermsPage(), LegalList(), LegalPage() (+18 more)
+Cohesion: 0.21
+Nodes (17): metadata, PrivacyPage(), SECTIONS, metadata, SECTIONS, TermsPage(), LegalList(), LegalPage() (+9 more)
 
 ### Community 185 - "Tools"
 Cohesion: 0.17
@@ -1095,7 +1091,7 @@ Nodes (11): Configuring Registries, Setup, `shadcn:get_add_command_for_items`, `
 
 ### Community 186 - "package.json"
 Cohesion: 0.04
-Nodes (65): dependencies, bcryptjs@^2.4.3, canvas-confetti@^1.9.4, class-variance-authority@^0.7.1, clsx@^2.1.1, date-fns@^4.1.0, gsap@^3.15.1, jose@^6.2.18 (+57 more)
+Nodes (54): dependencies, bcryptjs@^2.4.3, canvas-confetti@^1.9.4, driver.js@1.10.2, gsap@^3.15.1, jose@^6.2.18, lenis@^1.3.28, lucide-react@^0.475.0 (+46 more)
 
 ### Community 187 - "App screens"
 Cohesion: 0.18
@@ -1130,8 +1126,8 @@ Cohesion: 0.18
 Nodes (11): Assistant activity uses Trace, Attachments use Attachment, Chat & Messaging, Code and tool output use CodeBlock, Contents, Escape hatch: the scroller hooks, Message rows use Message, Message surfaces use Bubble (+3 more)
 
 ### Community 196 - "ref_node_path"
-Cohesion: 0.05
-Nodes (27): CONTENT_TYPE_BY_EXT, SAFE_HEADERS, UPLOADS_ROOT, components, missing, source, [uiArg, ...roots], uiDir (+19 more)
+Cohesion: 0.08
+Nodes (16): CONTENT_TYPE_BY_EXT, SAFE_HEADERS, UPLOADS_ROOT, components, missing, source, [uiArg, ...roots], uiDir (+8 more)
 
 ### Community 197 - "Shoot reminders in the calendar — design"
 Cohesion: 0.17
@@ -1149,13 +1145,13 @@ Nodes (9): 2.1 Inventory the data and the jobs, 2.2 Name the screen's one questi
 Cohesion: 0.22
 Nodes (8): 1. How to look, 2. The score, 3. Caps, 4. Writing the critique, 5. What to fix first, 6. When to stop, Contents, Critique — judging the render
 
-### Community 201 - "deliverables/route.ts"
-Cohesion: 0.14
-Nodes (22): findOrCreateAlbum(), PHOTO_TYPES, POST(), titleFrom(), VIDEO_TYPES, oneTransactionAtATime(), deleteDeliverableFiles(), escapeXml() (+14 more)
+### Community 201 - "tier50-readable-ui.test.ts"
+Cohesion: 0.42
+Nodes (8): h, ALL(), lines(), read(), runTier50ReadableUiTests(), slash(), sources(), xOnlyButtons()
 
-### Community 202 - "Review Focus"
-Cohesion: 0.25
-Nodes (7): Dev, Staging and Production Implementation Plan, Global Constraints, Review Focus, Task 1: Recorded database changes (migrations) and the start script, Task 3: One Compose file for every copy, Task 6: Creating the super-admin, and automatic checks on GitHub, Task 7: Documentation, and a full trial run on this PC
+### Community 202 - "tier30-environments.test.ts"
+Cohesion: 0.13
+Nodes (27): dynamic, GET(), Dev, Staging and Production Implementation Plan, Global Constraints, Review Focus, Task 1: Recorded database changes (migrations) and the start script, Task 3: One Compose file for every copy, Task 4: Host commands: deploy staging and production (+19 more)
 
 ### Community 203 - "Design Engineering"
 Cohesion: 0.22
@@ -1163,7 +1159,7 @@ Nodes (8): Accessibility, Design Engineering, Initial Response, prefers-reduced-
 
 ### Community 204 - "notifications.ts"
 Cohesion: 0.07
-Nodes (50): dynamic, POST(), Task 2: Emails can carry an invite, ApprovePaymentVerificationInput, ApprovePaymentVerificationSchema, RejectPaymentVerificationInput, RejectPaymentVerificationSchema, safeRevalidate() (+42 more)
+Nodes (50): dynamic, POST(), Task 2: Emails can carry an invite, CalendarInvite, galleryUrl(), loadOrder(), printCount(), sendPrintOrderReadyEmail() (+42 more)
 
 ### Community 205 - "Base vs Radix"
 Cohesion: 0.22
@@ -1185,13 +1181,13 @@ Nodes (8): Color roles, Elevation, Foundations, Motion and icons, Palette, Radiu
 Cohesion: 0.25
 Nodes (8): Chat & Messaging → [chat.md](./rules/chat.md), CLI, Component Structure → [composition.md](./rules/composition.md), Critical Rules, Forms & Inputs → [forms.md](./rules/forms.md), Icons → [icons.md](./rules/icons.md), Styling & Tailwind → [styling.md](./rules/styling.md), Use Components, Not Custom Markup → [composition.md](./rules/composition.md)
 
-### Community 210 - "settle.ts"
-Cohesion: 0.09
-Nodes (41): dynamic, POST(), notifyShootConfirmed(), highestInvoiceSeq(), InvoiceNotPayableError, issueBookingBalance(), issueProjectFinalBalance(), nextInvoiceNumber() (+33 more)
+### Community 210 - "admin-bookings.ts"
+Cohesion: 0.05
+Nodes (70): dynamic, POST(), Task 1: Project kind + provision every confirmed booking, AdminCreateBookingInput, AdminCreateBookingSchema, createBookingForCustomer(), promoteBookingToProjectAction(), Base (+62 more)
 
-### Community 211 - "PageHeader"
-Cohesion: 0.08
-Nodes (40): ClientAccountBadge(), STYLES, TITLES, ClientContactCard(), save(), ClientContactCardProps, BOOKING_STATUS_CONFIG, ClientDetailsDialog() (+32 more)
+### Community 211 - "projects/page.tsx"
+Cohesion: 0.09
+Nodes (34): AdminProjectsPage(), ProjectsPageProps, TAB_LABELS, day(), FilterId, FILTERS, InvoiceRow, InvoicesConsole() (+26 more)
 
 ### Community 212 - "tasteskill v2 (`design-taste-frontend`)"
 Cohesion: 0.29
@@ -1221,13 +1217,13 @@ Nodes (6): CSS animations beat JS under load, CSS variables are inheritable, Fra
 Cohesion: 0.33
 Nodes (6): Damping at boundaries, Friction instead of hard stops, Gesture and Drag Interactions, Momentum-based dismissal, Multi-touch protection, Pointer capture for drag
 
-### Community 219 - "tier26-access-matrix.test.ts"
-Cohesion: 0.10
-Nodes (27): bookingGalleryLink(), access(), ACTIONS, Args, CART, Ctx, exactly(), LEVELS (+19 more)
+### Community 219 - "tier16-onboarding-guide.test.ts"
+Cohesion: 0.31
+Nodes (6): ClientTour(), ClientTourProps, STOPS, markClientTourSeen(), as(), Row
 
-### Community 220 - "Review Focus"
-Cohesion: 0.29
-Nodes (6): Calendar Invites Implementation Plan, Global Constraints, Review Focus, Task 1: The iCalendar builder, Task 4: The shooters' invites, Task 5: Docs and the real check
+### Community 220 - "The design"
+Cohesion: 0.22
+Nodes (9): Access areas and levels, Account types and roles, Assigning shoots, Emails, Manual, My schedule, Starter roles, Team screen (Settings → Team, owner only) (+1 more)
 
 ### Community 221 - "kinds"
 Cohesion: 0.40
@@ -1325,9 +1321,9 @@ Nodes (4): Debugging Animations, Frame-by-frame inspection, Slow motion testing,
 Cohesion: 0.14
 Nodes (13): 1. Data, 2. Setup checklist (studio owner only), 3. Tour (all staff), 4. Server actions, Admin onboarding guide: design, Anti-goals, Approaches considered, Constraints (+5 more)
 
-### Community 246 - "runTier24TeamAccessTests"
-Cohesion: 0.08
-Nodes (65): AccessEditor(), levelsFor(), TeamMemberDialog(), submit(), TeamRoleDialog(), submit(), summary(), TeamTab() (+57 more)
+### Community 246 - "requireOwner"
+Cohesion: 0.18
+Nodes (27): AccessEditor(), TeamRoleDialog(), submit(), TeamTab(), bringBack(), remove(), removeMember(), resend() (+19 more)
 
 ### Community 247 - "Dev, staging and production"
 Cohesion: 0.10
@@ -1337,21 +1333,21 @@ Nodes (19): Anti-goals (would count as failure even if it "works"), Approaches c
 Cohesion: 0.12
 Nodes (22): argv, deal(), dealScreen(), dealShell(), dealStyle(), fontLink(), HERE, kebab() (+14 more)
 
-### Community 249 - "manual/page.tsx"
-Cohesion: 0.33
-Nodes (7): ManualIndexPage(), ManualPageProps, metadata, MANUAL_AREAS, MANUAL_TOPICS, ManualTopic, manualTopicHref()
+### Community 249 - "auth/guard.ts"
+Cohesion: 0.36
+Nodes (6): Enforcement, OWNER_ROLES, requireRole(), requireStaff(), requireStaffBySlug(), STAFF_ROLES
 
 ### Community 250 - "app/layout.tsx"
-Cohesion: 0.14
-Nodes (14): geistMono, geistSans, metadata, RootLayout(), viewport, SignedOutNotice(), NavigationNudge(), StagingBar() (+6 more)
+Cohesion: 0.16
+Nodes (15): geistMono, geistSans, metadata, RootLayout(), viewport, SignedOutNotice(), NavigationNudge(), StagingBar() (+7 more)
 
 ### Community 251 - ".agents/skills/design-taste-frontend/scripts/scenes.mjs"
 Cohesion: 0.19
 Nodes (6): alive(), Browser, findChrome(), Page, sleep(), sweepProfiles()
 
 ### Community 253 - "bookings-console.tsx"
-Cohesion: 0.19
-Nodes (23): AssignDialog(), AssignDialogProps, emailNote(), BookingDetailsBody(), BookingDetailsDialog(), BookingStage, bookingStage(), BookingStageBadge() (+15 more)
+Cohesion: 0.16
+Nodes (24): AssignDialogProps, emailNote(), BookingActionsProps, BookingDetailsBody(), BookingDetailsDialog(), BookingDetailsDialogProps, BookingStage, bookingStage() (+16 more)
 
 ### Community 254 - "m1-challenger-suite.ts"
 Cohesion: 0.22
@@ -1362,40 +1358,40 @@ Cohesion: 0.40
 Nodes (4): Approaches considered, Design, Project page: header, upload, notify — design, Why
 
 ### Community 256 - "Team, roles, access and shoot assignments: design"
-Cohesion: 0.09
-Nodes (21): Access areas and levels, Account types and roles, Anti-goals (would be a failure even if it works), Approaches considered, Assigning shoots, Build order, Calls made while writing this (for the owner to check), Constraints (+13 more)
+Cohesion: 0.17
+Nodes (11): Anti-goals (would be a failure even if it works), Approaches considered, Build order, Calls made while writing this (for the owner to check), Constraints, Decisions made with the owner, Goals, Left to the builder (+3 more)
 
 ### Community 257 - "New booking from the Bookings page: design"
 Cohesion: 0.29
 Nodes (6): Approaches, Design, Goal / non-goals, Left to the builder, New booking from the Bookings page: design, Why
 
-### Community 258 - "studioPath"
-Cohesion: 0.10
-Nodes (34): dynamic, metadata, PaymentReturnPage(), Props, ProposalPage(), ProposalPageProps, ReleasesPage(), ReleasesPageProps (+26 more)
+### Community 258 - "admin-header.tsx"
+Cohesion: 0.15
+Nodes (23): ClientAccountHeaderProps, ClientAccountMenu(), ClientAccountMenuProps, initials(), ClientUserNav(), ClientUserNavProps, initials(), AdminHeader() (+15 more)
 
 ### Community 259 - "Review Focus"
 Cohesion: 0.15
 Nodes (10): Beta Security Fixes Implementation Plan, Global Constraints, Review Focus, Task 1: The client-IP helper, a limiter that cleans up, and the sign-in limits (fixes 3, 4-part), Task 2: Uploads (fix 4), Task 4: Studio text and the JSON-LD script (fix 2), Task 5: Invite-only studio sign-up (fix 5), Task 6: Headers and test headers (fixes 6, 7) (+2 more)
 
-### Community 260 - "actions/admin-settings.ts"
-Cohesion: 0.17
-Nodes (13): isOwnLogoPath(), LOGO_URL_MESSAGE, CheckSlugSchema, CurrencyEnum, OnboardStudioOutput, OnboardStudioSchema, SlugSchema, StudioDisciplineEnum (+5 more)
+### Community 260 - "create-studio/page.tsx"
+Cohesion: 0.11
+Nodes (32): COLOR_PRESETS, CreateStudioPage(), ReviewDetails, ReviewSummary(), checkInvite(), checkSignupCode(), googleAvailable(), studioSignupStatus() (+24 more)
 
-### Community 261 - "register/page.tsx"
-Cohesion: 0.28
-Nodes (6): metadata, RegisterPageProps, ClientRegisterCard(), ClientRegisterCardProps, InviteForAnotherAccount(), InviteForAnotherAccountProps
+### Community 261 - ".agents/skills/shadcn/assets/showcase/color-pair.tsx"
+Cohesion: 0.60
+Nodes (5): ColorPair(), contrast(), luminance(), toHex(), toRgb()
 
-### Community 262 - "@prisma/client"
-Cohesion: 0.10
-Nodes (25): Every Booking Gets a Gallery Implementation Plan, Global Constraints, Review Focus, Task 1: Project kind + provision every confirmed booking, Task 2: Category setting becomes Session / Production, Task 3: Backfill projects for existing bookings, Task 4: Projects page tabs, backfillBookingProjects() (+17 more)
+### Community 262 - "Review Focus"
+Cohesion: 0.25
+Nodes (7): Every Booking Gets a Gallery Implementation Plan, Global Constraints, Review Focus, Task 2: Category setting becomes Session / Production, Task 3: Backfill projects for existing bookings, Task 4: Projects page tabs, projectListWhere()
 
 ### Community 263 - "isSlotInPast"
-Cohesion: 0.20
-Nodes (18): Count(), dayLabel(), describe(), Legend(), monthLabel(), MonthView(), MonthViewProps, WEEKDAYS (+10 more)
+Cohesion: 0.27
+Nodes (11): Count(), dayLabel(), describe(), Legend(), monthLabel(), MonthView(), MonthViewProps, WEEKDAYS (+3 more)
 
-### Community 264 - "actions/logistics.ts"
-Cohesion: 0.22
-Nodes (12): CreateShotItemInput, CreateShotItemSchema, DeleteShotItemInput, DeleteShotItemSchema, SubmitDigitalReleaseInput, SubmitDigitalReleaseSchema, ToggleShotCompletionInput, ToggleShotCompletionSchema (+4 more)
+### Community 264 - "admin-payments.ts"
+Cohesion: 0.53
+Nodes (5): OnlinePayments(), assertOwner(), removeGatewayCredentials(), saveGatewayCredentials(), SaveGatewaySchema
 
 ### Community 265 - "steps"
 Cohesion: 0.07
@@ -1403,15 +1399,15 @@ Nodes (28): runs-on, steps, timeout-minutes, APP_ENV, BUILD, DATABASE_URL, NEXT_
 
 ### Community 266 - "B. Consistency debt"
 Cohesion: 0.11
-Nodes (18): A1. Booking lookup limits and tracking codes (back-end, security) — DONE, and corrected, A2. Text is too faint on the dark theme (UI, accessibility) — DONE (27 November), A3. Dialog close buttons have no name and a tiny target (UI, accessibility) — DONE (27 November), A5. Email case (back-end, data) — DONE, and corrected, A. Fix soon, B1. Five ways to show money (UI and back-end) — DONE (27 November), B3. Docs and defaults still say the old domain, plans and currency (docs), B4. Wording: several names for the same thing (UI/UX copy) (+10 more)
+Nodes (17): A1. Booking lookup limits and tracking codes (back-end, security) — DONE, and corrected, A2. Text is too faint on the dark theme (UI, accessibility) — DONE (27 November), A3. Dialog close buttons have no name and a tiny target (UI, accessibility) — DONE (27 November), A5. Email case (back-end, data) — DONE, and corrected, A. Fix soon, B3. Docs and defaults still say the old domain, plans and currency (docs), B4. Wording: several names for the same thing (UI/UX copy), B5. The design system is only partly used (UI) (+9 more)
 
 ### Community 267 - "Every booking gets a gallery — design"
 Cohesion: 0.25
 Nodes (7): Approaches considered, Design, Every booking gets a gallery — design, Goals, Left to the builder, Non-goals / anti-goals, Why
 
 ### Community 268 - "ops.mjs"
-Cohesion: 0.18
-Nodes (34): Task 4: Host commands: deploy staging and production, Task 5: Backups and restore, backupNow(), buildAll(), buildAndStart(), checkSettings(), commitExists(), CWD (+26 more)
+Cohesion: 0.28
+Nodes (23): backupNow(), buildAll(), buildAndStart(), checkSettings(), commitExists(), CWD, deployProduction(), deployStaging() (+15 more)
 
 ### Community 269 - "Skeleton"
 Cohesion: 0.18
@@ -1426,52 +1422,44 @@ Cohesion: 0.33
 Nodes (6): environment, AUTH_SECRET, BACKUP_KEEP_DAYS, BACKUP_MIN_FREE_GB, BACKUP_TIME, TZ
 
 ### Community 272 - "system-health.ts"
-Cohesion: 0.35
-Nodes (9): backupHealth(), DEFAULT_BACKUP_DIR, emailHealth(), getSystemHealth(), howLongAgo(), lastBackupTime(), whenInStudioTime(), hoursAgo() (+1 more)
+Cohesion: 0.20
+Nodes (15): APP_ENV, APP_ENVS, AppEnv, backupHealth(), DEFAULT_BACKUP_DIR, emailHealth(), getSystemHealth(), HealthState (+7 more)
 
-### Community 273 - "Review Focus"
-Cohesion: 0.29
-Nodes (6): Global Constraints, Review Focus, Studio Subdomains Implementation Plan, Task 4: Server-side links: emails, payments and redirects, Task 5: Pages and components, Task 7: Docs, settings, and a real run with subdomains on
+### Community 273 - "class-variance-authority"
+Cohesion: 0.20
+Nodes (6): class-variance-authority@^0.7.1, clsx@^2.1.1, date-fns@^4.1.0, class-variance-authority, clsx, date-fns
 
 ### Community 274 - "(saas)/page.tsx"
-Cohesion: 0.09
-Nodes (47): dynamic, metadata, SaasLandingPage(), viewport, PrimaryCta(), SecondaryCta(), DeviceFrame(), DeviceFrameProps (+39 more)
+Cohesion: 0.10
+Nodes (43): dynamic, metadata, SaasLandingPage(), viewport, PrimaryCta(), SecondaryCta(), DeviceFrame(), DeviceFrameProps (+35 more)
 
 ### Community 275 - "cn"
 Cohesion: 0.05
-Nodes (61): ColorPair(), contrast(), luminance(), toHex(), toRgb(), defaultStates, StateMatrix(), GlobalError() (+53 more)
+Nodes (54): defaultStates, StateMatrix(), ColorPair(), contrast(), luminance(), toHex(), toRgb(), defaultStates (+46 more)
 
 ### Community 276 - "tier25-assignments.test.ts"
-Cohesion: 0.15
-Nodes (22): Task 3: "Set up" means a password or a login, AssignSchema, assignTeamMember(), Fail, fail(), findAssignable(), revalidate(), UnassignSchema (+14 more)
+Cohesion: 0.23
+Nodes (14): FULL_ACCESS, loadAdminBookings(), countUnassignedUpcoming(), loadSchedule(), SCHEDULE_STATUSES, sessionDateOf(), isUnassigned(), loadAssignableMembers() (+6 more)
 
-### Community 277 - "hold.ts"
-Cohesion: 0.40
-Nodes (4): SlotHoldWatcherProps, SLOT_HELD_MESSAGE, SLOT_HOLD_MINUTES, SLOT_HOLD_NUDGE_SECONDS
+### Community 277 - "reviewer-m4-adversarial.ts"
+Cohesion: 0.67
+Nodes (3): check(), findings, runReviewerAdversarialTests()
 
-### Community 278 - "actions/admin-cms.ts"
-Cohesion: 0.18
-Nodes (14): safeRevalidate(), normalizeDomain(), BatchCreateShowcaseItemsInput, BatchCreateShowcaseItemsSchema, CreateShowcaseItemInput, CreateShowcaseItemSchema, DeleteShowcaseItemInput, DeleteShowcaseItemSchema (+6 more)
-
-### Community 279 - "auth/guard.ts"
-Cohesion: 0.09
-Nodes (29): ALLOWED_FOLDERS, ANONYMOUS_FOLDERS, ANONYMOUS_TYPES, EXTENSION_BY_TYPE, FOLDER_ACCESS, MAX_BYTES_BY_KIND, maxBytesFor(), readCapped() (+21 more)
+### Community 279 - "onboarding-guide.ts"
+Cohesion: 0.23
+Nodes (12): DashboardTour(), Admin Onboarding Guide Implementation Plan, Global Constraints, Review Focus, Task 1: Data, checklist status and server actions, Task 2: Setup checklist card on the dashboard, Task 3: Dashboard tour, Task 4: Ship check (+4 more)
 
 ### Community 280 - "backup"
 Cohesion: 0.33
 Nodes (6): build, command, profiles, restart, volumes, backup
 
 ### Community 281 - "lucide-react"
-Cohesion: 0.06
-Nodes (53): PrintOrderPreviewDialog(), PrintOrderPreviewDialogProps, PackagePicker(), PackagePickerProps, AdminVerificationConsole(), AdminVerificationConsoleProps, CashPaymentForm(), CashPaymentFormProps (+45 more)
+Cohesion: 0.05
+Nodes (72): ProposalAddOnTemplateRow, AddOnTemplateTable(), AddOnTemplateTableProps, ProposalAdminDashboard(), ProposalAdminDashboardProps, DraftActions(), ProposalRow, ProposalsList() (+64 more)
 
 ### Community 282 - "super-admin.ts"
-Cohesion: 0.11
-Nodes (39): InviteRequestsPanel(), ManageStudioPanel(), METHODS, Payment, dateLine(), day(), HEALTH_STYLE, money() (+31 more)
-
-### Community 283 - "admin-proposals.ts"
-Cohesion: 0.32
-Nodes (10): CreateProposalAddOnTemplateInput, CreateProposalAddOnTemplateSchema, DeleteProposalAddOnTemplateInput, DeleteProposalAddOnTemplateSchema, ToggleTemplateActiveInput, ToggleTemplateActiveSchema, ToggleTemplateDefaultInput, ToggleTemplateDefaultSchema (+2 more)
+Cohesion: 0.10
+Nodes (52): dynamic, metadata, SuperAdminPage(), ManageStudioPanel(), METHODS, Payment, dateLine(), day() (+44 more)
 
 ### Community 284 - "Review Focus"
 Cohesion: 0.20
@@ -1482,8 +1470,8 @@ Cohesion: 0.25
 Nodes (8): command, depends_on, environment, image, profiles, restart, TUNNEL_TOKEN, domain-tunnel
 
 ### Community 286 - "New Booking from Bookings Implementation Plan"
-Cohesion: 0.33
-Nodes (5): Global Constraints, New Booking from Bookings Implementation Plan, Review Focus, Task 1: `loadBookableSlots`, Task 2: dialog and page
+Cohesion: 0.40
+Nodes (4): Global Constraints, New Booking from Bookings Implementation Plan, Review Focus, Task 2: dialog and page
 
 ### Community 287 - "mailpit"
 Cohesion: 0.29
@@ -1497,17 +1485,13 @@ Nodes (9): 2026-11-05: Studio owner walkthrough (admin suite), BUG-20261105-01: 
 Cohesion: 0.14
 Nodes (13): Anti-goals (it has failed if), Approaches considered, Delivery, Goals, How it must behave, How we know it works, Intent, Left to the builder (+5 more)
 
-### Community 290 - "admin-booking-lifecycle.ts"
-Cohesion: 0.20
-Nodes (18): InvoiceAdminActions(), InvoiceAdminActionsProps, Mode, Task 2: Guards — paused studios and plan features, Base, createInvoice(), CreateSchema, fail() (+10 more)
-
 ### Community 291 - "tier53-theme.test.ts"
-Cohesion: 0.09
-Nodes (33): blend(), channels(), contrastRatio(), declarations(), luminance(), themeValues(), toHex(), ACCENTS (+25 more)
+Cohesion: 0.18
+Nodes (20): blend(), channels(), contrastRatio(), declarations(), luminance(), themeValues(), toHex(), transform() (+12 more)
 
 ### Community 292 - "getCurrentUser"
 Cohesion: 0.07
-Nodes (69): dynamic, GET(), POST(), toSignIn(), dynamic, GET(), POST(), toHome() (+61 more)
+Nodes (73): dynamic, GET(), POST(), toSignIn(), dynamic, GET(), POST(), toHome() (+65 more)
 
 ### Community 293 - "Colour names (used by Tasks 2 and 3)"
 Cohesion: 0.14
@@ -1529,10 +1513,6 @@ Nodes (6): tunnel, command, depends_on, image, profiles, restart
 Cohesion: 0.61
 Nodes (7): alert(), backup(), daemon(), disk_check(), restore(), backup.sh script, verify()
 
-### Community 298 - "projects/page.tsx"
-Cohesion: 0.19
-Nodes (13): generateMetadata(), ProjectsPageProps, TAB_LABELS, countAdminProjects(), liveProjectWhere, loadAdminProjects(), PROJECT_LIST_TABS, ProjectListTab (+5 more)
-
 ### Community 299 - "empirical-challenger-m1.ts"
 Cohesion: 0.39
 Nodes (7): prisma, recordFail(), recordPass(), results, runEmpiricalStressSuite(), testFk(), TestResult
@@ -1550,12 +1530,12 @@ Cohesion: 0.25
 Nodes (7): 2026-11-03, 2026-11-04, 2026-11-05: Client walkthrough (Haz Creatives Studio), 2026-11-05: First UI/UX inspection, Bug Fix Log, Still open (found, not yet fixed), To do: gaps found while writing the admin manual (2026-11-16)
 
 ### Community 303 - "lucide-react"
-Cohesion: 0.06
-Nodes (89): BatchGeneratorDialog(), DAYS, ForceReleaseDialog(), PackagePricingNote(), SingleSlotDialog(), SingleSlotDialogProps, ClientNotesCardProps, CmsManager() (+81 more)
+Cohesion: 0.04
+Nodes (138): GlobalError(), SaasError(), LogoutButton(), NewBookingDialog(), NewBookingDialogProps, BatchGeneratorDialog(), BatchGeneratorDialogProps, DAYS (+130 more)
 
 ### Community 305 - "print-order-preview-dialog.tsx"
-Cohesion: 0.21
-Nodes (14): PrintFitInput, PrintFitNote(), usePrintFit(), FramedItem(), usePhotoSize(), FALLBACK_FRAME, loadPrintOrderPreviews(), orderAddressLines() (+6 more)
+Cohesion: 0.28
+Nodes (12): PrintFitInput, PrintFitNote(), usePrintFit(), FramedItem(), usePhotoSize(), formatPrintInches(), Orientation, orientationFor() (+4 more)
 
 ### Community 306 - "08. Go-live checklist for the 24/7 PC"
 Cohesion: 0.14
@@ -1565,9 +1545,9 @@ Nodes (14): 08. Go-live checklist for the 24/7 PC, 1. What is waiting to go live
 Cohesion: 0.21
 Nodes (9): args, go(), only, outDir, problems, rel(), run(), sheet() (+1 more)
 
-### Community 309 - "[clientId]/page.tsx"
-Cohesion: 0.11
-Nodes (23): AdminClientPage(), BOOKING_STATUS_LABELS, ClientPageProps, dynamic, generateMetadata(), Row(), Section(), StatusPill() (+15 more)
+### Community 309 - "labels.ts"
+Cohesion: 0.06
+Nodes (59): AdminClientPage(), BOOKING_STATUS_LABELS, ClientPageProps, dynamic, formatDate(), Row(), Section(), StatusPill() (+51 more)
 
 ### Community 310 - ".claude/skills/design-taste-frontend/scripts/scenes.mjs"
 Cohesion: 0.24
@@ -1586,8 +1566,8 @@ Cohesion: 0.40
 Nodes (3): Geist, Geist_Mono, Instrument_Serif
 
 ### Community 315 - "File map"
-Cohesion: 0.18
-Nodes (10): Appendix: Google Flow video prompts, File map, Global Constraints, Platform Landing Page Redesign Implementation Plan, Review Focus, Task 4: Motion, video and frames, Task 6: Screens, posters and share image, Task 7: Verify, polish and ship (+2 more)
+Cohesion: 0.15
+Nodes (13): Appendix: Google Flow video prompts, File map, Global Constraints, Platform Landing Page Redesign Implementation Plan, Review Focus, Task 2: Invite requests — model and actions, Task 4: Motion, video and frames, Task 6: Screens, posters and share image (+5 more)
 
 ### Community 316 - "2026-11-18: Client walkthrough"
 Cohesion: 0.33
@@ -1597,10 +1577,6 @@ Nodes (6): 2026-11-18: Client walkthrough, BUG-20261118-04: After a QR or cash b
 Cohesion: 0.29
 Nodes (6): components, missing, source, [uiArg, ...roots], uiDir, walk()
 
-### Community 322 - "tier20-print-orders.test.ts"
-Cohesion: 0.14
-Nodes (25): Global Constraints, Review Focus, Task 1: Schema and pricing/zone helpers, Task 3: Booking snapshot, launch backfill, manual grants, Task 4: Shipping zones in Settings → Delivery, Task 5: Placing an order, Task 8: Admin print orders, status updates, emails, staff ordering, Wall Art Print Orders Implementation Plan (+17 more)
-
 ### Community 324 - "Approving invite requests"
 Cohesion: 0.29
 Nodes (6): Approaches considered, Approving invite requests, Behaviour, Email confirmation, Not doing, Why
@@ -1609,17 +1585,13 @@ Nodes (6): Approaches considered, Approving invite requests, Behaviour, Email co
 Cohesion: 0.33
 Nodes (5): MY_STATES, MyState, SaveShippingZonesInput, SaveShippingZonesSchema, ZoneSchema
 
-### Community 326 - "calculateGoldenHour"
-Cohesion: 0.14
-Nodes (20): SetHudPage(), SetHudPageProps, CallSheetDetails, CallSheetShell(), CallSheetShellProps, CrewRosterCard(), CrewRosterCardProps, SolarHudStrip() (+12 more)
-
 ### Community 327 - "compare.mjs"
 Cohesion: 0.29
 Nodes (4): sharp@0.35.5, sharp, [beforeDir, afterDir], names
 
 ### Community 330 - "account/page.tsx"
-Cohesion: 0.20
-Nodes (12): AccountPageProps, ClientAccountPage(), dynamic, metadata, OneLoginInvite(), INVOICE_FIELDS, InvoiceRow, loadBookingConfirmation() (+4 more)
+Cohesion: 0.27
+Nodes (9): PaymentConfirmationBannerProps, INVOICE_FIELDS, InvoiceRow, loadBookingConfirmation(), loadInvoiceConfirmation(), PaymentConfirmation, PaymentConfirmationState, stateFor() (+1 more)
 
 ### Community 331 - "2. Cinema-Style Booking Actions (`src/server/actions/booking.ts`)"
 Cohesion: 0.50
@@ -1631,24 +1603,24 @@ Nodes (4): 2. Cinema-Style Booking Actions (`src/server/actions/booking.ts`), `c
 
 ## Knowledge Gaps
 - **27 isolated node(s):** `RFC-2606`, `RFC-4180`, `RFC-5545`, `Multi-Tenant Seed Script (prisma/seed.ts)`, `Local File Upload Route (app/api/upload/route.ts)` (+22 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2630 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2629 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `cn` to `frames-manager.tsx`, `studioPath`, `isSlotInPast`, `domain-name.ts`, `client-dashboard.tsx`, `action-error.ts`, `Step 4: Map Tokens to the Theme`, `Skeleton`, `account/invoices/[invoiceId]/page.tsx`, `tier24-team-access.test.ts`, `lucide-react`, `slot-time.ts`, `Critical Rules`, `prints/pricing.ts`, `tier31-go-live.test.ts`, `tier21-admin-manual.test.ts`, `lucide-react`, `admin-booking-lifecycle.ts`, `PageShell`, `[clientId]/page.tsx`, `Styling & Customization`, `visualizer-shell.tsx`, `Step 4: Map Tokens to the Theme`, `Critical Rules`, `PageHeader`, `auth/access.ts`, `Styling & Customization`, `bookings-console.tsx`?**
-  _High betweenness centrality (0.093) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `studioPath`, `.agents/skills/shadcn/assets/showcase/color-pair.tsx`, `isSlotInPast`, `admin-payments.ts`, `domain-name.ts`, `client-dashboard.tsx`, `action-error.ts`, `Step 4: Map Tokens to the Theme`, `Skeleton`, `lucide-react`, `Critical Rules`, `tier31-go-live.test.ts`, `calendar-invites.ts`, `tier21-admin-manual.test.ts`, `lucide-react`, `admin-booking-lifecycle.ts`, `PageShell`, `labels.ts`, `Styling & Customization`, `visualizer-shell.tsx`, `Step 4: Map Tokens to the Theme`, `admin-nav-items.ts`, `Critical Rules`, `projects/page.tsx`, `Styling & Customization`, `bookings-console.tsx`?**
+  _High betweenness centrality (0.076) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `studioPath()` (e.g. with `Studio Subdomains Implementation Plan` and `Task 1: The switch, the helpers and the reserved names`) actually correct?**
   _`studioPath()` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-2606`, `RFC-4180`, `RFC-5545` to the rest of the system?**
   _27 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `.agents/skills/design-taste-frontend/scripts/assets.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.06648426812585499 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `PageShell` to `frames-manager.tsx`, `studioPath`, `runner.ts`, `actions/checkout.ts`, `register/page.tsx`, `tier20-print-orders.test.ts`, `middleware.ts`, `actions/logistics.ts`, `domain-name.ts`, `google.ts`, `client-dashboard.tsx`, `action-error.ts`, `formatSlotDate`, `account/invoices/[invoiceId]/page.tsx`, `tier53-pages.ts`, `(saas)/page.tsx`, `cn`, `client-tour.tsx`, `db.ts`, `tier25-assignments.test.ts`, `auth/guard.ts`, `tier24-team-access.test.ts`, `lucide-react`, `billing/guard.ts`, `super-admin.ts`, `actions/admin-cms.ts`, `admin-proposals.ts`, `client-booking-detail-view.tsx`, `tier20-print-orders.test.ts`, `slot-time.ts`, `admin-booking-lifecycle.ts`, `getCurrentUser`, `prints/pricing.ts`, `admin-calendar.ts`, `tier31-go-live.test.ts`, `projects/page.tsx`, `tier47-new-studio.test.ts`, `admin-projects.ts`, `tier21-admin-manual.test.ts`, `lucide-react`, `admin-booking-lifecycle.ts`, `tier38-studio-subscriptions.test.ts`, `[clientId]/page.tsx`, `visualizer-shell.tsx`, `publicContactEmail`, `package.json`, `tier34-beta-security.test.ts`, `errorMessageOf`, `settings/page.tsx`, `ref_node_path`, `calculateGoldenHour`, `deliverables/route.ts`, `account/page.tsx`, `notifications.ts`, `settle.ts`, `PageHeader`, `auth/session.ts`, `tier26-access-matrix.test.ts`, `admin-services.ts`, `auth/access.ts`, `runTier24TeamAccessTests`, `manual/page.tsx`, `app/layout.tsx`, `bookings-console.tsx`, `m1-challenger-suite.ts`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
-- **Should `frames-manager.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.1268939393939394 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `PageShell` to `studioPath`, `db.ts`, `admin-header.tsx`, `create-studio/page.tsx`, `actions/proposals.ts`, `tier20-print-orders.test.ts`, `domain-name.ts`, `admin-payments.ts`, `domain-name.ts`, `actions/onboarding.ts`, `client-dashboard.tsx`, `action-error.ts`, `package.json`, `account/page.tsx`, `tier53-pages.ts`, `(saas)/page.tsx`, `cn`, `dashboard-tour.tsx`, `actions/admin-team.ts`, `lucide-react`, `super-admin.ts`, `tenant.ts`, `client-booking-detail-view.tsx`, `tier20-print-orders.test.ts`, `getCurrentUser`, `errorMessageOf`, `tier31-go-live.test.ts`, `[tenantSlug]/page.tsx`, `tier24-team-access.test.ts`, `tier21-admin-manual.test.ts`, `lucide-react`, `admin-booking-lifecycle.ts`, `tier38-studio-subscriptions.test.ts`, `calendar-invites.ts`, `labels.ts`, `visualizer-shell.tsx`, `admin-clients.ts`, `publicContactEmail`, `package.json`, `tier34-beta-security.test.ts`, `errorMessageOf`, `admin-nav-items.ts`, `ref_node_path`, `tier30-environments.test.ts`, `notifications.ts`, `admin-bookings.ts`, `projects/page.tsx`, `tier41-one-login.test.ts`, `admin-services.ts`, `auth/access.ts`, `app/layout.tsx`, `bookings-console.tsx`, `m1-challenger-suite.ts`?**
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+- **Should `studioPath` be split into smaller, more focused modules?**
+  _Cohesion score 0.061683599419448475 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

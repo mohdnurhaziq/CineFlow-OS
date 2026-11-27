@@ -15,6 +15,7 @@ import {
   useUnsavedGuard,
   type StudioTenantData,
 } from "./settings-ui";
+import { SiteThemePreview } from "./site-theme-preview";
 
 type Discipline = "PHOTOGRAPHY" | "VIDEOGRAPHY" | "HYBRID";
 const DISCIPLINES: Discipline[] = ["PHOTOGRAPHY", "VIDEOGRAPHY", "HYBRID"];
@@ -36,6 +37,7 @@ export function StudioTab({ tenant, host }: { tenant: StudioTenantData; host: st
     discipline: ((tenant.discipline as Discipline) || "HYBRID") as Discipline,
     customDomain: tenant.customDomain ?? "",
     brandColor: tenant.brandColor || "#f59e0b",
+    siteTheme: (tenant.siteTheme === "LIGHT" ? "LIGHT" : "DARK") as "DARK" | "LIGHT",
     logoUrl: tenant.logoUrl ?? "",
     tagline: tenant.tagline ?? "",
     bio: tenant.bio ?? "",
@@ -65,6 +67,7 @@ export function StudioTab({ tenant, host }: { tenant: StudioTenantData; host: st
       discipline: v.discipline,
       customDomain: v.customDomain,
       brandColor: v.brandColor,
+      siteTheme: v.siteTheme,
       logoUrl: v.logoUrl,
       tagline: v.tagline,
       bio: v.bio,
@@ -136,7 +139,7 @@ export function StudioTab({ tenant, host }: { tenant: StudioTenantData; host: st
           </div>
         </SettingsSection>
 
-        <SettingsSection title="Look" description="Your logo and accent colour on your public pages and emails.">
+        <SettingsSection title="Look" description="Your logo and accent colour on your public pages and emails, and your website's theme.">
           <ImageUploadField id="studio-logo" label="Logo" folder="logos" value={v.logoUrl} onChange={(url) => set("logoUrl", url)} />
           <fieldset>
             <legend className={labelCls}>Accent colour</legend>
@@ -171,6 +174,25 @@ export function StudioTab({ tenant, host }: { tenant: StudioTenantData; host: st
               </div>
             </div>
           </fieldset>
+          <div>
+            <label htmlFor="studio-site-theme" className={labelCls}>
+              Website theme
+            </label>
+            <select
+              id="studio-site-theme"
+              value={v.siteTheme}
+              onChange={(e) => set("siteTheme", e.target.value as "DARK" | "LIGHT")}
+              aria-describedby="studio-site-theme-help"
+              className={inputCls}
+            >
+              <option value="DARK">Dark</option>
+              <option value="LIGHT">Light</option>
+            </select>
+            <p id="studio-site-theme-help" className={helpCls}>
+              For your website, booking pages and the links you send clients. Your own admin theme is in the account menu.
+            </p>
+          </div>
+          <SiteThemePreview theme={v.siteTheme} name={v.name} logoUrl={v.logoUrl} brandColor={v.brandColor} />
         </SettingsSection>
 
         <SettingsSection title="About" description="Shown on your public studio page.">

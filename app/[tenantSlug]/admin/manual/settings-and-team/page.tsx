@@ -91,9 +91,20 @@ export default async function SettingsManualPage({ params }: SettingsManualPageP
             ],
             [<Ui key="l">Logo</Ui>, "Shown on your public pages and emails."],
             [<Ui key="ac">Accent colour</Ui>, "The colour of buttons and highlights on your public pages and emails."],
+            [
+              <Ui key="th">Website theme</Ui>,
+              <>
+                <Ui>Dark</Ui> or <Ui>Light</Ui>, for your website, booking pages and the links you send clients. The preview shows your
+                logo on it: a white logo can disappear on a light page.
+              </>,
+            ],
             [<Ui key="ab">About</Ui>, "A one-line tagline and a longer text about the studio, shown on your public page."],
           ]}
         />
+        <ManualP>
+          The admin console and the client portal use each person&apos;s own theme: <Ui>Dark</Ui>, <Ui>Light</Ui> or{" "}
+          <Ui>Match my device</Ui>, in the <Ui>Studios and sign out</Ui> menu at the top. It is remembered in that browser.
+        </ManualP>
         <ManualCallout tone="warning" title="Changing your studio address breaks old links">
           Links you have already sent to clients (bookings, galleries, invoices) contain the old address and stop working. The
           system asks you to confirm before it changes. Decide on your address once, before you start taking bookings.

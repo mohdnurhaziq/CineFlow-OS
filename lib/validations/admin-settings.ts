@@ -35,6 +35,8 @@ export const UpdateStudioSettingsSchema = z.object({
   bio: z.string().max(2000, "The bio can be up to 2000 characters").optional().nullable(),
   logoUrl: z.string().optional().nullable(),
   brandColor: z.string().regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, "Enter a colour like #f59e0b").optional(),
+  // The studio website's theme. Each person's own theme for the admin is kept in their browser.
+  siteTheme: z.enum(["DARK", "LIGHT"]).optional(),
   currency: z.enum(["USD", "MYR", "SGD", "EUR", "GBP"]).optional(),
   qrCodeUrl: z.string().optional().nullable(),
   bankDetails: z.string().optional().nullable(),

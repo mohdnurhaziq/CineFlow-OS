@@ -1,17 +1,14 @@
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { ThemeMarker } from "@/components/theme/theme-marker";
-import { themeColor } from "@/lib/theme/choice";
+import { siteThemeFrom, themeColor } from "@/lib/theme/choice";
 import { ThemeChoiceProvider } from "@/components/theme/area-theme-marker";
 import { themeChoiceOfRequest } from "@/lib/theme/server";
 
-/** The studio website's theme. Task 6 reads it from the studio's settings. */
-async function siteTheme(): Promise<"dark" | "light"> {
-  return "dark";
-}
-
-export async function generateViewport(_props: { params: Promise<{ tenantSlug: string }> }) {
-  return { themeColor: themeColor(await siteTheme()) };
+export async function generateViewport({ params }: { params: Promise<{ tenantSlug: string }> }) {
+  const { tenantSlug } = await params;
+  const studio = await db.tenant.findUnique({ where: { slug: tenantSlug }, select: { siteTheme: true } });
+  return { themeColor: themeColor(siteThemeFrom(studio?.siteTheme)) };
 }
 
 /**
@@ -21,11 +18,11 @@ export async function generateViewport(_props: { params: Promise<{ tenantSlug: s
  */
 export default async function TenantLayout({ children, params }: { children: React.ReactNode; params: Promise<{ tenantSlug: string }> }) {
   const { tenantSlug } = await params;
-  const studio = await db.tenant.findUnique({ where: { slug: tenantSlug }, select: { id: true } });
+  const studio = await db.tenant.findUnique({ where: { slug: tenantSlug }, select: { id: true, siteTheme: true } });
   if (!studio) notFound();
   return (
     <ThemeChoiceProvider choice={await themeChoiceOfRequest()}>
-      <ThemeMarker site={await siteTheme()} />
+      <ThemeMarker site={siteThemeFrom(studio.siteTheme)} />
       {children}
     </ThemeChoiceProvider>
   );

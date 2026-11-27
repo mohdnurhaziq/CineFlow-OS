@@ -96,6 +96,7 @@ export async function updateStudioSettings(input: UpdateStudioSettingsInput) {
         bio: text(validated.bio),
         logoUrl: text(validated.logoUrl),
         brandColor: validated.brandColor,
+        siteTheme: validated.siteTheme,
         currency: validated.currency,
         qrCodeUrl: text(validated.qrCodeUrl),
         bankDetails: text(validated.bankDetails),

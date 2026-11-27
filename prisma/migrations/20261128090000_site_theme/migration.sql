@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Tenant" ADD COLUMN "siteTheme" TEXT NOT NULL DEFAULT 'DARK';

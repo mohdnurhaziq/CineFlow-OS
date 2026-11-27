@@ -21,6 +21,7 @@ model Tenant {
   bio                String?
   logoUrl            String?
   brandColor         String?             @default("#f59e0b")
+  siteTheme          String              @default("DARK") // The studio website's theme: DARK or LIGHT
   currency           String              @default("USD")
   qrCodeUrl          String?             // Studio payment QR code image asset
   bankDetails        String?             // Bank name, account number, account holder

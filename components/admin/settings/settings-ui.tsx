@@ -21,6 +21,8 @@ export interface StudioTenantData {
   bio?: string | null;
   logoUrl?: string | null;
   brandColor?: string | null;
+  /** The studio website's theme: DARK or LIGHT. */
+  siteTheme?: string;
   currency: string;
   qrCodeUrl?: string | null;
   bankDetails?: string | null;
