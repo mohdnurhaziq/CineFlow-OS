@@ -1,0 +1,32 @@
+[
+  { "name": "landing", "path": "/", "as": "visitor" },
+  { "name": "platform-login", "path": "/login", "as": "visitor" },
+  { "name": "privacy", "path": "/privacy", "as": "visitor" },
+  { "name": "create-studio", "path": "/create-studio", "as": "visitor" },
+  { "name": "studio-home", "path": "/lumina-cine", "as": "visitor" },
+  { "name": "studio-book", "path": "/lumina-cine/book", "as": "visitor" },
+  { "name": "studio-visualizer", "path": "/lumina-cine/visualizer", "as": "visitor" },
+  { "name": "studio-login", "path": "/lumina-cine/login", "as": "visitor" },
+
+  { "name": "admin-overview", "path": "/lumina-cine/admin", "as": "owner" },
+  { "name": "admin-bookings", "path": "/lumina-cine/admin/bookings", "as": "owner" },
+  { "name": "admin-calendar", "path": "/lumina-cine/admin/calendar", "as": "owner" },
+  { "name": "admin-clients", "path": "/lumina-cine/admin/clients", "as": "owner" },
+  { "name": "admin-cms", "path": "/lumina-cine/admin/cms", "as": "owner" },
+  { "name": "admin-frames", "path": "/lumina-cine/admin/frames", "as": "owner" },
+  { "name": "admin-inventory", "path": "/lumina-cine/admin/inventory", "as": "owner" },
+  { "name": "admin-invoices", "path": "/lumina-cine/admin/invoices", "as": "owner" },
+  { "name": "admin-print-orders", "path": "/lumina-cine/admin/print-orders", "as": "owner" },
+  { "name": "admin-projects", "path": "/lumina-cine/admin/projects", "as": "owner" },
+  { "name": "admin-proposals", "path": "/lumina-cine/admin/proposals", "as": "owner" },
+  { "name": "admin-schedule", "path": "/lumina-cine/admin/schedule", "as": "owner" },
+  { "name": "admin-services", "path": "/lumina-cine/admin/services", "as": "owner" },
+  { "name": "admin-settings", "path": "/lumina-cine/admin/settings", "as": "owner" },
+  { "name": "admin-verification", "path": "/lumina-cine/admin/verification", "as": "owner" },
+  { "name": "admin-invoice", "path": "/lumina-cine/admin/invoices", "follow": "a[href*='/admin/invoices/']", "as": "owner" },
+  { "name": "admin-booking", "path": "/lumina-cine/admin/bookings/cb_lum_1", "as": "owner" },
+
+  { "name": "client-account", "path": "/lumina-cine/account", "as": "client" },
+
+  { "name": "super-admin", "path": "/super-admin", "as": "super" }
+]
