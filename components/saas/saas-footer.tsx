@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Link from "next/link";
 import { Aperture } from "lucide-react";
+import { ThemeSwitch } from "@/components/theme/theme-switch";
 
 const link = "inline-flex min-h-11 items-center text-ink-muted hover:text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 rounded";
 
@@ -43,6 +44,8 @@ export function SaasFooter({ email }: { email: string }) {
 
         <p className="font-mono text-xs text-ink-muted">&copy; {new Date().getFullYear()} CineFlow OS</p>
       </div>
+      {/* For people who aren't signed in; not on the landing page, which stays dark. */}
+      <ThemeSwitch variant="footer" />
     </footer>
   );
 }

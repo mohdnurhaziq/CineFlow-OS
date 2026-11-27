@@ -63,7 +63,7 @@ export function ClientUserNav({ tenantSlug, client, switcher = [] }: ClientUserN
 
   return (
     <div className="flex items-center gap-1">
-      <SessionMenu tenantSlug={tenantSlug} entries={switcher} />
+      <SessionMenu tenantSlug={tenantSlug} entries={switcher} themeChoice />
       <DropdownMenu.Root open={open} onOpenChange={setOpen}>
         <DropdownMenu.Trigger
           aria-label={`Client account menu for ${client.name}`}

@@ -2,6 +2,7 @@
  * Which theme a page takes. Plain module (no server-only imports), so layouts, the switch and the
  * loading screen share it. app/theme.css applies what the markers (components/theme) say.
  */
+import { sessionCookieFor } from "@/lib/auth/cookie-name";
 
 export type ThemeChoice = "dark" | "light" | "system";
 
@@ -33,4 +34,13 @@ export function themeColor(theme: ThemeChoice): string | { media: string; color:
 export function isPersonalArea(pathname: string): boolean {
   // "/admin" or "/<studio>/admin": with studio subdomains the studio isn't in the path.
   return /^\/(?:[^/]+\/)?(?:admin|account)(?:\/|$)/.test(pathname);
+}
+
+/**
+ * The `document.cookie` line that keeps a choice for a year. It goes where the sign-in cookie goes:
+ * one for the platform and every studio subdomain, its own on a studio's own domain.
+ */
+export function themeCookieString(choice: ThemeChoice, host: string, secure = false): string {
+  const { domain } = sessionCookieFor(host);
+  return `${THEME_COOKIE}=${choice}; path=/; max-age=31536000; samesite=lax${domain ? `; domain=${domain}` : ""}${secure ? "; secure" : ""}`;
 }

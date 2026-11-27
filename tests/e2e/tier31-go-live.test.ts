@@ -14,7 +14,7 @@ import nodemailer, { type Transporter } from "nodemailer";
 import { renderToStaticMarkup } from "react-dom/server";
 import { showsDemoStudios } from "@/lib/demo-studios";
 import { TestHarness } from "./test-harness";
-import { provideReactGlobal, findProp } from "./react-tree";
+import { provideReactGlobal, findProp, asPage } from "./react-tree";
 import { withRequest, withSession, COOKIE_NAME } from "./mocks/session";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
@@ -92,7 +92,7 @@ export async function runTier31GoLiveTests(harness: TestHarness) {
       ["production", "production", false],
     ] as const) {
       await withAppEnv(appEnv, async () => {
-        const out = renderToStaticMarkup((await SaasLayout({ children: await SaasLandingPage() })) as never);
+        const out = renderToStaticMarkup(await asPage(await SaasLayout({ children: await SaasLandingPage() }), "/"));
         const links = [...out.matchAll(/href="([^"]*)"/g)].map((m) => m[1]!);
         harness.assert(!links.some((h) => h.startsWith("/super-admin")), `${label}: no link to the console`);
         harness.assertEqual(links.some((h) => h.includes("lumina-cine") || h.includes("apex-media")), false, `${label}: the landing page doesn't link demo studios`);

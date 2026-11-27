@@ -76,7 +76,7 @@ export function AdminUserNav({ tenantSlug, user, roleLabel, switcher = [] }: Adm
         <PlayCircle className="size-3.5" />
       </Link>
 
-      <SessionMenu tenantSlug={tenantSlug} entries={switcher} />
+      <SessionMenu tenantSlug={tenantSlug} entries={switcher} themeChoice />
 
       <button
         type="button"

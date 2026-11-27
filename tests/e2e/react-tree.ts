@@ -26,3 +26,15 @@ export function findProp<T = unknown>(node: unknown, key: string): T | undefined
   if (key in props) return props[key] as T;
   return findProp<T>(props.children, key);
 }
+
+/**
+ * A platform page's tree as Next draws it, with its router and address, for renderToStaticMarkup
+ * (client parts such as the footer's theme switch read both).
+ */
+export async function asPage(tree: unknown, pathname: string) {
+  const { createElement } = await import("react");
+  const { PathnameContext } = await import("next/dist/shared/lib/hooks-client-context.shared-runtime");
+  const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime");
+  const router = { refresh() {}, push() {}, replace() {}, back() {}, forward() {}, prefetch() {} };
+  return createElement(AppRouterContext.Provider, { value: router as never }, createElement(PathnameContext.Provider, { value: pathname }, tree as never));
+}

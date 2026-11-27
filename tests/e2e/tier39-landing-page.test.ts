@@ -21,7 +21,7 @@ import { landingVideo } from "@/lib/landing/media";
 import { crossfadeOpacity } from "@/lib/landing/crossfade";
 import { LoopVideo } from "@/components/landing/loop-video";
 import { renderToStaticMarkup } from "react-dom/server";
-import { provideReactGlobal } from "./react-tree";
+import { provideReactGlobal, asPage } from "./react-tree";
 import { getAllTenantsSummary, getPlatformMetrics } from "@/lib/actions/super-admin";
 import { SuperAdminView } from "@/components/super-admin/super-admin-view";
 import { withIp, withSession } from "./mocks/session";
@@ -429,7 +429,7 @@ export async function runTier39LandingPageTests(harness: TestHarness) {
     ["INVITE_ONLY", { APP_ENV: "production" }],
   ];
   const renderSite = (env: { APP_ENV?: string; STUDIO_SIGNUP_CODE?: string }) =>
-    withEnv(env, async () => renderToStaticMarkup((await SaasLayout({ children: await SaasLandingPage() })) as never));
+    withEnv(env, async () => renderToStaticMarkup(await asPage(await SaasLayout({ children: await SaasLandingPage() }), "/")));
   const hrefsOf = (markup: string) => [...markup.matchAll(/href="([^"]*)"/g)].map((m) => m[1]!);
   const textOf = (markup: string) => markup.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]*>/g, " ");
 

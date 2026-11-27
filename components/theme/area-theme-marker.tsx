@@ -7,7 +7,10 @@ import { isPersonalArea, type ThemeChoice } from "@/lib/theme/choice";
 
 const Choice = createContext<ThemeChoice>("dark");
 
-/** Hands the person's choice, read on the server, to the studio's loading screen. */
+/** The person's saved choice, as the server read it. */
+export const useThemeChoice = () => useContext(Choice);
+
+/** Hands the person's choice, read on the server, to the studio's loading screen and the theme switch. */
 export function ThemeChoiceProvider({ choice, children }: { choice: ThemeChoice; children: React.ReactNode }) {
   return <Choice.Provider value={choice}>{children}</Choice.Provider>;
 }

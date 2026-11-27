@@ -9,6 +9,7 @@ import { TestHarness } from "./test-harness";
 import { transform } from "../../scripts/theme/codemod.mjs";
 import { blend, contrastRatio, themeValues } from "@/lib/theme/contrast";
 import { runTier53PageTests } from "./tier53-pages";
+import { runTier53SwitchTests } from "./tier53-switch";
 
 const read = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const slash = (p: string) => p.split(path.sep).join("/");
@@ -179,4 +180,5 @@ export async function runTier53ThemeTests(harness: TestHarness) {
 
   // ── Which theme each page gets ──────────────────────────────────────────────────────────
   await runTier53PageTests(harness);
+  await runTier53SwitchTests(harness);
 }
