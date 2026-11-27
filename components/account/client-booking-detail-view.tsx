@@ -785,7 +785,7 @@ export function ClientBookingDetailView({
                       alt={item.title}
                       className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-1 text-center">
+                    <div data-theme-scope="dark" className="absolute inset-0 bg-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-1 text-center">
                       <span className="text-[11px] text-ink font-mono line-clamp-1">
                         {item.title}
                       </span>

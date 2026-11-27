@@ -66,7 +66,7 @@ export function RoomScene({
   const pixelsPerInch = (effectiveSofaWidth / 84);
 
   return (
-    <div className="relative rounded-3xl border border-line overflow-hidden shadow-2xl flex flex-col bg-page">
+    <div data-theme-scope="dark" className="relative rounded-3xl border border-line overflow-hidden shadow-2xl flex flex-col bg-page">
       {/* Top Controls Bar */}
       <div className="z-30 p-3 sm:p-4 bg-scrim/60 backdrop-blur-md border-b border-line/80 flex flex-wrap items-center justify-between gap-3">
         {/* Wall Color Selectors */}

@@ -458,7 +458,7 @@ export function ProjectWorkspace({
             {(
               <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {g.items.map((i) => (
-                  <li key={i.id} className="relative rounded-lg border border-line overflow-hidden bg-scrim">
+                  <li key={i.id} data-theme-scope="dark" className="relative rounded-lg border border-line overflow-hidden bg-scrim">
                     {/* Floating Client Badges */}
                     {i.isClientFav && (
                       <span className="absolute top-2 left-2 z-10 p-1.5 rounded-md bg-scrim/70 text-ink-red-400" title="The client's favourite">

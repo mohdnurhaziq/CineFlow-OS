@@ -121,7 +121,7 @@ export function SignedAcceptanceView({
 
         {/* Digital Signature Preview */}
         {clientSignature && (
-          <div className="p-4 rounded-xl border border-line bg-scrim/50 space-y-2">
+          <div data-theme-scope="dark" className="p-4 rounded-xl border border-line bg-page space-y-2">
             <div className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">
               Your signature
             </div>

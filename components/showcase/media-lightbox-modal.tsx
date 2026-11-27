@@ -62,7 +62,7 @@ export function MediaLightboxModal({ item, onClose, brandColor }: MediaLightboxM
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-scrim/90 backdrop-blur-md animate-fadeIn">
+    <div data-theme-scope="dark" className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-scrim/90 backdrop-blur-md animate-fadeIn">
       {/* Click outside to close */}
       <div className="absolute inset-0" onClick={onClose} />
 

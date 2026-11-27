@@ -422,7 +422,7 @@ export function ReleaseFormShell({
 
                       {/* Signature Preview */}
                       {rel.signatureDataUrl && (
-                        <div className="rounded-lg border border-line bg-page p-2 flex items-center justify-center">
+                        <div data-theme-scope="dark" className="rounded-lg border border-line bg-page p-2 flex items-center justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={rel.signatureDataUrl}

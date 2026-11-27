@@ -284,7 +284,7 @@ export function VerificationQueue({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={selected.paymentProofUrl} alt={`Receipt for ${selected.invoiceNumber}`} className="size-full object-contain" />
-                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-scrim/70 py-1 text-[11px] font-mono text-ink-amber-400">
+                  <span data-theme-scope="dark" className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-scrim/70 py-1 text-[11px] font-mono text-ink-amber-400">
                     <Eye className="size-3" aria-hidden="true" /> Zoom receipt
                   </span>
                 </button>

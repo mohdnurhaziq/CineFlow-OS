@@ -195,7 +195,7 @@ export function ReleaseSignaturePad({
   return (
     <div className="space-y-3">
       {/* Signature Canvas Box */}
-      <div className="relative rounded-2xl border-2 border-dashed border-line-strong bg-sunken overflow-hidden group focus-within:border-amber-500 transition-colors">
+      <div data-theme-scope="dark" className="relative rounded-2xl border-2 border-dashed border-line-strong bg-sunken overflow-hidden group focus-within:border-amber-500 transition-colors">
         {/* Subtle Signature Guideline */}
         <div className="absolute inset-x-6 bottom-8 border-b border-line/80 pointer-events-none flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-ink-muted">
           <span>Sign with Stylus, Touch, or Mouse</span>

@@ -183,7 +183,7 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
               className="rounded-xl border border-line bg-panel overflow-hidden shadow-lg hover:border-line-strong transition-all group flex flex-col justify-between"
             >
               {/* Photo Image Aspect Box */}
-              <div className="relative aspect-[3/2] overflow-hidden bg-scrim/60">
+              <div data-theme-scope="dark" className="relative aspect-[3/2] overflow-hidden bg-scrim/60">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={item.previewUrl}
@@ -324,7 +324,7 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
 
       {/* Fullscreen Photo Lightbox Modal */}
       {lightboxItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/95 backdrop-blur-md animate-fadeIn">
+        <div data-theme-scope="dark" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/95 backdrop-blur-md animate-fadeIn">
           <div className="absolute inset-0" onClick={() => setLightboxItem(null)} />
 
           <div {...lightboxDialog} aria-labelledby="photo-lightbox-title" className="relative z-10 max-w-5xl w-full max-h-[90vh] bg-panel border border-line rounded-2xl overflow-hidden shadow-2xl flex flex-col">

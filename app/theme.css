@@ -388,9 +388,12 @@ html:has([data-theme-site="light"]):not(:has([data-theme-user])):not(:has([data-
   }
 }
 
-/* A part kept in one theme also sets its own text colour, not the one it would inherit. */
-[data-theme-scope] {
-  color: var(--ink);
+/* A part kept in one theme also sets its own text colour, not the one it would inherit. In the base
+   layer, so a colour class on the same element still wins. */
+@layer base {
+  [data-theme-scope] {
+    color: var(--ink);
+  }
 }
 
 /*

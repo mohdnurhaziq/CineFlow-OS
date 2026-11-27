@@ -46,6 +46,7 @@ export function VideoPlayerCard({ items, projectId, filesReleased, canMarkUp }: 
         {items.map((video) => (
           <div
             key={video.id}
+            data-theme-scope="dark"
             className="rounded-2xl border border-line bg-panel overflow-hidden shadow-xl"
           >
             {/* HTML5 Video Player Container */}

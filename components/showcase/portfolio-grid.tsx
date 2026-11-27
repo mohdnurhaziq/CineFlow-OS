@@ -124,7 +124,7 @@ export function PortfolioGrid({
             className="group relative rounded-xl border border-line bg-panel overflow-hidden cursor-pointer hover:border-line-strong hover:bg-panel transition-all duration-200 active:scale-[0.98] shadow-lg flex flex-col justify-between"
           >
             {/* Image Thumbnail Container */}
-            <div className="relative aspect-[4/3] bg-raised overflow-hidden">
+            <div data-theme-scope="dark" className="relative aspect-[4/3] bg-raised overflow-hidden">
               <CoverImage
                 src={showcaseCover(item.coverImageUrl)}
                 alt={item.title}

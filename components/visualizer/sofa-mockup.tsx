@@ -10,6 +10,7 @@ export function SofaMockup({ widthPx }: SofaMockupProps) {
 
   return (
     <div
+      data-theme-scope="dark"
       className="relative flex flex-col items-center select-none"
       style={{ width: `${widthPx}px` }}
     >

@@ -12,6 +12,7 @@ import { runTier53PageTests } from "./tier53-pages";
 import { runTier53SwitchTests } from "./tier53-switch";
 import { runTier53SiteTests } from "./tier53-site";
 import { runTier53BrandTests } from "./tier53-brand";
+import { runTier53KeepTests } from "./tier53-keep";
 
 const read = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const slash = (p: string) => p.split(path.sep).join("/");
@@ -185,4 +186,5 @@ export async function runTier53ThemeTests(harness: TestHarness) {
   await runTier53SwitchTests(harness);
   await runTier53SiteTests(harness);
   await runTier53BrandTests(harness);
+  await runTier53KeepTests(harness);
 }

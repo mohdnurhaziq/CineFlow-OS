@@ -291,7 +291,7 @@ export function CmsManager({
                 }`}
               >
                 {/* Media Preview Box */}
-                <div className="relative aspect-video bg-raised overflow-hidden flex items-center justify-center">
+                <div data-theme-scope="dark" className="relative aspect-video bg-raised overflow-hidden flex items-center justify-center">
                   <div
                     className="absolute inset-0 bg-cover bg-center transition-transform hover:scale-105 duration-300"
                     style={{ backgroundImage: `url(${showcaseCover(item.coverImageUrl)})` }}

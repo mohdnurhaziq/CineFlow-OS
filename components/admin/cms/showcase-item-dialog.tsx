@@ -536,7 +536,7 @@ export function ShowcaseItemDialog({
                         </div>
 
                         {/* Action Overlay */}
-                        <div className="absolute inset-0 bg-scrim/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-1.5">
+                        <div data-theme-scope="dark" className="absolute inset-0 bg-scrim/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-1.5">
                           <button
                             type="button"
                             onClick={() => removeImage(url)}
