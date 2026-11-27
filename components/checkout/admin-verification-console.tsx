@@ -215,11 +215,11 @@ export function AdminVerificationConsole({
         description="Check QR transfer slips and cash payments against your bank or till, then approve them to confirm the booking."
         actions={
           <>
-          <div className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center gap-2">
-            <User className="size-4 text-amber-400" />
+          <div className="p-2 rounded-xl bg-raised border border-line flex items-center gap-2">
+            <User className="size-4 text-ink-amber-400" />
             <div className="text-xs">
-              <span className="text-[11px] text-zinc-400 uppercase block font-mono">Verifying as</span>
-              <span className="text-white font-medium">{verifierName}</span>
+              <span className="text-[11px] text-ink-muted uppercase block font-mono">Verifying as</span>
+              <span className="text-ink font-medium">{verifierName}</span>
             </div>
           </div>
           </>
@@ -229,59 +229,59 @@ export function AdminVerificationConsole({
       {/* Metric Highlight Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1: Total Pending */}
-        <div className="p-5 rounded-2xl bg-[#121215] border border-amber-500/20 shadow-lg relative overflow-hidden">
+        <div className="p-5 rounded-2xl bg-panel border border-amber-500/20 shadow-lg relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-amber-400">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-ink-amber-400">
               Awaiting Verification
             </span>
-            <Clock className="size-4 text-amber-400" />
+            <Clock className="size-4 text-ink-amber-400" />
           </div>
-          <div className="text-3xl font-bold font-mono text-white tracking-tight">
+          <div className="text-3xl font-bold font-mono text-ink tracking-tight">
             {initialPending.length}
           </div>
-          <p className="text-[11px] text-zinc-400 mt-1">Payments to check</p>
+          <p className="text-[11px] text-ink-muted mt-1">Payments to check</p>
         </div>
 
         {/* Metric 2: QR Slip Uploads */}
-        <div className="p-5 rounded-2xl bg-[#121215] border border-blue-500/20 shadow-lg relative overflow-hidden">
+        <div className="p-5 rounded-2xl bg-panel border border-blue-500/20 shadow-lg relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-blue-400">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-ink-blue-400">
               QR Slip Uploads
             </span>
-            <QrCode className="size-4 text-blue-400" />
+            <QrCode className="size-4 text-ink-blue-400" />
           </div>
-          <div className="text-3xl font-bold font-mono text-white tracking-tight">
+          <div className="text-3xl font-bold font-mono text-ink tracking-tight">
             {qrPending.length}
           </div>
-          <p className="text-[11px] text-zinc-400 mt-1">Proof slips attached</p>
+          <p className="text-[11px] text-ink-muted mt-1">Proof slips attached</p>
         </div>
 
         {/* Metric 3: Cash Counter Orders */}
-        <div className="p-5 rounded-2xl bg-[#121215] border border-emerald-500/20 shadow-lg relative overflow-hidden">
+        <div className="p-5 rounded-2xl bg-panel border border-emerald-500/20 shadow-lg relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-ink-emerald-400">
               Cash Counter
             </span>
-            <Banknote className="size-4 text-emerald-400" />
+            <Banknote className="size-4 text-ink-emerald-400" />
           </div>
-          <div className="text-3xl font-bold font-mono text-white tracking-tight">
+          <div className="text-3xl font-bold font-mono text-ink tracking-tight">
             {cashPending.length}
           </div>
-          <p className="text-[11px] text-zinc-400 mt-1">Paid at the studio</p>
+          <p className="text-[11px] text-ink-muted mt-1">Paid at the studio</p>
         </div>
 
         {/* Metric 4: Total Volume Awaiting */}
-        <div className="p-5 rounded-2xl bg-[#121215] border border-zinc-800 shadow-lg relative overflow-hidden">
+        <div className="p-5 rounded-2xl bg-panel border border-line shadow-lg relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">
               Pending Volume
             </span>
-            <DollarSign className="size-4 text-zinc-400" />
+            <DollarSign className="size-4 text-ink-muted" />
           </div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-amber-400 tracking-tight">
+          <div className="text-2xl font-bold font-mono tabular-nums text-ink-amber-400 tracking-tight">
             {formatMoney(tenant.currency, totalPendingVolume)}
           </div>
-          <p className="text-[11px] text-zinc-400 mt-1">Waiting to be confirmed</p>
+          <p className="text-[11px] text-ink-muted mt-1">Waiting to be confirmed</p>
         </div>
       </div>
 
@@ -325,13 +325,13 @@ export function AdminVerificationConsole({
         {/* Search Input */}
         {activeTab !== "HISTORY" && (
           <div className="relative max-w-xs w-full">
-            <Search className="absolute left-3 top-2.5 size-4 text-zinc-400" />
+            <Search className="absolute left-3 top-2.5 size-4 text-ink-muted" />
             <input
               type="text"
               placeholder="Filter by invoice, client, ref..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-lg border border-zinc-700 bg-[#16161b] text-white text-xs focus:outline-none focus:border-amber-500 font-sans"
+              className="w-full pl-9 pr-3 py-2 rounded-lg border border-line-strong bg-panel text-ink text-xs focus:outline-none focus:border-amber-500 font-sans"
             />
           </div>
         )}
@@ -340,10 +340,10 @@ export function AdminVerificationConsole({
       {/* Feed View: Active Pending Queue */}
       {activeTab !== "HISTORY" ? (
         filteredPending.length === 0 ? (
-          <div className="p-12 text-center rounded-2xl border border-zinc-800 bg-[#121215] space-y-3">
-            <CheckCircle2 className="size-10 text-emerald-400 mx-auto" />
-            <h3 className="text-base font-bold text-white">All Caught Up!</h3>
-            <p className="text-xs text-zinc-400 max-w-sm mx-auto">
+          <div className="p-12 text-center rounded-2xl border border-line bg-panel space-y-3">
+            <CheckCircle2 className="size-10 text-ink-emerald-400 mx-auto" />
+            <h3 className="text-base font-bold text-ink">All Caught Up!</h3>
+            <p className="text-xs text-ink-muted max-w-sm mx-auto">
               There are no pending transactions awaiting verification in this category.
             </p>
           </div>
@@ -373,10 +373,10 @@ export function AdminVerificationConsole({
         )
       ) : (
         /* History View */
-        <div className="p-6 rounded-2xl border border-zinc-800 bg-[#121215] shadow-xl overflow-x-auto">
+        <div className="p-6 rounded-2xl border border-line bg-panel shadow-xl overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
             <thead>
-              <tr className="border-b border-zinc-800 text-zinc-400 text-[11px] uppercase">
+              <tr className="border-b border-line text-ink-muted text-[11px] uppercase">
                 <th className="pb-3 font-semibold">Invoice Number</th>
                 <th className="pb-3 font-semibold">Client</th>
                 <th className="pb-3 font-semibold">Milestone</th>
@@ -386,30 +386,30 @@ export function AdminVerificationConsole({
                 <th className="pb-3 font-semibold">Date Settled</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-line/60">
               {initialHistory.map((item) => (
-                <tr key={item.id} className="hover:bg-zinc-900/40">
-                  <td className="py-3 font-bold text-white">{item.invoiceNumber}</td>
-                  <td className="py-3 text-zinc-300 font-sans">{item.client.name}</td>
-                  <td className="py-3 text-zinc-400">{milestoneLabel(item.milestoneType)}</td>
+                <tr key={item.id} className="hover:bg-raised/40">
+                  <td className="py-3 font-bold text-ink">{item.invoiceNumber}</td>
+                  <td className="py-3 text-ink-mid font-sans">{item.client.name}</td>
+                  <td className="py-3 text-ink-muted">{milestoneLabel(item.milestoneType)}</td>
                   <td className="py-3">
                     <span
                       className={`px-2 py-0.5 rounded text-[11px] font-bold ${
                         item.status === "PAID"
-                          ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                          ? "bg-emerald-500/10 text-ink-emerald-400 border border-emerald-500/30"
                           : item.status === "REJECTED"
-                          ? "bg-red-500/10 text-red-400 border border-red-500/30"
-                          : "bg-zinc-800 text-zinc-400"
+                          ? "bg-red-500/10 text-ink-red-400 border border-red-500/30"
+                          : "bg-control text-ink-muted"
                       }`}
                     >
                       {invoiceStatusLabel(item.status)}
                     </span>
                   </td>
-                  <td className="py-3 text-white font-bold tabular-nums">
+                  <td className="py-3 text-ink font-bold tabular-nums">
                     {formatMoney(tenant.currency, item.amount)}
                   </td>
-                  <td className="py-3 text-zinc-400">{item.verifiedBy || "—"}</td>
-                  <td className="py-3 text-zinc-400">
+                  <td className="py-3 text-ink-muted">{item.verifiedBy || "—"}</td>
+                  <td className="py-3 text-ink-muted">
                     {item.paidAt
                       ? formatStudioDate(item.paidAt)
                       : "—"}
@@ -438,26 +438,26 @@ export function AdminVerificationConsole({
 
       {/* Reject Confirmation Dialog */}
       {rejectModalItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fadeIn">
-          <div {...rejectDialog} aria-labelledby="reject-dialog-title" className="max-w-md w-full rounded-2xl border border-red-500/30 bg-[#121215] p-6 space-y-4 shadow-2xl">
-            <div className="flex items-center gap-2.5 text-red-400 font-bold text-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/90 backdrop-blur-md animate-fadeIn">
+          <div {...rejectDialog} aria-labelledby="reject-dialog-title" className="max-w-md w-full rounded-2xl border border-red-500/30 bg-panel p-6 space-y-4 shadow-2xl">
+            <div className="flex items-center gap-2.5 text-ink-red-400 font-bold text-sm">
               <AlertTriangle className="size-5" />
               <span id="reject-dialog-title">Reject Payment Verification</span>
             </div>
 
-            <p className="text-xs text-zinc-300 leading-relaxed">
-              Rejecting invoice <strong className="text-white">{rejectModalItem.invoiceNumber}</strong> for{" "}
-              <strong className="text-white">{rejectModalItem.clientName}</strong> asks them to send a new slip. Their booking and slot are kept for 24 hours; if no new slip arrives by then, the slot is released.
+            <p className="text-xs text-ink-mid leading-relaxed">
+              Rejecting invoice <strong className="text-ink">{rejectModalItem.invoiceNumber}</strong> for{" "}
+              <strong className="text-ink">{rejectModalItem.clientName}</strong> asks them to send a new slip. Their booking and slot are kept for 24 hours; if no new slip arrives by then, the slot is released.
             </p>
 
             <div className="space-y-1.5">
-              <label className="text-[11px] font-mono uppercase text-zinc-400">
+              <label className="text-[11px] font-mono uppercase text-ink-muted">
                 Rejection Reason (Recorded on Audit Trail)
               </label>
               <select
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-xs focus:outline-none focus:border-amber-500"
+                className="w-full px-3 py-2 rounded-lg border border-line-strong bg-raised text-ink text-xs focus:outline-none focus:border-amber-500"
               >
                 <option value="Illegible receipt screenshot">Illegible receipt screenshot</option>
                 <option value="Incorrect transfer amount">Incorrect transfer amount</option>
@@ -479,7 +479,7 @@ export function AdminVerificationConsole({
                 type="button"
                 disabled={isPending}
                 onClick={handleRejectConfirm}
-                className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
+                className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-on-solid text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
               >
                 {isPending && <Loader2 className="size-3.5 animate-spin" />}
                 Reject slip &amp; ask for a new one

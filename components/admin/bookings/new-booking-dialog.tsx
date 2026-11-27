@@ -108,20 +108,20 @@ export function NewBookingDialog({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in-0">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm animate-in fade-in-0">
       <div
         {...dialog}
         aria-labelledby="new-booking-dialog-title"
-        className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-800 bg-[#0d0d10] shadow-2xl"
+        className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-sunken shadow-2xl"
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-800 sticky top-0 bg-[#0d0d10] z-10">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line sticky top-0 bg-sunken z-10">
           <div className="flex items-center gap-2">
-            <CalendarPlus className="size-5 text-amber-400" aria-hidden="true" />
+            <CalendarPlus className="size-5 text-ink-amber-400" aria-hidden="true" />
             <div>
-              <h2 id="new-booking-dialog-title" className="text-base font-bold text-white tracking-tight">
+              <h2 id="new-booking-dialog-title" className="text-base font-bold text-ink tracking-tight">
                 New booking
               </h2>
-              <p className="text-[11px] font-mono text-zinc-400">Step 1 of 2 · Pick a session</p>
+              <p className="text-[11px] font-mono text-ink-muted">Step 1 of 2 · Pick a session</p>
             </div>
           </div>
           <DialogCloseButton onClick={onClose} />
@@ -129,9 +129,9 @@ export function NewBookingDialog({
 
         <div className="p-5 space-y-4">
           {slots.length === 0 ? (
-            <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/60 text-sm text-zinc-300 space-y-3">
-              <p className="font-medium text-white">No session times are open yet.</p>
-              <p className="text-xs text-zinc-400">
+            <div className="p-4 rounded-xl border border-line bg-raised/60 text-sm text-ink-mid space-y-3">
+              <p className="font-medium text-ink">No session times are open yet.</p>
+              <p className="text-xs text-ink-muted">
                 A booking needs an open time slot. Add one in the Calendar, then come back here to book it for your client.
               </p>
               <Link
@@ -144,14 +144,14 @@ export function NewBookingDialog({
           ) : (
             <>
               <label className="block space-y-1">
-                <span className="text-xs font-mono text-zinc-400">Category</span>
+                <span className="text-xs font-mono text-ink-muted">Category</span>
                 <select
                   value={category}
                   onChange={(e) => {
                     setCategory(e.target.value);
                     setSlotId(null);
                   }}
-                  className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500"
                 >
                   <option value="all">All categories ({slots.length})</option>
                   {categoriesWithSlots.map(([slug, count]) => (
@@ -166,7 +166,7 @@ export function NewBookingDialog({
                 <legend className="sr-only">Session</legend>
                 {byDay.map(([day, daySlots]) => (
                   <div key={day} className="space-y-1.5">
-                    <p className="text-xs font-semibold text-zinc-300">
+                    <p className="text-xs font-semibold text-ink-mid">
                       {formatSlotDate(day, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -177,8 +177,8 @@ export function NewBookingDialog({
                             key={s.id}
                             className={`cursor-pointer rounded-lg border px-3 py-2 text-xs transition-colors focus-within:ring-2 focus-within:ring-amber-500 ${
                               active
-                                ? "border-amber-500 bg-amber-500/15 text-amber-300"
-                                : "border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500"
+                                ? "border-amber-500 bg-amber-500/15 text-ink-amber-300"
+                                : "border-line-strong bg-raised text-ink-soft hover:border-line-bold"
                             }`}
                           >
                             <input
@@ -193,10 +193,10 @@ export function NewBookingDialog({
                               {s.startTime} – {s.endTime}
                             </span>
                             {category === "all" && (
-                              <span className="block text-[11px] text-zinc-400 mt-0.5">{categoryLabel(s.category)}</span>
+                              <span className="block text-[11px] text-ink-muted mt-0.5">{categoryLabel(s.category)}</span>
                             )}
                             {s.campaignTitle && (
-                              <span className="block text-[11px] text-zinc-400 mt-0.5">{s.campaignTitle}</span>
+                              <span className="block text-[11px] text-ink-muted mt-0.5">{s.campaignTitle}</span>
                             )}
                           </label>
                         );
@@ -212,7 +212,7 @@ export function NewBookingDialog({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-mono text-zinc-400 hover:text-white"
+              className="px-4 py-2 text-xs font-mono text-ink-muted hover:text-ink"
             >
               Cancel
             </button>

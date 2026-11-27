@@ -17,7 +17,7 @@ export function CinemaStageIndicator({ brandColor }: CinemaStageIndicatorProps) 
           boxShadow: `0 8px 28px ${color}55`,
         }}
       />
-      <div className="mt-3 inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.18em] uppercase text-zinc-400">
+      <div className="mt-3 inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.18em] uppercase text-ink-muted">
         <span className="size-1.5 rounded-full" style={{ backgroundColor: color }} />
         <span>Choose a time</span>
       </div>

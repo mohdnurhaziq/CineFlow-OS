@@ -148,16 +148,16 @@ export function FrameDesignDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in-0">
-      <div {...dialog} aria-labelledby="frame-design-dialog-title" className="relative w-full max-w-lg rounded-2xl border border-zinc-800 bg-[#0d0d10] p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm animate-in fade-in-0">
+      <div {...dialog} aria-labelledby="frame-design-dialog-title" className="relative w-full max-w-lg rounded-2xl border border-line bg-sunken p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
+        <div className="flex items-center justify-between pb-4 border-b border-line">
           <div>
-            <h3 id="frame-design-dialog-title" className="text-base font-bold text-white tracking-tight flex items-center gap-2">
-              {isEditing ? <Edit2 className="size-4 text-amber-400" /> : <Plus className="size-4 text-amber-400" />}
+            <h3 id="frame-design-dialog-title" className="text-base font-bold text-ink tracking-tight flex items-center gap-2">
+              {isEditing ? <Edit2 className="size-4 text-ink-amber-400" /> : <Plus className="size-4 text-ink-amber-400" />}
               <span>{isEditing ? "Edit Frame Molding" : "Create Frame Molding"}</span>
             </h3>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Configured moldings render dynamically in the interactive Wall Art Visualizer
             </p>
           </div>
@@ -167,14 +167,14 @@ export function FrameDesignDialog({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="space-y-4 pt-4">
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-ink-red-400 text-xs flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
           )}
 
           <div>
-            <label className="text-xs font-mono text-zinc-400 block mb-1">
+            <label className="text-xs font-mono text-ink-muted block mb-1">
               Frame Molding Name *
             </label>
             <input
@@ -183,13 +183,13 @@ export function FrameDesignDialog({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Matte Black Minimalist"
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+              className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Material Construction *
               </label>
               <input
@@ -198,12 +198,12 @@ export function FrameDesignDialog({
                 value={material}
                 onChange={(e) => setMaterial(e.target.value)}
                 placeholder="Solid Hardwood"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
 
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Molding Width (Inches) *
               </label>
               <input
@@ -214,14 +214,14 @@ export function FrameDesignDialog({
                 value={moldingWidth}
                 onChange={(e) => setMoldingWidth(e.target.value)}
                 placeholder="1.25"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
           </div>
 
           {/* Frame Color & Presets */}
           <div>
-            <label className="text-xs font-mono text-zinc-400 block mb-1">
+            <label className="text-xs font-mono text-ink-muted block mb-1">
               Finish Color Hex / Finish Swatch *
             </label>
             <div className="flex items-center gap-2">
@@ -229,7 +229,7 @@ export function FrameDesignDialog({
                 type="color"
                 value={frameColor}
                 onChange={(e) => setFrameColor(e.target.value)}
-                className="size-9 rounded cursor-pointer border border-zinc-700 bg-transparent p-0.5"
+                className="size-9 rounded cursor-pointer border border-line-strong bg-transparent p-0.5"
               />
               <input
                 type="text"
@@ -237,7 +237,7 @@ export function FrameDesignDialog({
                 value={frameColor}
                 onChange={(e) => setFrameColor(e.target.value)}
                 placeholder="#18181b"
-                className="w-32 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-32 px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
               <div className="flex gap-1.5 flex-wrap ml-auto">
                 {PRESET_COLORS.map((p) => (
@@ -245,7 +245,7 @@ export function FrameDesignDialog({
                     type="button"
                     key={p.value}
                     onClick={() => setFrameColor(p.value)}
-                    className="size-7 rounded-full border border-zinc-600 transition-transform hover:scale-110"
+                    className="size-7 rounded-full border border-line-bold transition-transform hover:scale-110"
                     style={{ backgroundColor: p.value }}
                     title={p.label}
                   />
@@ -256,7 +256,7 @@ export function FrameDesignDialog({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Preview Asset Graphic / Swatch URL *
               </label>
               <input
@@ -265,12 +265,12 @@ export function FrameDesignDialog({
                 value={previewAsset}
                 onChange={(e) => setPreviewAsset(e.target.value)}
                 placeholder="/uploads/frames/matte-black.png"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
 
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Price Offset ({currency})
               </label>
               <input
@@ -280,32 +280,32 @@ export function FrameDesignDialog({
                 value={priceOffset}
                 onChange={(e) => setPriceOffset(e.target.value)}
                 placeholder="0"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
           </div>
 
           {/* Availability Toggle */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-900/60 border border-zinc-800">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-raised/60 border border-line">
             <div>
-              <span className="text-xs font-medium text-white block">Available in Visualizer</span>
-              <span className="text-[11px] text-zinc-400">Clients can configure this molding on living room mockups</span>
+              <span className="text-xs font-medium text-ink block">Available in Visualizer</span>
+              <span className="text-[11px] text-ink-muted">Clients can configure this molding on living room mockups</span>
             </div>
             <input
               type="checkbox"
               checked={isAvailable}
               onChange={(e) => setIsAvailable(e.target.checked)}
-              className="rounded border-zinc-600 text-amber-500 focus:ring-0 size-4"
+              className="rounded border-line-bold text-ink-amber-500 focus:ring-0 size-4"
             />
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-line">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-lg text-xs font-mono text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+              className="px-4 py-2 rounded-lg text-xs font-mono text-ink-muted hover:text-ink hover:bg-control transition-colors"
             >
               Cancel
             </button>

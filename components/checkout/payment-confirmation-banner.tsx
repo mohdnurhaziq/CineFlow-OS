@@ -94,7 +94,7 @@ export function PaymentConfirmationBanner({ tenantSlug, currency, confirmation: 
         type="button"
         onClick={() => router.replace(dismissHref, { scroll: false })}
         aria-label="Dismiss"
-        className="absolute top-2 right-2 inline-flex items-center justify-center size-11 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/60 transition-colors"
+        className="absolute top-2 right-2 inline-flex items-center justify-center size-11 rounded-lg text-ink-muted hover:text-ink hover:bg-control/60 transition-colors"
       >
         <X className="size-4" />
       </button>
@@ -103,22 +103,22 @@ export function PaymentConfirmationBanner({ tenantSlug, currency, confirmation: 
         <div
           className={cn(
             "size-10 shrink-0 rounded-full flex items-center justify-center border",
-            paid ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-400" : "bg-amber-500/15 border-amber-500/40 text-amber-400"
+            paid ? "bg-emerald-500/15 border-emerald-500/40 text-ink-emerald-400" : "bg-amber-500/15 border-amber-500/40 text-ink-amber-400"
           )}
         >
           <Icon className="size-5" aria-hidden="true" />
         </div>
         <div className="space-y-1 min-w-0">
-          <h2 className="text-lg font-bold tracking-tight text-white">{title}</h2>
-          <p className="text-sm text-zinc-300 leading-relaxed">{body}</p>
+          <h2 className="text-lg font-bold tracking-tight text-ink">{title}</h2>
+          <p className="text-sm text-ink-mid leading-relaxed">{body}</p>
         </div>
       </div>
 
       <dl className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
         {rows.map((r) => (
-          <div key={r.label} className="rounded-lg border border-zinc-800 bg-zinc-950/40 px-3 py-2 min-w-0">
-            <dt className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">{r.label}</dt>
-            <dd className={cn("mt-0.5 text-sm truncate tabular-nums", r.strong ? "font-bold text-white" : "text-zinc-200")}>{r.value}</dd>
+          <div key={r.label} className="rounded-lg border border-line bg-page/40 px-3 py-2 min-w-0">
+            <dt className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">{r.label}</dt>
+            <dd className={cn("mt-0.5 text-sm truncate tabular-nums", r.strong ? "font-bold text-ink" : "text-ink-soft")}>{r.value}</dd>
           </div>
         ))}
       </dl>
@@ -126,7 +126,7 @@ export function PaymentConfirmationBanner({ tenantSlug, currency, confirmation: 
       {c.vaultProjectId && (
         <Link
           href={studioPath(tenantSlug, `/vault/${c.vaultProjectId}`)}
-          className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 min-h-11 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold uppercase tracking-wider transition-colors"
+          className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 min-h-11 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-on-accent text-xs font-bold uppercase tracking-wider transition-colors"
         >
           <Download className="size-4" aria-hidden="true" />
           Open your gallery

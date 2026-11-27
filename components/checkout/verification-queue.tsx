@@ -37,10 +37,10 @@ const submittedAt = (d: Date | string) =>
 function MethodBadge({ method, short = false }: { method: string | null; short?: boolean }) {
   const cls =
     method === "QR_CODE"
-      ? "bg-blue-500/10 text-blue-400 border-blue-500/20"
+      ? "bg-blue-500/10 text-ink-blue-400 border-blue-500/20"
       : method === "CASH"
-        ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-        : "bg-zinc-800 text-zinc-300 border-zinc-700";
+        ? "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/20"
+        : "bg-control text-ink-mid border-line-strong";
   return (
     <span className={`px-1.5 py-0.5 rounded text-[11px] uppercase font-bold border whitespace-nowrap ${cls}`}>
       {short && method === "QR_CODE" ? "QR" : short && method === "CASH" ? "Cash" : method ? paymentMethodLabel(method) : "Not chosen"}
@@ -52,9 +52,9 @@ function MethodBadge({ method, short = false }: { method: string | null; short?:
 function PrintOrderLine({ order, onView }: { order: PrintOrderPreview; onView: () => void }) {
   const n = order.items.length;
   return (
-    <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 min-w-0">
+    <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-ink-muted min-w-0">
       <span className="flex items-center gap-1.5 min-w-0">
-        <Frame className="size-3 shrink-0 text-amber-400" aria-hidden="true" />
+        <Frame className="size-3 shrink-0 text-ink-amber-400" aria-hidden="true" />
         <span className="truncate">
           Framed prints · {order.orderNumber} · {n} print{n === 1 ? "" : "s"}
         </span>
@@ -121,11 +121,11 @@ export function VerificationQueue({
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start">
       {/* List */}
-      <div className={`${reviewOpen ? "hidden lg:block" : "block"} rounded-2xl border border-zinc-800 bg-[#121215] overflow-hidden`}>
-        <div className="px-4 py-2.5 border-b border-zinc-800 text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+      <div className={`${reviewOpen ? "hidden lg:block" : "block"} rounded-2xl border border-line bg-panel overflow-hidden`}>
+        <div className="px-4 py-2.5 border-b border-line text-[11px] font-mono uppercase tracking-wider text-ink-muted">
           Waiting ({queue.length}) · oldest first
         </div>
-        <ul className="divide-y divide-zinc-800/70 lg:max-h-[70vh] lg:overflow-y-auto" aria-label="Payments waiting for verification">
+        <ul className="divide-y divide-line/70 lg:max-h-[70vh] lg:overflow-y-auto" aria-label="Payments waiting for verification">
           {queue.map((item) => {
             const active = item.id === selectedId;
             return (
@@ -137,22 +137,22 @@ export function VerificationQueue({
                     setReviewOpen(true);
                   }}
                   aria-current={active ? "true" : undefined}
-                  className={`w-full text-left px-4 py-3 flex items-center gap-3 transition-colors focus-visible:outline-none focus-visible:bg-zinc-800/60 ${
-                    active ? "bg-amber-500/10 lg:border-l-2 lg:border-amber-500" : "hover:bg-zinc-900/60"
+                  className={`w-full text-left px-4 py-3 flex items-center gap-3 transition-colors focus-visible:outline-none focus-visible:bg-control/60 ${
+                    active ? "bg-amber-500/10 lg:border-l-2 lg:border-amber-500" : "hover:bg-raised/60"
                   }`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-semibold text-white truncate">{item.client.name}</span>
+                      <span className="text-sm font-semibold text-ink truncate">{item.client.name}</span>
                     </div>
-                    <div className="mt-0.5 flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 min-w-0">
+                    <div className="mt-0.5 flex items-center gap-1.5 text-[11px] font-mono text-ink-muted min-w-0">
                       <span className="truncate">{item.booking?.trackingCode ?? item.invoiceNumber}</span>
                       <span aria-hidden="true">·</span>
                       <span className="whitespace-nowrap">{milestoneLabel(item.milestoneType)}</span>
                     </div>
                   </div>
                   <div className="shrink-0 text-right space-y-1">
-                    <div className="text-xs font-bold font-mono tabular-nums text-amber-400">
+                    <div className="text-xs font-bold font-mono tabular-nums text-ink-amber-400">
                       {formatMoney(currency, item.amount)}
                     </div>
                     <MethodBadge method={item.paymentMethod} short />
@@ -174,36 +174,36 @@ export function VerificationQueue({
         <section
           ref={reviewRef}
           aria-label={`Review payment ${selected.invoiceNumber}`}
-          className={`${reviewOpen ? "block" : "hidden lg:block"} scroll-mt-60 rounded-2xl border border-zinc-800 bg-[#121215] p-5 space-y-5 lg:sticky lg:top-40`}
+          className={`${reviewOpen ? "block" : "hidden lg:block"} scroll-mt-60 rounded-2xl border border-line bg-panel p-5 space-y-5 lg:sticky lg:top-40`}
         >
           <div className="flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => setReviewOpen(false)}
-              className="lg:hidden inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white"
+              className="lg:hidden inline-flex items-center gap-1.5 text-xs font-mono text-ink-muted hover:text-ink"
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" /> All payments
             </button>
-            <span className="ml-auto text-[11px] font-mono text-zinc-400">
+            <span className="ml-auto text-[11px] font-mono text-ink-muted">
               {position} of {queue.length}
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-            <span className="font-bold text-white">{selected.invoiceNumber}</span>
-            <span className="px-2 py-0.5 rounded text-[11px] uppercase font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+            <span className="font-bold text-ink">{selected.invoiceNumber}</span>
+            <span className="px-2 py-0.5 rounded text-[11px] uppercase font-bold bg-amber-500/10 text-ink-amber-400 border border-amber-500/20">
               {milestoneLabel(selected.milestoneType)}
             </span>
             <MethodBadge method={selected.paymentMethod} />
-            <span className="text-zinc-400 text-[11px] sm:ml-auto">{submittedAt(selected.createdAt)}</span>
+            <span className="text-ink-muted text-[11px] sm:ml-auto">{submittedAt(selected.createdAt)}</span>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto]">
             <div className="space-y-4 text-xs min-w-0">
               <div className="space-y-1">
-                <div className="text-[11px] font-mono uppercase text-zinc-400">Client</div>
-                <div className="text-base font-semibold text-white break-words">{selected.client.name}</div>
-                <div className="text-zinc-400 text-[11px] font-mono break-all">
+                <div className="text-[11px] font-mono uppercase text-ink-muted">Client</div>
+                <div className="text-base font-semibold text-ink break-words">{selected.client.name}</div>
+                <div className="text-ink-muted text-[11px] font-mono break-all">
                   {selected.client.email}
                   {selected.client.phone ? ` · ${selected.client.phone}` : ""}
                 </div>
@@ -212,7 +212,7 @@ export function VerificationQueue({
                     href={`https://wa.me/${selected.client.phone.replace(/[^0-9]/g, "")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 hover:text-emerald-300 hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-mono text-ink-emerald-400 hover:text-ink-emerald-300 hover:underline"
                   >
                     <MessageSquare className="size-3" aria-hidden="true" /> WhatsApp client
                   </a>
@@ -220,12 +220,12 @@ export function VerificationQueue({
               </div>
 
               <div className="space-y-1">
-                <div className="text-[11px] font-mono uppercase text-zinc-400">
+                <div className="text-[11px] font-mono uppercase text-ink-muted">
                   {selected.project ? "Linked project" : "Booking"}
                 </div>
                 {selected.booking ? (
                   <>
-                    <div className="font-semibold text-amber-400 font-mono">
+                    <div className="font-semibold text-ink-amber-400 font-mono">
                       <Link
                         href={studioPath(tenantSlug, `/admin/bookings/${selected.booking.id}`)}
                         className="underline decoration-amber-500/40 underline-offset-2 hover:decoration-amber-400"
@@ -235,7 +235,7 @@ export function VerificationQueue({
                       </Link>{" "}
                       · {categoryName(selected.booking.category)}
                     </div>
-                    <div className="text-zinc-400 text-[11px] font-mono">
+                    <div className="text-ink-muted text-[11px] font-mono">
                       {[
                         selected.booking.slot?.date
                           ? formatSlotDate(selected.booking.slot.date, {
@@ -253,11 +253,11 @@ export function VerificationQueue({
                   </>
                 ) : selected.project ? (
                   <>
-                    <div className="font-semibold text-white break-words">{selected.project.title}</div>
-                    <div className="text-zinc-400 text-[11px] font-mono">#{selected.project.projectNumber}</div>
+                    <div className="font-semibold text-ink break-words">{selected.project.title}</div>
+                    <div className="text-ink-muted text-[11px] font-mono">#{selected.project.projectNumber}</div>
                   </>
                 ) : (
-                  <div className="text-zinc-400 text-[11px]">Direct studio milestone</div>
+                  <div className="text-ink-muted text-[11px]">Direct studio milestone</div>
                 )}
               </div>
 
@@ -266,9 +266,9 @@ export function VerificationQueue({
               )}
 
               {selected.paymentReference && (
-                <div className="text-[11px] font-mono text-zinc-400 bg-zinc-900/60 p-2 rounded-lg border border-zinc-800/80 break-words">
-                  <span className="text-zinc-400 uppercase">Payment note / ref: </span>
-                  <span className="text-white font-medium">{selected.paymentReference}</span>
+                <div className="text-[11px] font-mono text-ink-muted bg-raised/60 p-2 rounded-lg border border-line/80 break-words">
+                  <span className="text-ink-muted uppercase">Payment note / ref: </span>
+                  <span className="text-ink font-medium">{selected.paymentReference}</span>
                 </div>
               )}
             </div>
@@ -279,37 +279,37 @@ export function VerificationQueue({
                 <button
                   type="button"
                   onClick={() => onZoom(selected)}
-                  className="group relative block w-full aspect-[3/4] max-h-72 rounded-xl overflow-hidden border border-zinc-700 bg-zinc-900 hover:border-amber-500 transition-colors"
+                  className="group relative block w-full aspect-[3/4] max-h-72 rounded-xl overflow-hidden border border-line-strong bg-raised hover:border-amber-500 transition-colors"
                   title="Zoom receipt"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={selected.paymentProofUrl} alt={`Receipt for ${selected.invoiceNumber}`} className="size-full object-contain" />
-                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-black/70 py-1 text-[11px] font-mono text-amber-400">
+                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-scrim/70 py-1 text-[11px] font-mono text-ink-amber-400">
                     <Eye className="size-3" aria-hidden="true" /> Zoom receipt
                   </span>
                 </button>
               ) : selected.paymentMethod === "CASH" ? (
-                <div className="w-full aspect-[3/4] max-h-72 rounded-xl border border-dashed border-zinc-700 bg-zinc-900/50 flex flex-col items-center justify-center p-3 text-center">
-                  <Banknote className="size-7 text-emerald-400" aria-hidden="true" />
-                  <span className="text-[11px] text-zinc-400 mt-1.5">Paid at the cash desk. Check your till.</span>
+                <div className="w-full aspect-[3/4] max-h-72 rounded-xl border border-dashed border-line-strong bg-raised/50 flex flex-col items-center justify-center p-3 text-center">
+                  <Banknote className="size-7 text-ink-emerald-400" aria-hidden="true" />
+                  <span className="text-[11px] text-ink-muted mt-1.5">Paid at the cash desk. Check your till.</span>
                 </div>
               ) : (
-                <div className="w-full rounded-xl border border-dashed border-zinc-700 p-3 text-[11px] text-zinc-400 text-center">
+                <div className="w-full rounded-xl border border-dashed border-line-strong p-3 text-[11px] text-ink-muted text-center">
                   No receipt attached
                 </div>
               )}
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-zinc-800 pt-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-line pt-4">
             <div>
-              <div className="text-[11px] font-mono uppercase text-zinc-400">Amount due</div>
-              <div className="text-2xl font-bold font-mono tabular-nums text-amber-400">
+              <div className="text-[11px] font-mono uppercase text-ink-muted">Amount due</div>
+              <div className="text-2xl font-bold font-mono tabular-nums text-ink-amber-400">
                 {formatMoney(currency, selected.amount)}
               </div>
             </div>
             {!canApprovePayments ? (
-              <p className="text-[11px] text-zinc-400 sm:max-w-[14rem] sm:text-right">
+              <p className="text-[11px] text-ink-muted sm:max-w-[14rem] sm:text-right">
                 Approving or rejecting a payment needs the approve-payments permission.
               </p>
             ) : (
@@ -326,7 +326,7 @@ export function VerificationQueue({
                   type="button"
                   disabled={isPending}
                   onClick={() => onApprove(selected)}
-                  className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-emerald-500/20 active:scale-[0.98] transition-all disabled:opacity-50"
+                  className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-on-accent font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-emerald-500/20 active:scale-[0.98] transition-all disabled:opacity-50"
                 >
                   {isPending ? (
                     <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />

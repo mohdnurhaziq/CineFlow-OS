@@ -68,7 +68,7 @@ export default async function ClientInvoicePage({ params, searchParams }: Client
             <>
               <Link
                 href={studioPath(tenant.slug, "/account?tab=invoices")}
-                className="mr-auto inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+                className="mr-auto inline-flex items-center gap-1.5 text-xs font-mono text-ink-muted hover:text-ink transition-colors"
               >
                 <ArrowLeft className="size-3.5" />
                 Back to Invoices

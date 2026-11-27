@@ -39,7 +39,7 @@ type Mode = null | "cancel" | "reschedule";
 
 const quiet = buttonVariants({ variant: "secondary" });
 const input =
-  "w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500";
+  "w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500";
 
 /** What the studio can do with a booking from here: move, cancel, close out, and upload the photos. */
 export function BookingActions({
@@ -107,7 +107,7 @@ export function BookingActions({
 
   return (
     <section className="px-5 pb-5 space-y-3" aria-label="Booking actions">
-      <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">Actions</div>
+      <div className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">Actions</div>
 
       {mode === null && (
         <div className="flex flex-wrap gap-2">
@@ -125,7 +125,7 @@ export function BookingActions({
             <>
               <button
                 type="button"
-                className={cn(buttonVariants({ variant: "secondary" }), "border-emerald-500/40 text-emerald-300 hover:border-emerald-500/60 hover:bg-emerald-500/10 hover:text-emerald-200")}
+                className={cn(buttonVariants({ variant: "secondary" }), "border-emerald-500/40 text-ink-emerald-300 hover:border-emerald-500/60 hover:bg-emerald-500/10 hover:text-ink-emerald-200")}
                 disabled={pending}
                 onClick={() => run(() => recordSessionOutcome({ ...ids, outcome: "COMPLETED" }), "Session marked as done.")}
               >
@@ -172,18 +172,18 @@ export function BookingActions({
                 <XCircle className="size-3.5" /> Cancel booking
               </button>
             ) : (
-              <p className="text-[11px] text-zinc-400 self-center">Cancelling a paid booking needs the record-payments permission.</p>
+              <p className="text-[11px] text-ink-muted self-center">Cancelling a paid booking needs the record-payments permission.</p>
             ))}
         </div>
       )}
 
       {mode === "cancel" && (
         <div className="space-y-2">
-          <label htmlFor="cancel-reason" className="text-xs text-zinc-300 block">
+          <label htmlFor="cancel-reason" className="text-xs text-ink-mid block">
             Why is it being cancelled? The client sees this.
           </label>
           <textarea id="cancel-reason" rows={2} value={reason} onChange={(e) => setReason(e.target.value)} className={input} />
-          <p className="text-[11px] text-zinc-400">
+          <p className="text-[11px] text-ink-muted">
             The slot reopens and anything unpaid is cancelled.
             {booking.depositPaid ? " The paid deposit stays on record: refund it outside the app if needed." : ""}
           </p>
@@ -205,15 +205,15 @@ export function BookingActions({
 
       {mode === "reschedule" && (
         <div className="space-y-2">
-          <label htmlFor="reschedule-slot" className="text-xs text-zinc-300 block">
+          <label htmlFor="reschedule-slot" className="text-xs text-ink-mid block">
             Move to an open slot in the same category
           </label>
           {options === null ? (
-            <div className="text-xs text-zinc-400 flex items-center gap-2">
+            <div className="text-xs text-ink-muted flex items-center gap-2">
               <Loader2 className="size-3.5 animate-spin" /> Loading open slots…
             </div>
           ) : options.length === 0 ? (
-            <p className="text-xs text-zinc-400">No open slots in this category. Open one in the Calendar first.</p>
+            <p className="text-xs text-ink-muted">No open slots in this category. Open one in the Calendar first.</p>
           ) : (
             <select id="reschedule-slot" value={target} onChange={(e) => setTarget(e.target.value)} className={input}>
               <option value="">Choose a slot…</option>
@@ -240,7 +240,7 @@ export function BookingActions({
         </div>
       )}
 
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-ink-red-400">{error}</p>}
     </section>
   );
 }

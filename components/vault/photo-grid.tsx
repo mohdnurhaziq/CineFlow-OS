@@ -94,12 +94,12 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
   return (
     <div className="space-y-6">
       {/* Control Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
         <div>
-          <span className="text-[11px] font-mono uppercase tracking-wider text-amber-400 block">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-ink-amber-400 block">
             PHOTOS
           </span>
-          <h3 className="text-xl font-bold text-white tracking-tight">
+          <h3 className="text-xl font-bold text-ink tracking-tight">
             Your photos ({activeItems.length})
           </h3>
         </div>
@@ -121,7 +121,7 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
               onClick={() => setFilterFavsOnly(true)}
               className={chipClass(filterFavsOnly)}
             >
-              <Heart className="size-3 fill-red-500 text-red-500" />
+              <Heart className="size-3 fill-red-500 text-ink-red-500" />
               <span>Favorites ({totalFavs})</span>
             </button>
           </div>
@@ -135,7 +135,7 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
                     <a
                       href={`/api/download?projectId=${projectId}&type=photo_zip&favoritesOnly=true`}
                       download
-                      className="px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-mono font-medium flex items-center gap-1.5 transition-all shadow-sm"
+                      className="px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-ink-red-400 border border-red-500/30 text-xs font-mono font-medium flex items-center gap-1.5 transition-all shadow-sm"
                       title="Download curated favorites as ZIP archive"
                     >
                       <Download className="size-3.5" />
@@ -148,16 +148,16 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
                     className={buttonVariants({ variant: "secondary" })}
                     title="Download all master high-res deliverables as ZIP"
                   >
-                    <Download className="size-3.5 text-amber-400" />
+                    <Download className="size-3.5 text-ink-amber-400" />
                     <span>Download All ZIP ({activeItems.length})</span>
                   </a>
                 </>
               ) : (
                 <div
-                  className="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-400 flex items-center gap-1.5"
+                  className="px-3 py-2 rounded-xl bg-raised border border-line text-[11px] font-mono text-ink-muted flex items-center gap-1.5"
                   title="Pay the balance to download all photos at once"
                 >
-                  <Lock className="size-3 text-amber-400" />
+                  <Lock className="size-3 text-ink-amber-400" />
                   <span>Download all (locked)</span>
                 </div>
               )}
@@ -168,10 +168,10 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
 
       {/* Photo Grid */}
       {displayedItems.length === 0 ? (
-        <div className="p-12 text-center rounded-2xl border border-zinc-800 bg-[#121215] space-y-2">
-          <Heart className="size-8 text-zinc-400 mx-auto" />
-          <h4 className="text-sm font-bold text-white">No Favorites Selected Yet</h4>
-          <p className="text-xs text-zinc-400">
+        <div className="p-12 text-center rounded-2xl border border-line bg-panel space-y-2">
+          <Heart className="size-8 text-ink-muted mx-auto" />
+          <h4 className="text-sm font-bold text-ink">No Favorites Selected Yet</h4>
+          <p className="text-xs text-ink-muted">
             Click the heart icon on any photo proof to curate your favorites.
           </p>
         </div>
@@ -180,10 +180,10 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
           {displayedItems.map((item) => (
             <div
               key={item.id}
-              className="rounded-xl border border-zinc-800 bg-[#121215] overflow-hidden shadow-lg hover:border-zinc-700 transition-all group flex flex-col justify-between"
+              className="rounded-xl border border-line bg-panel overflow-hidden shadow-lg hover:border-line-strong transition-all group flex flex-col justify-between"
             >
               {/* Photo Image Aspect Box */}
-              <div className="relative aspect-[3/2] overflow-hidden bg-black/60">
+              <div className="relative aspect-[3/2] overflow-hidden bg-scrim/60">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={item.previewUrl}
@@ -194,7 +194,7 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
                 {/* Watermark Overlay Banner if Unpaid */}
                 {!filesReleased && (
                   <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                    <span className="transform -rotate-12 px-3 py-1 rounded bg-black/60 backdrop-blur-xs border border-amber-500/30 text-[11px] font-mono tracking-widest text-amber-300 font-bold uppercase shadow-lg">
+                    <span className="transform -rotate-12 px-3 py-1 rounded bg-scrim/60 backdrop-blur-xs border border-amber-500/30 text-[11px] font-mono tracking-widest text-ink-amber-300 font-bold uppercase shadow-lg">
                       Preview
                     </span>
                   </div>
@@ -208,12 +208,12 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
                       <button
                         type="button"
                         onClick={() => handleToggleFav(item.id, item.isClientFav)}
-                        className="p-1.5 rounded-lg bg-black/70 backdrop-blur-xs border border-white/10 hover:bg-black text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg bg-scrim/70 backdrop-blur-xs border border-ink/10 hover:bg-scrim text-ink-mid hover:text-on-media transition-colors cursor-pointer"
                         title={item.isClientFav ? "Remove from favorites" : "Add to favorites"}
                       >
                         <Heart
                           className={`size-4 ${
-                            item.isClientFav ? "fill-red-500 text-red-500" : "text-zinc-300"
+                            item.isClientFav ? "fill-red-500 text-ink-red-500" : "text-ink-mid"
                           }`}
                         />
                       </button>
@@ -222,7 +222,7 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
                       <button
                         type="button"
                         onClick={() => setRetouchTarget(item)}
-                        className="p-1.5 rounded-lg bg-black/70 backdrop-blur-xs border border-white/10 hover:bg-black text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg bg-scrim/70 backdrop-blur-xs border border-ink/10 hover:bg-scrim text-ink-mid hover:text-on-media transition-colors cursor-pointer"
                         title="Add retouch feedback"
                       >
                         <MessageSquare className="size-4" />
@@ -230,8 +230,8 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
                     </>
                   ) : (
                     item.isClientFav && (
-                      <span className="p-1.5 rounded-lg bg-black/70 border border-white/10" title="A client favourite">
-                        <Heart className="size-4 fill-red-500 text-red-500" />
+                      <span className="p-1.5 rounded-lg bg-scrim/70 border border-ink/10" title="A client favourite">
+                        <Heart className="size-4 fill-red-500 text-ink-red-500" />
                       </span>
                     )
                   )}
@@ -240,7 +240,7 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
                   <button
                     type="button"
                     onClick={() => setLightboxItem(item)}
-                    className="p-1.5 rounded-lg bg-black/70 backdrop-blur-xs border border-white/10 hover:bg-black text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg bg-scrim/70 backdrop-blur-xs border border-ink/10 hover:bg-scrim text-ink-mid hover:text-on-media transition-colors cursor-pointer"
                     title="Zoom proof"
                   >
                     <Maximize2 className="size-4" />
@@ -251,10 +251,10 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
               {/* Bottom Card Footer */}
               <div className="p-4 space-y-3">
                 <div>
-                  <h4 className="text-sm font-semibold text-white truncate" title={item.title}>
+                  <h4 className="text-sm font-semibold text-ink truncate" title={item.title}>
                     {item.title}
                   </h4>
-                  <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400 mt-0.5">
+                  <div className="flex items-center gap-2 text-[11px] font-mono text-ink-muted mt-0.5">
                     {item.resolution && <span>{item.resolution}</span>}
                     {item.fileSize && (
                       <>
@@ -269,12 +269,12 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
                 {item.clientNotes && (
                   <div
                     onClick={canMarkUp ? () => setRetouchTarget(item) : undefined}
-                    className={`p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300 line-clamp-2 ${
+                    className={`p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[11px] text-ink-amber-300 line-clamp-2 ${
                       canMarkUp ? "cursor-pointer hover:bg-amber-500/15" : ""
                     }`}
                     title={canMarkUp ? "Click to edit feedback" : undefined}
                   >
-                    <span className="font-mono text-[11px] uppercase font-bold text-amber-400 block">
+                    <span className="font-mono text-[11px] uppercase font-bold text-ink-amber-400 block">
                       Your note:
                     </span>
                     {item.clientNotes}
@@ -282,20 +282,20 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
                 )}
 
                 {/* Master Download Action */}
-                <div className="pt-2 border-t border-zinc-800">
+                <div className="pt-2 border-t border-line">
                   {filesReleased ? (
                     <a
                       href={`/api/download?projectId=${projectId}&assetId=${item.id}&type=photo_master`}
                       download
-                      className="w-full py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white text-xs font-mono font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      className="w-full py-2 px-3 rounded-lg bg-control hover:bg-control-strong border border-line-strong text-ink text-xs font-mono font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     >
-                      <Download className="size-3.5 text-amber-400" />
+                      <Download className="size-3.5 text-ink-amber-400" />
                       <span>Download</span>
                     </a>
                   ) : (
                     <button
                       disabled
-                      className="w-full py-2 px-3 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 text-xs font-mono flex items-center justify-center gap-1.5 cursor-not-allowed opacity-60"
+                      className="w-full py-2 px-3 rounded-lg bg-raised border border-line text-ink-muted text-xs font-mono flex items-center justify-center gap-1.5 cursor-not-allowed opacity-60"
                       title="Pay the balance to download"
                     >
                       <Lock className="size-3.5" />
@@ -324,22 +324,22 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
 
       {/* Fullscreen Photo Lightbox Modal */}
       {lightboxItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 backdrop-blur-md animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/95 backdrop-blur-md animate-fadeIn">
           <div className="absolute inset-0" onClick={() => setLightboxItem(null)} />
 
-          <div {...lightboxDialog} aria-labelledby="photo-lightbox-title" className="relative z-10 max-w-5xl w-full max-h-[90vh] bg-[#121215] border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
-            <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between bg-[#15151a]">
+          <div {...lightboxDialog} aria-labelledby="photo-lightbox-title" className="relative z-10 max-w-5xl w-full max-h-[90vh] bg-panel border border-line rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+            <div className="px-6 py-4 border-b border-line flex items-center justify-between bg-panel">
               <div>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-amber-400 block">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-ink-amber-400 block">
                   PROOF INSPECTION
                 </span>
-                <h3 id="photo-lightbox-title" className="text-sm font-bold text-white">{lightboxItem.title}</h3>
+                <h3 id="photo-lightbox-title" className="text-sm font-bold text-ink">{lightboxItem.title}</h3>
               </div>
 
               <DialogCloseButton onClick={() => setLightboxItem(null)} />
             </div>
 
-            <div className="flex-1 overflow-auto bg-black p-6 flex items-center justify-center relative">
+            <div className="flex-1 overflow-auto bg-scrim p-6 flex items-center justify-center relative">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={lightboxItem.previewUrl}
@@ -349,7 +349,7 @@ export function PhotoGrid({ items, projectId, filesReleased, canMarkUp }: PhotoG
 
               {!filesReleased && (
                 <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                  <span className="transform -rotate-12 px-4 py-2 rounded-lg bg-black/75 border border-amber-500/40 text-xs font-mono tracking-widest text-amber-300 font-bold uppercase shadow-2xl">
+                  <span className="transform -rotate-12 px-4 py-2 rounded-lg bg-scrim/75 border border-amber-500/40 text-xs font-mono tracking-widest text-ink-amber-300 font-bold uppercase shadow-2xl">
                     Preview: pay the balance to download
                   </span>
                 </div>

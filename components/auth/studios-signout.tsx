@@ -6,7 +6,7 @@ import { signOutEverywhere } from "@/lib/actions/one-login";
 import { signedOutHref } from "@/lib/auth/signed-out";
 
 const button =
-  "inline-flex min-h-11 items-center justify-center rounded-lg border border-zinc-700 px-4 text-sm text-zinc-200 hover:bg-zinc-800 disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center rounded-lg border border-line-strong px-4 text-sm text-ink-soft hover:bg-control disabled:opacity-60";
 
 /** "Sign out" (this browser) and "Sign out everywhere" (every device) for the Your studios page. */
 export function StudiosSignOut() {

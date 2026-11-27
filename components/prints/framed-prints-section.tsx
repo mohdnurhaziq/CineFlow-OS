@@ -87,11 +87,11 @@ export function FramedPrintsSection({
   return (
     <section
       aria-labelledby={`framed-prints-${projectId}`}
-      className={cn("rounded-2xl border border-zinc-800 bg-[#121215] space-y-4", compact ? "p-4" : "p-5 sm:p-6")}
+      className={cn("rounded-2xl border border-line bg-panel space-y-4", compact ? "p-4" : "p-5 sm:p-6")}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id={`framed-prints-${projectId}`} className="text-sm font-bold text-white flex items-center gap-2">
-          <Frame className="size-4 text-amber-400" />
+        <h2 id={`framed-prints-${projectId}`} className="text-sm font-bold text-ink flex items-center gap-2">
+          <Frame className="size-4 text-ink-amber-400" />
           Framed prints
         </h2>
         {canOrder ? (
@@ -107,7 +107,7 @@ export function FramedPrintsSection({
       </div>
 
       {lockedMessage && (
-        <p className="flex items-center gap-2 text-xs text-amber-300/90">
+        <p className="flex items-center gap-2 text-xs text-ink-amber-300/90">
           <Lock className="size-3.5 shrink-0" />
           {lockedMessage}
         </p>
@@ -116,10 +116,10 @@ export function FramedPrintsSection({
       {lines.length > 0 && (
         <ul className="space-y-2">
           {lines.map((l) => (
-            <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-950/50 px-3 py-2.5">
-              <div className="text-sm text-zinc-200">
+            <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-page/50 px-3 py-2.5">
+              <div className="text-sm text-ink-soft">
                 {l.sizeName} · {l.frameName}
-                <span className="ml-2 text-xs font-mono text-zinc-400">
+                <span className="ml-2 text-xs font-mono text-ink-muted">
                   {l.remaining} of {l.quantity} left
                 </span>
               </div>
@@ -135,23 +135,23 @@ export function FramedPrintsSection({
 
       {orders.length > 0 && (
         <div className="space-y-2">
-          <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">Your print orders</div>
+          <div className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">Your print orders</div>
           <ul className="space-y-2">
             {orders.map((o) => (
-              <li key={o.id} className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-3 space-y-2">
+              <li key={o.id} className="rounded-xl border border-line bg-page/50 p-3 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     {o.thumbnails.length > 0 && (
                       <div className="flex -space-x-2">
                         {o.thumbnails.map((src, i) => (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img key={i} src={src} alt="" className="size-9 rounded-md border border-zinc-800 object-cover" />
+                          <img key={i} src={src} alt="" className="size-9 rounded-md border border-line object-cover" />
                         ))}
                       </div>
                     )}
                     <div className="min-w-0">
-                      <div className="text-sm font-semibold text-white font-mono">{o.orderNumber}</div>
-                      <div className="text-xs text-zinc-400">
+                      <div className="text-sm font-semibold text-ink font-mono">{o.orderNumber}</div>
+                      <div className="text-xs text-ink-muted">
                         {o.itemCount} print{o.itemCount === 1 ? "" : "s"} · {o.fulfilment === "SHIP" ? "Shipping" : "Pickup"} ·{" "}
                         {o.totalAmount > 0 ? formatMoney(currency, o.totalAmount) : "Free"}
                       </div>
@@ -160,7 +160,7 @@ export function FramedPrintsSection({
                   <span
                     className={cn(
                       "px-2.5 py-1 rounded-md text-[11px] font-mono font-bold tracking-wide uppercase border",
-                      PRINT_ORDER_STATUS_STYLES[o.status] ?? "bg-zinc-800 text-zinc-300 border-zinc-700"
+                      PRINT_ORDER_STATUS_STYLES[o.status] ?? "bg-control text-ink-mid border-line-strong"
                     )}
                   >
                     {printOrderStatusLabel(o.status)}
@@ -168,20 +168,20 @@ export function FramedPrintsSection({
                 </div>
 
                 {(o.status === "SHIPPED" || o.status === "DELIVERED") && (o.courier || o.trackingNumber) && (
-                  <p className="flex items-center gap-1.5 text-xs text-zinc-300">
-                    <Truck className="size-3.5 text-emerald-400" />
+                  <p className="flex items-center gap-1.5 text-xs text-ink-mid">
+                    <Truck className="size-3.5 text-ink-emerald-400" />
                     {o.courier ?? "Courier"}
                     {o.trackingNumber && (
                       <>
                         {" · "}
-                        <span className="font-mono text-white">{o.trackingNumber}</span>
+                        <span className="font-mono text-ink">{o.trackingNumber}</span>
                       </>
                     )}
                   </p>
                 )}
 
                 {o.status === "NEW" && !o.invoiceId && !staffOrderHref && (
-                  <p className="text-xs text-zinc-400">To change this order, contact the studio.</p>
+                  <p className="text-xs text-ink-muted">To change this order, contact the studio.</p>
                 )}
 
                 {o.status === "AWAITING_PAYMENT" && (
@@ -210,7 +210,7 @@ export function FramedPrintsSection({
       )}
 
       {error && (
-        <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+        <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-ink-red-300">
           {error}
         </p>
       )}

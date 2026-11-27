@@ -117,54 +117,54 @@ export function ProposalAdminDashboard({
 
       {/* KPI Metrics Summary Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-        <div className="p-4 rounded-2xl border border-zinc-800 bg-[#0d0d10]">
-          <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block">
+        <div className="p-4 rounded-2xl border border-line bg-sunken">
+          <span className="text-[11px] font-mono text-ink-muted uppercase tracking-wider block">
             Add-On Templates
           </span>
-          <span className="text-2xl font-bold font-mono text-white mt-1 block">
+          <span className="text-2xl font-bold font-mono text-ink mt-1 block">
             {totalTemplates}
           </span>
-          <span className="text-[11px] text-zinc-400 mt-0.5 block">Catalog options</span>
+          <span className="text-[11px] text-ink-muted mt-0.5 block">Catalog options</span>
         </div>
 
         <div className="p-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5">
-          <span className="text-[11px] font-mono text-emerald-400 uppercase tracking-wider block flex items-center gap-1">
+          <span className="text-[11px] font-mono text-ink-emerald-400 uppercase tracking-wider block flex items-center gap-1">
             <CheckCircle className="size-3" /> Active in Quotes
           </span>
-          <span className="text-2xl font-bold font-mono text-emerald-400 mt-1 block">
+          <span className="text-2xl font-bold font-mono text-ink-emerald-400 mt-1 block">
             {activeTemplates}
           </span>
-          <span className="text-[11px] text-zinc-400 mt-0.5 block">Visible to clients</span>
+          <span className="text-[11px] text-ink-muted mt-0.5 block">Visible to clients</span>
         </div>
 
         <div className="p-4 rounded-2xl border border-amber-500/20 bg-amber-500/5">
-          <span className="text-[11px] font-mono text-amber-400 uppercase tracking-wider block flex items-center gap-1">
+          <span className="text-[11px] font-mono text-ink-amber-400 uppercase tracking-wider block flex items-center gap-1">
             <Sparkles className="size-3" /> Pre-Selected Defaults
           </span>
-          <span className="text-2xl font-bold font-mono text-amber-400 mt-1 block">
+          <span className="text-2xl font-bold font-mono text-ink-amber-400 mt-1 block">
             {defaultTemplates}
           </span>
-          <span className="text-[11px] text-zinc-400 mt-0.5 block">Auto-added to proposals</span>
+          <span className="text-[11px] text-ink-muted mt-0.5 block">Auto-added to proposals</span>
         </div>
 
-        <div className="p-4 rounded-2xl border border-zinc-800 bg-[#0d0d10]">
-          <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block">
+        <div className="p-4 rounded-2xl border border-line bg-sunken">
+          <span className="text-[11px] font-mono text-ink-muted uppercase tracking-wider block">
             Total Proposals
           </span>
-          <span className="text-2xl font-bold font-mono text-white mt-1 block">
+          <span className="text-2xl font-bold font-mono text-ink mt-1 block">
             {totalProposals}
           </span>
-          <span className="text-[11px] text-zinc-400 mt-0.5 block">Generated quotes</span>
+          <span className="text-[11px] text-ink-muted mt-0.5 block">Generated quotes</span>
         </div>
 
         <div className="p-4 rounded-2xl border border-amber-500/20 bg-amber-500/5">
-          <span className="text-[11px] font-mono text-amber-400 uppercase tracking-wider block flex items-center gap-1">
+          <span className="text-[11px] font-mono text-ink-amber-400 uppercase tracking-wider block flex items-center gap-1">
             <DollarSign className="size-3" /> Pipeline Value
           </span>
-          <span className="text-2xl font-bold font-mono text-amber-400 mt-1 block truncate">
+          <span className="text-2xl font-bold font-mono text-ink-amber-400 mt-1 block truncate">
             {formatPrice(pipelineValue)}
           </span>
-          <span className="text-[11px] text-zinc-400 mt-0.5 block">Active quote value</span>
+          <span className="text-[11px] text-ink-muted mt-0.5 block">Active quote value</span>
         </div>
       </div>
 
@@ -190,7 +190,7 @@ export function ProposalAdminDashboard({
 
       {/* Search Bar */}
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-zinc-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-ink-muted" />
         <input
           type="text"
           value={searchQuery}
@@ -200,7 +200,7 @@ export function ProposalAdminDashboard({
               ? "Search add-ons by name or description..."
               : "Search proposals by number, title, client..."
           }
-          className="w-full pl-9 pr-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+          className="w-full pl-9 pr-3 py-2 rounded-xl bg-raised border border-line text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
         />
       </div>
 

@@ -107,11 +107,11 @@ export function ShowcaseShell({
         {/* Category Filter Pills Bar & Gallery Catalog */}
         <div className="space-y-6">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold">
+            <span className="text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold">
               Explore by category
             </span>
             {hasWorks && (
-              <span className="text-xs font-mono text-zinc-400">
+              <span className="text-xs font-mono text-ink-muted">
                 Showing {filteredItems.length} work{filteredItems.length === 1 ? "" : "s"}
               </span>
             )}

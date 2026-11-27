@@ -29,7 +29,7 @@ export function DialogCloseButton({
       aria-label={label}
       title={label}
       className={cn(
-        "grid size-11 shrink-0 place-items-center rounded-lg text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 disabled:opacity-50",
+        "grid size-11 shrink-0 place-items-center rounded-lg text-ink-muted transition-colors hover:bg-control hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 disabled:opacity-50",
         className
       )}
     >

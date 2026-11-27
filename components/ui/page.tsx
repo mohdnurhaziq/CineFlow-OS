@@ -41,11 +41,11 @@ export function BackLink({ href, children, className }: BackLinkProps) {
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center gap-1.5 min-h-9 text-xs font-medium text-zinc-400 hover:text-white transition-colors print:hidden",
+        "inline-flex items-center gap-1.5 min-h-9 text-xs font-medium text-ink-muted hover:text-ink transition-colors print:hidden",
         className
       )}
     >
-      <ArrowLeft className="size-3.5 text-amber-400" aria-hidden="true" />
+      <ArrowLeft className="size-3.5 text-ink-amber-400" aria-hidden="true" />
       {children}
     </Link>
   );
@@ -71,19 +71,19 @@ export function PageHeader({ title, description, icon: Icon, eyebrow, badge, act
   return (
     <div className={cn("space-y-3", className)}>
       {back ? <BackLink href={back.href}>{back.label}</BackLink> : null}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
         <div className="min-w-0">
           {eyebrow ? (
-            <span className="block mb-1 text-[11px] font-mono uppercase tracking-widest text-amber-400">{eyebrow}</span>
+            <span className="block mb-1 text-[11px] font-mono uppercase tracking-widest text-ink-amber-400">{eyebrow}</span>
           ) : null}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2 min-w-0">
-              {Icon ? <Icon className="size-6 shrink-0 text-amber-400" aria-hidden="true" /> : null}
+            <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight flex items-center gap-2 min-w-0">
+              {Icon ? <Icon className="size-6 shrink-0 text-ink-amber-400" aria-hidden="true" /> : null}
               <span className="break-words min-w-0">{title}</span>
             </h1>
             {badge}
           </div>
-          {description ? <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl">{description}</p> : null}
+          {description ? <p className="text-xs sm:text-sm text-ink-muted mt-1 max-w-2xl">{description}</p> : null}
         </div>
         {actions ? <div className="flex flex-wrap items-center gap-2 shrink-0">{actions}</div> : null}
       </div>
@@ -105,18 +105,18 @@ export function EmptyState({ icon: Icon, title, description, action, className }
   return (
     <div
       className={cn(
-        "rounded-2xl border border-dashed border-zinc-800 bg-[#121215]/60 px-6 py-12 flex flex-col items-center text-center gap-3",
+        "rounded-2xl border border-dashed border-line bg-panel/60 px-6 py-12 flex flex-col items-center text-center gap-3",
         className
       )}
     >
       {Icon ? (
-        <div className="size-11 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400">
+        <div className="size-11 rounded-xl bg-raised border border-line flex items-center justify-center text-ink-muted">
           <Icon className="size-5" aria-hidden="true" />
         </div>
       ) : null}
       <div className="space-y-1">
-        <p className="text-sm font-semibold text-white">{title}</p>
-        {description ? <p className="text-xs text-zinc-400 max-w-sm mx-auto">{description}</p> : null}
+        <p className="text-sm font-semibold text-ink">{title}</p>
+        {description ? <p className="text-xs text-ink-muted max-w-sm mx-auto">{description}</p> : null}
       </div>
       {action}
     </div>

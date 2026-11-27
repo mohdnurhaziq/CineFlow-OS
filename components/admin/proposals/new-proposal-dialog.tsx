@@ -21,8 +21,8 @@ interface NewProposalButtonProps {
 }
 
 const field =
-  "w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500";
-const label = "text-xs text-zinc-400";
+  "w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500";
+const label = "text-xs text-ink-muted";
 
 /** "New proposal": a quote the client reviews, picks extras on, and signs online. Owner only. */
 export function NewProposalButton({ tenantId, tenantSlug, currency, clients, categories, templates }: NewProposalButtonProps) {
@@ -97,7 +97,7 @@ export function NewProposalButton({ tenantId, tenantSlug, currency, clients, cat
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) close();
           }}
@@ -105,10 +105,10 @@ export function NewProposalButton({ tenantId, tenantSlug, currency, clients, cat
           <div
             {...dialog}
             aria-labelledby="new-proposal-title"
-            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 shadow-2xl"
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-sunken p-5 shadow-2xl"
           >
             <div className="flex items-center justify-between mb-4">
-              <h2 id="new-proposal-title" className="text-base font-bold text-white">
+              <h2 id="new-proposal-title" className="text-base font-bold text-ink">
                 {created ? (created.draft ? "Draft saved" : "Proposal sent") : "New proposal"}
               </h2>
               <DialogCloseButton onClick={close} />
@@ -116,7 +116,7 @@ export function NewProposalButton({ tenantId, tenantSlug, currency, clients, cat
 
             {created?.draft ? (
               <div className="space-y-3 text-sm">
-                <p className="text-zinc-300">
+                <p className="text-ink-mid">
                   {created.number} is saved as a draft. The client can&apos;t see it yet. Preview it, then press Send on the
                   Proposals list when it&apos;s ready.
                 </p>
@@ -128,7 +128,7 @@ export function NewProposalButton({ tenantId, tenantSlug, currency, clients, cat
               </div>
             ) : created ? (
               <div className="space-y-3 text-sm">
-                <p className="text-zinc-300">
+                <p className="text-ink-mid">
                   {created.number} is ready.{notify ? " The client has been emailed a link." : ""} You can also send them this link:
                 </p>
                 <div className="flex gap-2">
@@ -136,13 +136,13 @@ export function NewProposalButton({ tenantId, tenantSlug, currency, clients, cat
                   <button
                     type="button"
                     onClick={() => navigator.clipboard?.writeText(created.url).then(() => toast.success("Link copied."))}
-                    className="px-3 rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800"
+                    className="px-3 rounded-lg border border-line-strong text-ink-mid hover:bg-control"
                     aria-label="Copy link"
                   >
                     <Copy className="size-4" />
                   </button>
                 </div>
-                <p className="text-xs text-zinc-400">When the client signs, the project appears under Projects and their deposit invoice is issued.</p>
+                <p className="text-xs text-ink-muted">When the client signs, the project appears under Projects and their deposit invoice is issued.</p>
                 <div className="flex justify-end">
                   <button type="button" onClick={close} className={buttonVariants()}>
                     Done
@@ -160,7 +160,7 @@ export function NewProposalButton({ tenantId, tenantSlug, currency, clients, cat
                         type="button"
                         onClick={() => setClientMode(m)}
                         aria-pressed={clientMode === m}
-                        className={`px-3 py-1.5 rounded-lg border ${clientMode === m ? "border-amber-500 text-amber-300 bg-amber-500/10" : "border-zinc-700 text-zinc-300"}`}
+                        className={`px-3 py-1.5 rounded-lg border ${clientMode === m ? "border-amber-500 text-ink-amber-300 bg-amber-500/10" : "border-line-strong text-ink-mid"}`}
                       >
                         {m === "existing" ? "Existing client" : "New client"}
                       </button>
@@ -222,18 +222,18 @@ export function NewProposalButton({ tenantId, tenantSlug, currency, clients, cat
                   <fieldset className="space-y-1.5">
                     <legend className={label}>Extras the client can add (ticked = offered)</legend>
                     {active.map((t) => (
-                      <label key={t.id} className="flex items-center justify-between gap-3 text-xs text-zinc-200 px-3 py-2 rounded-lg border border-zinc-800">
+                      <label key={t.id} className="flex items-center justify-between gap-3 text-xs text-ink-soft px-3 py-2 rounded-lg border border-line">
                         <span className="flex items-center gap-2">
                           <input
                             type="checkbox"
                             checked={addOns.includes(t.id)}
                             onChange={(e) => setAddOns(e.target.checked ? [...addOns, t.id] : addOns.filter((x) => x !== t.id))}
-                            className="size-4 rounded border-zinc-600 text-amber-500 focus:ring-0"
+                            className="size-4 rounded border-line-bold text-ink-amber-500 focus:ring-0"
                           />
                           {t.name}
-                          {t.isDefault && <span className="text-[11px] text-amber-400">pre-selected</span>}
+                          {t.isDefault && <span className="text-[11px] text-ink-amber-400">pre-selected</span>}
                         </span>
-                        <span className="font-mono text-zinc-400">{formatMoney(currency, t.price)}</span>
+                        <span className="font-mono text-ink-muted">{formatMoney(currency, t.price)}</span>
                       </label>
                     ))}
                   </fieldset>
@@ -244,14 +244,14 @@ export function NewProposalButton({ tenantId, tenantSlug, currency, clients, cat
                   <textarea rows={5} value={terms} onChange={(e) => setTerms(e.target.value)} className={`${field} text-xs`} />
                 </label>
 
-                <label className="flex items-center gap-2 text-xs text-zinc-300">
-                  <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="size-4 rounded border-zinc-600 text-amber-500 focus:ring-0" />
+                <label className="flex items-center gap-2 text-xs text-ink-mid">
+                  <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="size-4 rounded border-line-bold text-ink-amber-500 focus:ring-0" />
                   Email the proposal to the client when it&apos;s sent
                 </label>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                  <span className="text-xs text-zinc-400">
-                    Starts at <strong className="text-white">{formatMoney(currency, total)}</strong> · deposit{" "}
+                  <span className="text-xs text-ink-muted">
+                    Starts at <strong className="text-ink">{formatMoney(currency, total)}</strong> · deposit{" "}
                     {formatMoney(currency, Math.round(total * Number(deposit || 0)) / 100)}
                   </span>
                   <div className="flex gap-2 justify-end">
@@ -263,7 +263,7 @@ export function NewProposalButton({ tenantId, tenantSlug, currency, clients, cat
                     </button>
                   </div>
                 </div>
-                {error && <p className="text-xs text-red-400">{error}</p>}
+                {error && <p className="text-xs text-ink-red-400">{error}</p>}
               </form>
             )}
           </div>

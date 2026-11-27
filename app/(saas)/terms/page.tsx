@@ -29,7 +29,7 @@ const SECTIONS = [
 export default function TermsPage() {
   const email = publicContactEmail();
   const mail = (
-    <a href={`mailto:${email}`} className="text-amber-400 hover:text-amber-300">
+    <a href={`mailto:${email}`} className="text-ink-amber-400 hover:text-ink-amber-300">
       {email}
     </a>
   );
@@ -48,7 +48,7 @@ export default function TermsPage() {
           </p>
           <p>
             How we handle personal information is in our{" "}
-            <Link href="/privacy" className="text-amber-400 hover:text-amber-300">
+            <Link href="/privacy" className="text-ink-amber-400 hover:text-ink-amber-300">
               Privacy Policy
             </Link>
             .

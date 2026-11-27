@@ -56,7 +56,7 @@ export function TimePicker({ value, onChange, placeholder = "Select time", class
 
   const optionClass = (active: boolean) =>
     `w-full py-1.5 rounded-lg text-xs font-mono transition-colors ${
-      active ? "bg-amber-500 text-black font-bold" : "text-zinc-300 hover:bg-zinc-800"
+      active ? "bg-amber-500 text-on-accent font-bold" : "text-ink-mid hover:bg-control"
     }`;
 
   return (
@@ -64,11 +64,11 @@ export function TimePicker({ value, onChange, placeholder = "Select time", class
       <Popover.Trigger asChild>
         <button
           type="button"
-          className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm font-mono text-left focus:outline-none focus:border-amber-500 hover:border-zinc-600 transition-colors ${
-            parts ? "text-white" : "text-zinc-400"
+          className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm font-mono text-left focus:outline-none focus:border-amber-500 hover:border-line-bold transition-colors ${
+            parts ? "text-ink" : "text-ink-muted"
           } ${className}`}
         >
-          <Clock className="size-4 shrink-0 text-amber-400" />
+          <Clock className="size-4 shrink-0 text-ink-amber-400" />
           <span className="truncate">{parts ? fromParts(parts) : placeholder}</span>
         </button>
       </Popover.Trigger>
@@ -78,11 +78,11 @@ export function TimePicker({ value, onChange, placeholder = "Select time", class
           align="start"
           sideOffset={6}
           collisionPadding={12}
-          className="z-[100] w-60 rounded-xl border border-zinc-700 bg-[#121215] p-3 shadow-2xl shadow-black/60"
+          className="z-[100] w-60 rounded-xl border border-line-strong bg-panel p-3 shadow-2xl shadow-scrim/60"
         >
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <div className="text-[11px] font-mono uppercase text-zinc-400 text-center mb-1">Hour</div>
+              <div className="text-[11px] font-mono uppercase text-ink-muted text-center mb-1">Hour</div>
               <div className="max-h-48 overflow-y-auto space-y-0.5 pr-0.5">
                 {HOURS.map((h) => (
                   <button
@@ -98,7 +98,7 @@ export function TimePicker({ value, onChange, placeholder = "Select time", class
             </div>
 
             <div>
-              <div className="text-[11px] font-mono uppercase text-zinc-400 text-center mb-1">Min</div>
+              <div className="text-[11px] font-mono uppercase text-ink-muted text-center mb-1">Min</div>
               <div className="max-h-48 overflow-y-auto space-y-0.5 pr-0.5">
                 {minutes.map((m) => (
                   <button
@@ -114,7 +114,7 @@ export function TimePicker({ value, onChange, placeholder = "Select time", class
             </div>
 
             <div>
-              <div className="text-[11px] font-mono uppercase text-zinc-400 text-center mb-1">AM/PM</div>
+              <div className="text-[11px] font-mono uppercase text-ink-muted text-center mb-1">AM/PM</div>
               <div className="space-y-0.5">
                 {(["AM", "PM"] as const).map((m) => (
                   <button
@@ -130,11 +130,11 @@ export function TimePicker({ value, onChange, placeholder = "Select time", class
             </div>
           </div>
 
-          <div className="flex justify-end mt-3 pt-2 border-t border-zinc-800">
+          <div className="flex justify-end mt-3 pt-2 border-t border-line">
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="text-xs font-mono text-amber-400 hover:text-amber-300"
+              className="text-xs font-mono text-ink-amber-400 hover:text-ink-amber-300"
             >
               Done
             </button>

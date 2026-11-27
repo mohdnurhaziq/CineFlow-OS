@@ -35,8 +35,8 @@ interface BookForCustomerDialogProps {
 }
 
 const inputClass =
-  "w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors";
-const labelClass = "text-xs font-mono text-zinc-400 block mb-1";
+  "w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors";
+const labelClass = "text-xs font-mono text-ink-muted block mb-1";
 
 export function BookForCustomerDialog({
   isOpen,
@@ -148,32 +148,32 @@ export function BookForCustomerDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in-0">
-      <div {...dialog} aria-labelledby="book-for-customer-dialog-title" className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-800 bg-[#0d0d10] shadow-2xl">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-800 sticky top-0 bg-[#0d0d10] z-10">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm animate-in fade-in-0">
+      <div {...dialog} aria-labelledby="book-for-customer-dialog-title" className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-sunken shadow-2xl">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line sticky top-0 bg-sunken z-10">
           <div className="flex items-center gap-2">
-            <CalendarCheck className="size-5 text-amber-400" />
-            <h2 id="book-for-customer-dialog-title" className="text-base font-bold text-white tracking-tight">Book for Customer</h2>
+            <CalendarCheck className="size-5 text-ink-amber-400" />
+            <h2 id="book-for-customer-dialog-title" className="text-base font-bold text-ink tracking-tight">Book for Customer</h2>
           </div>
           <DialogCloseButton onClick={onClose} />
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 space-y-5">
-          <div className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 text-xs font-mono text-zinc-300 flex items-center justify-between">
+          <div className="p-3 rounded-xl bg-raised/60 border border-line text-xs font-mono text-ink-mid flex items-center justify-between">
             <span>{dateStr}</span>
-            <span className="text-amber-400">
+            <span className="text-ink-amber-400">
               {slot.startTime} – {slot.endTime}
             </span>
           </div>
 
           {errorMessage && (
-            <div className="flex items-start gap-2 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-red-300">
+            <div className="flex items-start gap-2 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-ink-red-300">
               <AlertCircle className="size-4 shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}
           {successMessage && (
-            <div className="flex items-start gap-2 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
+            <div className="flex items-start gap-2 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs text-ink-emerald-300">
               <Check className="size-4 shrink-0 mt-0.5" />
               <span>{successMessage}</span>
             </div>
@@ -187,8 +187,8 @@ export function BookForCustomerDialog({
                 onClick={() => setMode("EXISTING")}
                 className={`inline-flex items-center justify-center gap-2 py-2 rounded-lg border text-xs font-semibold transition-colors ${
                   mode === "EXISTING"
-                    ? "bg-amber-500/10 border-amber-500 text-amber-300"
-                    : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700"
+                    ? "bg-amber-500/10 border-amber-500 text-ink-amber-300"
+                    : "bg-raised border-line text-ink-muted hover:border-line-strong"
                 }`}
               >
                 <Users className="size-3.5" />
@@ -199,8 +199,8 @@ export function BookForCustomerDialog({
                 onClick={() => setMode("NEW")}
                 className={`inline-flex items-center justify-center gap-2 py-2 rounded-lg border text-xs font-semibold transition-colors ${
                   mode === "NEW"
-                    ? "bg-amber-500/10 border-amber-500 text-amber-300"
-                    : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700"
+                    ? "bg-amber-500/10 border-amber-500 text-ink-amber-300"
+                    : "bg-raised border-line text-ink-muted hover:border-line-strong"
                 }`}
               >
                 <UserPlus className="size-3.5" />
@@ -211,7 +211,7 @@ export function BookForCustomerDialog({
             {mode === "EXISTING" ? (
               <div className="space-y-2">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-zinc-400" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-ink-muted" />
                   <input
                     type="text"
                     value={search}
@@ -220,9 +220,9 @@ export function BookForCustomerDialog({
                     className={`${inputClass} pl-9`}
                   />
                 </div>
-                <div className="max-h-44 overflow-y-auto rounded-lg border border-zinc-800 divide-y divide-zinc-800/70">
+                <div className="max-h-44 overflow-y-auto rounded-lg border border-line divide-y divide-line/70">
                   {filteredClients.length === 0 ? (
-                    <div className="p-3 text-xs text-zinc-400 text-center">
+                    <div className="p-3 text-xs text-ink-muted text-center">
                       {clients.length === 0
                         ? "No customer accounts yet. Create a new customer."
                         : "No customers match your search."}
@@ -234,17 +234,17 @@ export function BookForCustomerDialog({
                         key={c.id}
                         onClick={() => setSelectedClientId(c.id)}
                         className={`w-full text-left px-3 py-2 flex items-center justify-between gap-2 transition-colors ${
-                          selectedClientId === c.id ? "bg-amber-500/10" : "hover:bg-zinc-900"
+                          selectedClientId === c.id ? "bg-amber-500/10" : "hover:bg-raised"
                         }`}
                       >
                         <div className="min-w-0">
-                          <div className="text-xs font-semibold text-white truncate">{c.name}</div>
-                          <div className="text-[11px] font-mono text-zinc-400 truncate">
+                          <div className="text-xs font-semibold text-ink truncate">{c.name}</div>
+                          <div className="text-[11px] font-mono text-ink-muted truncate">
                             {c.email}
                             {c.phone ? ` · ${c.phone}` : ""}
                           </div>
                         </div>
-                        {selectedClientId === c.id && <Check className="size-4 text-amber-400 shrink-0" />}
+                        {selectedClientId === c.id && <Check className="size-4 text-ink-amber-400 shrink-0" />}
                       </button>
                     ))
                   )}
@@ -287,7 +287,7 @@ export function BookForCustomerDialog({
                     />
                   </div>
                 </div>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[11px] text-ink-muted">
                   If this email already has an account at your studio, the booking is linked to it. Otherwise a
                   new account is created that the customer can claim by signing up with the same email.
                 </p>
@@ -317,7 +317,7 @@ export function BookForCustomerDialog({
               <option value="VIDEOGRAPHY">Videography</option>
               <option value="HYBRID">Photo &amp; video</option>
             </select>
-            {chosenPackage?.discipline && <p className="text-[11px] text-zinc-400 mt-1">Set by the package.</p>}
+            {chosenPackage?.discipline && <p className="text-[11px] text-ink-muted mt-1">Set by the package.</p>}
           </div>
 
           <div>
@@ -365,7 +365,7 @@ export function BookForCustomerDialog({
                 type="button"
                 onClick={onBack}
                 disabled={isSubmitting || !!successMessage}
-                className="mr-auto inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-zinc-400 hover:text-white disabled:opacity-50"
+                className="mr-auto inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-ink-muted hover:text-ink disabled:opacity-50"
               >
                 <ArrowLeft className="size-3.5" />
                 Back
@@ -374,7 +374,7 @@ export function BookForCustomerDialog({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-mono text-zinc-400 hover:text-white"
+              className="px-4 py-2 text-xs font-mono text-ink-muted hover:text-ink"
             >
               Cancel
             </button>

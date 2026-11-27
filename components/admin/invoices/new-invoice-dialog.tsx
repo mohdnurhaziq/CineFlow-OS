@@ -19,7 +19,7 @@ interface NewInvoiceButtonProps {
 }
 
 const field =
-  "w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500";
+  "w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500";
 
 function inDays(days: number) {
   return studioDateKey(days);
@@ -75,21 +75,21 @@ export function NewInvoiceButton({ tenantId, tenantSlug, currency, clients }: Ne
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) setOpen(false);
           }}
         >
-          <div {...dialog} aria-labelledby="new-invoice-title" className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 shadow-2xl">
+          <div {...dialog} aria-labelledby="new-invoice-title" className="w-full max-w-md rounded-2xl border border-line bg-sunken p-5 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h2 id="new-invoice-title" className="text-base font-bold text-white">
+              <h2 id="new-invoice-title" className="text-base font-bold text-ink">
                 New invoice
               </h2>
               <DialogCloseButton onClick={() => setOpen(false)} />
             </div>
             <form onSubmit={submit} className="space-y-3">
               <label className="block space-y-1">
-                <span className="text-xs text-zinc-400">Client</span>
+                <span className="text-xs text-ink-muted">Client</span>
                 <select required value={clientId} onChange={(e) => setClientId(e.target.value)} className={field}>
                   <option value="">Choose a client…</option>
                   {clients.map((c) => (
@@ -100,24 +100,24 @@ export function NewInvoiceButton({ tenantId, tenantSlug, currency, clients }: Ne
                 </select>
               </label>
               <label className="block space-y-1">
-                <span className="text-xs text-zinc-400">What is it for?</span>
+                <span className="text-xs text-ink-muted">What is it for?</span>
                 <input required value={description} onChange={(e) => setDescription(e.target.value)} placeholder="e.g. Extra hour of coverage" className={field} />
               </label>
               <div className="grid grid-cols-2 gap-3">
                 <label className="block space-y-1">
-                  <span className="text-xs text-zinc-400">Amount ({currency})</span>
+                  <span className="text-xs text-ink-muted">Amount ({currency})</span>
                   <input required type="number" min="0.01" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} className={field} />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-xs text-zinc-400">Due</span>
+                  <span className="text-xs text-ink-muted">Due</span>
                   <input required type="date" min={inDays(0)} value={dueDate} onChange={(e) => setDueDate(e.target.value)} className={field} />
                 </label>
               </div>
-              <label className="flex items-center gap-2 text-xs text-zinc-300">
-                <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="size-4 rounded border-zinc-600 text-amber-500 focus:ring-0" />
+              <label className="flex items-center gap-2 text-xs text-ink-mid">
+                <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="size-4 rounded border-line-bold text-ink-amber-500 focus:ring-0" />
                 Email the invoice to the client
               </label>
-              {error && <p className="text-xs text-red-400">{error}</p>}
+              {error && <p className="text-xs text-ink-red-400">{error}</p>}
               <div className="flex justify-end gap-2 pt-1">
                 <button type="button" onClick={() => setOpen(false)} className={buttonVariants({ variant: "secondary" })}>
                   Cancel

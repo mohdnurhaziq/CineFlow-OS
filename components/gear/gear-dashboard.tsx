@@ -214,7 +214,7 @@ export function GearDashboard({
             onClick={() => setIsScannerOpen(true)}
             className={buttonVariants({ variant: "secondary" })}
           >
-            <Scan className="size-4 text-amber-400" />
+            <Scan className="size-4 text-ink-amber-400" />
             <span>Scan Asset / SKU</span>
           </button>
 
@@ -292,16 +292,16 @@ export function GearDashboard({
       {activeTab === "ITEMS" && (
         <div className="space-y-4">
           {/* Filters & Search Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl bg-[#0d0d10] border border-zinc-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl bg-sunken border border-line">
             {/* Search */}
             <div className="relative flex-1 max-w-md">
-              <Search className="size-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="size-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by asset name, SKU, or serial..."
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500"
+                className="w-full pl-9 pr-4 py-2 rounded-xl bg-raised border border-line text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500"
               />
             </div>
 
@@ -310,7 +310,7 @@ export function GearDashboard({
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 focus:outline-none focus:border-amber-500"
+                className="px-3 py-2 rounded-xl bg-raised border border-line text-ink-mid focus:outline-none focus:border-amber-500"
               >
                 <option value="ALL">All Categories</option>
                 {categories.map((c) => (
@@ -323,7 +323,7 @@ export function GearDashboard({
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 focus:outline-none focus:border-amber-500"
+                className="px-3 py-2 rounded-xl bg-raised border border-line text-ink-mid focus:outline-none focus:border-amber-500"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="AVAILABLE">Available</option>
@@ -335,10 +335,10 @@ export function GearDashboard({
           </div>
 
           {/* Table */}
-          <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] overflow-hidden shadow-xl">
+          <div className="rounded-2xl border border-line bg-sunken overflow-hidden shadow-xl">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-zinc-900/80 border-b border-zinc-800 text-zinc-400 font-mono uppercase text-[11px] tracking-wider">
+                <thead className="bg-raised/80 border-b border-line text-ink-muted font-mono uppercase text-[11px] tracking-wider">
                   <tr>
                     <th className="py-3 px-4">Asset / Equipment</th>
                     <th className="py-3 px-3">SKU & Serial</th>
@@ -350,10 +350,10 @@ export function GearDashboard({
                     <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/80">
+                <tbody className="divide-y divide-line/80">
                   {filteredItems.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="py-12 text-center text-zinc-400 font-mono text-xs">
+                      <td colSpan={8} className="py-12 text-center text-ink-muted font-mono text-xs">
                         No equipment assets found matching your filter criteria.
                       </td>
                     </tr>
@@ -366,35 +366,35 @@ export function GearDashboard({
                       return (
                         <tr
                           key={item.id}
-                          className="hover:bg-zinc-900/50 transition-colors"
+                          className="hover:bg-raised/50 transition-colors"
                         >
-                          <td className="py-3.5 px-4 font-semibold text-white">
+                          <td className="py-3.5 px-4 font-semibold text-ink">
                             <div>{item.name}</div>
-                            <div className="text-[11px] font-mono text-zinc-400">
+                            <div className="text-[11px] font-mono text-ink-muted">
                               {disciplineLabel(item.discipline)}
                             </div>
                           </td>
-                          <td className="py-3.5 px-3 font-mono text-zinc-300 whitespace-nowrap">
-                            <span className="font-bold text-amber-400">{item.sku}</span>
+                          <td className="py-3.5 px-3 font-mono text-ink-mid whitespace-nowrap">
+                            <span className="font-bold text-ink-amber-400">{item.sku}</span>
                             {item.serialNumber && (
-                              <div className="text-[11px] text-zinc-400">
+                              <div className="text-[11px] text-ink-muted">
                                 S/N: {item.serialNumber}
                               </div>
                             )}
                           </td>
-                          <td className="py-3.5 px-3 text-zinc-300 font-medium">
+                          <td className="py-3.5 px-3 text-ink-mid font-medium">
                             {item.category}
                           </td>
                           <td className="py-3.5 px-3">
                             <span
                               className={`inline-block px-2 py-0.5 rounded text-[11px] font-mono font-medium ${
                                 item.condition === "EXCELLENT"
-                                  ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                                  ? "bg-emerald-500/10 text-ink-emerald-400 border border-emerald-500/20"
                                   : item.condition === "GOOD"
-                                  ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
+                                  ? "bg-blue-500/10 text-ink-blue-400 border border-blue-500/20"
                                   : item.condition === "FAIR"
-                                  ? "bg-zinc-800 text-zinc-400 border border-zinc-700"
-                                  : "bg-red-500/10 text-red-400 border border-red-500/20"
+                                  ? "bg-control text-ink-muted border border-line-strong"
+                                  : "bg-red-500/10 text-ink-red-400 border border-red-500/20"
                               }`}
                             >
                               {conditionLabel(item.condition)}
@@ -404,12 +404,12 @@ export function GearDashboard({
                             <span
                               className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${
                                 isAvail
-                                  ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
+                                  ? "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/30"
                                   : isOnShoot
-                                  ? "bg-indigo-500/10 text-indigo-400 border-indigo-500/30"
+                                  ? "bg-indigo-500/10 text-ink-indigo-400 border-indigo-500/30"
                                   : isReserved
-                                  ? "bg-purple-500/10 text-purple-400 border-purple-500/30"
-                                  : "bg-amber-500/10 text-amber-400 border-amber-500/30"
+                                  ? "bg-purple-500/10 text-ink-purple-400 border-purple-500/30"
+                                  : "bg-amber-500/10 text-ink-amber-400 border-amber-500/30"
                               }`}
                             >
                               {isAvail ? (
@@ -436,11 +436,11 @@ export function GearDashboard({
                             </span>
                           </td>
                           {showRates && (
-                            <td className="py-3.5 px-3 font-mono font-bold text-emerald-400">
+                            <td className="py-3.5 px-3 font-mono font-bold text-ink-emerald-400">
                               {formatMoney(currency, item.dailyRate || 0)}
                             </td>
                           )}
-                          <td className="py-3.5 px-3 font-mono text-zinc-400 text-[11px]">
+                          <td className="py-3.5 px-3 font-mono text-ink-muted text-[11px]">
                             {item.location || "Vault A"}
                           </td>
                           <td className="py-3.5 px-4 text-right">
@@ -450,7 +450,7 @@ export function GearDashboard({
                                 <button
                                   type="button"
                                   onClick={() => handleReleaseMaintenance(item)}
-                                  className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500 hover:text-black transition-colors cursor-pointer"
+                                  className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-ink-emerald-400 hover:bg-emerald-500 hover:text-on-accent transition-colors cursor-pointer"
                                   title="Clear Maintenance & Return to Fleet"
                                 >
                                   <ShieldCheck className="size-3.5" />
@@ -459,7 +459,7 @@ export function GearDashboard({
                                 <button
                                   type="button"
                                   onClick={() => handleQuarantineItem(item)}
-                                  className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-amber-400 hover:border-amber-500/40 transition-colors cursor-pointer"
+                                  className="p-1.5 rounded-lg bg-raised border border-line text-ink-muted hover:text-ink-amber-400 hover:border-amber-500/40 transition-colors cursor-pointer"
                                   title="Quarantine for Maintenance / Repair"
                                 >
                                   <Wrench className="size-3.5" />
@@ -471,7 +471,7 @@ export function GearDashboard({
                                   setItemToEdit(item);
                                   setIsItemDialogOpen(true);
                                 }}
-                                className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg bg-raised border border-line text-ink-muted hover:text-ink transition-colors cursor-pointer"
                                 title="Edit Item"
                               >
                                 <Edit2 className="size-3.5" />
@@ -479,7 +479,7 @@ export function GearDashboard({
                               <button
                                 type="button"
                                 onClick={() => handleDeleteItem(item.id)}
-                                className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-red-400 transition-colors"
+                                className="p-1.5 rounded-lg bg-raised border border-line text-ink-muted hover:text-ink-red-400 transition-colors"
                                 title="Delete Item"
                               >
                                 <Trash2 className="size-3.5" />
@@ -503,7 +503,7 @@ export function GearDashboard({
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {bundles.length === 0 ? (
-              <div className="col-span-full py-12 text-center text-zinc-400 font-mono text-xs rounded-2xl border border-dashed border-zinc-800">
+              <div className="col-span-full py-12 text-center text-ink-muted font-mono text-xs rounded-2xl border border-dashed border-line">
                 No kit bundles configured yet. Create a bundle recipe to assemble modular BOMs.
               </div>
             ) : (
@@ -524,40 +524,40 @@ export function GearDashboard({
                 return (
                   <div
                     key={bundle.id}
-                    className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 shadow-xl flex flex-col justify-between space-y-4 hover:border-zinc-700 transition-colors"
+                    className="rounded-2xl border border-line bg-sunken p-5 shadow-xl flex flex-col justify-between space-y-4 hover:border-line-strong transition-colors"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2 mb-2">
-                        <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700">
+                        <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-control text-ink-mid border border-line-strong">
                           {disciplineLabel(bundle.discipline)}
                         </span>
 
                         {isReady ? (
-                          <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+                          <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-ink-emerald-400 border border-emerald-500/30 flex items-center gap-1">
                             <CheckCircle2 className="size-3" />
                             <span>100% READY</span>
                           </span>
                         ) : (
-                          <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center gap-1">
+                          <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-amber-500/10 text-ink-amber-400 border border-amber-500/30 flex items-center gap-1">
                             <AlertTriangle className="size-3" />
                             <span>PARTIAL ({availableItems}/{totalItems})</span>
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-base font-bold text-white tracking-tight leading-snug">
+                      <h3 className="text-base font-bold text-ink tracking-tight leading-snug">
                         {bundle.name}
                       </h3>
-                      <p className="text-xs text-zinc-400 mt-1 line-clamp-2">
+                      <p className="text-xs text-ink-muted mt-1 line-clamp-2">
                         {bundle.description}
                       </p>
 
-                      <div className="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs font-mono">
-                        <span className="text-zinc-400">
+                      <div className="mt-4 pt-3 border-t border-line/80 flex items-center justify-between text-xs font-mono">
+                        <span className="text-ink-muted">
                           {totalItems} Constituent BOM Items
                         </span>
                         {showRates && (
-                          <span className="font-bold text-emerald-400">
+                          <span className="font-bold text-ink-emerald-400">
                             {formatMoney(currency, valuation)} / day
                           </span>
                         )}
@@ -568,7 +568,7 @@ export function GearDashboard({
                       <button
                         type="button"
                         onClick={() => setInspectingBundle(bundle)}
-                        className="flex-1 py-2 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-mono font-semibold transition-colors cursor-pointer text-center"
+                        className="flex-1 py-2 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-ink-amber-400 border border-amber-500/30 text-xs font-mono font-semibold transition-colors cursor-pointer text-center"
                       >
                         Inspect BOM & Availability
                       </button>
@@ -581,7 +581,7 @@ export function GearDashboard({
                             setBundleToEdit(bundle);
                             setIsBundleDialogOpen(true);
                           }}
-                          className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white transition-colors"
+                          className="p-2 rounded-xl bg-raised border border-line text-ink-muted hover:text-ink transition-colors"
                           title="Edit Bundle"
                         >
                           <Edit2 className="size-3.5" />
@@ -589,7 +589,7 @@ export function GearDashboard({
                         <button
                           type="button"
                           onClick={() => handleDeleteBundle(bundle.id)}
-                          className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-red-400 transition-colors"
+                          className="p-2 rounded-xl bg-raised border border-line text-ink-muted hover:text-ink-red-400 transition-colors"
                           title="Delete Bundle"
                         >
                           <Trash2 className="size-3.5" />
@@ -607,10 +607,10 @@ export function GearDashboard({
 
       {/* TAB 3: SHOOT RESERVATIONS & INSPECTIONS */}
       {activeTab === "RESERVATIONS" && (
-        <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] overflow-hidden shadow-xl">
+        <div className="rounded-2xl border border-line bg-sunken overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-zinc-900/80 border-b border-zinc-800 text-zinc-400 font-mono uppercase text-[11px] tracking-wider">
+              <thead className="bg-raised/80 border-b border-line text-ink-muted font-mono uppercase text-[11px] tracking-wider">
                 <tr>
                   <th className="py-3 px-4">Project</th>
                   <th className="py-3 px-4">Equipment Item</th>
@@ -620,10 +620,10 @@ export function GearDashboard({
                   <th className="py-3 px-4 text-right">Inspection Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/80">
+              <tbody className="divide-y divide-line/80">
                 {reservations.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-12 text-center text-zinc-400 font-mono text-xs">
+                    <td colSpan={6} className="py-12 text-center text-ink-muted font-mono text-xs">
                       No shoot reservations recorded.
                     </td>
                   </tr>
@@ -644,30 +644,30 @@ export function GearDashboard({
                         : String(res.endDate);
 
                     return (
-                      <tr key={res.id} className="hover:bg-zinc-900/50 transition-colors">
-                        <td className="py-3.5 px-4 font-semibold text-white">
+                      <tr key={res.id} className="hover:bg-raised/50 transition-colors">
+                        <td className="py-3.5 px-4 font-semibold text-ink">
                           <div>{res.project.title}</div>
-                          <div className="text-[11px] font-mono text-amber-400">
+                          <div className="text-[11px] font-mono text-ink-amber-400">
                             {res.project.projectNumber}
                           </div>
                         </td>
                         <td className="py-3.5 px-4">
-                          <div className="font-semibold text-zinc-200">{res.item.name}</div>
-                          <div className="text-[11px] font-mono text-zinc-400">
+                          <div className="font-semibold text-ink-soft">{res.item.name}</div>
+                          <div className="text-[11px] font-mono text-ink-muted">
                             {res.item.sku} • condition: {conditionLabel(res.item.condition)}
                           </div>
                         </td>
-                        <td className="py-3.5 px-3 font-mono text-zinc-300">
+                        <td className="py-3.5 px-3 font-mono text-ink-mid">
                           {startStr} – {endStr}
                         </td>
                         <td className="py-3.5 px-3">
                           <span
                             className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${
                               isCheckedOut
-                                ? "bg-indigo-500/10 text-indigo-400 border-indigo-500/30"
+                                ? "bg-indigo-500/10 text-ink-indigo-400 border-indigo-500/30"
                                 : isReserved
-                                ? "bg-purple-500/10 text-purple-400 border-purple-500/30"
-                                : "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
+                                ? "bg-purple-500/10 text-ink-purple-400 border-purple-500/30"
+                                : "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/30"
                             }`}
                           >
                             {isCheckedOut ? (
@@ -691,27 +691,27 @@ export function GearDashboard({
                         <td className="py-3.5 px-3 text-xs">
                           {res.inspection ? (
                             <div className="space-y-0.5">
-                              <div className="text-zinc-300 font-mono text-[11px] truncate max-w-xs">
+                              <div className="text-ink-mid font-mono text-[11px] truncate max-w-xs">
                                 {res.inspection.inspectorName}
                               </div>
-                              <div className="text-zinc-400 text-[11px] truncate max-w-xs">
+                              <div className="text-ink-muted text-[11px] truncate max-w-xs">
                                 {res.inspection.checkoutCondition}
                               </div>
                               {res.inspection.checkinCondition && (
-                                <div className="text-emerald-400 text-[11px] truncate max-w-xs">
+                                <div className="text-ink-emerald-400 text-[11px] truncate max-w-xs">
                                   {res.inspection.checkinCondition}
                                 </div>
                               )}
                             </div>
                           ) : (
-                            <span className="text-zinc-400 font-mono text-[11px]">
+                            <span className="text-ink-muted font-mono text-[11px]">
                               Pending Pre-Inspection
                             </span>
                           )}
                         </td>
                         <td className="py-3.5 px-4 text-right">
                           {isReserved && checkout && !checkout.open && (
-                            <span className="text-[11px] text-zinc-400">{checkout.message}</span>
+                            <span className="text-[11px] text-ink-muted">{checkout.message}</span>
                           )}
                           {isReserved && checkout?.open && (
                             <button
@@ -721,7 +721,7 @@ export function GearDashboard({
                                 setInspectionMode("PRE_SHOOT");
                                 setIsInspectionDialogOpen(true);
                               }}
-                              className="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-black border border-amber-500/40 text-xs font-mono font-bold transition-all cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500 text-ink-amber-300 hover:text-on-accent border border-amber-500/40 text-xs font-mono font-bold transition-all cursor-pointer"
                             >
                               Check out
                             </button>
@@ -735,15 +735,15 @@ export function GearDashboard({
                                 setInspectionMode("POST_SHOOT");
                                 setIsInspectionDialogOpen(true);
                               }}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-black border border-emerald-500/40 text-xs font-mono font-bold transition-all cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-ink-emerald-300 hover:text-on-accent border border-emerald-500/40 text-xs font-mono font-bold transition-all cursor-pointer"
                             >
                               Check in
                             </button>
                           )}
 
                           {isReturned && (
-                            <span className="text-[11px] font-mono text-zinc-400 flex items-center justify-end gap-1">
-                              <ShieldCheck className="size-3.5 text-emerald-400" />
+                            <span className="text-[11px] font-mono text-ink-muted flex items-center justify-end gap-1">
+                              <ShieldCheck className="size-3.5 text-ink-emerald-400" />
                               <span>Audit Finalized</span>
                             </span>
                           )}

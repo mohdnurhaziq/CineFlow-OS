@@ -28,10 +28,10 @@ export function ClientTestimonials() {
   return (
     <section className="space-y-8">
       <div className="space-y-2 text-center max-w-2xl mx-auto">
-        <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+        <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
           Client Endorsements &amp; Production Reviews
         </h3>
-        <p className="text-xs sm:text-sm text-zinc-400">
+        <p className="text-xs sm:text-sm text-ink-muted">
           Reflections from commercial brands, graduating scholars, and heirloom portrait families.
         </p>
       </div>
@@ -40,22 +40,22 @@ export function ClientTestimonials() {
         {TESTIMONIALS.map((t, idx) => (
           <div
             key={idx}
-            className="p-6 rounded-2xl border border-zinc-800 bg-[#121215] flex flex-col justify-between space-y-4"
+            className="p-6 rounded-2xl border border-line bg-panel flex flex-col justify-between space-y-4"
           >
             <div className="space-y-3">
-              <div className="flex items-center gap-1 text-amber-400">
+              <div className="flex items-center gap-1 text-ink-amber-400">
                 {[...Array(t.rating)].map((_, i) => (
                   <Star key={i} className="size-3.5 fill-amber-400" />
                 ))}
               </div>
-              <p className="text-xs text-zinc-300 leading-relaxed italic">
+              <p className="text-xs text-ink-mid leading-relaxed italic">
                 &ldquo;{t.quote}&rdquo;
               </p>
             </div>
 
-            <div className="pt-3 border-t border-zinc-800/80">
-              <div className="text-xs font-bold text-white">{t.client}</div>
-              <div className="text-[11px] font-mono text-zinc-400">{t.campaign}</div>
+            <div className="pt-3 border-t border-line/80">
+              <div className="text-xs font-bold text-ink">{t.client}</div>
+              <div className="text-[11px] font-mono text-ink-muted">{t.campaign}</div>
             </div>
           </div>
         ))}

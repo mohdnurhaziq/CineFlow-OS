@@ -27,7 +27,7 @@ export function usePrintFit(item: PrintFitInput): PrintDimensions | null {
 export function PrintFitNote({ item, className }: { item: PrintFitInput; className?: string }) {
   const dims = usePrintFit(item);
   return (
-    <p className={className ?? "text-[11px] text-amber-300/90"}>
+    <p className={className ?? "text-[11px] text-ink-amber-300/90"}>
       {dims ? `Print at ${formatPrintInches(dims)} to match the photo — don't crop` : "Print to fit the photo's shape — don't crop"}
     </p>
   );

@@ -157,7 +157,7 @@ export function ShotDialog({
     <div
       role="presentation"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-scrim/80 backdrop-blur-sm p-4 overflow-y-auto animate-in fade-in duration-150"
     >
       <div
         {...dialog}
@@ -165,19 +165,19 @@ export function ShotDialog({
         aria-modal="true"
         aria-labelledby="shot-dialog-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl my-8 rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 sm:p-6 shadow-2xl text-zinc-100 space-y-5"
+        className="w-full max-w-xl my-8 rounded-2xl border border-line bg-sunken p-5 sm:p-6 shadow-2xl text-ink space-y-5"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-zinc-800/80 pb-4">
+        <div className="flex items-center justify-between border-b border-line/80 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+            <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-ink-amber-400">
               <Film className="size-4" />
             </div>
             <div>
-              <h3 id="shot-dialog-title" className="text-base font-bold text-white tracking-tight">
+              <h3 id="shot-dialog-title" className="text-base font-bold text-ink tracking-tight">
                 {isEdit ? "Edit Shot Item" : "Plan New Shot"}
               </h3>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-ink-muted">
                 {isEdit
                   ? "Update scene framing, optics, lighting setup and action"
                   : "Add a planned take to the visual call list"}
@@ -192,7 +192,7 @@ export function ShotDialog({
           {/* Scene and Shot Number */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label htmlFor="sceneNumber" className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
+              <label htmlFor="sceneNumber" className="text-xs font-mono text-ink-muted uppercase tracking-wider">
                 Scene #
               </label>
               <input
@@ -202,11 +202,11 @@ export function ShotDialog({
                 value={sceneNumber}
                 onChange={(e) => setSceneNumber(e.target.value)}
                 placeholder="e.g. 1 or Ext. Garden"
-                className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 font-mono"
+                className="w-full px-3 py-2 rounded-xl bg-raised border border-line text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 font-mono"
               />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="shotNumber" className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
+              <label htmlFor="shotNumber" className="text-xs font-mono text-ink-muted uppercase tracking-wider">
                 Shot #
               </label>
               <input
@@ -216,7 +216,7 @@ export function ShotDialog({
                 value={shotNumber}
                 onChange={(e) => setShotNumber(e.target.value)}
                 placeholder="e.g. 1A, Hero 1"
-                className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 font-mono"
+                className="w-full px-3 py-2 rounded-xl bg-raised border border-line text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 font-mono"
               />
             </div>
           </div>
@@ -224,8 +224,8 @@ export function ShotDialog({
           {/* Framing Presets & Input */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label htmlFor="framing" className="text-xs font-mono text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
-                <Video className="size-3.5 text-amber-400" />
+              <label htmlFor="framing" className="text-xs font-mono text-ink-muted uppercase tracking-wider flex items-center gap-1.5">
+                <Video className="size-3.5 text-ink-amber-400" />
                 <span>Framing / Composition</span>
               </label>
             </div>
@@ -237,8 +237,8 @@ export function ShotDialog({
                   onClick={() => setFraming(p)}
                   className={`text-[11px] px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
                     framing === p
-                      ? "bg-amber-500/20 text-amber-300 border-amber-500/40 font-medium"
-                      : "bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-zinc-200 hover:bg-zinc-800"
+                      ? "bg-amber-500/20 text-ink-amber-300 border-amber-500/40 font-medium"
+                      : "bg-raised text-ink-muted border-line hover:text-ink-soft hover:bg-control"
                   }`}
                 >
                   {p}
@@ -252,15 +252,15 @@ export function ShotDialog({
               value={framing}
               onChange={(e) => setFraming(e.target.value)}
               placeholder="Or enter custom framing..."
-              className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500"
+              className="w-full px-3 py-2 rounded-xl bg-raised border border-line text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500"
             />
           </div>
 
           {/* Lens Presets & Input */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label htmlFor="cameraLens" className="text-xs font-mono text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
-                <Camera className="size-3.5 text-indigo-400" />
+              <label htmlFor="cameraLens" className="text-xs font-mono text-ink-muted uppercase tracking-wider flex items-center gap-1.5">
+                <Camera className="size-3.5 text-ink-indigo-400" />
                 <span>Camera / Lens Optics</span>
               </label>
             </div>
@@ -272,8 +272,8 @@ export function ShotDialog({
                   onClick={() => setCameraLens(p)}
                   className={`text-[11px] px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
                     cameraLens === p
-                      ? "bg-indigo-500/20 text-indigo-300 border-indigo-500/40 font-medium"
-                      : "bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-zinc-200 hover:bg-zinc-800"
+                      ? "bg-indigo-500/20 text-ink-indigo-300 border-indigo-500/40 font-medium"
+                      : "bg-raised text-ink-muted border-line hover:text-ink-soft hover:bg-control"
                   }`}
                 >
                   {p}
@@ -287,15 +287,15 @@ export function ShotDialog({
               value={cameraLens}
               onChange={(e) => setCameraLens(e.target.value)}
               placeholder="Or enter custom lens..."
-              className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500"
+              className="w-full px-3 py-2 rounded-xl bg-raised border border-line text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500"
             />
           </div>
 
           {/* Lighting Presets & Input */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label htmlFor="lightingSetup" className="text-xs font-mono text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
-                <Sun className="size-3.5 text-amber-300" />
+              <label htmlFor="lightingSetup" className="text-xs font-mono text-ink-muted uppercase tracking-wider flex items-center gap-1.5">
+                <Sun className="size-3.5 text-ink-amber-300" />
                 <span>Lighting Setup</span>
               </label>
             </div>
@@ -307,8 +307,8 @@ export function ShotDialog({
                   onClick={() => setLightingSetup(p)}
                   className={`text-[11px] px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
                     lightingSetup === p
-                      ? "bg-amber-500/20 text-amber-300 border-amber-500/40 font-medium"
-                      : "bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-zinc-200 hover:bg-zinc-800"
+                      ? "bg-amber-500/20 text-ink-amber-300 border-amber-500/40 font-medium"
+                      : "bg-raised text-ink-muted border-line hover:text-ink-soft hover:bg-control"
                   }`}
                 >
                   {p}
@@ -322,13 +322,13 @@ export function ShotDialog({
               value={lightingSetup}
               onChange={(e) => setLightingSetup(e.target.value)}
               placeholder="Or enter lighting scheme..."
-              className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500"
+              className="w-full px-3 py-2 rounded-xl bg-raised border border-line text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500"
             />
           </div>
 
           {/* Description & Action */}
           <div className="space-y-1.5">
-            <label htmlFor="description" className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
+            <label htmlFor="description" className="text-xs font-mono text-ink-muted uppercase tracking-wider">
               Subject Action / Notes
             </label>
             <textarea
@@ -338,13 +338,13 @@ export function ShotDialog({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g. Bride walks down aisle, smiling towards groom. Pull focus from father's hand to bride's reaction."
-              className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500"
+              className="w-full px-3 py-2 rounded-xl bg-raised border border-line text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500"
             />
           </div>
 
           {/* Status Selection (only if editing or planning) */}
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
+            <label className="text-xs font-mono text-ink-muted uppercase tracking-wider">
               Initial Status
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -353,8 +353,8 @@ export function ShotDialog({
                 onClick={() => setStatus("PENDING")}
                 className={`py-2 px-3 rounded-xl border text-xs font-medium cursor-pointer transition-colors ${
                   status === "PENDING"
-                    ? "bg-zinc-800 text-white border-zinc-600"
-                    : "bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-white"
+                    ? "bg-control text-ink border-line-bold"
+                    : "bg-raised text-ink-muted border-line hover:text-ink"
                 }`}
               >
                 Queued
@@ -364,8 +364,8 @@ export function ShotDialog({
                 onClick={() => setStatus("IN_PROGRESS")}
                 className={`py-2 px-3 rounded-xl border text-xs font-medium cursor-pointer transition-colors ${
                   status === "IN_PROGRESS"
-                    ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
-                    : "bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-white"
+                    ? "bg-amber-500/20 text-ink-amber-300 border-amber-500/40"
+                    : "bg-raised text-ink-muted border-line hover:text-ink"
                 }`}
               >
                 Rolling
@@ -375,8 +375,8 @@ export function ShotDialog({
                 onClick={() => setStatus("COMPLETED")}
                 className={`py-2 px-3 rounded-xl border text-xs font-medium cursor-pointer transition-colors ${
                   status === "COMPLETED"
-                    ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-                    : "bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-white"
+                    ? "bg-emerald-500/20 text-ink-emerald-300 border-emerald-500/40"
+                    : "bg-raised text-ink-muted border-line hover:text-ink"
                 }`}
               >
                 Completed
@@ -385,7 +385,7 @@ export function ShotDialog({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-zinc-800/80">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-line/80">
             <button
               type="button"
               onClick={onClose}

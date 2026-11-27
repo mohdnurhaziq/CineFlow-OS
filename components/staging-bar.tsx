@@ -7,7 +7,7 @@ export function StagingBar() {
   return (
     <div
       role="note"
-      className="h-6 shrink-0 w-full bg-amber-500 text-black text-[11px] font-semibold leading-6 px-4 text-center truncate print:hidden"
+      className="h-6 shrink-0 w-full bg-amber-500 text-on-accent text-[11px] font-semibold leading-6 px-4 text-center truncate print:hidden"
     >
       Staging — test copy. Changes here don&apos;t affect the live site.
     </div>

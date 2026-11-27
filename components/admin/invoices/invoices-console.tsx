@@ -37,12 +37,12 @@ const FILTERS: { id: FilterId; label: string; statuses: string[] | null }[] = [
 ];
 
 const STATUS_STYLE: Record<string, { label: string; className: string }> = {
-  PENDING: { label: "Unpaid", className: "bg-amber-500/10 text-amber-400 border-amber-500/25" },
-  OVERDUE: { label: "Overdue", className: "bg-red-500/10 text-red-400 border-red-500/25" },
-  PENDING_VERIFICATION: { label: "Awaiting verification", className: "bg-blue-500/10 text-blue-400 border-blue-500/25" },
-  PAID: { label: "Paid", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/25" },
-  REJECTED: { label: "Rejected", className: "bg-red-500/10 text-red-400 border-red-500/25" },
-  VOID: { label: "Cancelled", className: "bg-zinc-800 text-zinc-400 border-zinc-700" },
+  PENDING: { label: "Unpaid", className: "bg-amber-500/10 text-ink-amber-400 border-amber-500/25" },
+  OVERDUE: { label: "Overdue", className: "bg-red-500/10 text-ink-red-400 border-red-500/25" },
+  PENDING_VERIFICATION: { label: "Awaiting verification", className: "bg-blue-500/10 text-ink-blue-400 border-blue-500/25" },
+  PAID: { label: "Paid", className: "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/25" },
+  REJECTED: { label: "Rejected", className: "bg-red-500/10 text-ink-red-400 border-red-500/25" },
+  VOID: { label: "Cancelled", className: "bg-control text-ink-muted border-line-strong" },
 };
 
 function day(iso: string): string {
@@ -113,12 +113,12 @@ export function InvoicesConsole({
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {[
-          { label: "Outstanding", value: totals.outstanding, tone: "text-amber-400" },
-          { label: "Awaiting verification", value: totals.review, tone: "text-blue-400" },
-          { label: "Collected", value: totals.collected, tone: "text-emerald-400" },
+          { label: "Outstanding", value: totals.outstanding, tone: "text-ink-amber-400" },
+          { label: "Awaiting verification", value: totals.review, tone: "text-ink-blue-400" },
+          { label: "Collected", value: totals.collected, tone: "text-ink-emerald-400" },
         ].map((t) => (
-          <div key={t.label} className="p-4 rounded-2xl border border-zinc-800 bg-[#0d0d10]">
-            <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-400">{t.label}</div>
+          <div key={t.label} className="p-4 rounded-2xl border border-line bg-sunken">
+            <div className="text-[11px] font-mono uppercase tracking-widest text-ink-muted">{t.label}</div>
             <div className={`mt-1 text-xl font-bold font-mono tabular-nums ${t.tone}`}>{money(t.value)}</div>
           </div>
         ))}
@@ -154,7 +154,7 @@ export function InvoicesConsole({
             <select
               value={type}
               onChange={(e) => setType(e.target.value)}
-              className="w-full sm:w-52 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="w-full sm:w-52 px-3 py-2 rounded-lg bg-raised border border-line-strong text-xs text-ink focus:outline-none focus:border-amber-500"
             >
               <option value="all">All types</option>
               {types.map(([value, label]) => (
@@ -166,20 +166,20 @@ export function InvoicesConsole({
           </label>
           <label className="relative block sm:w-64">
             <span className="sr-only">Search invoices</span>
-            <Search className="size-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="size-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Number, client, booking or project"
-              className="w-full pl-8 pr-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500"
+              className="w-full pl-8 pr-3 py-2 rounded-lg bg-raised border border-line-strong text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500"
             />
           </label>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] overflow-hidden">
-        <div className={`hidden md:grid ${COLS} gap-4 px-5 py-2.5 border-b border-zinc-800 text-[11px] font-mono uppercase tracking-widest text-zinc-400`}>
+      <div className="rounded-2xl border border-line bg-sunken overflow-hidden">
+        <div className={`hidden md:grid ${COLS} gap-4 px-5 py-2.5 border-b border-line text-[11px] font-mono uppercase tracking-widest text-ink-muted`}>
           <span>Invoice</span>
           <span>Client</span>
           <span>For</span>
@@ -190,42 +190,42 @@ export function InvoicesConsole({
 
         {visible.length === 0 ? (
           <div className="py-14 px-6 text-center space-y-2">
-            <Inbox className="size-8 text-zinc-400 mx-auto" />
-            <p className="text-sm text-zinc-300">{query || type !== "all" ? "No invoices match." : "No invoices here yet."}</p>
+            <Inbox className="size-8 text-ink-muted mx-auto" />
+            <p className="text-sm text-ink-mid">{query || type !== "all" ? "No invoices match." : "No invoices here yet."}</p>
           </div>
         ) : (
-          <ul className="divide-y divide-zinc-800/70">
+          <ul className="divide-y divide-line/70">
             {visible.map((inv) => {
-              const style = STATUS_STYLE[inv.status] ?? { label: inv.status, className: "bg-zinc-800 text-zinc-400 border-zinc-700" };
+              const style = STATUS_STYLE[inv.status] ?? { label: inv.status, className: "bg-control text-ink-muted border-line-strong" };
               return (
                 <li key={inv.id}>
                   <Link
                     href={studioPath(tenantSlug, `/admin/invoices/${inv.id}`)}
-                    className={`grid grid-cols-[1fr_auto] ${COLS} gap-x-4 gap-y-1 px-5 py-3.5 items-center hover:bg-zinc-900/60 focus-visible:bg-zinc-900/60 focus-visible:outline-none transition-colors`}
+                    className={`grid grid-cols-[1fr_auto] ${COLS} gap-x-4 gap-y-1 px-5 py-3.5 items-center hover:bg-raised/60 focus-visible:bg-raised/60 focus-visible:outline-none transition-colors`}
                   >
                     <span className="min-w-0">
-                      <span className="block text-xs font-mono text-white">{inv.invoiceNumber}</span>
-                      <span className="block text-[11px] text-zinc-400">Issued {day(inv.issuedAt)}</span>
+                      <span className="block text-xs font-mono text-ink">{inv.invoiceNumber}</span>
+                      <span className="block text-[11px] text-ink-muted">Issued {day(inv.issuedAt)}</span>
                     </span>
                     <span className="md:hidden justify-self-end">
                       <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${style.className}`}>{style.label}</span>
                     </span>
                     <span className="min-w-0 col-span-2 md:col-span-1">
-                      <span className="block text-xs text-zinc-200 truncate">{inv.clientName}</span>
-                      <span className="block text-[11px] text-zinc-400 truncate">{inv.clientEmail}</span>
+                      <span className="block text-xs text-ink-soft truncate">{inv.clientName}</span>
+                      <span className="block text-[11px] text-ink-muted truncate">{inv.clientEmail}</span>
                     </span>
                     <span className="min-w-0 col-span-2 md:col-span-1">
-                      <span className="block text-xs text-zinc-200 font-medium">{inv.typeLabel}</span>
+                      <span className="block text-xs text-ink-soft font-medium">{inv.typeLabel}</span>
                       {inv.reference && (
-                        <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[11px] font-mono bg-zinc-800/80 text-zinc-300 border border-zinc-700/60 truncate max-w-full">
+                        <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[11px] font-mono bg-control/80 text-ink-mid border border-line-strong/60 truncate max-w-full">
                           {inv.reference}
                         </span>
                       )}
                     </span>
-                    <span className="text-[11px] text-zinc-400">
+                    <span className="text-[11px] text-ink-muted">
                       {inv.status === "PAID" && inv.paidAt ? `Paid ${day(inv.paidAt)}` : `Due ${day(inv.dueDate)}`}
                     </span>
-                    <span className="text-xs font-mono tabular-nums text-white md:text-right">{money(inv.amount)}</span>
+                    <span className="text-xs font-mono tabular-nums text-ink md:text-right">{money(inv.amount)}</span>
                     <span className="hidden md:block justify-self-end">
                       <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-mono border whitespace-nowrap ${style.className}`}>
                         {style.label}

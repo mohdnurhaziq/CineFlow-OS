@@ -53,10 +53,10 @@ const BOOKING_STATUS_LABELS: Record<string, string> = {
 };
 
 function statusTone(status: string): string {
-  if (["PAID", "DELIVERED", "COMPLETED", "ACCEPTED"].includes(status)) return "text-emerald-400 border-emerald-500/25 bg-emerald-500/10";
-  if (["OVERDUE", "REJECTED", "NO_SHOW", "DECLINED"].includes(status)) return "text-rose-400 border-rose-500/25 bg-rose-500/10";
-  if (["CANCELLED", "VOID", "DRAFT"].includes(status)) return "text-zinc-400 border-zinc-700 bg-zinc-800";
-  return "text-amber-400 border-amber-500/25 bg-amber-500/10";
+  if (["PAID", "DELIVERED", "COMPLETED", "ACCEPTED"].includes(status)) return "text-ink-emerald-400 border-emerald-500/25 bg-emerald-500/10";
+  if (["OVERDUE", "REJECTED", "NO_SHOW", "DECLINED"].includes(status)) return "text-ink-rose-400 border-rose-500/25 bg-rose-500/10";
+  if (["CANCELLED", "VOID", "DRAFT"].includes(status)) return "text-ink-muted border-line-strong bg-control";
+  return "text-ink-amber-400 border-amber-500/25 bg-amber-500/10";
 }
 
 function StatusPill({ status, label }: { status: string; label: string }) {
@@ -81,13 +81,13 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-zinc-800 bg-[#121215] overflow-hidden">
-      <h2 className="flex items-center gap-2 px-4 py-3 border-b border-zinc-800 text-xs font-mono uppercase tracking-wider text-zinc-300">
-        <Icon className="size-3.5 text-amber-400" aria-hidden="true" />
+    <section className="rounded-2xl border border-line bg-panel overflow-hidden">
+      <h2 className="flex items-center gap-2 px-4 py-3 border-b border-line text-xs font-mono uppercase tracking-wider text-ink-mid">
+        <Icon className="size-3.5 text-ink-amber-400" aria-hidden="true" />
         {title}
-        <span className="text-zinc-400">{count}</span>
+        <span className="text-ink-muted">{count}</span>
       </h2>
-      {count === 0 ? <p className="px-4 py-5 text-xs text-zinc-400">{empty}</p> : <ul className="divide-y divide-zinc-800/80">{children}</ul>}
+      {count === 0 ? <p className="px-4 py-5 text-xs text-ink-muted">{empty}</p> : <ul className="divide-y divide-line/80">{children}</ul>}
     </section>
   );
 }
@@ -96,19 +96,19 @@ function Row({ href, title, meta, right }: { href?: string; title: React.ReactNo
   const body = (
     <>
       <div className="min-w-0">
-        <div className="flex items-center gap-2 min-w-0 text-sm font-semibold text-white">{title}</div>
-        <div className="text-xs text-zinc-400 truncate">{meta}</div>
+        <div className="flex items-center gap-2 min-w-0 text-sm font-semibold text-ink">{title}</div>
+        <div className="text-xs text-ink-muted truncate">{meta}</div>
       </div>
-      <div className="flex items-center gap-2 shrink-0 text-xs font-mono text-zinc-300 tabular-nums">
+      <div className="flex items-center gap-2 shrink-0 text-xs font-mono text-ink-mid tabular-nums">
         {right}
-        {href && <ChevronRight className="size-4 text-zinc-400 group-hover:text-amber-400 transition-colors" aria-hidden="true" />}
+        {href && <ChevronRight className="size-4 text-ink-muted group-hover:text-ink-amber-400 transition-colors" aria-hidden="true" />}
       </div>
     </>
   );
   return (
     <li>
       {href ? (
-        <Link href={href} className="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-zinc-800/40 transition-colors">
+        <Link href={href} className="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-control/40 transition-colors">
           {body}
         </Link>
       ) : (
@@ -179,9 +179,9 @@ export default async function AdminClientPage({ params }: ClientPageProps) {
       {/* Stats */}
       <dl className={cn("grid grid-cols-2 gap-3", money ? "sm:grid-cols-4" : "sm:grid-cols-2")}>
         {stats.map((s) => (
-          <div key={s.label} className="rounded-xl border border-zinc-800 bg-[#121215] px-4 py-3">
-            <dt className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">{s.label}</dt>
-            <dd className={cn("mt-1 text-lg font-bold tabular-nums", s.highlight ? "text-amber-400" : "text-white")}>{s.value}</dd>
+          <div key={s.label} className="rounded-xl border border-line bg-panel px-4 py-3">
+            <dt className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">{s.label}</dt>
+            <dd className={cn("mt-1 text-lg font-bold tabular-nums", s.highlight ? "text-ink-amber-400" : "text-ink")}>{s.value}</dd>
           </div>
         ))}
       </dl>

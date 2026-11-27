@@ -190,13 +190,13 @@ export function ShowcaseBigSlider({
   };
 
   return (
-    <section aria-label="Auto-sliding Portfolio Showcase" className="border-b border-zinc-800/60">
+    <section aria-label="Auto-sliding Portfolio Showcase" className="border-b border-line/60">
       {/* Main Big Slider Container with Overflow Hidden */}
       <div
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className="group relative w-full h-[115vw] min-h-[420px] max-h-[75svh] sm:h-[calc(100svh-8rem)] sm:max-h-[900px] overflow-hidden bg-[#0b0b0e] select-none"
+        className="group relative w-full h-[115vw] min-h-[420px] max-h-[75svh] sm:h-[calc(100svh-8rem)] sm:max-h-[900px] overflow-hidden bg-page select-none"
       >
         {/* Horizontal Sliding Track: Translates -100% per slide */}
         <div
@@ -206,7 +206,7 @@ export function ShowcaseBigSlider({
           {slides.map((slide, idx) => (
             <div
               key={slide.key}
-              className="relative w-full h-full shrink-0 overflow-hidden bg-zinc-950 flex items-center justify-center"
+              className="relative w-full h-full shrink-0 overflow-hidden bg-page flex items-center justify-center"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -220,7 +220,7 @@ export function ShowcaseBigSlider({
         </div>
 
         {/* Cinematic Vignette & Shadows Overlay */}
-        <div className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-black/95 via-black/25 to-black/50" />
+        <div className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-scrim/95 via-scrim/25 to-scrim/50" />
 
         {/* Ambient Brand Color Tint */}
         <div
@@ -233,13 +233,13 @@ export function ShowcaseBigSlider({
         {/* Top Badges */}
         <div className={`absolute top-5 inset-x-0 z-30 flex items-center justify-between flex-wrap gap-2 pointer-events-none ${EDGE}`}>
           <div className="flex items-center gap-2 pointer-events-auto">
-            <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-black/70 backdrop-blur-md text-white border border-white/10 flex items-center gap-1.5 shadow-lg">
+            <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-scrim/70 backdrop-blur-md text-on-media border border-ink/10 flex items-center gap-1.5 shadow-lg">
               {currentSlide.discipline === "VIDEOGRAPHY" ? (
-                <Film className="size-3.5 text-cyan-400" />
+                <Film className="size-3.5 text-ink-cyan-400" />
               ) : currentSlide.discipline === "PHOTOGRAPHY" ? (
-                <Camera className="size-3.5 text-amber-400" />
+                <Camera className="size-3.5 text-ink-amber-400" />
               ) : (
-                <Layers className="size-3.5 text-amber-400" />
+                <Layers className="size-3.5 text-ink-amber-400" />
               )}
               <span>{disciplineLabel(currentSlide.discipline)}</span>
             </span>
@@ -257,7 +257,7 @@ export function ShowcaseBigSlider({
             </span>
 
             {currentSlide.totalProjectPhotos > 1 && (
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-black/60 backdrop-blur-md text-zinc-300 border border-white/10">
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-scrim/60 backdrop-blur-md text-ink-mid border border-ink/10">
                 Photo {currentSlide.photoIndex} of {currentSlide.totalProjectPhotos}
               </span>
             )}
@@ -265,23 +265,23 @@ export function ShowcaseBigSlider({
 
           <div className="flex items-center gap-2 pointer-events-auto">
             {isVideo && (
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-blue-500/30 backdrop-blur-md text-blue-300 border border-blue-400/40 flex items-center gap-1.5 shadow-lg">
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-blue-500/30 backdrop-blur-md text-ink-blue-300 border border-blue-400/40 flex items-center gap-1.5 shadow-lg">
                 <Play className="size-3 fill-current" /> Video Stream
               </span>
             )}
             {total > 1 && (
-              <span className="flex items-center gap-2 rounded-full border border-white/10 bg-black/60 py-1 pl-3 pr-1 text-xs font-mono text-zinc-300 backdrop-blur-md">
+              <span className="flex items-center gap-2 rounded-full border border-ink/10 bg-scrim/60 py-1 pl-3 pr-1 text-xs font-mono text-ink-mid backdrop-blur-md">
                 <span>
-                  <strong className="text-white">{String(currentIndex + 1).padStart(2, "0")}</strong> / {String(total).padStart(2, "0")}
+                  <strong className="text-ink">{String(currentIndex + 1).padStart(2, "0")}</strong> / {String(total).padStart(2, "0")}
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsPlaying((p) => !p)}
-                  className="rounded-full p-1.5 text-zinc-300 transition-colors hover:text-white"
+                  className="rounded-full p-1.5 text-ink-mid transition-colors hover:text-ink"
                   title={isPlaying ? "Pause auto-slide" : "Play auto-slide"}
                   aria-label={isPlaying ? "Pause auto-slide" : "Play auto-slide"}
                 >
-                  {isPlaying ? <Pause className="size-3.5 text-amber-400" /> : <Play className="size-3.5 fill-amber-400 text-amber-400" />}
+                  {isPlaying ? <Pause className="size-3.5 text-ink-amber-400" /> : <Play className="size-3.5 fill-amber-400 text-ink-amber-400" />}
                 </button>
               </span>
             )}
@@ -293,12 +293,12 @@ export function ShowcaseBigSlider({
           <button
             type="button"
             onClick={handleActionClick}
-            className="pointer-events-auto opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-90 group-hover:scale-100 size-16 sm:size-20 rounded-full flex items-center justify-center text-black font-bold shadow-2xl backdrop-blur-md hover:scale-110 active:scale-95"
+            className="pointer-events-auto opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-90 group-hover:scale-100 size-16 sm:size-20 rounded-full flex items-center justify-center text-on-accent font-bold shadow-2xl backdrop-blur-md hover:scale-110 active:scale-95"
             style={{ backgroundColor: accentColor }}
             aria-label={isVideo ? "Watch Video Reel" : "View Full Portfolio Photos"}
           >
             {isVideo ? (
-              <Play className="size-7 sm:size-8 ml-1 fill-black" />
+              <Play className="size-7 sm:size-8 ml-1 fill-scrim" />
             ) : (
               <Eye className="size-7 sm:size-8" />
             )}
@@ -314,10 +314,10 @@ export function ShowcaseBigSlider({
                 e.stopPropagation();
                 prevSlide();
               }}
-              className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-30 size-11 sm:size-13 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md text-white border border-white/15 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 shadow-xl"
+              className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-30 size-11 sm:size-13 rounded-full bg-scrim/60 hover:bg-scrim/90 backdrop-blur-md text-on-media border border-ink/15 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 shadow-xl"
               aria-label="Previous showcase photo"
             >
-              <ChevronLeft className="size-6 text-white" />
+              <ChevronLeft className="size-6 text-ink" />
             </button>
 
             <button
@@ -326,10 +326,10 @@ export function ShowcaseBigSlider({
                 e.stopPropagation();
                 nextSlide();
               }}
-              className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 size-11 sm:size-13 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md text-white border border-white/15 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 shadow-xl"
+              className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 size-11 sm:size-13 rounded-full bg-scrim/60 hover:bg-scrim/90 backdrop-blur-md text-on-media border border-ink/15 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 shadow-xl"
               aria-label="Next showcase photo"
             >
-              <ChevronRight className="size-6 text-white" />
+              <ChevronRight className="size-6 text-ink" />
             </button>
           </>
         )}
@@ -337,16 +337,16 @@ export function ShowcaseBigSlider({
         {/* Bottom Slide Info & Call-To-Action */}
         <div className={`absolute bottom-0 inset-x-0 z-30 py-6 sm:py-8 md:py-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 ${EDGE}`}>
           <div className="space-y-2 max-w-2xl text-left">
-            <span className="text-xs sm:text-sm font-mono text-zinc-300 block drop-shadow">
-              Client: <strong className="text-white">{currentSlide.clientName}</strong>
+            <span className="text-xs sm:text-sm font-mono text-ink-mid block drop-shadow">
+              Client: <strong className="text-ink">{currentSlide.clientName}</strong>
             </span>
 
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight drop-shadow-lg line-clamp-2 leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-ink tracking-tight drop-shadow-lg line-clamp-2 leading-tight">
               {currentSlide.title}
             </h2>
 
             {currentSlide.servicePackage && (
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-300 pt-1">
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-ink-mid pt-1">
                 <span>Featured Package:</span>
                 <span
                   className="font-bold underline decoration-amber-500/50 underline-offset-4"
@@ -362,12 +362,12 @@ export function ShowcaseBigSlider({
             <button
               type="button"
               onClick={handleActionClick}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-black transition-all duration-200 shadow-xl hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-on-accent transition-all duration-200 shadow-xl hover:scale-105 active:scale-95"
               style={{ backgroundColor: accentColor }}
             >
               {isVideo ? (
                 <>
-                  <Play className="size-4 fill-black" />
+                  <Play className="size-4 fill-scrim" />
                   <span>Watch Reel</span>
                 </>
               ) : (
@@ -384,7 +384,7 @@ export function ShowcaseBigSlider({
         {total > 1 && isPlaying && (
           <div
             key={currentIndex}
-            className="absolute bottom-0 inset-x-0 h-1 bg-white/10 z-40 overflow-hidden"
+            className="absolute bottom-0 inset-x-0 h-1 bg-ink/10 z-40 overflow-hidden"
           >
             <div
               className="h-full origin-left"
@@ -412,7 +412,7 @@ export function ShowcaseBigSlider({
                 className={`group relative rounded-xl overflow-hidden transition-all duration-300 ${
                   isActive
                     ? "w-16 sm:w-20 h-10 sm:h-12 border-2 ring-2 shadow-lg scale-105"
-                    : "w-9 sm:w-12 h-9 sm:h-12 border border-zinc-800 opacity-50 hover:opacity-100"
+                    : "w-9 sm:w-12 h-9 sm:h-12 border border-line opacity-50 hover:opacity-100"
                 }`}
                 style={{
                   borderColor: isActive ? accentColor : undefined,

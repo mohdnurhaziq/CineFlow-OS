@@ -58,7 +58,7 @@ export function TeamRoleDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -66,10 +66,10 @@ export function TeamRoleDialog({
       <div
         {...dialog}
         aria-labelledby="team-role-title"
-        className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-800 bg-[#121215] p-5 sm:p-6 shadow-2xl"
+        className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-panel p-5 sm:p-6 shadow-2xl"
       >
       <form onSubmit={submit} className="space-y-5">
-        <h2 id="team-role-title" className="text-base font-semibold text-white">
+        <h2 id="team-role-title" className="text-base font-semibold text-ink">
           {role ? `Edit ${role.name}` : "New role"}
         </h2>
         <div>
@@ -80,7 +80,7 @@ export function TeamRoleDialog({
         </div>
         <AccessEditor value={access} onChange={setAccess} idPrefix="role" />
         {role && role.members > 0 && (
-          <p className="text-sm text-amber-300" role="status">
+          <p className="text-sm text-ink-amber-300" role="status">
             This changes access for {role.members} {role.members === 1 ? "person" : "people"}.
           </p>
         )}

@@ -33,14 +33,14 @@ export function AddonsSelector({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-[11px] font-mono uppercase tracking-wider text-amber-400 block">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-ink-amber-400 block">
             CUSTOMIZE PRODUCTION SCOPE
           </span>
-          <h3 className="text-lg font-bold text-white tracking-tight">
+          <h3 className="text-lg font-bold text-ink tracking-tight">
             Optional Production Upgrades &amp; Line Items
           </h3>
         </div>
-        <span className="text-xs font-mono text-zinc-400">
+        <span className="text-xs font-mono text-ink-muted">
           {selectedIds.size} of {addOns.length} selected
         </span>
       </div>
@@ -59,28 +59,28 @@ export function AddonsSelector({
                 isReadOnly ? "cursor-default" : "cursor-pointer active:scale-[0.99]"
               } ${
                 isSelected
-                  ? "bg-gradient-to-r from-amber-950/20 via-[#15151a] to-[#15151a] border-amber-500/60 shadow-lg shadow-amber-500/5"
-                  : "bg-[#121215] border-zinc-800 hover:border-zinc-700 hover:bg-[#15151a]"
+                  ? "bg-gradient-to-r from-amber-950/20 via-panel to-panel border-amber-500/60 shadow-lg shadow-amber-500/5"
+                  : "bg-panel border-line hover:border-line-strong hover:bg-panel"
               }`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-sm text-white">{addon.name}</span>
+                    <span className="font-semibold text-sm text-ink">{addon.name}</span>
                     {isSelected && (
-                      <span className="px-1.5 py-0.2 rounded text-[11px] font-mono uppercase font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                      <span className="px-1.5 py-0.2 rounded text-[11px] font-mono uppercase font-bold bg-amber-500/10 text-ink-amber-400 border border-amber-500/30">
                         Added
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed font-sans">
+                  <p className="text-xs text-ink-muted leading-relaxed font-sans">
                     {addon.description}
                   </p>
                 </div>
 
                 {/* Checkbox indicator & Price */}
                 <div className="shrink-0 text-right space-y-1.5">
-                  <div className="font-mono text-sm font-bold text-white tabular-nums">
+                  <div className="font-mono text-sm font-bold text-ink tabular-nums">
                     +{formatMoney(currency, addon.price)}
                   </div>
 
@@ -88,8 +88,8 @@ export function AddonsSelector({
                     <div
                       className={`size-6 rounded-md border flex items-center justify-center transition-colors ${
                         isSelected
-                          ? "bg-amber-500 border-amber-500 text-black shadow-sm"
-                          : "border-zinc-700 bg-zinc-900 text-transparent"
+                          ? "bg-amber-500 border-amber-500 text-on-accent shadow-sm"
+                          : "border-line-strong bg-raised text-transparent"
                       }`}
                     >
                       <Check className="size-3.5 stroke-[3]" />
@@ -99,7 +99,7 @@ export function AddonsSelector({
               </div>
 
               {addon.unit && addon.unit !== "fixed" && (
-                <div className="mt-2 pt-2 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-400">
+                <div className="mt-2 pt-2 border-t border-line/80 text-[11px] font-mono text-ink-muted">
                   Billing Unit: {addon.unit.replace(/_/g, " ").toUpperCase()}
                 </div>
               )}

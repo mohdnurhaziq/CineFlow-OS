@@ -38,7 +38,7 @@ export function AdminUserNav({ tenantSlug, user, roleLabel, switcher = [] }: Adm
     return (
       <Link
         href={studioPath(tenantSlug, "/login")}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-amber-400 bg-amber-500/10 border border-amber-500/20 hover:bg-amber-500/20 transition-colors"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-ink-amber-400 bg-amber-500/10 border border-amber-500/20 hover:bg-amber-500/20 transition-colors"
       >
         <LogIn className="size-3.5" />
         <span>Studio Login</span>
@@ -58,12 +58,12 @@ export function AdminUserNav({ tenantSlug, user, roleLabel, switcher = [] }: Adm
   return (
     <div data-tour="account" className="flex items-center gap-2.5">
       <div className="flex items-center gap-2">
-        <div className="size-7 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-[11px] font-bold text-amber-400">
+        <div className="size-7 rounded-full bg-control border border-line-strong flex items-center justify-center text-[11px] font-bold text-ink-amber-400">
           {initials}
         </div>
         <div className="hidden md:flex flex-col text-left">
-          <span className="text-xs font-medium text-white line-clamp-1">{user.name}</span>
-          <span className="text-[11px] font-mono text-zinc-400 uppercase">{roleLabel ?? user.role.replace(/_/g, " ")}</span>
+          <span className="text-xs font-medium text-ink line-clamp-1">{user.name}</span>
+          <span className="text-[11px] font-mono text-ink-muted uppercase">{roleLabel ?? user.role.replace(/_/g, " ")}</span>
         </div>
       </div>
 
@@ -71,7 +71,7 @@ export function AdminUserNav({ tenantSlug, user, roleLabel, switcher = [] }: Adm
         href={studioPath(tenantSlug, "/admin?tour=1")}
         title="Take the tour"
         aria-label="Take the tour"
-        className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+        className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-control transition-colors"
       >
         <PlayCircle className="size-3.5" />
       </Link>
@@ -82,7 +82,7 @@ export function AdminUserNav({ tenantSlug, user, roleLabel, switcher = [] }: Adm
         type="button"
         onClick={handleLogout}
         title="Sign Out"
-        className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+        className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-control transition-colors"
       >
         <LogOut className="size-3.5" />
       </button>

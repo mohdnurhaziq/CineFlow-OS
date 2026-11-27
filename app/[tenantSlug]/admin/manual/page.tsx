@@ -31,19 +31,19 @@ export default async function ManualIndexPage({ params }: ManualPageProps) {
 
       {areas.map((area) => (
         <section key={area} className="space-y-3">
-          <h2 className="text-[11px] font-mono uppercase tracking-widest text-zinc-400">{area}</h2>
+          <h2 className="text-[11px] font-mono uppercase tracking-widest text-ink-muted">{area}</h2>
           <ul className="space-y-3">
             {MANUAL_TOPICS.filter((t) => t.area === area).map((topic) => (
               <li key={topic.slug}>
                 <Link
                   href={manualTopicHref(tenantSlug, topic.slug)}
-                  className="group flex items-start justify-between gap-4 rounded-2xl border border-zinc-800 bg-[#121215] p-5 hover:border-zinc-700 hover:bg-[#151518] transition-colors"
+                  className="group flex items-start justify-between gap-4 rounded-2xl border border-line bg-panel p-5 hover:border-line-strong hover:bg-panel transition-colors"
                 >
                   <div className="space-y-1 min-w-0">
-                    <p className="text-sm font-semibold text-white group-hover:text-amber-400 transition-colors">{topic.title}</p>
-                    <p className="text-xs leading-relaxed text-zinc-400 max-w-2xl">{topic.summary}</p>
+                    <p className="text-sm font-semibold text-ink group-hover:text-ink-amber-400 transition-colors">{topic.title}</p>
+                    <p className="text-xs leading-relaxed text-ink-muted max-w-2xl">{topic.summary}</p>
                   </div>
-                  <ArrowRight className="size-4 shrink-0 mt-0.5 text-zinc-400 group-hover:text-amber-400 transition-colors" aria-hidden="true" />
+                  <ArrowRight className="size-4 shrink-0 mt-0.5 text-ink-muted group-hover:text-ink-amber-400 transition-colors" aria-hidden="true" />
                 </Link>
               </li>
             ))}

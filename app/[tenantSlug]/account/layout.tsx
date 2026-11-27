@@ -58,7 +58,7 @@ export default async function ClientAccountLayout({ children, params }: ClientAc
   if (!client) redirect(studioPath(tenantSlug, "/login"));
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] flex flex-col selection:bg-amber-500/20 selection:text-amber-400 print:bg-white print:min-h-0">
+    <div className="min-h-screen bg-page text-ink flex flex-col selection:bg-amber-500/20 selection:text-ink-amber-400 print:bg-paper print:min-h-0">
       <ClientAccountHeader
         tenant={tenant}
         client={client}

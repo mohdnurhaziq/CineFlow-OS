@@ -85,18 +85,18 @@ export function VaultShell({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* 1. Hero Header */}
-      <div className="space-y-4 pb-6 border-b border-zinc-800">
+      <div className="space-y-4 pb-6 border-b border-line">
         {/* Navigation Breadcrumb */}
         <div className="flex items-center justify-between">
           <Link
             href={back.href}
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-ink-muted hover:text-ink transition-colors"
           >
             <ArrowLeft className="size-3.5" />
             <span>{back.label}</span>
           </Link>
 
-          <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-ink-muted">
             YOUR GALLERY
           </span>
         </div>
@@ -105,30 +105,30 @@ export function VaultShell({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs text-amber-400 font-bold">
+              <span className="font-mono text-xs text-ink-amber-400 font-bold">
                 #{project.projectNumber}
               </span>
-              <span className="text-zinc-400">•</span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono uppercase bg-zinc-800 text-zinc-300 border border-zinc-700">
+              <span className="text-ink-muted">•</span>
+              <span className="px-2 py-0.5 rounded text-[11px] font-mono uppercase bg-control text-ink-mid border border-line-strong">
                 {disciplineLabel(project.discipline)}
               </span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono uppercase bg-zinc-800 text-zinc-300 border border-zinc-700">
+              <span className="px-2 py-0.5 rounded text-[11px] font-mono uppercase bg-control text-ink-mid border border-line-strong">
                 {project.category}
               </span>
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
               {project.title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400 font-sans pt-1">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted font-sans pt-1">
               <div className="flex items-center gap-1.5">
-                <User className="size-3.5 text-zinc-400" />
-                <span>Client: <strong className="text-white">{project.client.name}</strong></span>
+                <User className="size-3.5 text-ink-muted" />
+                <span>Client: <strong className="text-ink">{project.client.name}</strong></span>
               </div>
               <span>•</span>
               <div>
-                <span>Studio contact: <strong className="text-white">{project.studioLead.name}</strong></span>
+                <span>Studio contact: <strong className="text-ink">{project.studioLead.name}</strong></span>
               </div>
             </div>
           </div>
@@ -136,49 +136,49 @@ export function VaultShell({
           {/* Dual-Tier Payment Status Badge (without money: only whether the files are released) */}
           <div className="shrink-0">
             {!money ? (
-              <div className="p-3.5 rounded-xl bg-zinc-800/60 border border-zinc-700 flex items-center gap-2.5">
-                {released ? <CheckCircle2 className="size-5 text-emerald-400" /> : <Lock className="size-5 text-zinc-400" />}
+              <div className="p-3.5 rounded-xl bg-control/60 border border-line-strong flex items-center gap-2.5">
+                {released ? <CheckCircle2 className="size-5 text-ink-emerald-400" /> : <Lock className="size-5 text-ink-muted" />}
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 font-bold block">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-ink-muted font-bold block">
                     {released ? "FILES RELEASED" : "PREVIEWS ONLY"}
                   </span>
-                  <span className="text-xs font-semibold text-white">
+                  <span className="text-xs font-semibold text-ink">
                     {released ? "Full-resolution files unlocked" : "Watermarked until released"}
                   </span>
                 </div>
               </div>
             ) : isPaid ? (
               <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-2.5">
-                <CheckCircle2 className="size-5 text-emerald-400" />
+                <CheckCircle2 className="size-5 text-ink-emerald-400" />
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-bold block">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-ink-emerald-400 font-bold block">
                     PAID IN FULL
                   </span>
-                  <span className="text-xs font-semibold text-white">
+                  <span className="text-xs font-semibold text-ink">
                     Master Deliverables Unlocked
                   </span>
                 </div>
               </div>
             ) : released ? (
               <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-2.5">
-                <CheckCircle2 className="size-5 text-emerald-400" />
+                <CheckCircle2 className="size-5 text-ink-emerald-400" />
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-bold block">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-ink-amber-400 font-bold block">
                     BALANCE DUE
                   </span>
-                  <span className="text-xs font-semibold text-white">
+                  <span className="text-xs font-semibold text-ink">
                     Full-resolution photos ready
                   </span>
                 </div>
               </div>
             ) : (
               <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-2.5">
-                <Lock className="size-5 text-amber-400" />
+                <Lock className="size-5 text-ink-amber-400" />
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-bold block">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-ink-amber-400 font-bold block">
                     DOWNLOADS LOCKED
                   </span>
-                  <span className="text-xs font-semibold text-white">
+                  <span className="text-xs font-semibold text-ink">
                     Balance still to pay
                   </span>
                 </div>
@@ -201,7 +201,7 @@ export function VaultShell({
       )}
 
       {/* 3. Top Master Download Actions Bar */}
-      <div className="p-4 rounded-xl border border-zinc-800 bg-[#121215] flex flex-wrap items-center justify-between gap-4 shadow-md">
+      <div className="p-4 rounded-xl border border-line bg-panel flex flex-wrap items-center justify-between gap-4 shadow-md">
         <div className="flex flex-wrap items-center gap-3">
           {/* Download Photo ZIP */}
           {photoItems.length > 0 && (
@@ -217,10 +217,10 @@ export function VaultShell({
             ) : (
               <button
                 disabled
-                className="px-4 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono text-xs flex items-center gap-2 cursor-not-allowed opacity-60"
+                className="px-4 py-2.5 rounded-lg bg-raised border border-line text-ink-muted font-mono text-xs flex items-center gap-2 cursor-not-allowed opacity-60"
                 title="Pay the balance to download all photos"
               >
-                <Lock className="size-4 text-zinc-400" />
+                <Lock className="size-4 text-ink-muted" />
                 <span>Download all photos (locked)</span>
               </button>
             )
@@ -234,16 +234,16 @@ export function VaultShell({
                 download
                 className={buttonVariants({ variant: "secondary" })}
               >
-                <Film className="size-4 text-amber-400" />
+                <Film className="size-4 text-ink-amber-400" />
                 <span>Download full-quality video</span>
               </a>
             ) : (
               <button
                 disabled
-                className="px-4 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono text-xs flex items-center gap-2 cursor-not-allowed opacity-60"
+                className="px-4 py-2.5 rounded-lg bg-raised border border-line text-ink-muted font-mono text-xs flex items-center gap-2 cursor-not-allowed opacity-60"
                 title="Pay the balance to download the full-quality video"
               >
-                <Lock className="size-4 text-zinc-400" />
+                <Lock className="size-4 text-ink-muted" />
                 <span>Download video (locked)</span>
               </button>
             )
@@ -252,10 +252,10 @@ export function VaultShell({
 
         {/* Favorites count indicator */}
         {photoItems.length > 0 && (
-          <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-            <Heart className="size-3.5 fill-red-500 text-red-500" />
+          <div className="flex items-center gap-2 text-xs font-mono text-ink-muted">
+            <Heart className="size-3.5 fill-red-500 text-ink-red-500" />
             <span>
-              Favorites: <strong className="text-white">{favoriteCount}</strong> / {totalPhotos}
+              Favorites: <strong className="text-ink">{favoriteCount}</strong> / {totalPhotos}
             </span>
           </div>
         )}

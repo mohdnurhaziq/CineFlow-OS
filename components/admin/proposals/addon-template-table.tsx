@@ -106,9 +106,9 @@ export function AddOnTemplateTable({
 
   if (templates.length === 0) {
     return (
-      <div className="p-8 text-center rounded-2xl border border-zinc-800 bg-[#0d0d10]">
-        <p className="text-sm text-zinc-400">No proposal add-on templates created yet.</p>
-        <p className="text-xs text-zinc-400 mt-1">Configure options like Drone 4K, 2nd Shooter, or RAW Delivery.</p>
+      <div className="p-8 text-center rounded-2xl border border-line bg-sunken">
+        <p className="text-sm text-ink-muted">No proposal add-on templates created yet.</p>
+        <p className="text-xs text-ink-muted mt-1">Configure options like Drone 4K, 2nd Shooter, or RAW Delivery.</p>
       </div>
     );
   }
@@ -116,16 +116,16 @@ export function AddOnTemplateTable({
   return (
     <div className="space-y-4">
       {errorMessage && (
-        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2">
+        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-ink-red-400 text-xs flex items-center gap-2">
           <AlertCircle className="size-4 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
-      <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] overflow-hidden">
+      <div className="rounded-2xl border border-line bg-sunken overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-zinc-300">
-            <thead className="text-[11px] font-mono uppercase bg-zinc-900/60 text-zinc-400 border-b border-zinc-800">
+          <table className="w-full text-left text-sm text-ink-mid">
+            <thead className="text-[11px] font-mono uppercase bg-raised/60 text-ink-muted border-b border-line">
               <tr>
                 <th scope="col" className="px-4 py-3">Add-On Name</th>
                 <th scope="col" className="px-4 py-3">Description</th>
@@ -135,16 +135,16 @@ export function AddOnTemplateTable({
                 <th scope="col" className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-line/60">
               {templates.map((t) => (
-                <tr key={t.id} className="hover:bg-zinc-900/30 transition-colors">
-                  <td className="px-4 py-3 font-medium text-white">
+                <tr key={t.id} className="hover:bg-raised/30 transition-colors">
+                  <td className="px-4 py-3 font-medium text-ink">
                     <div className="font-bold">{t.name}</div>
                   </td>
-                  <td className="px-4 py-3 text-xs text-zinc-400 max-w-sm">
+                  <td className="px-4 py-3 text-xs text-ink-muted max-w-sm">
                     <p className="line-clamp-2">{t.description}</p>
                   </td>
-                  <td className="px-4 py-3 font-mono font-medium text-amber-400 whitespace-nowrap">
+                  <td className="px-4 py-3 font-mono font-medium text-ink-amber-400 whitespace-nowrap">
                     {formatPrice(t.price, t.unit)}
                   </td>
                   <td className="px-4 py-3 text-center">
@@ -156,11 +156,11 @@ export function AddOnTemplateTable({
                       title="Toggle auto-select default"
                     >
                       {t.isDefault ? (
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-ink-amber-300 border border-amber-500/40 flex items-center gap-1">
                           <Sparkles className="size-3" /> Default
                         </span>
                       ) : (
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-zinc-400 bg-zinc-800 border border-zinc-700 hover:text-zinc-300">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-ink-muted bg-control border border-line-strong hover:text-ink-mid">
                           Optional
                         </span>
                       )}
@@ -175,11 +175,11 @@ export function AddOnTemplateTable({
                       title="Toggle active status"
                     >
                       {t.isActive ? (
-                        <span className="px-2 py-0.5 rounded-full text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-full text-[11px] font-mono text-ink-emerald-400 bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-1">
                           <CheckCircle className="size-3" /> Active
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-[11px] font-mono text-zinc-400 bg-zinc-800 border border-zinc-700 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-full text-[11px] font-mono text-ink-muted bg-control border border-line-strong flex items-center gap-1">
                           <XCircle className="size-3" /> Disabled
                         </span>
                       )}
@@ -191,7 +191,7 @@ export function AddOnTemplateTable({
                       <button
                         type="button"
                         onClick={() => onEdit(t)}
-                        className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+                        className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-control transition-colors"
                         title="Edit Add-On"
                       >
                         <Edit2 className="size-3.5" />
@@ -200,7 +200,7 @@ export function AddOnTemplateTable({
                         type="button"
                         onClick={() => handleDelete(t)}
                         disabled={deletingId === t.id}
-                        className="p-1.5 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-50"
+                        className="p-1.5 rounded-lg text-ink-muted hover:text-ink-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-50"
                         title="Delete Add-On"
                       >
                         {deletingId === t.id ? (

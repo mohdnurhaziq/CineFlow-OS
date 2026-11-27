@@ -14,16 +14,16 @@ import { cn } from "@/lib/utils";
  *  - destructive: the final "yes, delete it" in a confirmation
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090b] disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-amber-500 text-black hover:bg-amber-400",
+        primary: "bg-amber-500 text-on-accent hover:bg-amber-400",
         secondary:
-          "border border-zinc-800 bg-zinc-900/60 text-zinc-200 hover:border-zinc-700 hover:bg-zinc-800/80 hover:text-white",
-        ghost: "text-zinc-300 hover:bg-zinc-800/80 hover:text-white",
-        danger: "border border-red-500/30 bg-red-500/10 text-red-300 hover:bg-red-500/20 hover:text-red-200",
-        destructive: "bg-red-600 text-white hover:bg-red-500",
+          "border border-line bg-raised/60 text-ink-soft hover:border-line-strong hover:bg-control/80 hover:text-ink",
+        ghost: "text-ink-mid hover:bg-control/80 hover:text-ink",
+        danger: "border border-red-500/30 bg-red-500/10 text-ink-red-300 hover:bg-red-500/20 hover:text-ink-red-200",
+        destructive: "bg-red-600 text-on-solid hover:bg-red-500",
       },
       size: {
         sm: "min-h-8 px-3 py-1.5 text-xs [&_svg]:size-3.5",

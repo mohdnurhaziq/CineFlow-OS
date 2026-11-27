@@ -62,7 +62,7 @@ export default async function ReleasesPage({ params }: ReleasesPageProps) {
   });
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] selection:bg-amber-500/20 selection:text-amber-400">
+    <div className="min-h-screen bg-page text-ink selection:bg-amber-500/20 selection:text-ink-amber-400">
       <StudioPageHeader tenantSlug={tenant.slug} />
       <main className="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <ReleaseFormShell

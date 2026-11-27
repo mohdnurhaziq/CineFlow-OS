@@ -66,18 +66,18 @@ export function JobHeader({
   const shootDate = booking?.date ?? plannedShoot?.date ?? null;
   const shootDay = shootDate ? formatSlotDate(shootDate, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : null;
   const shootTime = booking?.startTime ? (booking.endTime ? `${booking.startTime} – ${booking.endTime}` : booking.startTime) : plannedShoot ? `Call ${plannedShoot.time}` : null;
-  const toneCls = payment?.tone === "paid" ? "text-emerald-400" : payment?.tone === "due" ? "text-amber-300" : "text-zinc-400";
+  const toneCls = payment?.tone === "paid" ? "text-ink-emerald-400" : payment?.tone === "due" ? "text-ink-amber-300" : "text-ink-muted";
 
   return (
     <header className="space-y-5">
       <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">{title}</h1>
-        <p className="text-sm text-zinc-400 mt-1">
-          {client.name} · <a href={`mailto:${client.email}`} className="hover:text-white">{client.email}</a>
+        <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">{title}</h1>
+        <p className="text-sm text-ink-muted mt-1">
+          {client.name} · <a href={`mailto:${client.email}`} className="hover:text-ink">{client.email}</a>
           {client.phone ? (
             <>
               {" · "}
-              <a href={`tel:${client.phone.replace(/\s+/g, "")}`} className="hover:text-white">
+              <a href={`tel:${client.phone.replace(/\s+/g, "")}`} className="hover:text-ink">
                 {client.phone}
               </a>
             </>
@@ -85,33 +85,33 @@ export function JobHeader({
         </p>
       </div>
 
-      <dl className={`grid grid-cols-2 ${payment ? "sm:grid-cols-4" : "sm:grid-cols-3"} gap-px rounded-xl overflow-hidden border border-zinc-800 bg-zinc-800`}>
-        <div className="bg-[#0d0d10] px-4 py-3">
-          <dt className="text-xs text-zinc-400">Shoot</dt>
-          <dd className="text-sm font-semibold text-white mt-1">
+      <dl className={`grid grid-cols-2 ${payment ? "sm:grid-cols-4" : "sm:grid-cols-3"} gap-px rounded-xl overflow-hidden border border-line bg-control`}>
+        <div className="bg-sunken px-4 py-3">
+          <dt className="text-xs text-ink-muted">Shoot</dt>
+          <dd className="text-sm font-semibold text-ink mt-1">
             {shootDay ?? "Not scheduled"}
-            {shootTime && <span className="block font-normal text-zinc-300">{shootTime}</span>}
+            {shootTime && <span className="block font-normal text-ink-mid">{shootTime}</span>}
           </dd>
         </div>
-        <div className="bg-[#0d0d10] px-4 py-3">
-          <dt className="text-xs text-zinc-400">Package</dt>
-          <dd className="text-sm font-semibold text-white mt-1">{booking?.packageName ?? "—"}</dd>
+        <div className="bg-sunken px-4 py-3">
+          <dt className="text-xs text-ink-muted">Package</dt>
+          <dd className="text-sm font-semibold text-ink mt-1">{booking?.packageName ?? "—"}</dd>
         </div>
         {payment && (
-          <div className="bg-[#0d0d10] px-4 py-3">
-            <dt className="text-xs text-zinc-400">Payment</dt>
+          <div className="bg-sunken px-4 py-3">
+            <dt className="text-xs text-ink-muted">Payment</dt>
             <dd className={`text-sm font-semibold mt-1 ${toneCls}`}>{payment.label}</dd>
           </div>
         )}
-        <div className="bg-[#0d0d10] px-4 py-3">
-          <dt className="text-xs text-zinc-400">{booking ? "Booking" : "Project"}</dt>
+        <div className="bg-sunken px-4 py-3">
+          <dt className="text-xs text-ink-muted">{booking ? "Booking" : "Project"}</dt>
           <dd className="text-sm font-semibold mt-1">
             {booking ? (
-              <Link href={studioPath(tenantSlug, `/admin/bookings/${booking.id}`)} className="text-amber-400 hover:underline">
+              <Link href={studioPath(tenantSlug, `/admin/bookings/${booking.id}`)} className="text-ink-amber-400 hover:underline">
                 {booking.trackingCode}
               </Link>
             ) : (
-              <span className="text-white">{projectNumber}</span>
+              <span className="text-ink">{projectNumber}</span>
             )}
           </dd>
         </div>
@@ -127,24 +127,24 @@ export function JobHeader({
                 <li key={step.label} className="flex items-center gap-2 flex-1 last:flex-none" aria-current={current ? "step" : undefined}>
                   <span
                     className={`size-6 shrink-0 rounded-full flex items-center justify-center text-xs font-semibold ${
-                      done ? "bg-amber-500 text-black" : current ? "bg-amber-500/15 text-amber-300 ring-2 ring-amber-500" : "bg-zinc-800 text-zinc-400"
+                      done ? "bg-amber-500 text-on-accent" : current ? "bg-amber-500/15 text-ink-amber-300 ring-2 ring-amber-500" : "bg-control text-ink-muted"
                     }`}
                   >
                     {done ? <Check className="size-3.5" /> : i + 1}
                   </span>
-                  <span className={`text-sm ${current ? "font-semibold text-white" : done ? "text-zinc-300" : "text-zinc-400"}`}>{step.label}</span>
-                  {i < SESSION_STEPS.length - 1 && <span className={`h-px flex-1 ${done ? "bg-amber-500/60" : "bg-zinc-800"}`} aria-hidden />}
+                  <span className={`text-sm ${current ? "font-semibold text-ink" : done ? "text-ink-mid" : "text-ink-muted"}`}>{step.label}</span>
+                  {i < SESSION_STEPS.length - 1 && <span className={`h-px flex-1 ${done ? "bg-amber-500/60" : "bg-control"}`} aria-hidden />}
                 </li>
               );
             })}
           </ol>
-          <label className="flex items-center gap-2 text-sm text-zinc-400">
+          <label className="flex items-center gap-2 text-sm text-ink-muted">
             <span>Change</span>
             <select
               value={SESSION_STEPS[stepIndex]?.set ?? "PRE_PRODUCTION"}
               disabled={pending || !canChangeStage}
               onChange={(e) => onStageChange(e.target.value as Stage)}
-              className="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-500"
+              className="px-2.5 py-1.5 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500"
             >
               {SESSION_STEPS.map((s) => (
                 <option key={s.label} value={s.set}>
@@ -153,16 +153,16 @@ export function JobHeader({
               ))}
             </select>
           </label>
-          {status === "IN_REVIEW" && <p className="w-full text-sm text-zinc-400">Previews sent. Full-resolution files unlock when the balance is paid.</p>}
+          {status === "IN_REVIEW" && <p className="w-full text-sm text-ink-muted">Previews sent. Full-resolution files unlock when the balance is paid.</p>}
         </div>
       ) : (
-        <label className="flex items-center gap-2 text-sm text-zinc-400">
+        <label className="flex items-center gap-2 text-sm text-ink-muted">
           <span>Stage</span>
           <select
             value={status}
             disabled={pending || !canChangeStage}
             onChange={(e) => onStageChange(e.target.value as Stage)}
-            className="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-500"
+            className="px-2.5 py-1.5 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500"
           >
             {PROJECT_STAGES.map((s) => (
               <option key={s} value={s}>

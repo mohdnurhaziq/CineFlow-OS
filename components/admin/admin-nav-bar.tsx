@@ -29,8 +29,8 @@ const topLinkClass = (active: boolean) =>
   cn(
     "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all border whitespace-nowrap",
     active
-      ? "bg-amber-500/15 text-amber-400 border-amber-500/30 font-semibold shadow-sm shadow-amber-500/10"
-      : "text-zinc-400 hover:text-white hover:bg-zinc-800/60 border-transparent"
+      ? "bg-amber-500/15 text-ink-amber-400 border-amber-500/30 font-semibold shadow-sm shadow-amber-500/10"
+      : "text-ink-muted hover:text-ink hover:bg-control/60 border-transparent"
   );
 
 export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCount, newPrintOrderCount = 0, lockedFeatures = [] }: AdminNavBarProps) {
@@ -70,7 +70,7 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
                 aria-current={active ? "page" : undefined}
                 className={topLinkClass(active)}
               >
-                <LinkIcon className={cn("size-3.5", active ? "text-amber-400" : "text-zinc-400")} />
+                <LinkIcon className={cn("size-3.5", active ? "text-ink-amber-400" : "text-ink-muted")} />
                 <span>{entry.label}</span>
               </Link>
             );
@@ -93,21 +93,21 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
                 className={cn(
                   "group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all border outline-none select-none whitespace-nowrap",
                   isDomainActive
-                    ? "bg-amber-500/15 text-amber-400 border-amber-500/30 font-semibold shadow-sm shadow-amber-500/10"
-                    : "text-zinc-400 hover:text-white hover:bg-zinc-800/60 border-transparent focus-visible:border-zinc-700"
+                    ? "bg-amber-500/15 text-ink-amber-400 border-amber-500/30 font-semibold shadow-sm shadow-amber-500/10"
+                    : "text-ink-muted hover:text-ink hover:bg-control/60 border-transparent focus-visible:border-line-strong"
                 )}
               >
-                <DomainIcon className={cn("size-3.5", isDomainActive ? "text-amber-400" : "text-zinc-400")} />
+                <DomainIcon className={cn("size-3.5", isDomainActive ? "text-ink-amber-400" : "text-ink-muted")} />
                 <span>{domain.label}</span>
                 {badge !== null && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-amber-500 text-black ml-0.5">
+                  <span className="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-amber-500 text-on-accent ml-0.5">
                     {badge}
                   </span>
                 )}
                 <ChevronDown
                   className={cn(
-                    "size-3 text-zinc-400 transition-transform duration-200 ml-0.5",
-                    isOpen && "rotate-180 text-amber-400"
+                    "size-3 text-ink-muted transition-transform duration-200 ml-0.5",
+                    isOpen && "rotate-180 text-ink-amber-400"
                   )}
                 />
               </DropdownMenu.Trigger>
@@ -116,11 +116,11 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
                 <DropdownMenu.Content
                   align="start"
                   sideOffset={8}
-                  className="z-50 min-w-[270px] max-w-[320px] rounded-xl border border-zinc-800 bg-[#121215]/98 backdrop-blur-xl p-1.5 shadow-2xl shadow-black/80 animate-in fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 focus:outline-none"
+                  className="z-50 min-w-[270px] max-w-[320px] rounded-xl border border-line bg-panel/98 backdrop-blur-xl p-1.5 shadow-2xl shadow-scrim/80 animate-in fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 focus:outline-none"
                 >
-                  <div className="px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider text-zinc-400 border-b border-zinc-800/80 mb-1 flex items-center justify-between">
+                  <div className="px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider text-ink-muted border-b border-line/80 mb-1 flex items-center justify-between">
                     <span>{domain.label}</span>
-                    <span className="text-[11px] text-zinc-400 lowercase">{domain.items.length} tools</span>
+                    <span className="text-[11px] text-ink-muted lowercase">{domain.items.length} tools</span>
                   </div>
 
                   <div className="space-y-0.5">
@@ -137,31 +137,31 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
                             className={cn(
                               "flex items-start gap-2.5 px-2.5 py-2 rounded-lg text-xs transition-colors cursor-pointer outline-none",
                               isSubActive
-                                ? "bg-amber-500/10 text-white font-medium border border-amber-500/20"
-                                : "text-zinc-300 hover:text-white hover:bg-zinc-800/80 focus:bg-zinc-800/80 border border-transparent"
+                                ? "bg-amber-500/10 text-ink font-medium border border-amber-500/20"
+                                : "text-ink-mid hover:text-ink hover:bg-control/80 focus:bg-control/80 border border-transparent"
                             )}
                           >
                             <div
                               className={cn(
                                 "size-7 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5 border",
                                 isSubActive
-                                  ? "bg-amber-500/20 border-amber-500/40 text-amber-400"
-                                  : "bg-zinc-800/80 border-zinc-700/60 text-zinc-400"
+                                  ? "bg-amber-500/20 border-amber-500/40 text-ink-amber-400"
+                                  : "bg-control/80 border-line-strong/60 text-ink-muted"
                               )}
                             >
                               <SubIcon className="size-3.5" />
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-1.5">
-                                <span className="font-semibold text-white tracking-tight">{sub.label}</span>
-                                {isLocked(sub.feature) && <Lock className="size-3 text-zinc-400 inline ml-1.5" aria-label="Not on your plan" />}
+                                <span className="font-semibold text-ink tracking-tight">{sub.label}</span>
+                                {isLocked(sub.feature) && <Lock className="size-3 text-ink-muted inline ml-1.5" aria-label="Not on your plan" />}
                                 {subBadge !== null && (
-                                  <span className="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-amber-500 text-black">
+                                  <span className="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-amber-500 text-on-accent">
                                     {subBadge}
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[11px] text-zinc-400 line-clamp-1 mt-0.5 font-sans">
+                              <p className="text-[11px] text-ink-muted line-clamp-1 mt-0.5 font-sans">
                                 {sub.description}
                               </p>
                             </div>
@@ -179,8 +179,8 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
 
       {/* Contextual Sub-Domain 1-Click Bar (Shown when inside Production, Finance, or Catalog) */}
       {activeDomain && (
-        <div className="flex items-center gap-1 pt-1.5 pb-0.5 border-t border-zinc-800/50 overflow-x-auto scrollbar-none">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 mr-1.5 flex-shrink-0">
+        <div className="flex items-center gap-1 pt-1.5 pb-0.5 border-t border-line/50 overflow-x-auto scrollbar-none">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-ink-muted mr-1.5 flex-shrink-0">
             {activeDomain.label}:
           </span>
           <div className="flex items-center gap-1">
@@ -196,15 +196,15 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
                   className={cn(
                     "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono transition-all border whitespace-nowrap",
                     isSubActive
-                      ? "bg-zinc-800 text-amber-400 border-zinc-700 font-semibold shadow-xs"
-                      : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900 border-transparent"
+                      ? "bg-control text-ink-amber-400 border-line-strong font-semibold shadow-xs"
+                      : "text-ink-muted hover:text-ink-soft hover:bg-raised border-transparent"
                   )}
                 >
-                  <SubIcon className={cn("size-3", isSubActive ? "text-amber-400" : "text-zinc-400")} />
+                  <SubIcon className={cn("size-3", isSubActive ? "text-ink-amber-400" : "text-ink-muted")} />
                   <span>{sub.label}</span>
-                  {isLocked(sub.feature) && <Lock className="size-3 text-zinc-400" aria-label="Not on your plan" />}
+                  {isLocked(sub.feature) && <Lock className="size-3 text-ink-muted" aria-label="Not on your plan" />}
                   {subBadge !== null && (
-                    <span className="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-amber-500 text-black">
+                    <span className="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-amber-500 text-on-accent">
                       {subBadge}
                     </span>
                   )}

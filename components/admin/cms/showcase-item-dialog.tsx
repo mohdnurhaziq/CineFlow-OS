@@ -300,27 +300,27 @@ export function ShowcaseItemDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in-0">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm animate-in fade-in-0">
       <div
         {...dialog}
         aria-labelledby="showcase-item-dialog-title"
-        className="relative w-full max-w-2xl rounded-2xl border border-zinc-800 bg-[#0d0d10] p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-2xl rounded-2xl border border-line bg-sunken p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
+        <div className="flex items-center justify-between pb-4 border-b border-line">
           <div>
             <h3
               id="showcase-item-dialog-title"
-              className="text-base font-bold text-white tracking-tight flex items-center gap-2"
+              className="text-base font-bold text-ink tracking-tight flex items-center gap-2"
             >
               {isEditing ? (
-                <Edit2 className="size-4 text-amber-400" />
+                <Edit2 className="size-4 text-ink-amber-400" />
               ) : (
-                <Plus className="size-4 text-amber-400" />
+                <Plus className="size-4 text-ink-amber-400" />
               )}
               <span>{isEditing ? "Edit Showcase Item" : "New Portfolio Showcase"}</span>
             </h3>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Portfolio items are featured on the public studio landing page and campaigns
             </p>
           </div>
@@ -330,7 +330,7 @@ export function ShowcaseItemDialog({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="space-y-5 pt-4">
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-ink-red-400 text-xs flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
@@ -338,7 +338,7 @@ export function ShowcaseItemDialog({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Project Title *
               </label>
               <input
@@ -347,12 +347,12 @@ export function ShowcaseItemDialog({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Aurora Haute Couture — Fall Narrative"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
 
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Client Name / Brand *
               </label>
               <input
@@ -361,20 +361,20 @@ export function ShowcaseItemDialog({
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
                 placeholder="e.g. Aurora Apparel"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Discipline *
               </label>
               <select
                 value={discipline}
                 onChange={(e) => setDiscipline(e.target.value as ShowcaseDiscipline)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500 transition-colors"
               >
                 {DISCIPLINES.map((d) => (
                   <option key={d} value={d}>
@@ -385,13 +385,13 @@ export function ShowcaseItemDialog({
             </div>
 
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Campaign Category *
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500 transition-colors"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.slug}>
@@ -406,14 +406,14 @@ export function ShowcaseItemDialog({
           {/* Multi-Photo Upload & Showcase Gallery Section */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-mono text-zinc-400 flex items-center gap-1.5">
-                <ImageIcon className="size-3.5 text-amber-400" />
+              <label className="text-xs font-mono text-ink-muted flex items-center gap-1.5">
+                <ImageIcon className="size-3.5 text-ink-amber-400" />
                 <span>Portfolio Photos (Cover & Gallery)</span>
               </label>
               <button
                 type="button"
                 onClick={() => setShowManualUrl((v) => !v)}
-                className="text-[11px] font-mono text-zinc-400 hover:text-amber-400 transition-colors"
+                className="text-[11px] font-mono text-ink-muted hover:text-ink-amber-400 transition-colors"
               >
                 {showManualUrl ? "Hide manual URL" : "Paste URL manually"}
               </button>
@@ -437,7 +437,7 @@ export function ShowcaseItemDialog({
               className={`rounded-xl border-2 border-dashed p-5 text-center cursor-pointer transition-colors ${
                 dragActive
                   ? "border-amber-500 bg-amber-500/10"
-                  : "border-zinc-700 hover:border-zinc-600 bg-zinc-900/40"
+                  : "border-line-strong hover:border-line-bold bg-raised/40"
               }`}
             >
               <input
@@ -456,18 +456,18 @@ export function ShowcaseItemDialog({
 
               {isUploadingImages ? (
                 <div className="flex flex-col items-center justify-center py-2">
-                  <Loader2 className="size-6 animate-spin text-amber-400 mb-2" />
-                  <span className="text-xs text-white font-medium">
+                  <Loader2 className="size-6 animate-spin text-ink-amber-400 mb-2" />
+                  <span className="text-xs text-ink font-medium">
                     {uploadProgressText || "Uploading photos..."}
                   </span>
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center py-1">
-                  <Upload className="size-6 text-amber-400 mb-1.5" />
-                  <p className="text-xs font-semibold text-white">
-                    Drop multiple photos here, or <span className="text-amber-400 underline">browse</span>
+                  <Upload className="size-6 text-ink-amber-400 mb-1.5" />
+                  <p className="text-xs font-semibold text-ink">
+                    Drop multiple photos here, or <span className="text-ink-amber-400 underline">browse</span>
                   </p>
-                  <p className="text-[11px] text-zinc-400 mt-0.5">
+                  <p className="text-[11px] text-ink-muted mt-0.5">
                     Select multiple JPG, PNG, or WebP files at once. First photo becomes the cover.
                   </p>
                 </div>
@@ -476,8 +476,8 @@ export function ShowcaseItemDialog({
 
             {/* Manual URL Input (expandable) */}
             {showManualUrl && (
-              <div className="p-3 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-2">
-                <span className="text-[11px] font-mono text-zinc-400 block">Cover Image URL</span>
+              <div className="p-3 rounded-xl bg-raised/80 border border-line space-y-2">
+                <span className="text-[11px] font-mono text-ink-muted block">Cover Image URL</span>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -490,7 +490,7 @@ export function ShowcaseItemDialog({
                       }
                     }}
                     placeholder="/uploads/showcase/aurora-cover.jpg"
-                    className="flex-1 px-3 py-1.5 rounded-lg bg-zinc-800 border border-zinc-700 text-xs text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500"
+                    className="flex-1 px-3 py-1.5 rounded-lg bg-control border border-line-strong text-xs text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
@@ -499,12 +499,12 @@ export function ShowcaseItemDialog({
             {/* Thumbnails Gallery Grid */}
             {images.length > 0 && (
               <div className="space-y-2 pt-1">
-                <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                <div className="flex items-center justify-between text-[11px] text-ink-muted">
                   <span>{images.length} photo{images.length === 1 ? "" : "s"} attached</span>
                   <button
                     type="button"
                     onClick={() => multiFileInputRef.current?.click()}
-                    className="text-amber-400 hover:underline flex items-center gap-1"
+                    className="text-ink-amber-400 hover:underline flex items-center gap-1"
                   >
                     <Plus className="size-3" /> Add more
                   </button>
@@ -517,10 +517,10 @@ export function ShowcaseItemDialog({
                     return (
                       <div
                         key={url}
-                        className={`group relative aspect-square rounded-xl overflow-hidden border bg-zinc-900 transition-all ${
+                        className={`group relative aspect-square rounded-xl overflow-hidden border bg-raised transition-all ${
                           isCover
                             ? "border-amber-400 ring-2 ring-amber-400/30"
-                            : "border-zinc-800 hover:border-zinc-600"
+                            : "border-line hover:border-line-bold"
                         }`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -529,18 +529,18 @@ export function ShowcaseItemDialog({
                         {/* Top Badges */}
                         <div className="absolute top-1.5 left-1.5">
                           {isCover && (
-                            <span className="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500 text-black shadow-md flex items-center gap-0.5">
-                              <Star className="size-2.5 fill-black" /> Cover
+                            <span className="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500 text-on-accent shadow-md flex items-center gap-0.5">
+                              <Star className="size-2.5 fill-scrim" /> Cover
                             </span>
                           )}
                         </div>
 
                         {/* Action Overlay */}
-                        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-1.5">
+                        <div className="absolute inset-0 bg-scrim/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-1.5">
                           <button
                             type="button"
                             onClick={() => removeImage(url)}
-                            className="self-end p-1 rounded-md bg-black/70 text-zinc-300 hover:text-red-400 transition-colors"
+                            className="self-end p-1 rounded-md bg-scrim/70 text-ink-mid hover:text-ink-red-400 transition-colors"
                             title="Remove photo"
                           >
                             <Trash2 className="size-3" />
@@ -550,7 +550,7 @@ export function ShowcaseItemDialog({
                             <button
                               type="button"
                               onClick={() => setAsCover(url)}
-                              className="w-full py-1 rounded bg-amber-500/90 hover:bg-amber-500 text-[11px] font-mono font-bold text-black text-center transition-colors shadow"
+                              className="w-full py-1 rounded bg-amber-500/90 hover:bg-amber-500 text-[11px] font-mono font-bold text-on-accent text-center transition-colors shadow"
                             >
                               Set as Cover
                             </button>
@@ -566,8 +566,8 @@ export function ShowcaseItemDialog({
 
           {/* Video Section */}
           <div className="space-y-2">
-            <label className="text-xs font-mono text-zinc-400 block flex items-center gap-1.5">
-              <Video className="size-3.5 text-amber-400" />
+            <label className="text-xs font-mono text-ink-muted block flex items-center gap-1.5">
+              <Video className="size-3.5 text-ink-amber-400" />
               <span>Video Showcase (Optional)</span>
             </label>
             <div className="flex gap-2">
@@ -576,7 +576,7 @@ export function ShowcaseItemDialog({
                 value={videoEmbedUrl}
                 onChange={(e) => setVideoEmbedUrl(e.target.value)}
                 placeholder="https://player.vimeo.com/video/... or upload a video file"
-                className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
               <input
                 ref={videoInputRef}
@@ -589,30 +589,30 @@ export function ShowcaseItemDialog({
                 type="button"
                 disabled={isUploadingVideo}
                 onClick={() => videoInputRef.current?.click()}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-zinc-700 bg-zinc-800 hover:border-amber-500/60 text-xs font-medium text-zinc-200 hover:text-white disabled:opacity-50 transition-colors"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-line-strong bg-control hover:border-amber-500/60 text-xs font-medium text-ink-soft hover:text-ink disabled:opacity-50 transition-colors"
               >
                 {isUploadingVideo ? (
                   <Loader2 className="size-3.5 animate-spin" />
                 ) : (
-                  <Video className="size-3.5 text-amber-400" />
+                  <Video className="size-3.5 text-ink-amber-400" />
                 )}
                 {isUploadingVideo ? "Uploading…" : "Upload Video"}
               </button>
             </div>
-            <p className="text-[11px] text-zinc-400">
+            <p className="text-[11px] text-ink-muted">
               Paste an external Vimeo / YouTube embed URL, or upload an MP4/MOV file (up to 200 MB).
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Linked Service Package (Optional)
               </label>
               <select
                 value={servicePackageId}
                 onChange={(e) => setServicePackageId(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500 transition-colors"
               >
                 <option value="">None / Standalone Project</option>
                 {packages.map((p) => (
@@ -624,42 +624,42 @@ export function ShowcaseItemDialog({
             </div>
 
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Sort Order
               </label>
               <input
                 type="number"
                 value={sortOrder}
                 onChange={(e) => setSortOrder(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
           </div>
 
           {/* Featured Toggle */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-900/60 border border-zinc-800">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-raised/60 border border-line">
             <div className="flex items-center gap-2">
-              <Sparkles className="size-4 text-amber-400" />
+              <Sparkles className="size-4 text-ink-amber-400" />
               <div>
-                <span className="text-xs font-medium text-white block">Featured Showcase</span>
-                <span className="text-[11px] text-zinc-400">Hero spotlight on public studio portfolio</span>
+                <span className="text-xs font-medium text-ink block">Featured Showcase</span>
+                <span className="text-[11px] text-ink-muted">Hero spotlight on public studio portfolio</span>
               </div>
             </div>
             <input
               type="checkbox"
               checked={isFeatured}
               onChange={(e) => setIsFeatured(e.target.checked)}
-              className="rounded border-zinc-600 text-amber-500 focus:ring-0 size-4"
+              className="rounded border-line-bold text-ink-amber-500 focus:ring-0 size-4"
             />
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-line">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting || isUploadingImages || isUploadingVideo}
-              className="px-4 py-2 rounded-lg text-xs font-mono text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+              className="px-4 py-2 rounded-lg text-xs font-mono text-ink-muted hover:text-ink hover:bg-control transition-colors"
             >
               Cancel
             </button>

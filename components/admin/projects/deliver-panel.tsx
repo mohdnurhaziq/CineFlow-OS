@@ -49,38 +49,38 @@ export function DeliverPanel({
     : "watermarked previews until the balance is paid";
 
   return (
-    <div className="rounded-xl bg-zinc-900/60 p-5 space-y-4">
+    <div className="rounded-xl bg-raised/60 p-5 space-y-4">
       {items.length === 0 ? (
-        <p className="text-sm text-zinc-400">Upload the photos above. Then tell {firstName} they&apos;re ready from here.</p>
+        <p className="text-sm text-ink-muted">Upload the photos above. Then tell {firstName} they&apos;re ready from here.</p>
       ) : (
         <>
           <div>
-            <h3 className="text-base font-semibold text-white">Ready to send?</h3>
-            <p className="text-sm text-zinc-300 mt-1">
+            <h3 className="text-base font-semibold text-ink">Ready to send?</h3>
+            <p className="text-sm text-ink-mid mt-1">
               {what} uploaded. {firstName} will get {gets}.
             </p>
           </div>
 
           {(favourites > 0 || notes.length > 0) && (
             <div className="space-y-2">
-              <p className="text-sm text-zinc-400 flex flex-wrap items-center gap-x-4 gap-y-1">
+              <p className="text-sm text-ink-muted flex flex-wrap items-center gap-x-4 gap-y-1">
                 {favourites > 0 && (
                   <span className="inline-flex items-center gap-1.5">
-                    <Heart className="size-4 fill-red-500 text-red-500" aria-hidden /> {favourites} favourite{favourites === 1 ? "" : "s"}
+                    <Heart className="size-4 fill-red-500 text-ink-red-500" aria-hidden /> {favourites} favourite{favourites === 1 ? "" : "s"}
                   </span>
                 )}
                 {notes.length > 0 && (
                   <span className="inline-flex items-center gap-1.5">
-                    <MessageSquare className="size-4 text-amber-300" aria-hidden /> {notes.length} retouch note{notes.length === 1 ? "" : "s"}
+                    <MessageSquare className="size-4 text-ink-amber-300" aria-hidden /> {notes.length} retouch note{notes.length === 1 ? "" : "s"}
                   </span>
                 )}
               </p>
               {notes.length > 0 && (
                 <ul className="space-y-2">
                   {notes.map((n) => (
-                    <li key={n.id} className="text-sm rounded-lg bg-[#0d0d10] px-3.5 py-2.5">
-                      <span className="text-zinc-400">{n.title}: </span>
-                      <span className="text-zinc-100">{n.clientNotes}</span>
+                    <li key={n.id} className="text-sm rounded-lg bg-sunken px-3.5 py-2.5">
+                      <span className="text-ink-muted">{n.title}: </span>
+                      <span className="text-ink">{n.clientNotes}</span>
                     </li>
                   ))}
                 </ul>
@@ -98,7 +98,7 @@ export function DeliverPanel({
             >
               <BellRing className="size-4" /> {sent ? `Notify ${firstName} again` : `Notify ${firstName}: photos ready`}
             </button>
-            <span className="text-sm text-zinc-400">{sent ? "Already sent. Send again after adding more photos." : "Send once every photo is uploaded."}</span>
+            <span className="text-sm text-ink-muted">{sent ? "Already sent. Send again after adding more photos." : "Send once every photo is uploaded."}</span>
           </div>
           )}
         </>

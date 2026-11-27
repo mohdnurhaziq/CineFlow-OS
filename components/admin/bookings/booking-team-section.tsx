@@ -54,7 +54,7 @@ export function BookingTeamSection({ booking, controls }: { booking: BookingDeta
   return (
     <section className="space-y-2" aria-label="Team">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-zinc-400">
+        <h3 className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-ink-muted">
           <Users className="size-3.5" />
           Team
         </h3>
@@ -62,22 +62,22 @@ export function BookingTeamSection({ booking, controls }: { booking: BookingDeta
           <button
             type="button"
             onClick={() => setAdding(true)}
-            className="inline-flex items-center gap-1 text-xs font-medium text-amber-400 hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-ink-amber-400 hover:underline"
           >
             <Plus className="size-3" aria-hidden="true" />
             Add
           </button>
         )}
       </div>
-      <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 divide-y divide-zinc-800/70">
+      <div className="rounded-xl border border-line bg-raised/40 divide-y divide-line/70">
         {booking.assignees.length === 0 ? (
-          <p className="px-3.5 py-2.5 text-xs text-zinc-400">No one assigned yet.</p>
+          <p className="px-3.5 py-2.5 text-xs text-ink-muted">No one assigned yet.</p>
         ) : (
           booking.assignees.map((a) => (
             <div key={a.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
               <span className="min-w-0">
-                <span className="block text-zinc-200 truncate">{a.name}</span>
-                <span className="block text-[11px] text-zinc-400 truncate">{a.roleName}</span>
+                <span className="block text-ink-soft truncate">{a.name}</span>
+                <span className="block text-[11px] text-ink-muted truncate">{a.roleName}</span>
               </span>
               {canEdit && (
                 <button
@@ -85,7 +85,7 @@ export function BookingTeamSection({ booking, controls }: { booking: BookingDeta
                   onClick={() => remove(a)}
                   disabled={removing === a.id}
                   aria-label={`Remove ${a.name}`}
-                  className="grid size-10 shrink-0 place-items-center rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 disabled:opacity-50"
+                  className="grid size-10 shrink-0 place-items-center rounded-lg text-ink-muted hover:text-ink hover:bg-control disabled:opacity-50"
                 >
                   <X className="size-3.5" />
                 </button>

@@ -28,7 +28,7 @@ const SECTIONS = [
 export default function PrivacyPage() {
   const email = publicContactEmail();
   const mail = (
-    <a href={`mailto:${email}`} className="text-amber-400 hover:text-amber-300">
+    <a href={`mailto:${email}`} className="text-ink-amber-400 hover:text-ink-amber-300">
       {email}
     </a>
   );
@@ -57,11 +57,11 @@ export default function PrivacyPage() {
         <LegalList
           items={[
             <>
-              <strong className="text-white">Studio owners and their team.</strong> When you create a studio or are invited to one,
+              <strong className="text-ink">Studio owners and their team.</strong> When you create a studio or are invited to one,
               we hold your account details to run the service. For this information we are the one responsible for it.
             </>,
             <>
-              <strong className="text-white">A studio&apos;s clients.</strong> When you book a session, pay, or view your photos on a
+              <strong className="text-ink">A studio&apos;s clients.</strong> When you book a session, pay, or view your photos on a
               studio&apos;s website, that studio decides what is collected and why. We store and process it on behalf of the studio,
               following its instructions, and for nothing else. For questions about your photos, your booking, or to ask for
               your information to be corrected or removed, please contact the studio first. We will help the studio act on it.
@@ -72,19 +72,19 @@ export default function PrivacyPage() {
 
       <LegalSection id="collect" number={2} title="What we collect">
         <p>
-          <strong className="text-white">Studio owners and team:</strong> your name, email address, phone number (if you add one),
+          <strong className="text-ink">Studio owners and team:</strong> your name, email address, phone number (if you add one),
           and your password. Passwords are stored only as a one-way scrambled value, so nobody, including us, can read your
           password. We also keep your studio&apos;s details (name, address, logo, prices, payment instructions), your plan and
           payment status with us, and who on your team has access to what.
         </p>
         <p>
-          <strong className="text-white">Clients, on behalf of a studio:</strong> your name, email address and phone number; your
+          <strong className="text-ink">Clients, on behalf of a studio:</strong> your name, email address and phone number; your
           bookings and the details you give for them; invoices and receipts; whether and how you paid, including proof of payment
           you upload for a bank transfer; delivery details if you order a print; and the photos and videos the studio uploads for
           you, together with the favourites and retouch notes you add to them.
         </p>
         <p>
-          <strong className="text-white">Technical information:</strong> we briefly use your network (IP) address to slow down
+          <strong className="text-ink">Technical information:</strong> we briefly use your network (IP) address to slow down
           repeated sign-in and sign-up attempts and to keep the service safe. We do not build profiles of visitors.
         </p>
       </LegalSection>
@@ -119,23 +119,23 @@ export default function PrivacyPage() {
         <LegalList
           items={[
             <>
-              <strong className="text-white">The studio.</strong> A studio sees its own clients&apos; information and its own team&apos;s.
+              <strong className="text-ink">The studio.</strong> A studio sees its own clients&apos; information and its own team&apos;s.
               A studio never sees another studio&apos;s information, even when the same person has accounts at both.
             </>,
             <>
-              <strong className="text-white">Payment services.</strong> If a studio takes online payments, you pay on the payment
+              <strong className="text-ink">Payment services.</strong> If a studio takes online payments, you pay on the payment
               provider&apos;s own page (Toyyibpay, using the studio&apos;s own account). We do not see or keep your card or online
               banking details. We only record that the payment was made.
             </>,
             <>
-              <strong className="text-white">Email delivery.</strong> Emails are sent through an email service set up for the studio or
+              <strong className="text-ink">Email delivery.</strong> Emails are sent through an email service set up for the studio or
               for us, which sees the address and the message it is delivering.
             </>,
             <>
-              <strong className="text-white">Google,</strong> only if you choose to sign in with it.
+              <strong className="text-ink">Google,</strong> only if you choose to sign in with it.
             </>,
             <>
-              <strong className="text-white">Authorities,</strong> only where the law requires it.
+              <strong className="text-ink">Authorities,</strong> only where the law requires it.
             </>,
           ]}
         />
@@ -215,7 +215,7 @@ export default function PrivacyPage() {
       <LegalSection id="contact" number={12} title="Contact us">
         <p>
           Email {mail}. Our{" "}
-          <Link href="/terms" className="text-amber-400 hover:text-amber-300">
+          <Link href="/terms" className="text-ink-amber-400 hover:text-ink-amber-300">
             Terms of Service
           </Link>{" "}
           explain the rules for using CineFlow OS.

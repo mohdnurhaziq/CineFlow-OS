@@ -46,22 +46,22 @@ export function ShippingZonesForm({ canManage, ...props }: ShippingZonesFormProp
 /** Catalog VIEW: the zones as they are. */
 function ZonesList({ zones, currency }: { zones: ShippingZoneRow[]; currency: string }) {
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 space-y-4">
+    <div className="rounded-2xl border border-line bg-sunken p-5 space-y-4">
       <div>
-        <h2 className="text-base font-semibold text-white">{TITLE}</h2>
-        <p className="text-sm text-zinc-400 mt-1">{DESCRIPTION}</p>
+        <h2 className="text-base font-semibold text-ink">{TITLE}</h2>
+        <p className="text-sm text-ink-muted mt-1">{DESCRIPTION}</p>
       </div>
       {zones.length === 0 ? (
-        <p className="text-sm text-zinc-400">No zones yet. Clients can only choose pickup.</p>
+        <p className="text-sm text-ink-muted">No zones yet. Clients can only choose pickup.</p>
       ) : (
         <ul className="space-y-3">
           {zones.map((zone) => (
-            <li key={zone.name} className="rounded-xl border border-zinc-800 p-4">
+            <li key={zone.name} className="rounded-xl border border-line p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-sm font-semibold text-white">{zone.name}</span>
-                <span className="text-sm font-mono text-amber-400">{formatMoney(currency, zone.fee)}</span>
+                <span className="text-sm font-semibold text-ink">{zone.name}</span>
+                <span className="text-sm font-mono text-ink-amber-400">{formatMoney(currency, zone.fee)}</span>
               </div>
-              <p className="text-sm text-zinc-400 mt-1.5">{zone.states.join(", ")}</p>
+              <p className="text-sm text-ink-muted mt-1.5">{zone.states.join(", ")}</p>
             </li>
           ))}
         </ul>
@@ -113,9 +113,9 @@ function ZonesEditor({ tenantId, tenantSlug, currency, zones }: Omit<ShippingZon
       footer={<SaveBar dirty={dirty} saving={saving} onDiscard={() => setDraft(JSON.parse(saved).map((z: Omit<DraftZone, "key">, i: number) => ({ ...z, key: i })))} />}
     >
       <SettingsSection title={TITLE} description={DESCRIPTION}>
-        {draft.length === 0 && <p className="text-sm text-zinc-400">No zones yet. Clients can only choose pickup.</p>}
+        {draft.length === 0 && <p className="text-sm text-ink-muted">No zones yet. Clients can only choose pickup.</p>}
         {draft.map((zone, idx) => (
-          <div key={zone.key} className="rounded-xl border border-zinc-800 p-4 space-y-4">
+          <div key={zone.key} className="rounded-xl border border-line p-4 space-y-4">
             <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_9rem_auto] items-end">
               <div>
                 <label htmlFor={`zone-name-${zone.key}`} className={labelCls}>Zone name</label>
@@ -125,7 +125,7 @@ function ZonesEditor({ tenantId, tenantSlug, currency, zones }: Omit<ShippingZon
                 <label htmlFor={`zone-fee-${zone.key}`} className={labelCls}>Fee ({currency})</label>
                 <input id={`zone-fee-${zone.key}`} type="number" inputMode="decimal" min="0" step="0.01" value={zone.fee} onChange={(e) => patch(zone.key, { fee: e.target.value })} className={inputCls} />
               </div>
-              <button type="button" onClick={() => setDraft((d) => d.filter((z) => z.key !== zone.key))} aria-label={`Remove zone ${idx + 1}`} className="p-2.5 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-zinc-800">
+              <button type="button" onClick={() => setDraft((d) => d.filter((z) => z.key !== zone.key))} aria-label={`Remove zone ${idx + 1}`} className="p-2.5 rounded-lg text-ink-muted hover:text-ink-red-400 hover:bg-control">
                 <Trash2 className="size-4" />
               </button>
             </div>
@@ -139,7 +139,7 @@ function ZonesEditor({ tenantId, tenantSlug, currency, zones }: Omit<ShippingZon
                     <label
                       key={state}
                       className={`px-3 py-1.5 rounded-full border text-sm select-none ${
-                        checked ? "border-amber-500 bg-amber-500/10 text-white cursor-pointer" : elsewhere ? "border-zinc-800 text-zinc-600 cursor-not-allowed" : "border-zinc-700 text-zinc-300 hover:border-zinc-500 cursor-pointer"
+                        checked ? "border-amber-500 bg-amber-500/10 text-ink cursor-pointer" : elsewhere ? "border-line text-ink-faint cursor-not-allowed" : "border-line-strong text-ink-mid hover:border-line-bold cursor-pointer"
                       }`}
                     >
                       <input type="checkbox" className="sr-only" checked={checked} disabled={elsewhere} onChange={() => toggleState(zone, state)} />
@@ -158,7 +158,7 @@ function ZonesEditor({ tenantId, tenantSlug, currency, zones }: Omit<ShippingZon
             setDraft((d) => [...d, { key: nextKey, name: "", fee: "", states: [] }]);
             setNextKey((k) => k + 1);
           }}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm text-zinc-200 border border-zinc-700 hover:bg-zinc-800"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm text-ink-soft border border-line-strong hover:bg-control"
         >
           <Plus className="size-4" /> Add zone
         </button>

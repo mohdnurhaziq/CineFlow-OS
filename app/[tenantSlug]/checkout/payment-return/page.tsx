@@ -52,13 +52,13 @@ export default async function PaymentReturnPage({ params, searchParams }: Props)
         : "We have not received confirmation of your payment yet. If you completed it, this can take a minute.";
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] flex flex-col selection:bg-amber-500/20 selection:text-amber-400">
+    <div className="min-h-screen bg-page text-ink flex flex-col selection:bg-amber-500/20 selection:text-ink-amber-400">
       <StudioPageHeader tenantSlug={tenantSlug} staffView="website" />
       <main className="flex-1 flex items-center justify-center px-4 py-12">
-      <div role="status" className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#121215] p-8 text-center space-y-4 shadow-2xl">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400">Payment</span>
-        <h1 className="text-2xl font-bold tracking-tight text-white">Payment status</h1>
-        <p className="text-sm text-zinc-300">{message}</p>
+      <div role="status" className="w-full max-w-md rounded-2xl border border-line bg-panel p-8 text-center space-y-4 shadow-2xl">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-ink-amber-400">Payment</span>
+        <h1 className="text-2xl font-bold tracking-tight text-ink">Payment status</h1>
+        <p className="text-sm text-ink-mid">{message}</p>
         <div className="flex flex-col sm:flex-row justify-center gap-2 pt-2">
           {outcome.status === "NOT_PAID" && (
             <Link
@@ -69,7 +69,7 @@ export default async function PaymentReturnPage({ params, searchParams }: Props)
             </Link>
           )}
           <Link
-            className="inline-flex items-center justify-center min-h-11 px-4 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 hover:text-white text-xs font-semibold transition-colors"
+            className="inline-flex items-center justify-center min-h-11 px-4 rounded-lg bg-raised border border-line text-ink-soft hover:text-ink text-xs font-semibold transition-colors"
             href={signedInClient ? studioPath(tenantSlug, "/account") : studioPath(tenantSlug, "/my-booking")}
           >
             {signedInClient ? "My account" : "My booking"}

@@ -129,12 +129,12 @@ const PROPOSAL_STATUS_TEXT: Record<string, string> = {
 };
 
 const BOOKING_STATUS_TEXT: Record<string, { label: string; className: string }> = {
-  CONFIRMED: { label: "Confirmed", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
-  PENDING: { label: "Awaiting Verification", className: "bg-amber-500/10 text-amber-400 border-amber-500/30" },
-  COMPLETED: { label: "Session Done", className: "bg-blue-500/10 text-blue-400 border-blue-500/20" },
-  DELIVERED: { label: "Delivered", className: "bg-purple-500/10 text-purple-400 border-purple-500/20" },
-  NO_SHOW: { label: "Missed", className: "bg-zinc-800 text-zinc-400 border-zinc-700" },
-  CANCELLED: { label: "Cancelled", className: "bg-zinc-800 text-zinc-400 border-zinc-700" },
+  CONFIRMED: { label: "Confirmed", className: "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/20" },
+  PENDING: { label: "Awaiting Verification", className: "bg-amber-500/10 text-ink-amber-400 border-amber-500/30" },
+  COMPLETED: { label: "Session Done", className: "bg-blue-500/10 text-ink-blue-400 border-blue-500/20" },
+  DELIVERED: { label: "Delivered", className: "bg-purple-500/10 text-ink-purple-400 border-purple-500/20" },
+  NO_SHOW: { label: "Missed", className: "bg-control text-ink-muted border-line-strong" },
+  CANCELLED: { label: "Cancelled", className: "bg-control text-ink-muted border-line-strong" },
 };
 
 function humanize(value: string) {
@@ -180,10 +180,10 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
     if (b.status === "PENDING") {
       const deposit = invoices.find((i) => i.bookingId === b.id && i.milestoneType === "BOOKING_DEPOSIT");
       const state = deposit ? clientPayState(deposit) : null;
-      if (state === "IN_REVIEW") return { label: "Payment under review", className: "bg-blue-500/10 text-blue-400 border-blue-500/20" };
-      return { label: "Awaiting deposit", className: "bg-amber-500/10 text-amber-400 border-amber-500/30" };
+      if (state === "IN_REVIEW") return { label: "Payment under review", className: "bg-blue-500/10 text-ink-blue-400 border-blue-500/20" };
+      return { label: "Awaiting deposit", className: "bg-amber-500/10 text-ink-amber-400 border-amber-500/30" };
     }
-    return BOOKING_STATUS_TEXT[b.status] ?? { label: humanize(b.status), className: "bg-zinc-800 text-zinc-400 border-zinc-700" };
+    return BOOKING_STATUS_TEXT[b.status] ?? { label: humanize(b.status), className: "bg-control text-ink-muted border-line-strong" };
   };
   // Dates read the same on the server and in the browser, whatever the viewer's time zone:
   // otherwise the page renders one day on the server, another in the browser.
@@ -417,43 +417,43 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
         {banner}
 
         {/* Client Welcome Heading */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-zinc-800/60">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-line/60">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight flex items-center gap-2">
               <span>Welcome back, {client.name.split(" ")[0]}</span>
             </h1>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Your sessions, photos and invoices, all in one place.
             </p>
           </div>
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900/60 border border-zinc-800 text-xs font-mono text-zinc-400">
+          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-raised/60 border border-line text-xs font-mono text-ink-muted">
             <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-zinc-300">Your account</span>
+            <span className="text-ink-mid">Your account</span>
           </div>
         </div>
         {/* Priority 1: High-Visibility Action Notification Banner */}
         {nextPayment ? (
           <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-500/5 to-transparent border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg shadow-amber-500/5 animate-in fade-in-0 duration-300">
             <div className="flex items-start gap-3.5">
-              <div className="size-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 flex-shrink-0 mt-0.5">
+              <div className="size-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-ink-amber-400 flex-shrink-0 mt-0.5">
                 <CreditCard className="size-4.5" />
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-bold text-white text-sm">
+                  <span className="font-bold text-ink text-sm">
                     {nextPayment.headline}
                   </span>
                   {nextPayment.urgent ? (
-                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold uppercase">
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/20 text-ink-amber-300 border border-amber-500/30 font-semibold uppercase">
                       Action Required
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-800 text-zinc-300 border border-zinc-700 font-semibold">
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-control text-ink-mid border border-line-strong font-semibold">
                       Due {formatStudioDate(nextPayment.invoice.dueDate)}
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-zinc-300 max-w-xl">{nextPayment.message}</p>
+                <p className="text-xs text-ink-mid max-w-xl">{nextPayment.message}</p>
               </div>
             </div>
             {nextPayment.action ? (
@@ -477,15 +477,15 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
         ) : nextShoot ? (
           <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-500/10 via-blue-500/5 to-transparent border border-blue-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm animate-in fade-in-0 duration-300">
             <div className="flex items-start gap-3.5">
-              <div className="size-9 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400 flex-shrink-0 mt-0.5">
+              <div className="size-9 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-ink-blue-400 flex-shrink-0 mt-0.5">
                 <CalendarClock className="size-4.5" />
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-bold text-white text-sm">
+                  <span className="font-bold text-ink text-sm">
                     Next Shoot: {nextShoot.projectTitle}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-blue-500/20 text-blue-300 border border-blue-500/30 font-semibold">
+                  <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-blue-500/20 text-ink-blue-300 border border-blue-500/30 font-semibold">
                     {shootDaysRemaining === 0
                       ? "Today!"
                       : shootDaysRemaining === 1
@@ -495,11 +495,11 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                       : "Upcoming"}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-300 font-mono">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-mid font-mono">
                   <span>📅 {formatDay(nextShoot.shootDate)}</span>
                   <span>⏰ Call time {nextShoot.generalCallTime}</span>
                   <span className="flex items-center gap-1">
-                    <MapPin className="size-3 text-zinc-400" />
+                    <MapPin className="size-3 text-ink-muted" />
                     {nextShoot.locationName}
                   </span>
                 </div>
@@ -508,10 +508,10 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
             {nextShoot.projectId && (
               <Link
                 href={studioPath(tenant.slug, `/vault/${nextShoot.projectId}`)}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-mono transition-colors whitespace-nowrap self-start sm:self-auto"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-control hover:bg-control-strong text-ink-soft text-xs font-mono transition-colors whitespace-nowrap self-start sm:self-auto"
               >
                 <span>Open gallery</span>
-                <ChevronRight className="size-3 text-zinc-400" />
+                <ChevronRight className="size-3 text-ink-muted" />
               </Link>
             )}
           </div>
@@ -523,18 +523,18 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
           <button
             type="button"
             onClick={() => switchTab("bookings")}
-            className="p-4 rounded-xl bg-[#121215] border border-zinc-800/80 hover:border-zinc-700 transition-all text-left group"
+            className="p-4 rounded-xl bg-panel border border-line/80 hover:border-line-strong transition-all text-left group"
           >
-            <div className="flex items-center justify-between text-zinc-400">
-              <span className="text-[11px] font-mono uppercase tracking-wider group-hover:text-zinc-200 transition-colors">
+            <div className="flex items-center justify-between text-ink-muted">
+              <span className="text-[11px] font-mono uppercase tracking-wider group-hover:text-ink-soft transition-colors">
                 Upcoming Sessions
               </span>
-              <CalendarClock className="size-4 text-amber-400" />
+              <CalendarClock className="size-4 text-ink-amber-400" />
             </div>
-            <div className="mt-2 text-2xl font-black text-white tabular-nums">
+            <div className="mt-2 text-2xl font-black text-ink tabular-nums">
               {upcomingBookings.length}
             </div>
-            <p className="text-[11px] text-zinc-400 mt-1">
+            <p className="text-[11px] text-ink-muted mt-1">
               {upcomingBookings.length > 0
                 ? `${upcomingBookings.length} active shoot${upcomingBookings.length === 1 ? "" : "s"} scheduled`
                 : "No upcoming shoots"}
@@ -545,23 +545,23 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
           <button
             type="button"
             onClick={() => switchTab("invoices")}
-            className="p-4 rounded-xl bg-[#121215] border border-zinc-800/80 hover:border-zinc-700 transition-all text-left group"
+            className="p-4 rounded-xl bg-panel border border-line/80 hover:border-line-strong transition-all text-left group"
           >
-            <div className="flex items-center justify-between text-zinc-400">
-              <span className="text-[11px] font-mono uppercase tracking-wider group-hover:text-zinc-200 transition-colors">
+            <div className="flex items-center justify-between text-ink-muted">
+              <span className="text-[11px] font-mono uppercase tracking-wider group-hover:text-ink-soft transition-colors">
                 Balance Due
               </span>
-              <Wallet className="size-4 text-amber-400" />
+              <Wallet className="size-4 text-ink-amber-400" />
             </div>
             <div
               className={cn(
                 "mt-2 text-2xl font-black tabular-nums",
-                outstanding > 0 ? "text-amber-400" : "text-emerald-400"
+                outstanding > 0 ? "text-ink-amber-400" : "text-ink-emerald-400"
               )}
             >
               {money(outstanding)}
             </div>
-            <p className="text-[11px] text-zinc-400 mt-1">
+            <p className="text-[11px] text-ink-muted mt-1">
               {outstanding > 0
                 ? `${unpaidInvoices.length} ${unpaidInvoices.length === 1 ? "invoice" : "invoices"} to pay`
                 : invoices.some((i) => clientPayState(i) === "IN_REVIEW")
@@ -574,18 +574,18 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
           <button
             type="button"
             onClick={() => switchTab("projects")}
-            className="p-4 rounded-xl bg-[#121215] border border-zinc-800/80 hover:border-zinc-700 transition-all text-left group"
+            className="p-4 rounded-xl bg-panel border border-line/80 hover:border-line-strong transition-all text-left group"
           >
-            <div className="flex items-center justify-between text-zinc-400">
-              <span className="text-[11px] font-mono uppercase tracking-wider group-hover:text-zinc-200 transition-colors">
+            <div className="flex items-center justify-between text-ink-muted">
+              <span className="text-[11px] font-mono uppercase tracking-wider group-hover:text-ink-soft transition-colors">
                 Photos & videos
               </span>
-              <Camera className="size-4 text-amber-400" />
+              <Camera className="size-4 text-ink-amber-400" />
             </div>
-            <div className="mt-2 text-2xl font-black text-white tabular-nums">
+            <div className="mt-2 text-2xl font-black text-ink tabular-nums">
               {totalDeliverablesCount}
             </div>
-            <p className="text-[11px] text-zinc-400 mt-1">
+            <p className="text-[11px] text-ink-muted mt-1">
               {totalDeliverablesCount > 0
                 ? `${totalDeliverablesCount} ready to view`
                 : "Delivered after shoot day"}
@@ -600,13 +600,13 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
           <div className="space-y-5 animate-in fade-in-0 duration-200">
             {/* Spotlight Current Production */}
             {spotlightProject ? (
-              <div className="p-5 rounded-2xl bg-[#121215] border border-zinc-800/90 space-y-4 shadow-sm">
+              <div className="p-5 rounded-2xl bg-panel border border-line/90 space-y-4 shadow-sm">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 font-bold uppercase">
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/10 text-ink-amber-400 border border-amber-500/20 font-bold uppercase">
                       Current booking
                     </span>
-                    <span className="text-xs text-zinc-400 font-mono">
+                    <span className="text-xs text-ink-muted font-mono">
                       {spotlightProject.projectNumber}
                     </span>
                   </div>
@@ -614,7 +614,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                     <button
                       type="button"
                       onClick={() => switchTab("projects")}
-                      className="text-xs font-mono text-amber-400 hover:underline flex items-center gap-0.5"
+                      className="text-xs font-mono text-ink-amber-400 hover:underline flex items-center gap-0.5"
                     >
                       View all {projects.length} galleries <ChevronRight className="size-3" />
                     </button>
@@ -623,17 +623,17 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1">
-                    <h3 className="text-base font-bold text-white tracking-tight">
+                    <h3 className="text-base font-bold text-ink tracking-tight">
                       {spotlightProject.title}
                     </h3>
                     {spotlightNextShoot ? (
-                      <p className="text-xs text-zinc-300 font-mono flex items-center gap-1.5 flex-wrap">
-                        <CalendarClock className="size-3.5 text-amber-400" />
+                      <p className="text-xs text-ink-mid font-mono flex items-center gap-1.5 flex-wrap">
+                        <CalendarClock className="size-3.5 text-ink-amber-400" />
                         <span>Next shoot: {formatDay(spotlightNextShoot.shootDate)} · {spotlightNextShoot.generalCallTime}</span>
-                        <span className="text-zinc-400">· {spotlightNextShoot.locationName}</span>
+                        <span className="text-ink-muted">· {spotlightNextShoot.locationName}</span>
                       </p>
                     ) : (
-                      <p className="text-xs text-zinc-400 font-mono">
+                      <p className="text-xs text-ink-muted font-mono">
                         Stage: {STAGES[spotlightStageIndex]?.label || "Planning"}
                       </p>
                     )}
@@ -649,10 +649,10 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                 </div>
 
                 {/* Compact Stage Timeline */}
-                <div className="bg-[#18181c] p-3.5 rounded-xl border border-zinc-800/80 space-y-2">
+                <div className="bg-raised p-3.5 rounded-xl border border-line/80 space-y-2">
                   <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-zinc-400 uppercase tracking-wider">Progress</span>
-                    <span className="text-amber-400 font-semibold">
+                    <span className="text-ink-muted uppercase tracking-wider">Progress</span>
+                    <span className="text-ink-amber-400 font-semibold">
                       Step {spotlightStageIndex + 1} of 5: {STAGES[spotlightStageIndex]?.label}
                     </span>
                   </div>
@@ -666,17 +666,17 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                               ? "bg-amber-400"
                               : idx === spotlightStageIndex
                               ? "bg-amber-500 animate-pulse"
-                              : "bg-zinc-800"
+                              : "bg-control"
                           )}
                         />
                         <div
                           className={cn(
                             "text-[11px] font-mono truncate",
                             idx === spotlightStageIndex
-                              ? "text-amber-300 font-bold"
+                              ? "text-ink-amber-300 font-bold"
                               : idx < spotlightStageIndex
-                              ? "text-zinc-200"
-                              : "text-zinc-400"
+                              ? "text-ink-soft"
+                              : "text-ink-muted"
                           )}
                         >
                           {/* The current stage is named above; on a phone the strip shows bars only. */}
@@ -692,19 +692,19 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
             {/* Side-by-side Quick Summaries for Bookings and Invoices */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Box 1: Next Bookings Snapshot */}
-              <div className="p-5 rounded-2xl bg-[#121215] border border-zinc-800 flex flex-col justify-between space-y-4">
+              <div className="p-5 rounded-2xl bg-panel border border-line flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2.5">
+                  <div className="flex items-center justify-between border-b border-line/80 pb-2.5">
                     <div className="flex items-center gap-2">
-                      <CalendarClock className="size-4 text-amber-400" />
-                      <h3 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+                      <CalendarClock className="size-4 text-ink-amber-400" />
+                      <h3 className="text-xs font-bold text-ink uppercase tracking-wider font-mono">
                         Upcoming Sessions
                       </h3>
                     </div>
                     <button
                       type="button"
                       onClick={() => switchTab("bookings")}
-                      className="text-[11px] font-mono text-amber-400 hover:underline flex items-center gap-0.5"
+                      className="text-[11px] font-mono text-ink-amber-400 hover:underline flex items-center gap-0.5"
                     >
                       All ({bookings.length}) <ChevronRight className="size-3" />
                     </button>
@@ -712,10 +712,10 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
 
                   {bookings.length === 0 ? (
                     <div className="py-4 text-center space-y-2">
-                      <p className="text-xs text-zinc-400">No sessions booked right now.</p>
+                      <p className="text-xs text-ink-muted">No sessions booked right now.</p>
                       <Link
                         href={studioPath(tenant.slug, "/book")}
-                        className="inline-flex items-center gap-1 text-xs font-mono text-amber-400 hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-mono text-ink-amber-400 hover:underline"
                       >
                         + Book a session
                       </Link>
@@ -728,25 +728,25 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                           <Link
                             key={b.id}
                             href={studioPath(tenant.slug, `/account/bookings/${b.id}`)}
-                            className="p-3 rounded-xl bg-zinc-900/70 border border-zinc-800/80 flex items-center justify-between text-xs font-mono hover:border-zinc-700 hover:bg-zinc-900 transition-all group"
+                            className="p-3 rounded-xl bg-raised/70 border border-line/80 flex items-center justify-between text-xs font-mono hover:border-line-strong hover:bg-raised transition-all group"
                           >
                             <div className="flex items-center gap-3">
                               {dateInfo && (
-                                <div className="size-10 rounded-lg bg-zinc-800 border border-zinc-700 flex flex-col items-center justify-center text-center flex-shrink-0 group-hover:border-amber-500/40 transition-colors">
-                                  <span className="text-[11px] uppercase text-amber-400 font-bold leading-none">
+                                <div className="size-10 rounded-lg bg-control border border-line-strong flex flex-col items-center justify-center text-center flex-shrink-0 group-hover:border-amber-500/40 transition-colors">
+                                  <span className="text-[11px] uppercase text-ink-amber-400 font-bold leading-none">
                                     {dateInfo.month}
                                   </span>
-                                  <span className="text-sm font-black text-white leading-tight">
+                                  <span className="text-sm font-black text-ink leading-tight">
                                     {dateInfo.day}
                                   </span>
                                 </div>
                               )}
                               <div className="space-y-0.5">
-                                <div className="font-semibold text-white group-hover:text-amber-400 transition-colors flex items-center gap-1.5">
+                                <div className="font-semibold text-ink group-hover:text-ink-amber-400 transition-colors flex items-center gap-1.5">
                                   <span>{categoryName(categories, b.category)}</span>
-                                  <ChevronRight className="size-3 text-zinc-400 group-hover:text-amber-400 transition-transform group-hover:translate-x-0.5" />
+                                  <ChevronRight className="size-3 text-ink-muted group-hover:text-ink-amber-400 transition-transform group-hover:translate-x-0.5" />
                                 </div>
-                                <div className="text-[11px] text-zinc-400">
+                                <div className="text-[11px] text-ink-muted">
                                   {b.slot ? `${b.slot.startTime} – ${b.slot.endTime}` : "Time confirmed"}
                                 </div>
                               </div>
@@ -764,34 +764,34 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                 <button
                   type="button"
                   onClick={() => switchTab("bookings")}
-                  className="w-full text-center py-2 text-xs font-mono text-zinc-400 hover:text-white bg-zinc-900/50 hover:bg-zinc-800/60 rounded-xl border border-zinc-800 transition-colors flex items-center justify-center gap-1"
+                  className="w-full text-center py-2 text-xs font-mono text-ink-muted hover:text-ink bg-raised/50 hover:bg-control/60 rounded-xl border border-line transition-colors flex items-center justify-center gap-1"
                 >
                   <span>Manage all {bookings.length} bookings</span>
-                  <ChevronRight className="size-3 text-amber-400" />
+                  <ChevronRight className="size-3 text-ink-amber-400" />
                 </button>
               </div>
 
               {/* Box 2: Billing & Recent Invoices Snapshot */}
-              <div className="p-5 rounded-2xl bg-[#121215] border border-zinc-800 flex flex-col justify-between space-y-4">
+              <div className="p-5 rounded-2xl bg-panel border border-line flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2.5">
+                  <div className="flex items-center justify-between border-b border-line/80 pb-2.5">
                     <div className="flex items-center gap-2">
-                      <Receipt className="size-4 text-amber-400" />
-                      <h3 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+                      <Receipt className="size-4 text-ink-amber-400" />
+                      <h3 className="text-xs font-bold text-ink uppercase tracking-wider font-mono">
                         Billing & Receipts
                       </h3>
                     </div>
                     <button
                       type="button"
                       onClick={() => switchTab("invoices")}
-                      className="text-[11px] font-mono text-amber-400 hover:underline flex items-center gap-0.5"
+                      className="text-[11px] font-mono text-ink-amber-400 hover:underline flex items-center gap-0.5"
                     >
                       All ({invoices.length}) <ChevronRight className="size-3" />
                     </button>
                   </div>
 
                   {overviewBills.length === 0 ? (
-                    <p className="py-4 text-center text-xs text-zinc-400">No bills yet.</p>
+                    <p className="py-4 text-center text-xs text-ink-muted">No bills yet.</p>
                   ) : (
                     <div className="space-y-2">
                       {overviewBills.slice(0, 3).map((bill) => {
@@ -802,54 +802,54 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                             key={bill.id}
                             className={cn(
                               "p-3 rounded-xl border text-xs font-mono space-y-2",
-                              bill.balanceDue > 0 ? "bg-amber-500/10 border-amber-500/30" : "bg-zinc-900/70 border-zinc-800/80"
+                              bill.balanceDue > 0 ? "bg-amber-500/10 border-amber-500/30" : "bg-raised/70 border-line/80"
                             )}
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="min-w-0">
-                                <div className="font-bold text-white truncate">{bill.title}</div>
-                                <div className="text-[11px] text-zinc-400">
+                                <div className="font-bold text-ink truncate">{bill.title}</div>
+                                <div className="text-[11px] text-ink-muted">
                                   {bill.trackingCode ? `${bill.trackingCode} · ` : ""}
                                   {bill.invoices.length} {bill.invoices.length === 1 ? "invoice" : "invoices"}
                                 </div>
                               </div>
                               {bill.isFullyPaid ? (
-                                <span className="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                <span className="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/10 text-ink-emerald-400 border border-emerald-500/20">
                                   Settled
                                 </span>
                               ) : bill.balanceDue > 0 ? (
-                                <span className="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                <span className="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/15 text-ink-amber-300 border border-amber-500/30">
                                   {money(bill.balanceDue)} due
                                 </span>
                               ) : bill.hasReview ? (
-                                <span className="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                                <span className="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-blue-500/10 text-ink-blue-400 border border-blue-500/20">
                                   Under review
                                 </span>
                               ) : null}
                             </div>
-                            <div className="h-1 rounded-full bg-zinc-800 overflow-hidden">
+                            <div className="h-1 rounded-full bg-control overflow-hidden">
                               <div
                                 className={cn("h-full", bill.isFullyPaid ? "bg-emerald-500" : "bg-amber-400")}
                                 style={{ width: `${Math.min(100, Math.max(0, bill.percentage))}%` }}
                               />
                             </div>
                             <div className="flex items-center justify-between gap-2 text-[11px]">
-                              <span className="text-zinc-400">
+                              <span className="text-ink-muted">
                                 {money(bill.paidAmount)} of {money(bill.totalAmount)} paid
                               </span>
                               {payable ? (
                                 <Link
                                   href={studioPath(tenant.slug, `/checkout?invoiceId=${payable.id}`)}
-                                  className="shrink-0 whitespace-nowrap font-bold text-amber-300 hover:underline uppercase"
+                                  className="shrink-0 whitespace-nowrap font-bold text-ink-amber-300 hover:underline uppercase"
                                 >
                                   {clientPayAction(payable)?.label} →
                                 </Link>
                               ) : lone?.status === "PAID" ? (
-                                <Link href={studioPath(tenant.slug, `/account/invoices/${lone.id}`)} className="shrink-0 whitespace-nowrap text-zinc-300 hover:text-white hover:underline">
+                                <Link href={studioPath(tenant.slug, `/account/invoices/${lone.id}`)} className="shrink-0 whitespace-nowrap text-ink-mid hover:text-ink hover:underline">
                                   Receipt →
                                 </Link>
                               ) : (
-                                <button type="button" onClick={() => switchTab("invoices")} className="shrink-0 whitespace-nowrap text-zinc-300 hover:text-white hover:underline">
+                                <button type="button" onClick={() => switchTab("invoices")} className="shrink-0 whitespace-nowrap text-ink-mid hover:text-ink hover:underline">
                                   Details →
                                 </button>
                               )}
@@ -864,10 +864,10 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                 <button
                   type="button"
                   onClick={() => switchTab("invoices")}
-                  className="w-full text-center py-2 text-xs font-mono text-zinc-400 hover:text-white bg-zinc-900/50 hover:bg-zinc-800/60 rounded-xl border border-zinc-800 transition-colors flex items-center justify-center gap-1"
+                  className="w-full text-center py-2 text-xs font-mono text-ink-muted hover:text-ink bg-raised/50 hover:bg-control/60 rounded-xl border border-line transition-colors flex items-center justify-center gap-1"
                 >
                   <span>View all {invoices.length} invoices & receipts</span>
-                  <ChevronRight className="size-3 text-amber-400" />
+                  <ChevronRight className="size-3 text-ink-amber-400" />
                 </button>
               </div>
             </div>
@@ -881,21 +881,21 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
           <section className="space-y-4 animate-in fade-in-0 duration-200">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <FolderLock className="size-4 text-amber-400" />
+                <h2 className="text-sm font-bold text-ink flex items-center gap-2">
+                  <FolderLock className="size-4 text-ink-amber-400" />
                   Your galleries ({projects.length})
                 </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-xs text-ink-muted mt-0.5">
                   Follow each shoot from planning to your finished photos.
                 </p>
               </div>
             </div>
 
             {projects.length === 0 ? (
-              <div className="p-8 rounded-2xl bg-[#121215] border border-zinc-800 text-center space-y-2">
-                <Camera className="size-8 text-zinc-400 mx-auto" />
-                <h3 className="text-sm font-bold text-zinc-300">No active galleries yet</h3>
-                <p className="text-xs text-zinc-400 max-w-md mx-auto">
+              <div className="p-8 rounded-2xl bg-panel border border-line text-center space-y-2">
+                <Camera className="size-8 text-ink-muted mx-auto" />
+                <h3 className="text-sm font-bold text-ink-mid">No active galleries yet</h3>
+                <p className="text-xs text-ink-muted max-w-md mx-auto">
                   When you book a session, its gallery appears here.
                 </p>
                 <Link
@@ -919,19 +919,19 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                   return (
                     <div
                       key={p.id}
-                      className="p-5 rounded-2xl bg-[#121215] border border-zinc-800/90 hover:border-zinc-700/80 transition-all space-y-4 shadow-sm"
+                      className="p-5 rounded-2xl bg-panel border border-line/90 hover:border-line-strong/80 transition-all space-y-4 shadow-sm"
                     >
                       {/* Project Header */}
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                           <div className="flex items-center gap-2">
-                            <h3 className="text-base font-bold text-white tracking-tight">{p.title}</h3>
-                            <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-800 text-zinc-400 border border-zinc-700">
+                            <h3 className="text-base font-bold text-ink tracking-tight">{p.title}</h3>
+                            <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-control text-ink-muted border border-line-strong">
                               {p.projectNumber}
                             </span>
                           </div>
                           {p.booking && (
-                            <p className="text-xs text-zinc-400 font-mono mt-0.5">
+                            <p className="text-xs text-ink-muted font-mono mt-0.5">
                               Booking {p.booking.trackingCode} · {categoryName(categories, p.booking.category)}
                             </p>
                           )}
@@ -942,8 +942,8 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                             className={cn(
                               "px-2.5 py-1 rounded-md text-[11px] font-mono font-bold tracking-wide uppercase border",
                               p.status === "DELIVERED"
-                                ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                                : "bg-amber-500/10 text-amber-400 border-amber-500/20"
+                                ? "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/20"
+                                : "bg-amber-500/10 text-ink-amber-400 border-amber-500/20"
                             )}
                           >
                             {STAGES[stageIndex]?.label ?? humanize(p.status)}
@@ -952,12 +952,12 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                       </div>
 
                       {/* 5-Stage Interactive Progress Bar */}
-                      <div className="bg-[#18181c] p-4 rounded-xl border border-zinc-800/80 space-y-2.5">
+                      <div className="bg-raised p-4 rounded-xl border border-line/80 space-y-2.5">
                         <div className="flex items-center justify-between text-xs font-mono">
-                          <span className="text-zinc-400 text-[11px] uppercase tracking-wider">
+                          <span className="text-ink-muted text-[11px] uppercase tracking-wider">
                             Progress
                           </span>
-                          <span className="text-amber-400 font-semibold">
+                          <span className="text-ink-amber-400 font-semibold">
                             Step {stageIndex + 1} of 5: {STAGES[stageIndex]?.label || "Planning"}
                           </span>
                         </div>
@@ -977,21 +977,21 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                                       ? "bg-amber-400"
                                       : isCurrent
                                       ? "bg-amber-500 animate-pulse"
-                                      : "bg-zinc-800"
+                                      : "bg-control"
                                   )}
                                 />
                                 <div
                                   className={cn(
                                     "text-[11px] font-mono flex items-center gap-1 truncate",
                                     isCurrent
-                                      ? "text-amber-300 font-bold"
+                                      ? "text-ink-amber-300 font-bold"
                                       : isCompleted
-                                      ? "text-zinc-200"
-                                      : "text-zinc-400"
+                                      ? "text-ink-soft"
+                                      : "text-ink-muted"
                                   )}
                                 >
                                   {isCompleted ? (
-                                    <Check className="size-2.5 text-amber-400 flex-shrink-0" />
+                                    <Check className="size-2.5 text-ink-amber-400 flex-shrink-0" />
                                   ) : (
                                     <StageIcon className="size-2.5 flex-shrink-0" />
                                   )}
@@ -1009,19 +1009,19 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                         <div className="space-y-2 flex-1">
                           {items.length > 0 ? (
                             <div className="space-y-2">
-                              <div className="flex items-center gap-3 text-xs font-mono text-zinc-300">
+                              <div className="flex items-center gap-3 text-xs font-mono text-ink-mid">
                                 <span className="flex items-center gap-1.5">
-                                  <ImageIcon className="size-3.5 text-amber-400" />
+                                  <ImageIcon className="size-3.5 text-ink-amber-400" />
                                   {photos} photo{photos === 1 ? "" : "s"}
                                 </span>
                                 {videos > 0 && (
                                   <span className="flex items-center gap-1.5">
-                                    <Video className="size-3.5 text-blue-400" />
+                                    <Video className="size-3.5 text-ink-blue-400" />
                                     {videos} video{videos === 1 ? "" : "s"}
                                   </span>
                                 )}
                                 {favs > 0 && (
-                                  <span className="flex items-center gap-1 text-rose-400">
+                                  <span className="flex items-center gap-1 text-ink-rose-400">
                                     <Heart className="size-3 fill-rose-500" />
                                     {favs} favorited
                                   </span>
@@ -1033,7 +1033,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                                   {previewThumbnails.map((item) => (
                                     <div
                                       key={item.id}
-                                      className="size-14 rounded-lg bg-zinc-800 border border-zinc-700 overflow-hidden relative group/thumb"
+                                      className="size-14 rounded-lg bg-control border border-line-strong overflow-hidden relative group/thumb"
                                     >
                                       {/* eslint-disable-next-line @next/next/no-img-element */}
                                       <img
@@ -1044,7 +1044,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                                     </div>
                                   ))}
                                   {items.length > 4 && (
-                                    <div className="size-14 rounded-lg bg-zinc-800/80 border border-zinc-700 flex items-center justify-center text-[11px] font-mono text-zinc-400">
+                                    <div className="size-14 rounded-lg bg-control/80 border border-line-strong flex items-center justify-center text-[11px] font-mono text-ink-muted">
                                       +{items.length - 4}
                                     </div>
                                   )}
@@ -1052,21 +1052,21 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                               )}
                             </div>
                           ) : nextShootDay ? (
-                            <div className="flex items-start gap-2.5 text-xs text-zinc-300 bg-zinc-900/60 p-3 rounded-xl border border-zinc-800">
-                              <CalendarClock className="size-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                            <div className="flex items-start gap-2.5 text-xs text-ink-mid bg-raised/60 p-3 rounded-xl border border-line">
+                              <CalendarClock className="size-4 text-ink-amber-400 flex-shrink-0 mt-0.5" />
                               <div className="space-y-0.5">
-                                <div className="font-semibold text-white">
+                                <div className="font-semibold text-ink">
                                   Upcoming Shoot: {formatDay(nextShootDay.shootDate)} · {nextShootDay.generalCallTime}
                                 </div>
-                                <div className="text-[11px] text-zinc-400 font-mono">
+                                <div className="text-[11px] text-ink-muted font-mono">
                                   📍 {nextShootDay.locationName}
                                   {nextShootDay.locationAddress ? ` · ${nextShootDay.locationAddress}` : ""}
                                 </div>
                               </div>
                             </div>
                           ) : (
-                            <div className="text-xs text-zinc-400 flex items-center gap-1.5">
-                              <Clock className="size-3.5 text-zinc-400" />
+                            <div className="text-xs text-ink-muted flex items-center gap-1.5">
+                              <Clock className="size-3.5 text-ink-muted" />
                               <span>Your photos will appear here once the studio uploads them.</span>
                             </div>
                           )}
@@ -1074,12 +1074,12 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                           {items.length > 0 && (
                             <div className="flex items-center gap-1.5 text-xs">
                               {p.isFinalBalancePaid || tenant.releaseFilesBeforePayment ? (
-                                <span className="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+                                <span className="inline-flex items-center gap-1.5 text-ink-emerald-400 font-medium">
                                   <LockOpen className="size-3.5" />
                                   Full-resolution photos ready to download{p.isFinalBalancePaid ? "" : " (balance still due)"}
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 text-amber-400/90 font-medium">
+                                <span className="inline-flex items-center gap-1.5 text-ink-amber-400/90 font-medium">
                                   <Lock className="size-3.5" />
                                   Watermarked previews (full resolution unlocks when the balance is paid)
                                 </span>
@@ -1125,14 +1125,14 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
         {/* TAB 3: BOOKINGS (FULL DETAILED VIEW)                      */}
         {/* ======================================================== */}
         {activeTab === "bookings" && (
-          <section className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-4 animate-in fade-in-0 duration-200">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">
+          <section className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-4 animate-in fade-in-0 duration-200">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line/80 pb-4">
               <div>
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <CalendarClock className="size-4 text-amber-400" />
+                <h2 className="text-sm font-bold text-ink flex items-center gap-2">
+                  <CalendarClock className="size-4 text-ink-amber-400" />
                   Your bookings ({bookings.length})
                 </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-xs text-ink-muted mt-0.5">
                   Your sessions, with their times and places.
                 </p>
               </div>
@@ -1164,11 +1164,11 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
             </div>
 
             {visibleBookings.length === 0 ? (
-              <p className="text-xs text-zinc-400 py-6 text-center">
+              <p className="text-xs text-ink-muted py-6 text-center">
                 No bookings match this filter.
               </p>
             ) : (
-              <div className="divide-y divide-zinc-800/60">
+              <div className="divide-y divide-line/60">
                 {visibleBookings.map((b) => {
                   const statusInfo = bookingBadge(b);
                   const dateInfo = b.slot ? formatShortDate(b.slot.date) : null;
@@ -1176,27 +1176,27 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                   return (
                     <div
                       key={b.id}
-                      className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:bg-zinc-900/20 -mx-2 px-2 rounded-xl transition-colors"
+                      className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:bg-raised/20 -mx-2 px-2 rounded-xl transition-colors"
                     >
                       {/* Left: Date badge + category */}
                       <div className="flex items-start gap-3.5">
                         {dateInfo ? (
                           <Link
                             href={studioPath(tenant.slug, `/account/bookings/${b.id}`)}
-                            className="size-12 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col items-center justify-center text-center flex-shrink-0 group-hover:border-amber-500/40 hover:scale-105 transition-all"
+                            className="size-12 rounded-xl bg-raised border border-line flex flex-col items-center justify-center text-center flex-shrink-0 group-hover:border-amber-500/40 hover:scale-105 transition-all"
                             title="View booking details"
                           >
-                            <span className="text-[11px] font-mono uppercase text-amber-400 font-bold leading-none">
+                            <span className="text-[11px] font-mono uppercase text-ink-amber-400 font-bold leading-none">
                               {dateInfo.month}
                             </span>
-                            <span className="text-base font-black text-white leading-tight font-mono">
+                            <span className="text-base font-black text-ink leading-tight font-mono">
                               {dateInfo.day}
                             </span>
                           </Link>
                         ) : (
                           <Link
                             href={studioPath(tenant.slug, `/account/bookings/${b.id}`)}
-                            className="size-12 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 flex-shrink-0 hover:border-zinc-700 hover:text-white transition-colors"
+                            className="size-12 rounded-xl bg-raised border border-line flex items-center justify-center text-ink-muted flex-shrink-0 hover:border-line-strong hover:text-ink transition-colors"
                             title="View booking details"
                           >
                             <CalendarClock className="size-5" />
@@ -1207,17 +1207,17 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                           <div className="flex items-center gap-2 flex-wrap">
                             <Link
                               href={studioPath(tenant.slug, `/account/bookings/${b.id}`)}
-                              className="font-bold text-white text-sm hover:text-amber-400 transition-colors inline-flex items-center gap-1 group/title"
+                              className="font-bold text-ink text-sm hover:text-ink-amber-400 transition-colors inline-flex items-center gap-1 group/title"
                             >
                               <span>{categoryName(categories, b.category)}</span>
-                              <ChevronRight className="size-3 text-zinc-400 group-hover/title:text-amber-400 transition-transform group-hover/title:translate-x-0.5" />
+                              <ChevronRight className="size-3 text-ink-muted group-hover/title:text-ink-amber-400 transition-transform group-hover/title:translate-x-0.5" />
                             </Link>
-                            <span className="text-[11px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded">
+                            <span className="text-[11px] font-mono text-ink-muted bg-raised border border-line px-1.5 py-0.5 rounded">
                               {b.trackingCode}
                             </span>
                           </div>
 
-                          <div className="text-xs text-zinc-400 font-mono flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                          <div className="text-xs text-ink-muted font-mono flex flex-wrap items-center gap-x-3 gap-y-0.5">
                             {b.slot && (
                               <span>
                                 ⏰ {b.slot.startTime} – {b.slot.endTime}
@@ -1229,7 +1229,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                           </div>
 
                           {b.status === "CANCELLED" && b.cancelReason && (
-                            <p className="text-[11px] text-rose-400/90 font-mono">
+                            <p className="text-[11px] text-ink-rose-400/90 font-mono">
                               Reason: {b.cancelReason}
                             </p>
                           )}
@@ -1237,7 +1237,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                           <div className="flex items-center gap-3 pt-0.5">
                             <Link
                               href={studioPath(tenant.slug, `/account/bookings/${b.id}`)}
-                              className="text-[11px] text-amber-400 hover:underline inline-flex items-center gap-1 font-mono"
+                              className="text-[11px] text-ink-amber-400 hover:underline inline-flex items-center gap-1 font-mono"
                             >
                               <Eye className="size-3" />
                               <span>View details</span>
@@ -1246,7 +1246,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                             {b.project && (
                               <Link
                                 href={studioPath(tenant.slug, `/vault/${b.project.id}`)}
-                                className="text-[11px] text-zinc-400 hover:text-white inline-flex items-center gap-1 font-mono"
+                                className="text-[11px] text-ink-muted hover:text-ink inline-flex items-center gap-1 font-mono"
                               >
                                 <span>Open gallery</span>
                                 <ChevronRight className="size-3" />
@@ -1262,10 +1262,10 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                           href={studioPath(tenant.slug, `/account/bookings/${b.id}`)}
                           className={cn(
                             buttonVariants({ variant: "secondary", size: "sm" }),
-                            "h-8 text-xs font-mono border-zinc-700 bg-zinc-800/80 hover:bg-zinc-700 text-zinc-200 hover:text-white flex items-center gap-1.5"
+                            "h-8 text-xs font-mono border-line-strong bg-control/80 hover:bg-control-strong text-ink-soft hover:text-ink flex items-center gap-1.5"
                           )}
                         >
-                          <Eye className="size-3.5 text-amber-400" />
+                          <Eye className="size-3.5 text-ink-amber-400" />
                           <span>View Details</span>
                         </Link>
 
@@ -1302,14 +1302,14 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
         {/* TAB 4: INVOICES & BILLING (FULL DETAILED VIEW)            */}
         {/* ======================================================== */}
         {activeTab === "invoices" && (
-          <section className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-4 animate-in fade-in-0 duration-200">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">
+          <section className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-4 animate-in fade-in-0 duration-200">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line/80 pb-4">
               <div>
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Receipt className="size-4 text-amber-400" />
+                <h2 className="text-sm font-bold text-ink flex items-center gap-2">
+                  <Receipt className="size-4 text-ink-amber-400" />
                   Invoices & Payment Receipts ({invoices.length})
                 </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-xs text-ink-muted mt-0.5">
                   Deposits, balances and receipts for your sessions.
                 </p>
               </div>
@@ -1341,7 +1341,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
             </div>
 
             {invoiceGroups.length === 0 && standaloneInvoices.length === 0 ? (
-              <p className="text-xs text-zinc-400 py-6 text-center">
+              <p className="text-xs text-ink-muted py-6 text-center">
                 {invoiceFilter === "unpaid" ? "Great news! You have zero unpaid invoices or balances." : "No invoices recorded."}
               </p>
             ) : (
@@ -1350,44 +1350,44 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                 {invoiceGroups.map((group) => (
                   <div
                     key={group.id}
-                    className="rounded-2xl border border-zinc-800 bg-[#0d0d10] overflow-hidden shadow-sm transition-all hover:border-zinc-700/80"
+                    className="rounded-2xl border border-line bg-sunken overflow-hidden shadow-sm transition-all hover:border-line-strong/80"
                   >
                     {/* Booking/Contract Billing Header */}
-                    <div className="p-4 sm:p-5 border-b border-zinc-800/80 bg-zinc-900/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="p-4 sm:p-5 border-b border-line/80 bg-raised/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-bold text-white text-sm sm:text-base tracking-tight flex items-center gap-2">
-                            <CalendarCheck className="size-4 text-amber-400" />
+                          <span className="font-bold text-ink text-sm sm:text-base tracking-tight flex items-center gap-2">
+                            <CalendarCheck className="size-4 text-ink-amber-400" />
                             {group.title}
                           </span>
                           {group.trackingCode && (
-                            <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-800 text-zinc-300 border border-zinc-700">
+                            <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-control text-ink-mid border border-line-strong">
                               {group.trackingCode}
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-zinc-400 font-mono">
-                          Total: <strong className="text-white">{money(group.totalAmount)}</strong>
+                        <p className="text-xs text-ink-muted font-mono">
+                          Total: <strong className="text-ink">{money(group.totalAmount)}</strong>
                           {group.paidAmount > 0 && (
-                            <span> · <span className="text-emerald-400">{money(group.paidAmount)} paid</span></span>
+                            <span> · <span className="text-ink-emerald-400">{money(group.paidAmount)} paid</span></span>
                           )}
                           {group.balanceDue > 0 && (
-                            <span> · <span className="text-amber-400">{money(group.balanceDue)} balance due</span></span>
+                            <span> · <span className="text-ink-amber-400">{money(group.balanceDue)} balance due</span></span>
                           )}
                         </p>
                       </div>
 
                       <div className="flex items-center gap-3">
                         {group.isFullyPaid ? (
-                          <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
+                          <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-ink-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
                             <CheckCircle2 className="size-3.5" /> All settled
                           </span>
                         ) : group.hasReview ? (
-                          <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                          <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-blue-500/10 text-ink-blue-400 border border-blue-500/20">
                             Under review
                           </span>
                         ) : (
-                          <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                          <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-ink-amber-300 border border-amber-500/30">
                             {money(group.balanceDue)} due
                           </span>
                         )}
@@ -1395,7 +1395,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="h-1 w-full bg-zinc-800/80">
+                    <div className="h-1 w-full bg-control/80">
                       <div
                         className={cn(
                           "h-full transition-all duration-500",
@@ -1406,7 +1406,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                     </div>
 
                     {/* Milestone Invoices Inside Card */}
-                    <div className="divide-y divide-zinc-800/60 p-2 sm:p-3">
+                    <div className="divide-y divide-line/60 p-2 sm:p-3">
                       {group.invoices.map((inv) => {
                         const isUnpaid = isOwed(inv);
                         const isPaid = inv.status === "PAID";
@@ -1420,21 +1420,21 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                               "p-3 sm:p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors",
                               isUnpaid
                                 ? "bg-amber-500/5 border border-amber-500/25 my-1"
-                                : "hover:bg-zinc-900/40 border border-transparent"
+                                : "hover:bg-raised/40 border border-transparent"
                             )}
                           >
                             <div className="flex items-start gap-3">
                               <div className="mt-0.5 shrink-0">
                                 {isPaid ? (
-                                  <div className="size-6 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
+                                  <div className="size-6 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-ink-emerald-400 flex items-center justify-center">
                                     <Check className="size-3.5" />
                                   </div>
                                 ) : isReview ? (
-                                  <div className="size-6 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center">
+                                  <div className="size-6 rounded-full bg-blue-500/15 border border-blue-500/30 text-ink-blue-400 flex items-center justify-center">
                                     <Eye className="size-3.5" />
                                   </div>
                                 ) : (
-                                  <div className="size-6 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center">
+                                  <div className="size-6 rounded-full bg-amber-500/15 border border-amber-500/30 text-ink-amber-400 flex items-center justify-center">
                                     <Clock className="size-3.5" />
                                   </div>
                                 )}
@@ -1442,31 +1442,31 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
 
                               <div className="space-y-0.5">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="text-xs font-bold text-white">
+                                  <span className="text-xs font-bold text-ink">
                                     {getMilestoneLabel(inv.milestoneType)}
                                   </span>
                                   <Link
                                     href={studioPath(tenant.slug, `/account/invoices/${inv.id}`)}
-                                    className="font-mono text-[11px] text-zinc-400 hover:text-amber-400 transition-colors underline decoration-zinc-700 underline-offset-2 flex items-center gap-0.5"
+                                    className="font-mono text-[11px] text-ink-muted hover:text-ink-amber-400 transition-colors underline decoration-line-strong underline-offset-2 flex items-center gap-0.5"
                                   >
                                     <span>{inv.invoiceNumber}</span>
-                                    <ArrowUpRight className="size-2.5 text-zinc-400" />
+                                    <ArrowUpRight className="size-2.5 text-ink-muted" />
                                   </Link>
                                 </div>
 
-                                <div className="text-[11px] text-zinc-400 font-mono flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                                <div className="text-[11px] text-ink-muted font-mono flex flex-wrap items-center gap-x-3 gap-y-0.5">
                                   <span>
                                     {isPaid && inv.paidAt
                                       ? `Paid ${formatStudioDate(inv.paidAt)}`
                                       : `Due ${formatStudioDate(inv.dueDate)}`}
                                   </span>
                                   {inv.paymentMethod && isPaid && (
-                                    <span className="text-zinc-400">· {paymentMethodLabel(inv.paymentMethod)}</span>
+                                    <span className="text-ink-muted">· {paymentMethodLabel(inv.paymentMethod)}</span>
                                   )}
                                 </div>
 
                                 {inv.status === "REJECTED" && (
-                                  <p className="text-[11px] text-rose-400 font-mono mt-1">
+                                  <p className="text-[11px] text-ink-rose-400 font-mono mt-1">
                                     Payment proof not accepted{inv.rejectionReason ? `: ${inv.rejectionReason}` : ""}. Please upload a new slip within 24 hours.
                                   </p>
                                 )}
@@ -1474,7 +1474,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                             </div>
 
                             <div className="flex items-center gap-3 self-end sm:self-center shrink-0">
-                              <span className="font-mono font-bold text-white text-sm tabular-nums">
+                              <span className="font-mono font-bold text-ink text-sm tabular-nums">
                                 {money(inv.amount)}
                               </span>
 
@@ -1482,12 +1482,12 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                                 className={cn(
                                   "px-2 py-0.5 rounded text-[11px] font-mono font-bold border whitespace-nowrap",
                                   isPaid
-                                    ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                                    ? "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/20"
                                     : isUnpaid
-                                    ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                                    ? "bg-amber-500/15 text-ink-amber-300 border-amber-500/30"
                                     : isReview
-                                    ? "bg-blue-500/10 text-blue-400 border-blue-500/20"
-                                    : "bg-zinc-800 text-zinc-400 border-zinc-700"
+                                    ? "bg-blue-500/10 text-ink-blue-400 border-blue-500/20"
+                                    : "bg-control text-ink-muted border-line-strong"
                                 )}
                               >
                                 {clientPayLabel(inv)}
@@ -1496,7 +1496,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                               {isPaid && (
                                 <Link
                                   href={studioPath(tenant.slug, `/account/invoices/${inv.id}`)}
-                                  className="px-2.5 py-1 rounded-lg border border-zinc-700 hover:bg-zinc-800 text-zinc-200 text-xs font-mono transition-colors"
+                                  className="px-2.5 py-1 rounded-lg border border-line-strong hover:bg-control text-ink-soft text-xs font-mono transition-colors"
                                 >
                                   Receipt
                                 </Link>
@@ -1522,11 +1522,11 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                 {standaloneInvoices.length > 0 && (
                   <div className="space-y-3 pt-2">
                     {invoiceGroups.length > 0 && (
-                      <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-zinc-400 pt-2">
+                      <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-ink-muted pt-2">
                         Other invoices ({standaloneInvoices.length})
                       </h3>
                     )}
-                    <div className="divide-y divide-zinc-800/60 rounded-2xl border border-zinc-800 bg-[#0d0d10] p-2 sm:p-3">
+                    <div className="divide-y divide-line/60 rounded-2xl border border-line bg-sunken p-2 sm:p-3">
                       {standaloneInvoices.map((inv) => {
                         const isUnpaid = isOwed(inv);
                         const isPaid = inv.status === "PAID";
@@ -1540,24 +1540,24 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                               "p-3 sm:p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors",
                               isUnpaid
                                 ? "bg-amber-500/5 border border-amber-500/25 my-1"
-                                : "hover:bg-zinc-900/40 border border-transparent"
+                                : "hover:bg-raised/40 border border-transparent"
                             )}
                           >
                             <div className="space-y-0.5">
                               <div className="flex items-center gap-2 flex-wrap">
                                 <Link
                                   href={studioPath(tenant.slug, `/account/invoices/${inv.id}`)}
-                                  className="font-mono text-xs font-bold text-white hover:text-amber-400 transition-colors underline decoration-zinc-700 underline-offset-2 flex items-center gap-1"
+                                  className="font-mono text-xs font-bold text-ink hover:text-ink-amber-400 transition-colors underline decoration-line-strong underline-offset-2 flex items-center gap-1"
                                 >
                                   <span>{inv.invoiceNumber}</span>
-                                  <ArrowUpRight className="size-3 text-zinc-400" />
+                                  <ArrowUpRight className="size-3 text-ink-muted" />
                                 </Link>
-                                <span className="text-xs text-zinc-300 font-medium">
+                                <span className="text-xs text-ink-mid font-medium">
                                   · {getMilestoneLabel(inv.milestoneType)}
                                 </span>
                               </div>
 
-                              <div className="text-[11px] text-zinc-400 font-mono flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                              <div className="text-[11px] text-ink-muted font-mono flex flex-wrap items-center gap-x-3 gap-y-0.5">
                                 <span>
                                   {isPaid && inv.paidAt
                                     ? `Paid ${formatStudioDate(inv.paidAt)}`
@@ -1567,14 +1567,14 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                               </div>
 
                               {inv.status === "REJECTED" && (
-                                <p className="text-[11px] text-rose-400 font-mono mt-1">
+                                <p className="text-[11px] text-ink-rose-400 font-mono mt-1">
                                   Payment proof not accepted{inv.rejectionReason ? `: ${inv.rejectionReason}` : ""}. Please upload a new slip within 24 hours.
                                 </p>
                               )}
                             </div>
 
                             <div className="flex items-center gap-3 self-end sm:self-center shrink-0">
-                              <span className="font-mono font-bold text-white text-sm tabular-nums">
+                              <span className="font-mono font-bold text-ink text-sm tabular-nums">
                                 {money(inv.amount)}
                               </span>
 
@@ -1582,12 +1582,12 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                                 className={cn(
                                   "px-2 py-0.5 rounded text-[11px] font-mono font-bold border whitespace-nowrap",
                                   isPaid
-                                    ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                                    ? "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/20"
                                     : isUnpaid
-                                    ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                                    ? "bg-amber-500/15 text-ink-amber-300 border-amber-500/30"
                                     : isReview
-                                    ? "bg-blue-500/10 text-blue-400 border-blue-500/20"
-                                    : "bg-zinc-800 text-zinc-400 border-zinc-700"
+                                    ? "bg-blue-500/10 text-ink-blue-400 border-blue-500/20"
+                                    : "bg-control text-ink-muted border-line-strong"
                                 )}
                               >
                                 {clientPayLabel(inv)}
@@ -1596,7 +1596,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                               {isPaid && (
                                 <Link
                                   href={studioPath(tenant.slug, `/account/invoices/${inv.id}`)}
-                                  className="px-2.5 py-1 rounded-lg border border-zinc-700 hover:bg-zinc-800 text-zinc-200 text-xs font-mono transition-colors"
+                                  className="px-2.5 py-1 rounded-lg border border-line-strong hover:bg-control text-ink-soft text-xs font-mono transition-colors"
                                 >
                                   Receipt
                                 </Link>
@@ -1626,7 +1626,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                 <button
                   type="button"
                   onClick={() => setShowVoidInvoices(true)}
-                  className="text-[11px] font-mono text-zinc-400 hover:text-zinc-300 transition-colors"
+                  className="text-[11px] font-mono text-ink-muted hover:text-ink-mid transition-colors"
                 >
                   Show {voidInvoices.length} cancelled / void payment attempts
                 </button>
@@ -1639,26 +1639,26 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
         {/* TAB 5: PROPOSALS (FULL VIEW)                              */}
         {/* ======================================================== */}
         {activeTab === "proposals" && proposals.length > 0 && (
-          <section className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-4 animate-in fade-in-0 duration-200">
+          <section className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-4 animate-in fade-in-0 duration-200">
             <div>
-              <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                <FileText className="size-4 text-amber-400" />
+              <h2 className="text-sm font-bold text-ink flex items-center gap-2">
+                <FileText className="size-4 text-ink-amber-400" />
                 Proposals ({proposals.length})
               </h2>
-              <p className="text-xs text-zinc-400 mt-0.5">
+              <p className="text-xs text-ink-muted mt-0.5">
                 Quotes from the studio to read and sign.
               </p>
             </div>
 
-            <div className="divide-y divide-zinc-800/60">
+            <div className="divide-y divide-line/60">
               {proposals.map((p) => (
                 <div
                   key={p.id}
-                  className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 -mx-2 px-2 rounded-xl hover:bg-zinc-900/20 transition-colors"
+                  className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 -mx-2 px-2 rounded-xl hover:bg-raised/20 transition-colors"
                 >
                   <div className="space-y-0.5">
-                    <div className="font-bold text-white text-sm">{p.title}</div>
-                    <div className="font-mono text-xs text-zinc-400">
+                    <div className="font-bold text-ink text-sm">{p.title}</div>
+                    <div className="font-mono text-xs text-ink-muted">
                       {p.proposalNumber} · Total Price: {money(p.totalPrice)}
                     </div>
                   </div>
@@ -1668,8 +1668,8 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                       className={cn(
                         "px-2 py-0.5 rounded text-[11px] font-mono font-bold border uppercase",
                         p.status === "ACCEPTED"
-                          ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                          : "bg-amber-500/10 text-amber-400 border-amber-500/20"
+                          ? "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/20"
+                          : "bg-amber-500/10 text-ink-amber-400 border-amber-500/20"
                       )}
                     >
                       {PROPOSAL_STATUS_TEXT[p.status] ?? humanize(p.status)}
@@ -1677,10 +1677,10 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
                     <Link
                       href={studioPath(tenant.slug, `/proposals/${p.id}`)}
                       target="_blank"
-                      className="inline-flex items-center gap-1 px-3 py-1 rounded-lg border border-zinc-700 hover:bg-zinc-800 text-zinc-200 text-xs font-mono transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-1 rounded-lg border border-line-strong hover:bg-control text-ink-soft text-xs font-mono transition-colors"
                     >
                       <span>Review & Sign</span>
-                      <ExternalLink className="size-3 text-amber-400" />
+                      <ExternalLink className="size-3 text-ink-amber-400" />
                     </Link>
                   </div>
                 </div>
@@ -1690,11 +1690,11 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
         )}
 
         {/* Footer */}
-        <footer className="pt-6 border-t border-zinc-900 text-center space-y-1">
-          <p className="text-xs font-mono text-zinc-400">
+        <footer className="pt-6 border-t border-line text-center space-y-1">
+          <p className="text-xs font-mono text-ink-muted">
             Signed in as {client.email} · {tenant.name} Client Portal
           </p>
-          <p className="text-[11px] text-zinc-400">
+          <p className="text-[11px] text-ink-muted">
             Need to change something? Contact the studio.
           </p>
         </footer>

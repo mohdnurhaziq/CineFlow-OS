@@ -141,16 +141,16 @@ export function GearItemDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in-0">
-      <div {...dialog} aria-labelledby="gear-item-dialog-title" className="relative w-full max-w-lg rounded-2xl border border-zinc-800 bg-[#0d0d10] p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm animate-in fade-in-0">
+      <div {...dialog} aria-labelledby="gear-item-dialog-title" className="relative w-full max-w-lg rounded-2xl border border-line bg-sunken p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
+        <div className="flex items-center justify-between pb-4 border-b border-line">
           <div>
-            <h3 id="gear-item-dialog-title" className="text-base font-bold text-white tracking-tight flex items-center gap-2">
-              {isEditing ? <Edit2 className="size-4 text-amber-400" /> : <Plus className="size-4 text-amber-400" />}
+            <h3 id="gear-item-dialog-title" className="text-base font-bold text-ink tracking-tight flex items-center gap-2">
+              {isEditing ? <Edit2 className="size-4 text-ink-amber-400" /> : <Plus className="size-4 text-ink-amber-400" />}
               <span>{isEditing ? "Edit Equipment Asset" : "Register New Equipment Item"}</span>
             </h3>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Maintain hardware serial numbers and operational availability
             </p>
           </div>
@@ -160,14 +160,14 @@ export function GearItemDialog({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="space-y-4 pt-4">
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-ink-red-400 text-xs flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
           )}
 
           <div>
-            <label className="text-xs font-mono text-zinc-400 block mb-1">
+            <label className="text-xs font-mono text-ink-muted block mb-1">
               Equipment Name *
             </label>
             <input
@@ -176,13 +176,13 @@ export function GearItemDialog({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. ARRI Alexa Mini LF Cinema Body"
-              className="w-full px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-amber-500 font-normal"
+              className="w-full px-3.5 py-2 rounded-xl bg-raised border border-line text-sm text-ink focus:outline-none focus:border-amber-500 font-normal"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Asset SKU *
               </label>
               <input
@@ -191,11 +191,11 @@ export function GearItemDialog({
                 value={sku}
                 onChange={(e) => setSku(e.target.value.toUpperCase())}
                 placeholder="CAM-ARRI-01"
-                className="w-full px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-raised border border-line text-sm font-mono text-ink focus:outline-none focus:border-amber-500"
               />
             </div>
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Serial Number
               </label>
               <input
@@ -203,20 +203,20 @@ export function GearItemDialog({
                 value={serialNumber}
                 onChange={(e) => setSerialNumber(e.target.value)}
                 placeholder="ALF-29401"
-                className="w-full px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm font-mono text-white focus:outline-none focus:border-amber-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-raised border border-line text-sm font-mono text-ink focus:outline-none focus:border-amber-500"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Category *
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none focus:border-amber-500"
+                className="w-full px-3 py-2 rounded-xl bg-raised border border-line text-xs text-ink focus:outline-none focus:border-amber-500"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -226,13 +226,13 @@ export function GearItemDialog({
               </select>
             </div>
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Discipline
               </label>
               <select
                 value={discipline}
                 onChange={(e) => setDiscipline(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none focus:border-amber-500"
+                className="w-full px-3 py-2 rounded-xl bg-raised border border-line text-xs text-ink focus:outline-none focus:border-amber-500"
               >
                 {DISCIPLINES.map((d) => (
                   <option key={d} value={d}>
@@ -245,13 +245,13 @@ export function GearItemDialog({
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Condition
               </label>
               <select
                 value={condition}
                 onChange={(e) => setCondition(e.target.value)}
-                className="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none focus:border-amber-500"
+                className="w-full px-2.5 py-2 rounded-xl bg-raised border border-line text-xs text-ink focus:outline-none focus:border-amber-500"
               >
                 {CONDITIONS.map((cond) => (
                   <option key={cond} value={cond}>
@@ -261,13 +261,13 @@ export function GearItemDialog({
               </select>
             </div>
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Status
               </label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none focus:border-amber-500"
+                className="w-full px-2.5 py-2 rounded-xl bg-raised border border-line text-xs text-ink focus:outline-none focus:border-amber-500"
               >
                 {STATUSES.map((st) => (
                   <option key={st} value={st}>
@@ -278,7 +278,7 @@ export function GearItemDialog({
             </div>
             {showRates && (
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Daily Rate ($/RM)
               </label>
               <input
@@ -288,14 +288,14 @@ export function GearItemDialog({
                 value={dailyRate}
                 onChange={(e) => setDailyRate(e.target.value)}
                 placeholder="150"
-                className="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white font-mono focus:outline-none focus:border-amber-500"
+                className="w-full px-2.5 py-2 rounded-xl bg-raised border border-line text-xs text-ink font-mono focus:outline-none focus:border-amber-500"
               />
             </div>
             )}
           </div>
 
           <div>
-            <label className="text-xs font-mono text-zinc-400 block mb-1">
+            <label className="text-xs font-mono text-ink-muted block mb-1">
               Storage Vault / Shelf Location
             </label>
             <input
@@ -303,15 +303,15 @@ export function GearItemDialog({
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="e.g. Shelf A-3, Camera Vault Lockbox"
-              className="w-full px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-amber-500 font-normal"
+              className="w-full px-3.5 py-2 rounded-xl bg-raised border border-line text-sm text-ink focus:outline-none focus:border-amber-500 font-normal"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-line">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white text-xs font-mono transition-colors"
+              className="px-4 py-2 rounded-xl bg-raised text-ink-muted hover:text-ink text-xs font-mono transition-colors"
             >
               Cancel
             </button>

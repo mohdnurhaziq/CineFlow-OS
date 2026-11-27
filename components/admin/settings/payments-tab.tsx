@@ -64,8 +64,8 @@ export function PaymentsTab({ tenant }: { tenant: StudioTenantData }) {
           <ImageUploadField id="pay-qr" label="QR code image" folder="qrcodes" value={v.qrCodeUrl} onChange={(url) => set("qrCodeUrl", url)} />
           {v.qrCodeUrl && isValidImageUrl(v.qrCodeUrl) && (
             <div>
-              <p className="text-sm text-zinc-400 mb-2">How clients see it</p>
-              <div className="size-40 rounded-lg bg-white p-2">
+              <p className="text-sm text-ink-muted mb-2">How clients see it</p>
+              <div className="size-40 rounded-lg bg-paper p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element -- any URL the owner uploads or pastes */}
                 <img src={v.qrCodeUrl} alt="Your payment QR code" className="size-full object-contain" />
               </div>
@@ -145,20 +145,20 @@ function OnlinePayments({
   };
 
   return (
-    <section className="rounded-2xl border border-zinc-800 bg-[#0b0b0e]" aria-labelledby="online-payments-title">
+    <section className="rounded-2xl border border-line bg-page" aria-labelledby="online-payments-title">
       <div className="px-4 sm:px-6 grid gap-4 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-10 py-8">
         <div>
-          <h2 id="online-payments-title" className="text-base font-semibold text-white">
+          <h2 id="online-payments-title" className="text-base font-semibold text-ink">
             Online payments
           </h2>
-          <p className="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+          <p className="text-sm text-ink-muted mt-1.5 leading-relaxed">
             Card and FPX payments through your own Toyyibpay account. Without it, clients pay by bank transfer, QR or cash.
           </p>
-          <p className={`text-sm mt-3 ${configured ? "text-emerald-400" : "text-zinc-400"}`}>{configured ? "Connected" : "Not connected"}</p>
+          <p className={`text-sm mt-3 ${configured ? "text-ink-emerald-400" : "text-ink-muted"}`}>{configured ? "Connected" : "Not connected"}</p>
         </div>
         <div className="space-y-5 min-w-0">
           {!supported ? (
-            <p className="text-sm text-amber-200 bg-amber-500/10 rounded-lg px-4 py-3 leading-relaxed">
+            <p className="text-sm text-ink-amber-200 bg-amber-500/10 rounded-lg px-4 py-3 leading-relaxed">
               Toyyibpay only charges in Malaysian ringgit, and your studio uses {currency}, so online payments aren&apos;t
               available for it.
             </p>
@@ -203,13 +203,13 @@ function OnlinePayments({
         </div>
       </div>
       {(supported || configured) && (
-        <div className="px-4 sm:px-5 py-3 border-t border-zinc-800 flex items-center gap-3">
+        <div className="px-4 sm:px-5 py-3 border-t border-line flex items-center gap-3">
           {configured && (
             <button
               type="button"
               onClick={disconnect}
               disabled={busy}
-              className="px-3.5 py-2 rounded-lg text-sm text-red-300 hover:bg-red-500/10 disabled:opacity-50 mr-auto"
+              className="px-3.5 py-2 rounded-lg text-sm text-ink-red-300 hover:bg-red-500/10 disabled:opacity-50 mr-auto"
             >
               Turn off online payments
             </button>

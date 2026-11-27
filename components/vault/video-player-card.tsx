@@ -33,11 +33,11 @@ export function VideoPlayerCard({ items, projectId, filesReleased, canMarkUp }: 
 
   return (
     <div className="space-y-6">
-      <div className="pb-4 border-b border-zinc-800">
-        <span className="text-[11px] font-mono uppercase tracking-wider text-amber-400 block">
+      <div className="pb-4 border-b border-line">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-ink-amber-400 block">
           VIDEOS
         </span>
-        <h3 className="text-xl font-bold text-white tracking-tight">
+        <h3 className="text-xl font-bold text-ink tracking-tight">
           Your videos
         </h3>
       </div>
@@ -46,10 +46,10 @@ export function VideoPlayerCard({ items, projectId, filesReleased, canMarkUp }: 
         {items.map((video) => (
           <div
             key={video.id}
-            className="rounded-2xl border border-zinc-800 bg-[#121215] overflow-hidden shadow-xl"
+            className="rounded-2xl border border-line bg-panel overflow-hidden shadow-xl"
           >
             {/* HTML5 Video Player Container */}
-            <div className="aspect-video bg-black relative">
+            <div className="aspect-video bg-scrim relative">
               <video
                 controls
                 playsInline
@@ -63,8 +63,8 @@ export function VideoPlayerCard({ items, projectId, filesReleased, canMarkUp }: 
                 <span
                   className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider border shadow-lg ${
                     filesReleased
-                      ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
-                      : "bg-amber-500/20 text-amber-400 border-amber-500/40"
+                      ? "bg-emerald-500/20 text-ink-emerald-400 border-emerald-500/40"
+                      : "bg-amber-500/20 text-ink-amber-400 border-amber-500/40"
                   }`}
                 >
                   {filesReleased ? "Full quality" : "Preview"}
@@ -73,14 +73,14 @@ export function VideoPlayerCard({ items, projectId, filesReleased, canMarkUp }: 
             </div>
 
             {/* Video Metadata & Actions Bar */}
-            <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#141418]">
+            <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-panel">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <Film className="size-4 text-amber-400" />
-                  <h4 className="text-base font-bold text-white">{video.title}</h4>
+                  <Film className="size-4 text-ink-amber-400" />
+                  <h4 className="text-base font-bold text-ink">{video.title}</h4>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-400">
+                <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-ink-muted">
                   {video.duration && <span>Duration: {video.duration}</span>}
                   {video.resolution && (
                     <>
@@ -97,8 +97,8 @@ export function VideoPlayerCard({ items, projectId, filesReleased, canMarkUp }: 
                 </div>
 
                 {video.clientNotes && (
-                  <div className="mt-2 text-[11px] text-amber-300 font-sans bg-amber-500/10 p-2 rounded border border-amber-500/20">
-                    <span className="font-mono text-[11px] uppercase font-bold text-amber-400 block">
+                  <div className="mt-2 text-[11px] text-ink-amber-300 font-sans bg-amber-500/10 p-2 rounded border border-amber-500/20">
+                    <span className="font-mono text-[11px] uppercase font-bold text-ink-amber-400 block">
                       Your note:
                     </span>
                     {video.clientNotes}
@@ -115,7 +115,7 @@ export function VideoPlayerCard({ items, projectId, filesReleased, canMarkUp }: 
                     onClick={() => setRetouchTarget(video)}
                     className={buttonVariants({ variant: "secondary" })}
                   >
-                    <MessageSquare className="size-4 text-amber-400" />
+                    <MessageSquare className="size-4 text-ink-amber-400" />
                     <span>Add a note</span>
                   </button>
                 )}
@@ -133,7 +133,7 @@ export function VideoPlayerCard({ items, projectId, filesReleased, canMarkUp }: 
                 ) : (
                   <button
                     disabled
-                    className="px-5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 text-xs font-mono flex items-center gap-2 cursor-not-allowed opacity-60"
+                    className="px-5 py-2.5 rounded-xl bg-raised border border-line text-ink-muted text-xs font-mono flex items-center gap-2 cursor-not-allowed opacity-60"
                     title="Pay the balance to download"
                   >
                     <Lock className="size-4" />

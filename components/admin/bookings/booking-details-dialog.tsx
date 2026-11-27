@@ -66,19 +66,19 @@ export function bookingStage(b: BookingDetails): BookingStage {
 }
 
 const STAGE_STYLE: Record<BookingStage, { label: string; className: string }> = {
-  FULLY_PAID: { label: "Fully paid", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/25" },
-  BALANCE_VERIFYING: { label: "Balance awaiting verification", className: "bg-blue-500/10 text-blue-400 border-blue-500/25" },
-  BALANCE_DUE: { label: "Confirmed · balance due", className: "bg-amber-500/10 text-amber-400 border-amber-500/25" },
-  CONFIRMED: { label: "Confirmed", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/25" },
-  VERIFYING: { label: "Awaiting verification", className: "bg-blue-500/10 text-blue-400 border-blue-500/25" },
-  AWAITING_PAYMENT: { label: "Awaiting online payment", className: "bg-amber-500/10 text-amber-400 border-amber-500/25" },
-  REJECTED: { label: "Payment rejected", className: "bg-red-500/10 text-red-400 border-red-500/25" },
-  PENDING: { label: "Pending", className: "bg-amber-500/10 text-amber-400 border-amber-500/25" },
-  DONE_BALANCE_DUE: { label: "Session done · balance due", className: "bg-amber-500/10 text-amber-400 border-amber-500/25" },
-  DONE: { label: "Session done", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/25" },
-  DELIVERED: { label: "Delivered", className: "bg-violet-500/10 text-violet-300 border-violet-500/25" },
-  NO_SHOW: { label: "No-show", className: "bg-red-500/10 text-red-400 border-red-500/25" },
-  CANCELLED: { label: "Cancelled", className: "bg-zinc-800 text-zinc-400 border-zinc-700" },
+  FULLY_PAID: { label: "Fully paid", className: "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/25" },
+  BALANCE_VERIFYING: { label: "Balance awaiting verification", className: "bg-blue-500/10 text-ink-blue-400 border-blue-500/25" },
+  BALANCE_DUE: { label: "Confirmed · balance due", className: "bg-amber-500/10 text-ink-amber-400 border-amber-500/25" },
+  CONFIRMED: { label: "Confirmed", className: "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/25" },
+  VERIFYING: { label: "Awaiting verification", className: "bg-blue-500/10 text-ink-blue-400 border-blue-500/25" },
+  AWAITING_PAYMENT: { label: "Awaiting online payment", className: "bg-amber-500/10 text-ink-amber-400 border-amber-500/25" },
+  REJECTED: { label: "Payment rejected", className: "bg-red-500/10 text-ink-red-400 border-red-500/25" },
+  PENDING: { label: "Pending", className: "bg-amber-500/10 text-ink-amber-400 border-amber-500/25" },
+  DONE_BALANCE_DUE: { label: "Session done · balance due", className: "bg-amber-500/10 text-ink-amber-400 border-amber-500/25" },
+  DONE: { label: "Session done", className: "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/25" },
+  DELIVERED: { label: "Delivered", className: "bg-violet-500/10 text-ink-violet-300 border-violet-500/25" },
+  NO_SHOW: { label: "No-show", className: "bg-red-500/10 text-ink-red-400 border-red-500/25" },
+  CANCELLED: { label: "Cancelled", className: "bg-control text-ink-muted border-line-strong" },
 };
 
 export function BookingStageBadge({ booking }: { booking: BookingDetails }) {
@@ -185,7 +185,7 @@ export function BookingDetailsDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in-0"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm animate-in fade-in-0"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -194,19 +194,19 @@ export function BookingDetailsDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="booking-details-title"
-        className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-800 bg-[#0d0d10] shadow-2xl"
+        className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-sunken shadow-2xl"
       >
-        <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-zinc-800 sticky top-0 bg-[#0d0d10] z-10">
+        <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-line sticky top-0 bg-sunken z-10">
           <div className="flex items-center gap-2 min-w-0">
-            <CalendarCheck className="size-5 text-amber-400 shrink-0" />
-            <h2 id="booking-details-title" className="text-base font-bold text-white tracking-tight">
+            <CalendarCheck className="size-5 text-ink-amber-400 shrink-0" />
+            <h2 id="booking-details-title" className="text-base font-bold text-ink tracking-tight">
               Booking Details
             </h2>
           </div>
           {booking && !loading && !error && (
             <Link
               href={studioPath(tenantSlug, `/admin/bookings/${booking.id}`)}
-              className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-amber-400 hover:underline whitespace-nowrap"
+              className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-ink-amber-400 hover:underline whitespace-nowrap"
             >
               Open full page <ExternalLink className="size-3" aria-hidden="true" />
             </Link>
@@ -215,13 +215,13 @@ export function BookingDetailsDialog({
         </div>
 
         {loading ? (
-          <div className="p-10 flex items-center justify-center gap-2 text-sm text-zinc-400">
-            <Loader2 className="size-4 animate-spin text-amber-400" />
+          <div className="p-10 flex items-center justify-center gap-2 text-sm text-ink-muted">
+            <Loader2 className="size-4 animate-spin text-ink-amber-400" />
             Loading booking…
           </div>
         ) : error || !booking ? (
           <div className="p-5">
-            <div className="flex items-start gap-2 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-red-300">
+            <div className="flex items-start gap-2 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-ink-red-300">
               <AlertCircle className="size-4 shrink-0 mt-0.5" />
               <span>{error || "Booking not found."}</span>
             </div>
@@ -259,11 +259,11 @@ export function BookingDetailsDialog({
 function Section({ title, icon: Icon, children }: { title: string; icon: typeof Clock; children: React.ReactNode }) {
   return (
     <section className="space-y-2">
-      <h3 className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-zinc-400">
+      <h3 className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-ink-muted">
         <Icon className="size-3.5" />
         {title}
       </h3>
-      <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 divide-y divide-zinc-800/70">{children}</div>
+      <div className="rounded-xl border border-line bg-raised/40 divide-y divide-line/70">{children}</div>
     </section>
   );
 }
@@ -271,8 +271,8 @@ function Section({ title, icon: Icon, children }: { title: string; icon: typeof 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-4 px-3.5 py-2.5 text-xs">
-      <span className="text-zinc-400 shrink-0">{label}</span>
-      <span className="text-zinc-200 text-right min-w-0 break-words">{children}</span>
+      <span className="text-ink-muted shrink-0">{label}</span>
+      <span className="text-ink-soft text-right min-w-0 break-words">{children}</span>
     </div>
   );
 }
@@ -295,22 +295,22 @@ export function BookingDetailsBody({
   return (
     <div className="p-5 space-y-5">
       {/* Summary */}
-      <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-3">
+      <div className="p-4 rounded-xl bg-raised/60 border border-line space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-lg font-bold text-white tracking-tight break-words">{booking.clientName}</div>
-            <div className="text-[11px] font-mono text-amber-400 tracking-wider">{booking.trackingCode}</div>
+            <div className="text-lg font-bold text-ink tracking-tight break-words">{booking.clientName}</div>
+            <div className="text-[11px] font-mono text-ink-amber-400 tracking-wider">{booking.trackingCode}</div>
           </div>
           <BookingStageBadge booking={booking} />
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-300">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-mid">
           <span className="flex items-center gap-1.5">
-            <CalendarCheck className="size-3.5 text-zinc-400" />
+            <CalendarCheck className="size-3.5 text-ink-muted" />
             {formatSessionDate(booking.sessionDate)}
           </span>
           {booking.slot && (
             <span className="flex items-center gap-1.5 font-mono">
-              <Clock className="size-3.5 text-zinc-400" />
+              <Clock className="size-3.5 text-ink-muted" />
               {booking.slot.startTime} – {booking.slot.endTime}
             </span>
           )}
@@ -320,26 +320,26 @@ export function BookingDetailsBody({
       {booking.project && (
         <Link
           href={studioPath(tenantSlug, `/admin/projects/${booking.project.id}`)}
-          className="flex items-center justify-between gap-3 p-3 rounded-xl border border-amber-500/30 bg-amber-500/10 text-xs text-amber-200 hover:bg-amber-500/15 transition-colors"
+          className="flex items-center justify-between gap-3 p-3 rounded-xl border border-amber-500/30 bg-amber-500/10 text-xs text-ink-amber-200 hover:bg-amber-500/15 transition-colors"
         >
           <span className="flex items-center gap-2">
-            <Clapperboard className="size-4 text-amber-400" />
-            Production Project: <strong className="font-mono text-white">{booking.project.projectNumber}</strong>
+            <Clapperboard className="size-4 text-ink-amber-400" />
+            Production Project: <strong className="font-mono text-ink">{booking.project.projectNumber}</strong>
           </span>
-          <span className="font-semibold text-amber-300 whitespace-nowrap">Open Project →</span>
+          <span className="font-semibold text-ink-amber-300 whitespace-nowrap">Open Project →</span>
         </Link>
       )}
 
       {booking.money && (stage === "VERIFYING" || stage === "BALANCE_VERIFYING") && (
         <Link
           href={studioPath(tenantSlug, "/admin/verification")}
-          className="flex items-center justify-between gap-3 p-3 rounded-xl border border-blue-500/30 bg-blue-500/10 text-xs text-blue-200 hover:bg-blue-500/15 transition-colors"
+          className="flex items-center justify-between gap-3 p-3 rounded-xl border border-blue-500/30 bg-blue-500/10 text-xs text-ink-blue-200 hover:bg-blue-500/15 transition-colors"
         >
           <span className="flex items-center gap-2">
-            <ShieldCheck className="size-4 text-blue-400" />
+            <ShieldCheck className="size-4 text-ink-blue-400" />
             {stage === "VERIFYING" ? "Deposit" : "Balance payment"} is waiting for your approval.
           </span>
-          <span className="font-semibold text-blue-300 whitespace-nowrap">Verify payment →</span>
+          <span className="font-semibold text-ink-blue-300 whitespace-nowrap">Verify payment →</span>
         </Link>
       )}
 
@@ -347,18 +347,18 @@ export function BookingDetailsBody({
 
       <Section title="Client" icon={Mail}>
         <Row label="Email">
-          <a href={`mailto:${booking.clientEmail}`} className="text-amber-400 hover:underline">
+          <a href={`mailto:${booking.clientEmail}`} className="text-ink-amber-400 hover:underline">
             {booking.clientEmail}
           </a>
         </Row>
         <Row label="Phone">
           {booking.clientPhone ? (
-            <a href={`tel:${booking.clientPhone}`} className="inline-flex items-center gap-1 text-amber-400 hover:underline">
+            <a href={`tel:${booking.clientPhone}`} className="inline-flex items-center gap-1 text-ink-amber-400 hover:underline">
               <Phone className="size-3" />
               {booking.clientPhone}
             </a>
           ) : (
-            <span className="text-zinc-400">Not provided</span>
+            <span className="text-ink-muted">Not provided</span>
           )}
         </Row>
       </Section>
@@ -367,27 +367,27 @@ export function BookingDetailsBody({
         <Row label="Category">{titleCase(booking.category)}</Row>
         {booking.slot?.campaignTitle && <Row label="Campaign">{booking.slot.campaignTitle}</Row>}
         <Row label="Package">
-          {booking.packageName ?? <span className="text-zinc-400">None chosen</span>}
+          {booking.packageName ?? <span className="text-ink-muted">None chosen</span>}
         </Row>
         {booking.money && (
           <Row label="Session price">
             {booking.sessionPrice != null ? (
               formatMoney(currency, booking.sessionPrice)
             ) : (
-              <span className="text-zinc-400">Not set</span>
+              <span className="text-ink-muted">Not set</span>
             )}
           </Row>
         )}
         {!booking.slot && (
           <Row label="Slot">
-            <span className="text-zinc-400">Released</span>
+            <span className="text-ink-muted">Released</span>
           </Row>
         )}
       </Section>
 
       <Section title="Creative brief" icon={FileText}>
-        <p className="px-3.5 py-2.5 text-xs text-zinc-300 whitespace-pre-wrap">
-          {booking.creativeBrief?.trim() || <span className="text-zinc-400">No brief provided.</span>}
+        <p className="px-3.5 py-2.5 text-xs text-ink-mid whitespace-pre-wrap">
+          {booking.creativeBrief?.trim() || <span className="text-ink-muted">No brief provided.</span>}
         </p>
       </Section>
 
@@ -399,10 +399,10 @@ export function BookingDetailsBody({
           <span
             className={
               booking.depositPaid
-                ? "text-emerald-400"
+                ? "text-ink-emerald-400"
                 : inv?.status === "PENDING_VERIFICATION"
-                  ? "text-blue-400"
-                  : "text-amber-400"
+                  ? "text-ink-blue-400"
+                  : "text-ink-amber-400"
             }
           >
             ({booking.depositPaid ? "paid" : inv?.status === "PENDING_VERIFICATION" ? "awaiting verification" : "unpaid"})
@@ -412,15 +412,15 @@ export function BookingDetailsBody({
         {inv ? (
           <>
             <Row label="Invoice">
-              <Link href={studioPath(tenantSlug, `/admin/invoices/${inv.id}`)} className="font-mono text-amber-400 hover:underline">
+              <Link href={studioPath(tenantSlug, `/admin/invoices/${inv.id}`)} className="font-mono text-ink-amber-400 hover:underline">
                 {inv.invoiceNumber}
               </Link>{" "}
-              <span className="text-zinc-400">· {titleCase(inv.status)}</span>
+              <span className="text-ink-muted">· {titleCase(inv.status)}</span>
             </Row>
             {inv.verifiedBy && (
               <Row label="Verified by">
                 {inv.verifiedBy}
-                {inv.paidAt && <span className="text-zinc-400"> · {formatStudioDateTime(inv.paidAt)}</span>}
+                {inv.paidAt && <span className="text-ink-muted"> · {formatStudioDateTime(inv.paidAt)}</span>}
               </Row>
             )}
             <Row label="Receipt">
@@ -429,18 +429,18 @@ export function BookingDetailsBody({
                   href={inv.paymentProofUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-amber-400 hover:underline"
+                  className="inline-flex items-center gap-1 text-ink-amber-400 hover:underline"
                 >
                   View uploaded slip <ExternalLink className="size-3" />
                 </a>
               ) : (
-                <span className="text-zinc-400">None uploaded</span>
+                <span className="text-ink-muted">None uploaded</span>
               )}
             </Row>
           </>
         ) : (
           <Row label="Invoice">
-            <span className="text-zinc-400">No deposit invoice on record</span>
+            <span className="text-ink-muted">No deposit invoice on record</span>
           </Row>
         )}
       </Section>
@@ -455,10 +455,10 @@ export function BookingDetailsBody({
               <span
                 className={
                   booking.balanceInvoice.status === "PAID"
-                    ? "text-emerald-400"
+                    ? "text-ink-emerald-400"
                     : booking.balanceInvoice.status === "PENDING_VERIFICATION"
-                      ? "text-blue-400"
-                      : "text-amber-400"
+                      ? "text-ink-blue-400"
+                      : "text-ink-amber-400"
                 }
               >
                 (
@@ -473,24 +473,24 @@ export function BookingDetailsBody({
             <Row label="Invoice">
               <Link
                 href={studioPath(tenantSlug, `/admin/invoices/${booking.balanceInvoice.id}`)}
-                className="font-mono text-amber-400 hover:underline"
+                className="font-mono text-ink-amber-400 hover:underline"
               >
                 {booking.balanceInvoice.invoiceNumber}
               </Link>{" "}
-              <span className="text-zinc-400">· {titleCase(booking.balanceInvoice.status)}</span>
+              <span className="text-ink-muted">· {titleCase(booking.balanceInvoice.status)}</span>
             </Row>
             {booking.balanceInvoice.verifiedBy && (
               <Row label="Verified by">
                 {booking.balanceInvoice.verifiedBy}
                 {booking.balanceInvoice.paidAt && (
-                  <span className="text-zinc-400"> · {formatStudioDateTime(booking.balanceInvoice.paidAt)}</span>
+                  <span className="text-ink-muted"> · {formatStudioDateTime(booking.balanceInvoice.paidAt)}</span>
                 )}
               </Row>
             )}
           </>
         ) : (
           <Row label="Balance">
-            <span className="text-zinc-400">
+            <span className="text-ink-muted">
               {booking.sessionPrice == null
                 ? "No package price, so no balance invoice"
                 : booking.depositPaid
@@ -503,19 +503,19 @@ export function BookingDetailsBody({
       )}
 
       {booking.cancelReason && (
-        <p className="text-xs text-zinc-400">
-          <span className="text-zinc-400">Cancelled:</span> {booking.cancelReason}
+        <p className="text-xs text-ink-muted">
+          <span className="text-ink-muted">Cancelled:</span> {booking.cancelReason}
         </p>
       )}
       {booking.deliveryUrl && (
         <p className="text-xs">
-          <span className="text-zinc-400">Delivered: </span>
-          <a href={booking.deliveryUrl} target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:underline break-all">
+          <span className="text-ink-muted">Delivered: </span>
+          <a href={booking.deliveryUrl} target="_blank" rel="noopener noreferrer" className="text-ink-amber-400 hover:underline break-all">
             {booking.deliveryUrl}
           </a>
         </p>
       )}
-      <p className="text-[11px] font-mono text-zinc-400">Booked on {formatStudioDateTime(booking.createdAt)}</p>
+      <p className="text-[11px] font-mono text-ink-muted">Booked on {formatStudioDateTime(booking.createdAt)}</p>
     </div>
   );
 }

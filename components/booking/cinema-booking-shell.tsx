@@ -242,12 +242,12 @@ export function CinemaBookingShell({
     <div className={`space-y-10 ${heldSlot ? "pb-64 sm:pb-40" : "pb-16"}`}>
       {/* Top Header Bar */}
       {/* The page's top bar (client portal or studio website) carries the studio name and the account menu. */}
-      <div className="border-b border-zinc-800 pb-6">
+      <div className="border-b border-line pb-6">
         <div className="space-y-1 min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
             Book a session
           </h1>
-          <p className="text-xs sm:text-sm text-zinc-400">
+          <p className="text-xs sm:text-sm text-ink-muted">
             Pick an available time to start your booking.
           </p>
         </div>
@@ -256,7 +256,7 @@ export function CinemaBookingShell({
 
       {/* Category Filter Pills */}
       <div className="space-y-2">
-        <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+        <span className="text-xs font-mono uppercase tracking-wider text-ink-muted">
           Category
         </span>
         <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
@@ -264,8 +264,8 @@ export function CinemaBookingShell({
             onClick={() => setSelectedCategory("all")}
             className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
               selectedCategory === "all"
-                ? "bg-amber-500 text-black shadow-md shadow-amber-500/20"
-                : "bg-[#121215] border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700"
+                ? "bg-amber-500 text-on-accent shadow-md shadow-amber-500/20"
+                : "bg-panel border border-line text-ink-muted hover:text-ink hover:border-line-strong"
             }`}
           >
             ✨ All Categories
@@ -276,8 +276,8 @@ export function CinemaBookingShell({
               onClick={() => setSelectedCategory(c.slug)}
               className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                 selectedCategory === c.slug
-                  ? "bg-amber-500 text-black shadow-md shadow-amber-500/20"
-                  : "bg-[#121215] border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700"
+                  ? "bg-amber-500 text-on-accent shadow-md shadow-amber-500/20"
+                  : "bg-panel border border-line text-ink-muted hover:text-ink hover:border-line-strong"
               }`}
             >
               <span>{c.badgeIcon || "📁"}</span>
@@ -296,7 +296,7 @@ export function CinemaBookingShell({
       {/* Date Strip */}
       {days.length > 0 && (
         <div className="space-y-2">
-          <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">Choose a date:</span>
+          <span className="text-xs font-mono uppercase tracking-wider text-ink-muted">Choose a date:</span>
           <div className="flex items-stretch gap-2 overflow-x-auto pb-2 scrollbar-none">
             {days.map((day) => {
               const active = day.key === activeDate;
@@ -309,22 +309,22 @@ export function CinemaBookingShell({
                   onClick={() => setSelectedDate(day.key)}
                   className={`shrink-0 min-w-[84px] px-3 py-2.5 rounded-xl border text-center transition-all active:scale-[0.98] ${
                     active
-                      ? "bg-amber-500 border-amber-500 text-black shadow-md shadow-amber-500/20"
-                      : "bg-[#121215] border-zinc-800 text-zinc-300 hover:border-zinc-700 hover:text-white"
+                      ? "bg-amber-500 border-amber-500 text-on-accent shadow-md shadow-amber-500/20"
+                      : "bg-panel border-line text-ink-mid hover:border-line-strong hover:text-ink"
                   }`}
                 >
-                  <span className={`block text-[11px] font-mono uppercase tracking-wider ${active ? "text-black/70" : "text-zinc-400"}`}>
+                  <span className={`block text-[11px] font-mono uppercase tracking-wider ${active ? "text-on-accent/70" : "text-ink-muted"}`}>
                     {formatSlotDate(day.key, { weekday: "short" })}
                   </span>
                   <span className="block text-lg font-black leading-tight tabular-nums">
                     {formatSlotDate(day.key, { day: "numeric" })}
                   </span>
-                  <span className={`block text-[11px] font-mono ${active ? "text-black/70" : "text-zinc-400"}`}>
+                  <span className={`block text-[11px] font-mono ${active ? "text-on-accent/70" : "text-ink-muted"}`}>
                     {formatSlotDate(day.key, { month: "short" })}
                   </span>
                   <span
                     className={`mt-1 block text-[11px] font-mono font-bold ${
-                      active ? "text-black" : full ? "text-zinc-400" : "text-emerald-400"
+                      active ? "text-on-accent" : full ? "text-ink-muted" : "text-ink-emerald-400"
                     }`}
                   >
                     {full ? "Full" : `${day.open} open`}
@@ -337,7 +337,7 @@ export function CinemaBookingShell({
       )}
 
       {activeDate && (
-        <h2 className="text-lg font-bold text-white tracking-tight">
+        <h2 className="text-lg font-bold text-ink tracking-tight">
           {formatSlotDate(activeDate, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
         </h2>
       )}
@@ -357,12 +357,12 @@ export function CinemaBookingShell({
 
       {/* Sticky Bottom Action Bar (Visible when slot is held) */}
       {heldSlot && heldUntil && (
-        <div className="fixed bottom-0 inset-x-0 z-40 p-4 sm:p-5 border-t border-zinc-800 bg-[#09090b]/95 backdrop-blur-xl shadow-2xl animate-slideUp">
+        <div className="fixed bottom-0 inset-x-0 z-40 p-4 sm:p-5 border-t border-line bg-page/95 backdrop-blur-xl shadow-2xl animate-slideUp">
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             {/* Slot Info (announced to screen readers, since no pop-up repeats it) */}
             <div role="status" className="flex items-center gap-4">
               <div
-                className="size-10 rounded-xl flex items-center justify-center font-bold text-black shrink-0"
+                className="size-10 rounded-xl flex items-center justify-center font-bold text-on-accent shrink-0"
                 style={{ backgroundColor: tenant.brandColor || "#f59e0b" }}
               >
                 <Calendar className="size-5" />
@@ -370,17 +370,17 @@ export function CinemaBookingShell({
 
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-amber-500 text-black uppercase">
+                  <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-amber-500 text-on-accent uppercase">
                     Selected
                   </span>
-                  <span className="text-sm font-bold text-white">
+                  <span className="text-sm font-bold text-ink">
                     {formatSlotDate(heldSlot.date, { weekday: "short", day: "numeric", month: "short" })}{" "}
                     • {heldSlot.startTime} – {heldSlot.endTime}
                   </span>
                 </div>
-                <div className="text-xs font-mono text-zinc-400 mt-0.5">
-                  Category: <span className="text-zinc-200">{categoryLabel(heldSlot.category)}</span> • Deposit:{" "}
-                  <span className="text-amber-400 font-bold tabular-nums">{depositLabel(heldSlot)}</span>
+                <div className="text-xs font-mono text-ink-muted mt-0.5">
+                  Category: <span className="text-ink-soft">{categoryLabel(heldSlot.category)}</span> • Deposit:{" "}
+                  <span className="text-ink-amber-400 font-bold tabular-nums">{depositLabel(heldSlot)}</span>
                 </div>
               </div>
             </div>
@@ -400,7 +400,7 @@ export function CinemaBookingShell({
               <button
                 type="button"
                 onClick={() => setIntakeOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-black shadow-lg shadow-amber-500/25 active:scale-[0.98] transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-on-accent shadow-lg shadow-amber-500/25 active:scale-[0.98] transition-all"
                 style={{ backgroundColor: tenant.brandColor || "#f59e0b" }}
               >
                 <span>Proceed to Booking</span>

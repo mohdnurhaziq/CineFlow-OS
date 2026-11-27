@@ -140,28 +140,28 @@ export function InspectionDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in-0">
-      <div {...dialog} aria-labelledby="inspection-dialog-title" className="relative w-full max-w-lg rounded-2xl border border-zinc-800 bg-[#0d0d10] p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm animate-in fade-in-0">
+      <div {...dialog} aria-labelledby="inspection-dialog-title" className="relative w-full max-w-lg rounded-2xl border border-line bg-sunken p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
         {/* Header */}
-        <div className="flex items-start justify-between pb-3 border-b border-zinc-800">
+        <div className="flex items-start justify-between pb-3 border-b border-line">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-ink-amber-400 font-bold">
                 {isPreShoot ? "PRE-SHOOT DISPATCH" : "POST-SHOOT CHECK-IN"}
               </span>
-              <span className="text-xs text-zinc-400 font-mono">
+              <span className="text-xs text-ink-muted font-mono">
                 {reservation.project.projectNumber}
               </span>
             </div>
-            <h3 id="inspection-dialog-title" className="text-base font-bold text-white tracking-tight flex items-center gap-2">
-              <ClipboardCheck className="size-4 text-amber-400" />
+            <h3 id="inspection-dialog-title" className="text-base font-bold text-ink tracking-tight flex items-center gap-2">
+              <ClipboardCheck className="size-4 text-ink-amber-400" />
               <span>
                 {isPreShoot
                   ? "Pre-Shoot Check-Out Condition Log"
                   : "Post-Shoot Return Inspection Log"}
               </span>
             </h3>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               {reservation.item.name} ({reservation.item.sku})
             </p>
           </div>
@@ -171,7 +171,7 @@ export function InspectionDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-ink-red-400 text-xs flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
@@ -179,23 +179,23 @@ export function InspectionDialog({
 
           {/* Inspector Credentials */}
           <div>
-            <label className="text-xs font-mono text-zinc-400 block mb-1">
+            <label className="text-xs font-mono text-ink-muted block mb-1">
               Inspected by
             </label>
-            <p className="w-full px-3.5 py-2 rounded-xl bg-zinc-900/60 border border-zinc-800 text-sm text-white">
+            <p className="w-full px-3.5 py-2 rounded-xl bg-raised/60 border border-line text-sm text-ink">
               {inspectorName}
             </p>
           </div>
 
           {/* Condition Selector */}
           <div>
-            <label className="text-xs font-mono text-zinc-400 block mb-1">
+            <label className="text-xs font-mono text-ink-muted block mb-1">
               Observed Physical Condition *
             </label>
             <select
               value={condition}
               onChange={(e) => setCondition(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="w-full px-3 py-2 rounded-xl bg-raised border border-line text-xs text-ink focus:outline-none focus:border-amber-500"
             >
               {CONDITIONS.map((cond) => (
                 <option key={cond} value={cond}>
@@ -207,12 +207,12 @@ export function InspectionDialog({
 
           {/* Pre-Shoot Verification Checklist */}
           {isPreShoot ? (
-            <div className="space-y-2 p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-              <div className="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold mb-1">
+            <div className="space-y-2 p-3 rounded-xl bg-page border border-line">
+              <div className="text-xs font-mono uppercase tracking-wider text-ink-amber-400 font-semibold mb-1">
                 Pre-Dispatch Quality Checklist
               </div>
 
-              <label className="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer">
+              <label className="flex items-center gap-2.5 text-xs text-ink-mid cursor-pointer">
                 <input
                   type="checkbox"
                   checked={sensorVerified}
@@ -222,7 +222,7 @@ export function InspectionDialog({
                 <span>Optical sensor inspected under 10x LED loupe (dust/scratch free)</span>
               </label>
 
-              <label className="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer">
+              <label className="flex items-center gap-2.5 text-xs text-ink-mid cursor-pointer">
                 <input
                   type="checkbox"
                   checked={mediaFormatted}
@@ -232,7 +232,7 @@ export function InspectionDialog({
                 <span>Media cards verified & exFAT formatted in camera body</span>
               </label>
 
-              <label className="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer">
+              <label className="flex items-center gap-2.5 text-xs text-ink-mid cursor-pointer">
                 <input
                   type="checkbox"
                   checked={batteriesCharged}
@@ -244,13 +244,13 @@ export function InspectionDialog({
             </div>
           ) : (
             /* Post-Shoot Damage Flagging */
-            <div className="space-y-3 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800">
+            <div className="space-y-3 p-3.5 rounded-xl bg-page border border-line">
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-mono uppercase tracking-wider text-white font-semibold">
+                  <div className="text-xs font-mono uppercase tracking-wider text-ink font-semibold">
                     Damage / Fault Flagging
                   </div>
-                  <div className="text-[11px] text-zinc-400">
+                  <div className="text-[11px] text-ink-muted">
                     Flag scratches, sensor dust, water contact, or dropped hardware
                   </div>
                 </div>
@@ -262,12 +262,12 @@ export function InspectionDialog({
                     onChange={(e) => setDamageFlag(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-zinc-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-500"></div>
+                  <div className="w-11 h-6 bg-control peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-paper after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-paper after:border-line-paper after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-500"></div>
                 </label>
               </div>
 
               {damageFlag && (
-                <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center gap-2">
+                <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/30 text-ink-red-400 text-xs flex items-center gap-2">
                   <AlertTriangle className="size-4 shrink-0" />
                   <span>
                     The item will be marked <strong>In repair</strong> and be locked from immediate dispatch.
@@ -279,7 +279,7 @@ export function InspectionDialog({
 
           {/* Inspection Notes */}
           <div>
-            <label className="text-xs font-mono text-zinc-400 block mb-1">
+            <label className="text-xs font-mono text-ink-muted block mb-1">
               Inspection Notes / Bench Observations
             </label>
             <textarea
@@ -291,15 +291,15 @@ export function InspectionDialog({
                   ? "e.g. Pelican 1510 #2; include 3x Anton Bauer 150Wh packs."
                   : "e.g. Returned clean, minor scuff on bottom 15mm rod mount clamp."
               }
-              className="w-full px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="w-full px-3.5 py-2 rounded-xl bg-raised border border-line text-xs text-ink focus:outline-none focus:border-amber-500"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-line">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white text-xs font-mono transition-colors"
+              className="px-4 py-2 rounded-xl bg-raised text-ink-muted hover:text-ink text-xs font-mono transition-colors"
             >
               Cancel
             </button>
@@ -308,10 +308,10 @@ export function InspectionDialog({
               disabled={isSubmitting}
               className={`px-5 py-2 rounded-xl text-xs font-mono font-bold transition-colors cursor-pointer disabled:opacity-50 ${
                 isPreShoot
-                  ? "bg-amber-500 hover:bg-amber-400 text-black shadow-lg shadow-amber-500/20"
+                  ? "bg-amber-500 hover:bg-amber-400 text-on-accent shadow-lg shadow-amber-500/20"
                   : damageFlag
-                  ? "bg-red-500 hover:bg-red-400 text-white shadow-lg shadow-red-500/20"
-                  : "bg-emerald-500 hover:bg-emerald-400 text-black shadow-lg shadow-emerald-500/20"
+                  ? "bg-red-500 hover:bg-red-400 text-on-solid shadow-lg shadow-red-500/20"
+                  : "bg-emerald-500 hover:bg-emerald-400 text-on-accent shadow-lg shadow-emerald-500/20"
               }`}
             >
               {isSubmitting

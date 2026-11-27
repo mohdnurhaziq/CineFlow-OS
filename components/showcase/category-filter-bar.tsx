@@ -33,8 +33,8 @@ export function CategoryFilterBar({
           onClick={() => onSelectCategory("all")}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all active:scale-[0.97] border ${
             selectedCategory === "all"
-              ? "bg-amber-500 text-black border-amber-500 shadow-md shadow-amber-500/20"
-              : "bg-[#121215] text-zinc-400 border-zinc-800 hover:text-white hover:border-zinc-700"
+              ? "bg-amber-500 text-on-accent border-amber-500 shadow-md shadow-amber-500/20"
+              : "bg-panel text-ink-muted border-line hover:text-ink hover:border-line-strong"
           }`}
           style={
             selectedCategory === "all"
@@ -46,7 +46,7 @@ export function CategoryFilterBar({
           {counts["all"] !== undefined && (
             <span
               className={`text-[11px] font-mono px-1.5 py-0.2 rounded ${
-                selectedCategory === "all" ? "bg-black/20 text-black font-bold" : "bg-zinc-800 text-zinc-400"
+                selectedCategory === "all" ? "bg-scrim/20 text-on-accent font-bold" : "bg-control text-ink-muted"
               }`}
             >
               {counts["all"]}
@@ -66,8 +66,8 @@ export function CategoryFilterBar({
               onClick={() => onSelectCategory(cat.slug)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all active:scale-[0.97] border ${
                 isSelected
-                  ? "text-black font-bold shadow-md"
-                  : "bg-[#121215] text-zinc-400 border-zinc-800 hover:text-white hover:border-zinc-700"
+                  ? "text-on-accent font-bold shadow-md"
+                  : "bg-panel text-ink-muted border-line hover:text-ink hover:border-line-strong"
               }`}
               style={
                 isSelected
@@ -85,10 +85,10 @@ export function CategoryFilterBar({
                 <span
                   className={`text-[11px] font-mono px-1.5 py-0.2 rounded ${
                     isSelected
-                      ? "bg-black/20 text-black font-bold"
+                      ? "bg-scrim/20 text-on-accent font-bold"
                       : count === 0
-                        ? "bg-zinc-900 text-zinc-400"
-                        : "bg-zinc-800 text-zinc-400"
+                        ? "bg-raised text-ink-muted"
+                        : "bg-control text-ink-muted"
                   }`}
                 >
                   {count}

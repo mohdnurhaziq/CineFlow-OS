@@ -96,12 +96,12 @@ export function SetupChecklist({ tenantSlug, checklist, bookingUrl }: SetupCheck
 
       {checklist.allDone ? (
         <div className="flex items-start gap-3 pr-8">
-          <PartyPopper className="size-5 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
+          <PartyPopper className="size-5 text-ink-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h2 id="setup-guide-title" className="text-base font-semibold text-white">
+            <h2 id="setup-guide-title" className="text-base font-semibold text-ink">
               Your studio is ready
             </h2>
-            <p className="text-sm text-zinc-400 mt-1">
+            <p className="text-sm text-ink-muted mt-1">
               Everything is set up and your first booking is in. You can close this guide.
             </p>
           </div>
@@ -110,10 +110,10 @@ export function SetupChecklist({ tenantSlug, checklist, bookingUrl }: SetupCheck
         <>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pr-8">
             <div>
-              <h2 id="setup-guide-title" className="text-base font-semibold text-white">
+              <h2 id="setup-guide-title" className="text-base font-semibold text-ink">
                 Get your studio ready
               </h2>
-              <p className="text-sm text-zinc-400 mt-1">
+              <p className="text-sm text-ink-muted mt-1">
                 A few steps to start taking bookings. Each one ticks itself off when it&apos;s done.
               </p>
             </div>
@@ -121,14 +121,14 @@ export function SetupChecklist({ tenantSlug, checklist, bookingUrl }: SetupCheck
               href={studioPath(tenantSlug, "/admin?tour=1")}
               className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "self-start sm:self-auto")}
             >
-              <PlayCircle className="size-3.5 text-amber-400" aria-hidden="true" />
+              <PlayCircle className="size-3.5 text-ink-amber-400" aria-hidden="true" />
               Take the tour
             </Link>
           </div>
 
           <div className="mt-4 flex items-center gap-3">
             <div
-              className="h-1.5 flex-1 rounded-full bg-zinc-800 overflow-hidden"
+              className="h-1.5 flex-1 rounded-full bg-control overflow-hidden"
               role="progressbar"
               aria-label="Setup progress"
               aria-valuemin={0}
@@ -137,7 +137,7 @@ export function SetupChecklist({ tenantSlug, checklist, bookingUrl }: SetupCheck
             >
               <div className="h-full rounded-full bg-amber-500 transition-all" style={{ width: `${percent}%` }} />
             </div>
-            <span className="text-xs font-mono text-zinc-400 whitespace-nowrap">
+            <span className="text-xs font-mono text-ink-muted whitespace-nowrap">
               {checklist.doneCount} of {checklist.total} done
             </span>
           </div>
@@ -150,25 +150,25 @@ export function SetupChecklist({ tenantSlug, checklist, bookingUrl }: SetupCheck
                 isNext
                   ? "border-amber-500/40 bg-amber-500/[0.07]"
                   : step.done
-                    ? "border-zinc-800/60 bg-transparent"
-                    : "border-zinc-800 bg-zinc-900/40"
+                    ? "border-line/60 bg-transparent"
+                    : "border-line bg-raised/40"
               }`;
               const body = (
                 <>
                   <span
                     className={`grid size-5 shrink-0 place-items-center rounded-full border ${
-                      step.done ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-400" : "border-zinc-600"
+                      step.done ? "border-emerald-500/40 bg-emerald-500/15 text-ink-emerald-400" : "border-line-bold"
                     }`}
                     aria-hidden="true"
                   >
                     {step.done && <Check className="size-3" />}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className={`block text-sm ${step.done ? "text-zinc-400 line-through" : "text-zinc-100"}`}>
+                    <span className={`block text-sm ${step.done ? "text-ink-muted line-through" : "text-ink"}`}>
                       {copy.label}
                       <span className="sr-only">{step.done ? " (done)" : " (to do)"}</span>
                     </span>
-                    {!step.done && <span className="block text-xs text-zinc-400 mt-0.5">{copy.hint}</span>}
+                    {!step.done && <span className="block text-xs text-ink-muted mt-0.5">{copy.hint}</span>}
                   </span>
                 </>
               );
@@ -180,7 +180,7 @@ export function SetupChecklist({ tenantSlug, checklist, bookingUrl }: SetupCheck
                     <button
                       type="button"
                       onClick={copyLink}
-                      className="inline-flex items-center gap-1 shrink-0 px-2 py-1 rounded-md text-xs text-amber-400 hover:bg-amber-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                      className="inline-flex items-center gap-1 shrink-0 px-2 py-1 rounded-md text-xs text-ink-amber-400 hover:bg-amber-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                     >
                       <Copy className="size-3.5" aria-hidden="true" />
                       Copy link
@@ -192,12 +192,12 @@ export function SetupChecklist({ tenantSlug, checklist, bookingUrl }: SetupCheck
                 <li key={step.id}>
                   <Link
                     href={studioPath(tenantSlug, `/admin/${copy.path}`)}
-                    className={`${rowClass} group hover:border-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500`}
+                    className={`${rowClass} group hover:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500`}
                   >
                     {body}
                     {!step.done && (
                       <ArrowRight
-                        className="size-4 shrink-0 text-zinc-400 group-hover:text-amber-400 transition-colors"
+                        className="size-4 shrink-0 text-ink-muted group-hover:text-ink-amber-400 transition-colors"
                         aria-hidden="true"
                       />
                     )}

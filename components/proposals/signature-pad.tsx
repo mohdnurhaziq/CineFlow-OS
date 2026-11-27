@@ -191,9 +191,9 @@ export function SignaturePad({ onSignatureChange, disabled = false }: SignatureP
   return (
     <div className="space-y-3">
       {/* Signature Canvas Box */}
-      <div className="relative rounded-2xl border-2 border-dashed border-zinc-700 bg-[#0d0d10] overflow-hidden group focus-within:border-amber-500 transition-colors">
+      <div className="relative rounded-2xl border-2 border-dashed border-line-strong bg-sunken overflow-hidden group focus-within:border-amber-500 transition-colors">
         {/* Subtle Signature Guideline */}
-        <div className="absolute inset-x-6 bottom-8 border-b border-zinc-800/80 pointer-events-none flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-zinc-400">
+        <div className="absolute inset-x-6 bottom-8 border-b border-line/80 pointer-events-none flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-ink-muted">
           <span>Sign with your finger, a pen or the mouse</span>
           <span>X — Signature</span>
         </div>
@@ -210,7 +210,7 @@ export function SignaturePad({ onSignatureChange, disabled = false }: SignatureP
 
         {/* Floating Indicator */}
         {hasSignature && (
-          <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-mono">
+          <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-ink-emerald-400 text-[11px] font-mono">
             <CheckCircle2 className="size-3" />
             <span>Signed</span>
           </div>
@@ -219,14 +219,14 @@ export function SignaturePad({ onSignatureChange, disabled = false }: SignatureP
 
       {/* Control Buttons */}
       <div className="flex items-center justify-between text-xs">
-        <span className="text-[11px] text-zinc-400 font-mono">Draw your signature in the box</span>
+        <span className="text-[11px] text-ink-muted font-mono">Draw your signature in the box</span>
 
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={handleUndo}
             disabled={!hasSignature || disabled}
-            className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-800 text-xs flex items-center gap-1 transition-colors disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1 rounded-md bg-raised border border-line text-ink-muted hover:text-ink hover:bg-control text-xs flex items-center gap-1 transition-colors disabled:opacity-40 cursor-pointer"
           >
             <RotateCcw className="size-3" />
             <span>Undo Stroke</span>
@@ -236,7 +236,7 @@ export function SignaturePad({ onSignatureChange, disabled = false }: SignatureP
             type="button"
             onClick={handleClear}
             disabled={!hasSignature || disabled}
-            className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-red-400 hover:bg-red-950/20 text-xs flex items-center gap-1 transition-colors disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1 rounded-md bg-raised border border-line text-ink-muted hover:text-ink-red-400 hover:bg-red-950/20 text-xs flex items-center gap-1 transition-colors disabled:opacity-40 cursor-pointer"
           >
             <Trash2 className="size-3" />
             <span>Clear</span>

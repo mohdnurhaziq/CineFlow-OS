@@ -47,7 +47,7 @@ export default async function StudioLoginPage({ params, searchParams }: LoginPag
   const target = signInTarget({ role: session?.role, tenantSlug: tenant.slug, callbackUrl: callbackUrl ?? null });
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] flex items-center justify-center p-4 selection:bg-amber-500/20 selection:text-amber-400">
+    <div className="min-h-screen bg-page text-ink flex items-center justify-center p-4 selection:bg-amber-500/20 selection:text-ink-amber-400">
       {session && (isClient || isStaff) ? (
         <SignedInRedirect name={session.name} href={target} />
       ) : (

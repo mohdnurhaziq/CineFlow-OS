@@ -20,18 +20,18 @@ export function OnlinePaymentForm({ amount, currency, isSubmitting, mode, onPay 
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 space-y-3">
-        <div className="flex items-center gap-2 text-sm font-semibold text-white">
-          <ShieldCheck className="size-4 text-emerald-400" />
+      <div className="rounded-xl border border-line bg-raised/60 p-5 space-y-3">
+        <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+          <ShieldCheck className="size-4 text-ink-emerald-400" />
           {mode === "GATEWAY" ? "Pay securely with FPX or card" : "Simulated payment (development only)"}
         </div>
-        <p className="text-xs text-zinc-400 leading-relaxed">
+        <p className="text-xs text-ink-muted leading-relaxed">
           {mode === "GATEWAY"
             ? "You'll be taken to Toyyibpay to complete your payment with online banking (FPX) or a credit/debit card. Your card details never touch this site. You'll return here automatically once it's done."
             : "This studio has no payment gateway connected. This button marks the payment as successful without charging anything."}
         </p>
         {mode === "SIMULATED" && (
-          <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-amber-400">
+          <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-ink-amber-400">
             <FlaskConical className="size-3" /> Not a real charge
           </div>
         )}
@@ -41,7 +41,7 @@ export function OnlinePaymentForm({ amount, currency, isSubmitting, mode, onPay 
         type="button"
         onClick={onPay}
         disabled={isSubmitting}
-        className="w-full py-3.5 rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer"
+        className="w-full py-3.5 rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-on-accent font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer"
       >
         {isSubmitting ? (
           <>

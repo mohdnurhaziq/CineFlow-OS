@@ -66,13 +66,13 @@ export function RoomScene({
   const pixelsPerInch = (effectiveSofaWidth / 84);
 
   return (
-    <div className="relative rounded-3xl border border-zinc-800 overflow-hidden shadow-2xl flex flex-col bg-[#0b0b0e]">
+    <div className="relative rounded-3xl border border-line overflow-hidden shadow-2xl flex flex-col bg-page">
       {/* Top Controls Bar */}
-      <div className="z-30 p-3 sm:p-4 bg-black/60 backdrop-blur-md border-b border-zinc-800/80 flex flex-wrap items-center justify-between gap-3">
+      <div className="z-30 p-3 sm:p-4 bg-scrim/60 backdrop-blur-md border-b border-line/80 flex flex-wrap items-center justify-between gap-3">
         {/* Wall Color Selectors */}
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <span className="text-[11px] font-mono text-zinc-400 flex items-center gap-1 mr-1">
-            <Palette className="size-3.5 text-amber-400" />
+          <span className="text-[11px] font-mono text-ink-muted flex items-center gap-1 mr-1">
+            <Palette className="size-3.5 text-ink-amber-400" />
             <span className="hidden sm:inline">Wall:</span>
           </span>
           {WALL_COLORS.map((w) => (
@@ -84,7 +84,7 @@ export function RoomScene({
               className={`size-6 sm:size-7 rounded-full border-2 transition-all cursor-pointer flex items-center justify-center ${
                 wallColor === w.key
                   ? "border-amber-400 scale-110 shadow-md shadow-amber-500/20"
-                  : "border-zinc-700/80 hover:border-zinc-500"
+                  : "border-line-strong/80 hover:border-line-bold"
               }`}
               style={{ backgroundColor: w.hex }}
             >
@@ -98,7 +98,7 @@ export function RoomScene({
         {/* View Controls: Orientation & Zoom */}
         <div className="flex items-center gap-2">
           {/* Orientation: follows the photo */}
-          <span className="px-2.5 py-1.5 rounded-xl border border-zinc-800 bg-zinc-900 text-xs font-mono text-zinc-400">
+          <span className="px-2.5 py-1.5 rounded-xl border border-line bg-raised text-xs font-mono text-ink-muted">
             {orientation === "PORTRAIT" ? "Portrait" : "Landscape"} · from photo
           </span>
 
@@ -108,8 +108,8 @@ export function RoomScene({
             onClick={onZoomToggle}
             className={`px-2.5 py-1.5 rounded-xl border text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer ${
               zoomMode === "DETAIL"
-                ? "bg-amber-500/15 border-amber-500/40 text-amber-300 font-bold"
-                : "bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white"
+                ? "bg-amber-500/15 border-amber-500/40 text-ink-amber-300 font-bold"
+                : "bg-raised border-line text-ink-mid hover:text-ink"
             }`}
           >
             {zoomMode === "DETAIL" ? (
@@ -165,7 +165,7 @@ export function RoomScene({
           </div>
 
           {/* Architectural Baseboard Trim */}
-          <div className="w-full h-3 bg-[#e8e6df] border-t border-b border-black/20 shadow-sm" />
+          <div className="w-full h-3 bg-wall-trim border-t border-b border-scrim/20 shadow-sm" />
 
           {/* Hardwood Flooring with Warm Wood Texture Simulation */}
           <div

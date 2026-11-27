@@ -53,7 +53,7 @@ export default async function SlotHoldManualPage({ params }: SlotHoldManualPageP
   const deposit = `${DEPOSIT_HOLD_HOURS} hours`;
 
   const link = (href: string, label: string) => (
-    <Link href={href} className="text-amber-400 hover:underline whitespace-nowrap">
+    <Link href={href} className="text-ink-amber-400 hover:underline whitespace-nowrap">
       {label}
     </Link>
   );
@@ -74,7 +74,7 @@ export default async function SlotHoldManualPage({ params }: SlotHoldManualPageP
         <ManualList
           items={[
             <>
-              When a client selects a time on your booking page, that slot is <strong className="text-white">reserved for them for {hold}</strong>.
+              When a client selects a time on your booking page, that slot is <strong className="text-ink">reserved for them for {hold}</strong>.
               Nobody else can select it during that time.
             </>,
             <>This is called a hold. It is the reason two clients can never book the same slot.</>,
@@ -112,25 +112,25 @@ export default async function SlotHoldManualPage({ params }: SlotHoldManualPageP
         <ManualSteps
           items={[
             <>
-              <strong className="text-white">The client selects an available time.</strong> The slot is reserved for them for {hold}{" "}
+              <strong className="text-ink">The client selects an available time.</strong> The slot is reserved for them for {hold}{" "}
               from that moment. If two clients tap the same slot at the same instant, only the first one gets it. The other is told
               someone else is booking that time.
             </>,
             <>
-              <strong className="text-white">The hold belongs to the client&apos;s browser.</strong> If they refresh the page or come
+              <strong className="text-ink">The hold belongs to the client&apos;s browser.</strong> If they refresh the page or come
               back to it in the same browser, their time is still selected. On a different phone or browser, the same slot shows as
               taken until the hold ends.
             </>,
             <>
-              <strong className="text-white">One hold at a time.</strong> If the client selects a different time, the first slot is
+              <strong className="text-ink">One hold at a time.</strong> If the client selects a different time, the first slot is
               released straight away and the new one is held for a fresh {hold}.
             </>,
             <>
-              <strong className="text-white">The client fills in the booking.</strong> Choosing a package, signing in or creating an
+              <strong className="text-ink">The client fills in the booking.</strong> Choosing a package, signing in or creating an
               account, and choosing how to pay all happen inside the same {hold}.
             </>,
             <>
-              <strong className="text-white">The hold ends</strong> in one of four ways: the client submits the booking, the client
+              <strong className="text-ink">The hold ends</strong> in one of four ways: the client submits the booking, the client
               clears their selection, the {hold} run out, or a team member releases it by hand.
             </>,
           ]}
@@ -228,11 +228,11 @@ export default async function SlotHoldManualPage({ params }: SlotHoldManualPageP
         <ManualList
           items={[
             <>
-              If you <strong className="text-white">reject a payment slip</strong>, the client gets another {deposit} to send a new
+              If you <strong className="text-ink">reject a payment slip</strong>, the client gets another {deposit} to send a new
               one before the booking is cancelled.
             </>,
             <>
-              If a client pays online <strong className="text-white">after the {online} have passed</strong> and the slot is still
+              If a client pays online <strong className="text-ink">after the {online} have passed</strong> and the slot is still
               free, their booking is confirmed as normal. If someone else has booked the slot by then, the payment is kept on its
               invoice with a &quot;REFUND REQUIRED&quot; note, and the client is told the studio will contact them. Refund them or
               offer a new time; the refund itself is done outside the system.
@@ -325,7 +325,7 @@ export default async function SlotHoldManualPage({ params }: SlotHoldManualPageP
         <ManualList
           items={[
             <>
-              You <strong className="text-white">can&apos;t book a customer into it, block it, edit it or delete it</strong>. Changing
+              You <strong className="text-ink">can&apos;t book a customer into it, block it, edit it or delete it</strong>. Changing
               it would stop the client who is booking it at the last step. Its edit and delete buttons are greyed out, and{" "}
               <Ui>Delete Selected</Ui> skips it.
             </>,
@@ -336,7 +336,7 @@ export default async function SlotHoldManualPage({ params }: SlotHoldManualPageP
 
       <ManualSection id="guidelines" title="Guidelines">
         <ManualP>
-          <strong className="text-white">Do</strong>
+          <strong className="text-ink">Do</strong>
         </ManualP>
         <ManualList
           items={[
@@ -360,7 +360,7 @@ export default async function SlotHoldManualPage({ params }: SlotHoldManualPageP
           ]}
         />
         <ManualP>
-          <strong className="text-white">Don&apos;t</strong>
+          <strong className="text-ink">Don&apos;t</strong>
         </ManualP>
         <ManualList
           items={[

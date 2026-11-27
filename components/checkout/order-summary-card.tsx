@@ -77,14 +77,14 @@ export function OrderSummaryCard({
     : null;
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-[#121215] overflow-hidden shadow-xl sticky top-6">
+    <div className="rounded-2xl border border-line bg-panel overflow-hidden shadow-xl sticky top-6">
       {/* Top Banner */}
-      <div className="p-5 border-b border-zinc-800 bg-[#15151a] flex items-center justify-between">
+      <div className="p-5 border-b border-line bg-panel flex items-center justify-between">
         <div>
-          <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400 block mb-0.5">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-ink-amber-400 block mb-0.5">
             ORDER SUMMARY
           </span>
-          <h3 className="text-base font-bold text-white tracking-tight">{tenantName}</h3>
+          <h3 className="text-base font-bold text-ink tracking-tight">{tenantName}</h3>
         </div>
 
       </div>
@@ -93,24 +93,24 @@ export function OrderSummaryCard({
         {/* Slot Booking Details */}
         {slot && (
           <div className="space-y-4">
-            <div className="p-4 rounded-xl border border-zinc-800/80 bg-zinc-900/50 space-y-2">
+            <div className="p-4 rounded-xl border border-line/80 bg-raised/50 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-mono text-[11px] uppercase text-zinc-400">
+                <span className="font-mono text-[11px] uppercase text-ink-muted">
                   {slot.category} {slot.campaignTitle ? `// ${slot.campaignTitle}` : ""}
                 </span>
-                <span className="text-emerald-400 text-[11px] font-mono uppercase flex items-center gap-1">
+                <span className="text-ink-emerald-400 text-[11px] font-mono uppercase flex items-center gap-1">
                   <span className="size-1.5 rounded-full bg-emerald-400 animate-ping" />
                   Reserved Slot
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <Calendar className="size-4 text-amber-400 shrink-0" />
+              <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+                <Calendar className="size-4 text-ink-amber-400 shrink-0" />
                 <span>{slotDateStr}</span>
               </div>
 
-              <div className="flex items-center gap-2 text-xs font-mono text-zinc-300">
-                <Clock className="size-3.5 text-zinc-400 shrink-0" />
+              <div className="flex items-center gap-2 text-xs font-mono text-ink-mid">
+                <Clock className="size-3.5 text-ink-muted shrink-0" />
                 <span>
                   {slot.startTime} – {slot.endTime} (Production Session)
                 </span>
@@ -119,8 +119,8 @@ export function OrderSummaryCard({
 
             {/* Nudge when the reservation is about to run out */}
             {isUrgent && secondsLeft !== null && secondsLeft > 0 && (
-              <div className="p-3 rounded-lg border border-red-500/30 bg-red-950/20 text-red-300 text-xs flex items-start gap-2">
-                <AlertCircle className="size-4 text-red-400 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-lg border border-red-500/30 bg-red-950/20 text-ink-red-300 text-xs flex items-start gap-2">
+                <AlertCircle className="size-4 text-ink-red-400 shrink-0 mt-0.5" />
                 <p className="leading-snug">
                   Please complete your payment soon to keep this time slot.
                 </p>
@@ -128,8 +128,8 @@ export function OrderSummaryCard({
             )}
 
             {secondsLeft === 0 && (
-              <div className="p-3 rounded-lg border border-red-500/30 bg-red-950/30 text-red-300 text-xs flex items-start gap-2">
-                <AlertCircle className="size-4 text-red-400 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-lg border border-red-500/30 bg-red-950/30 text-ink-red-300 text-xs flex items-start gap-2">
+                <AlertCircle className="size-4 text-ink-red-400 shrink-0 mt-0.5" />
                 <p className="leading-snug">
                   This time slot is no longer reserved for you. It may have been taken by someone else.
                 </p>
@@ -137,33 +137,33 @@ export function OrderSummaryCard({
             )}
 
             {/* Financial Schedule */}
-            <div className="pt-2 border-t border-zinc-800 space-y-2.5 text-xs">
+            <div className="pt-2 border-t border-line space-y-2.5 text-xs">
               {slot.price > 0 && !awaitingPackage && (
               <>
-              <div className="flex justify-between text-zinc-400">
+              <div className="flex justify-between text-ink-muted">
                 <span>Session Price:</span>
-                <span className="font-mono tabular-nums text-white">
+                <span className="font-mono tabular-nums text-ink">
                   {formatMoney(currency, slot.price)}
                 </span>
               </div>
 
-              <div className="flex justify-between text-zinc-400">
+              <div className="flex justify-between text-ink-muted">
                 <span>Balance (invoiced once deposit is paid):</span>
-                <span className="font-mono tabular-nums text-zinc-400">
+                <span className="font-mono tabular-nums text-ink-muted">
                   {formatMoney(currency, Math.max(0, slot.price - slot.depositRequired))}
                 </span>
               </div>
               </>
               )}
 
-              <div className="pt-3 border-t border-zinc-800 flex justify-between items-baseline">
+              <div className="pt-3 border-t border-line flex justify-between items-baseline">
                 <div>
-                  <span className="text-sm font-bold text-white block">Deposit Due Now</span>
-                  <span className="text-[11px] text-amber-400/80 font-mono">
+                  <span className="text-sm font-bold text-ink block">Deposit Due Now</span>
+                  <span className="text-[11px] text-ink-amber-400/80 font-mono">
                     Locks studio crew &amp; equipment calendar
                   </span>
                 </div>
-                <div className="text-xl font-bold font-mono tabular-nums text-amber-400">
+                <div className="text-xl font-bold font-mono tabular-nums text-ink-amber-400">
                   {awaitingPackage ? (
                     <span className="text-sm">Choose a package</span>
                   ) : (
@@ -180,35 +180,35 @@ export function OrderSummaryCard({
         {/* Milestone Invoice Details */}
         {invoice && !slot && (
           <div className="space-y-4">
-            <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/50 space-y-2">
+            <div className="p-4 rounded-xl border border-line bg-raised/50 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-mono text-[11px] uppercase text-amber-400">
+                <span className="font-mono text-[11px] uppercase text-ink-amber-400">
                   {milestoneLabel(invoice.milestoneType)}
                 </span>
-                <span className="text-zinc-400 font-mono text-[11px]">
+                <span className="text-ink-muted font-mono text-[11px]">
                   {invoice.invoiceNumber}
                 </span>
               </div>
 
               {invoice.project && (
-                <div className="text-sm font-semibold text-white">
+                <div className="text-sm font-semibold text-ink">
                   {invoice.project.title}
-                  <span className="block text-xs font-mono text-zinc-400 font-normal">
+                  <span className="block text-xs font-mono text-ink-muted font-normal">
                     Project Ref: #{invoice.project.projectNumber}
                   </span>
                 </div>
               )}
 
-              <div className="text-[11px] text-zinc-400 pt-1 border-t border-zinc-800/80">
+              <div className="text-[11px] text-ink-muted pt-1 border-t border-line/80">
                 Due Date:{" "}
                 {formatStudioDate(invoice.dueDate)}
               </div>
             </div>
 
-            <div className="pt-3 border-t border-zinc-800 flex justify-between items-baseline">
+            <div className="pt-3 border-t border-line flex justify-between items-baseline">
               <div>
-                <span className="text-sm font-bold text-white block">Amount due</span>
-                <span className="text-[11px] text-emerald-400 font-mono">
+                <span className="text-sm font-bold text-ink block">Amount due</span>
+                <span className="text-[11px] text-ink-emerald-400 font-mono">
                   {invoice.milestoneType === "FINAL_BALANCE_50" || invoice.milestoneType === "BOOKING_BALANCE"
                     ? "Unlocks your full-resolution downloads"
                     : invoice.milestoneType === "BOOKING_DEPOSIT"
@@ -216,7 +216,7 @@ export function OrderSummaryCard({
                     : ""}
                 </span>
               </div>
-              <div className="text-2xl font-bold font-mono tabular-nums text-amber-400">
+              <div className="text-2xl font-bold font-mono tabular-nums text-ink-amber-400">
                 {formatMoney(currency, invoice.amount)}
               </div>
             </div>
@@ -224,9 +224,9 @@ export function OrderSummaryCard({
         )}
 
         {/* CineFlow Assurance Badge */}
-        <div className="p-3 rounded-xl bg-zinc-900/40 border border-zinc-800/60 flex items-center gap-3">
-          <ShieldCheck className="size-5 text-amber-400 shrink-0" />
-          <div className="text-[11px] text-zinc-400 leading-snug">
+        <div className="p-3 rounded-xl bg-raised/40 border border-line/60 flex items-center gap-3">
+          <ShieldCheck className="size-5 text-ink-amber-400 shrink-0" />
+          <div className="text-[11px] text-ink-muted leading-snug">
             You&apos;ll find the invoice, and the receipt once it&apos;s paid, in your account.
           </div>
         </div>

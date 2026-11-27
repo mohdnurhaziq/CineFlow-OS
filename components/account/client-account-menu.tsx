@@ -41,11 +41,11 @@ export function ClientAccountMenu({ tenantSlug, client, staff, returnTo, switche
           href={studioPath(tenantSlug, "/admin")}
           title={`Signed in as ${staff.name}`}
           aria-label={`Studio admin (signed in as ${staff.name})`}
-          className="inline-flex items-center gap-1.5 pl-2.5 pr-2.5 sm:pr-3 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 rounded-l-lg text-xs font-semibold text-amber-300 hover:text-amber-200 hover:bg-amber-500/15 transition-colors"
+          className="inline-flex items-center gap-1.5 pl-2.5 pr-2.5 sm:pr-3 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 rounded-l-lg text-xs font-semibold text-ink-amber-300 hover:text-ink-amber-200 hover:bg-amber-500/15 transition-colors"
         >
-          <ShieldCheck className="size-3.5 text-amber-400" />
+          <ShieldCheck className="size-3.5 text-ink-amber-400" />
           <span className="hidden sm:inline max-w-[10rem] truncate">{staff.name}</span>
-          <span className="hidden sm:inline text-amber-400/80">· Studio Admin</span>
+          <span className="hidden sm:inline text-ink-amber-400/80">· Studio Admin</span>
           <span className="sm:hidden font-mono text-[11px]">Admin</span>
         </Link>
         <SessionMenu tenantSlug={tenantSlug} entries={switcher} />
@@ -62,7 +62,7 @@ export function ClientAccountMenu({ tenantSlug, client, staff, returnTo, switche
           }
           title="Sign out"
           aria-label="Sign out"
-          className="inline-flex items-center justify-center px-2 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 self-stretch border-l border-amber-500/20 rounded-r-lg text-amber-400/80 hover:text-white hover:bg-amber-500/20 disabled:opacity-50 transition-colors"
+          className="inline-flex items-center justify-center px-2 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 self-stretch border-l border-amber-500/20 rounded-r-lg text-ink-amber-400/80 hover:text-ink hover:bg-amber-500/20 disabled:opacity-50 transition-colors"
         >
           <LogOut className="size-3.5" />
         </button>
@@ -83,28 +83,28 @@ export function ClientAccountMenu({ tenantSlug, client, staff, returnTo, switche
         aria-label="Sign in"
         className={buttonVariants({ variant: "secondary", size: "sm" })}
       >
-        <LogIn className="size-3.5 text-amber-400" />
+        <LogIn className="size-3.5 text-ink-amber-400" />
         <span className="hidden sm:inline">Sign in</span>
       </Link>
     );
   }
 
   return (
-    <div className="inline-flex items-center rounded-lg border border-zinc-800 bg-[#121215]">
+    <div className="inline-flex items-center rounded-lg border border-line bg-panel">
       <Link
         href={studioPath(tenantSlug, "/account")}
         title={`Signed in as ${client.email}`}
         aria-label={`My account (signed in as ${client.name})`}
-        className="inline-flex items-center gap-2 pl-1.5 pr-1.5 sm:pr-3 py-1 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 rounded-l-lg text-xs font-semibold text-zinc-200 hover:text-white hover:bg-zinc-800/60 transition-colors"
+        className="inline-flex items-center gap-2 pl-1.5 pr-1.5 sm:pr-3 py-1 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 rounded-l-lg text-xs font-semibold text-ink-soft hover:text-ink hover:bg-control/60 transition-colors"
       >
         <span
           aria-hidden
-          className="size-6 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[11px] font-bold flex items-center justify-center"
+          className="size-6 rounded-md bg-amber-500/15 border border-amber-500/30 text-ink-amber-400 text-[11px] font-bold flex items-center justify-center"
         >
           {initials(client.name)}
         </span>
         <span className="hidden sm:inline max-w-[10rem] truncate">{client.name}</span>
-        <span className="hidden sm:inline text-zinc-400">· My account</span>
+        <span className="hidden sm:inline text-ink-muted">· My account</span>
       </Link>
       <SessionMenu tenantSlug={tenantSlug} entries={switcher} />
       <button
@@ -120,7 +120,7 @@ export function ClientAccountMenu({ tenantSlug, client, staff, returnTo, switche
         }
         title="Sign out"
         aria-label="Sign out"
-        className="inline-flex items-center justify-center px-2 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 self-stretch border-l border-zinc-800 rounded-r-lg text-zinc-400 hover:text-white hover:bg-zinc-800/60 disabled:opacity-50 transition-colors"
+        className="inline-flex items-center justify-center px-2 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 self-stretch border-l border-line rounded-r-lg text-ink-muted hover:text-ink hover:bg-control/60 disabled:opacity-50 transition-colors"
       >
         <LogOut className="size-3.5" />
       </button>

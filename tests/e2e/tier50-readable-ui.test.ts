@@ -118,12 +118,12 @@ export async function runTier50ReadableUiTests(harness: TestHarness) {
     const faint = dark.flatMap((f) =>
       read(f).split("\n").flatMap((l, i) => {
         // A control that can't be used may look switched off; accessibility rules allow that.
-        const rest = l.replace(/"[^"\n]*cursor-not-allowed[^"\n]*"/g, (cls) => cls.replace(/text-zinc-600/g, ""));
-        return /(text|placeholder)-zinc-(500|600|700)\b/.test(rest) ? [`${f}:${i + 1}`] : [];
+        const rest = l.replace(/"[^"\n]*cursor-not-allowed[^"\n]*"/g, (cls) => cls.replace(/text-ink-faint/g, ""));
+        return /(text|placeholder)-(zinc-(500|600|700)|ink-faint|dot)\b/.test(rest) ? [`${f}:${i + 1}`] : [];
       })
     );
     harness.assertDeepEqual(faint, [], "No grey too faint to read");
-    harness.assert(read("components/ui/date-picker.tsx").includes('"text-zinc-600 cursor-not-allowed"'), "A day that can't be picked still looks it");
+    harness.assert(read("components/ui/date-picker.tsx").includes('"text-ink-faint cursor-not-allowed"'), "A day that can't be picked still looks it");
   });
 
   await harness.test("T50-TEXT-02: on the white invoice, grey text is dark enough", async () => {
@@ -138,7 +138,7 @@ export async function runTier50ReadableUiTests(harness: TestHarness) {
 
   await harness.test("T50-PHONE-02: on a phone the slot list breaks lines only between a time's start and end", async () => {
     const s = read("components/admin/calendar/slot-table.tsx");
-    harness.assert(s.includes('<div className="font-bold text-white text-xs whitespace-nowrap">{dateStr}</div>'), "The date stays whole");
+    harness.assert(s.includes('<div className="font-bold text-ink text-xs whitespace-nowrap">{dateStr}</div>'), "The date stays whole");
     harness.assert(s.includes('<span className="whitespace-nowrap">{slot.startTime} –</span>') && s.includes('<span className="whitespace-nowrap">{slot.endTime}</span>'), "Each time stays whole, and the end can go under the start, clear of the pinned buttons");
     harness.assert(s.includes('<td className="px-4 py-3 font-sans whitespace-nowrap">'), "The category stays whole");
   });
@@ -149,7 +149,7 @@ export async function runTier50ReadableUiTests(harness: TestHarness) {
   });
 
   await harness.test("T50-PHONE-04: the gear list doesn't break codes and serial numbers apart", async () => {
-    harness.assert(read("components/gear/gear-dashboard.tsx").includes('<td className="py-3.5 px-3 font-mono text-zinc-300 whitespace-nowrap">'), "One line each");
+    harness.assert(read("components/gear/gear-dashboard.tsx").includes('<td className="py-3.5 px-3 font-mono text-ink-mid whitespace-nowrap">'), "One line each");
   });
 
   await harness.test("T50-TEXT-03: nothing is smaller than 11px, and emails use readable grey", async () => {

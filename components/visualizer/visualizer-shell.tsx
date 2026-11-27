@@ -214,7 +214,7 @@ export function VisualizerShell({
 
   const footerActions = canOrder ? (
     <div className="space-y-2">
-      {!isGalleryPhoto && <p className="text-xs text-amber-400">Choose one of your gallery photos to order a print.</p>}
+      {!isGalleryPhoto && <p className="text-xs text-ink-amber-400">Choose one of your gallery photos to order a print.</p>}
       {activeLine && (
         <button
           type="button"
@@ -244,16 +244,16 @@ export function VisualizerShell({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">
+            <span className="text-xs font-mono text-ink-amber-400 font-bold uppercase tracking-wider">
               Wall Art Sizing Studio
             </span>
           </div>
 
-          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight flex items-center gap-2">
             <span>Living Room Scale & Custom Frame Visualizer</span>
-            <Sparkles className="size-5 text-amber-400" />
+            <Sparkles className="size-5 text-ink-amber-400" />
           </h1>
-          <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
             Real-scale proportional sizing anchored to an 84-inch sofa with custom moldings and museum glass
           </p>
         </div>
@@ -273,15 +273,15 @@ export function VisualizerShell({
             </>
           ) : (
             <div className="text-right">
-              <div className="text-xs font-mono text-zinc-400">Current Studio:</div>
-              <div className="text-sm font-bold text-white font-mono">{tenantName}</div>
+              <div className="text-xs font-mono text-ink-muted">Current Studio:</div>
+              <div className="text-sm font-bold text-ink font-mono">{tenantName}</div>
             </div>
           )}
         </div>
       </div>
 
       {lockedMessage && (
-        <div className="flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+        <div className="flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-ink-amber-200">
           <Lock className="size-4 shrink-0" />
           <span>{lockedMessage}</span>
         </div>
@@ -289,8 +289,8 @@ export function VisualizerShell({
 
       {/* Included prints to claim */}
       {canOrder && lines.length > 0 && (
-        <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-4 space-y-3">
-          <div className="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold">Included with your package</div>
+        <div className="rounded-2xl border border-line bg-sunken p-4 space-y-3">
+          <div className="text-xs font-mono uppercase tracking-wider text-ink-amber-400 font-semibold">Included with your package</div>
           <div className="flex flex-wrap gap-2">
             {lines.map((l) => {
               const left = remainingFor(l.id);
@@ -304,7 +304,7 @@ export function VisualizerShell({
                   onClick={() => chooseLine(active ? null : l.id)}
                   className={cn(
                     "min-h-10 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
-                    active ? "border-amber-400 bg-amber-500/15 text-amber-200" : "border-zinc-800 bg-zinc-900/60 text-zinc-300 hover:border-zinc-700"
+                    active ? "border-amber-400 bg-amber-500/15 text-ink-amber-200" : "border-line bg-raised/60 text-ink-mid hover:border-line-strong"
                   )}
                 >
                   {l.sizeName} · {l.frameName} — {Math.max(0, left)} of {l.quantity} left
@@ -312,7 +312,7 @@ export function VisualizerShell({
               );
             })}
           </div>
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-ink-muted">
             Choose one to start from its size and frame. A bigger size or pricier frame costs only the difference.
           </p>
         </div>

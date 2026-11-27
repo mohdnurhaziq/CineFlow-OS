@@ -47,10 +47,10 @@ export function CinemaSlotGrid({
 
   if (slots.length === 0) {
     return (
-      <div className="py-16 text-center rounded-2xl border border-zinc-800 bg-[#121215] space-y-3">
-        <Clock className="size-8 mx-auto text-zinc-400" />
-        <h4 className="text-base font-bold text-white">No Upcoming Slots</h4>
-        <p className="text-xs text-zinc-400 max-w-sm mx-auto">
+      <div className="py-16 text-center rounded-2xl border border-line bg-panel space-y-3">
+        <Clock className="size-8 mx-auto text-ink-muted" />
+        <h4 className="text-base font-bold text-ink">No Upcoming Slots</h4>
+        <p className="text-xs text-ink-muted max-w-sm mx-auto">
           The studio has no upcoming sessions open for this category. Please select another category or contact the studio on WhatsApp.
         </p>
       </div>
@@ -70,14 +70,14 @@ export function CinemaSlotGrid({
 
     return (
       <div className="space-y-3">
-        <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
+        <div className="flex items-center justify-between border-b border-line/80 pb-2">
           <div className="flex items-center gap-2">
             <span className="size-2 rounded-full bg-amber-400" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-white">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-ink">
               {title}
             </span>
           </div>
-          <span className="text-[11px] font-mono text-zinc-400">{subtitle}</span>
+          <span className="text-[11px] font-mono text-ink-muted">{subtitle}</span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
@@ -109,12 +109,12 @@ export function CinemaSlotGrid({
                     : isHeldByMe
                     ? "bg-amber-500/15 border-amber-500 ring-2 ring-amber-500/50 shadow-lg shadow-amber-500/20 active:scale-[0.98]"
                     : isHeldByOther
-                    ? "bg-zinc-900/60 border-zinc-800 opacity-60 cursor-not-allowed"
+                    ? "bg-raised/60 border-line opacity-60 cursor-not-allowed"
                     : isBooked
-                    ? "bg-[#0c0c0f] border-zinc-900 opacity-40 cursor-not-allowed line-through"
+                    ? "bg-page border-line opacity-40 cursor-not-allowed line-through"
                     : isBlocked
-                    ? "bg-zinc-950 border-dashed border-zinc-800 opacity-35 cursor-not-allowed"
-                    : "bg-[#121215] border-zinc-800 hover:border-zinc-700 hover:bg-[#151518] active:scale-[0.98] cursor-pointer"
+                    ? "bg-page border-dashed border-line opacity-35 cursor-not-allowed"
+                    : "bg-panel border-line hover:border-line-strong hover:bg-panel active:scale-[0.98] cursor-pointer"
                 }`}
               >
                 {/* Diagonal stripes overlay for held by other */}
@@ -124,39 +124,39 @@ export function CinemaSlotGrid({
 
                 {/* Top Badge */}
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-mono font-bold tracking-tight text-zinc-400">
+                  <span className="text-[11px] font-mono font-bold tracking-tight text-ink-muted">
                     {categoryLabel(slot.category)}
                   </span>
 
                   {isPending && (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-1.5 py-0.2 rounded bg-zinc-800 text-amber-400">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-1.5 py-0.2 rounded bg-control text-ink-amber-400">
                       <Loader2 className="size-2.5 animate-spin" aria-hidden="true" />
                       SELECTING
                     </span>
                   )}
 
                   {isHeldByMe && !isPending && (
-                    <span className="text-[11px] font-mono font-bold px-1.5 py-0.2 rounded bg-amber-500 text-black animate-pulse">
+                    <span className="text-[11px] font-mono font-bold px-1.5 py-0.2 rounded bg-amber-500 text-on-accent animate-pulse">
                       SELECTED
                     </span>
                   )}
                   {isHeldByOther && (
-                    <span className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-zinc-800 text-amber-400">
+                    <span className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-control text-ink-amber-400">
                       ON HOLD
                     </span>
                   )}
                   {isBooked && (
-                    <span className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-zinc-900 text-zinc-400">
+                    <span className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-raised text-ink-muted">
                       BOOKED
                     </span>
                   )}
                   {isBlocked && (
-                    <span className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-zinc-900 text-zinc-400">
+                    <span className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-raised text-ink-muted">
                       UNAVAILABLE
                     </span>
                   )}
                   {isAvailable && !isHeldByMe && !isPending && (
-                    <span className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400">
+                    <span className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-control text-ink-muted">
                       AVAILABLE
                     </span>
                   )}
@@ -164,18 +164,18 @@ export function CinemaSlotGrid({
 
                 {/* Time Display */}
                 <div className="space-y-0.5">
-                  <div className="font-mono text-sm font-bold text-white tracking-tight">
+                  <div className="font-mono text-sm font-bold text-ink tracking-tight">
                     {slot.startTime}
                   </div>
-                  <div className="font-mono text-[11px] text-zinc-400">to {slot.endTime}</div>
+                  <div className="font-mono text-[11px] text-ink-muted">to {slot.endTime}</div>
                 </div>
 
                 {/* Deposit / Price */}
-                <div className="mt-3 pt-2 border-t border-zinc-800/80 flex items-baseline justify-between text-xs font-mono">
-                  <span className="text-[11px] text-zinc-400">Deposit:</span>
+                <div className="mt-3 pt-2 border-t border-line/80 flex items-baseline justify-between text-xs font-mono">
+                  <span className="text-[11px] text-ink-muted">Deposit:</span>
                   <span
                     className={`font-bold tabular-nums ${
-                      isHeldByMe ? "text-amber-400" : isAvailable ? "text-zinc-200" : "text-zinc-400"
+                      isHeldByMe ? "text-ink-amber-400" : isAvailable ? "text-ink-soft" : "text-ink-muted"
                     }`}
                   >
                     {depositLabel ? depositLabel(slot) : formatMoney(currency, slot.depositRequired)}

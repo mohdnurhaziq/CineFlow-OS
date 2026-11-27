@@ -27,7 +27,7 @@ interface Option {
 const SOURCE_LABEL: Record<string, string> = { PACKAGE: "Package", BACKFILL: "Package (earlier booking)", MANUAL: "Granted" };
 
 const field =
-  "h-9 rounded-md border border-zinc-800 bg-zinc-950 px-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-amber-500/60";
+  "h-9 rounded-md border border-line bg-page px-2 text-xs text-ink focus:outline-none focus:ring-1 focus:ring-amber-500/60";
 
 /** The framed prints a booking includes, how many are used, and a form to gift more. */
 export function IncludedPrintsCard({
@@ -83,25 +83,25 @@ export function IncludedPrintsCard({
     });
 
   return (
-    <section className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 space-y-4" aria-label="Included prints">
-      <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">Included prints</div>
+    <section className="rounded-2xl border border-line bg-sunken p-5 space-y-4" aria-label="Included prints">
+      <div className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">Included prints</div>
 
       {lines.length === 0 ? (
-        <p className="text-xs text-zinc-400">This booking includes no framed prints.</p>
+        <p className="text-xs text-ink-muted">This booking includes no framed prints.</p>
       ) : (
-        <ul className="divide-y divide-zinc-800/80">
+        <ul className="divide-y divide-line/80">
           {lines.map((l) => (
             <li key={l.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
               <div className="min-w-0 flex-1">
-                <div className="text-sm text-white">
-                  {l.quantity} × {l.sizeName} <span className="text-zinc-400">({l.sizeCode})</span>, {l.frameName}
+                <div className="text-sm text-ink">
+                  {l.quantity} × {l.sizeName} <span className="text-ink-muted">({l.sizeCode})</span>, {l.frameName}
                 </div>
-                {l.note && <div className="text-xs text-zinc-400">{l.note}</div>}
+                {l.note && <div className="text-xs text-ink-muted">{l.note}</div>}
               </div>
-              <span className="rounded-full border border-zinc-700 px-2 py-0.5 text-[11px] uppercase tracking-wide text-zinc-400">
+              <span className="rounded-full border border-line-strong px-2 py-0.5 text-[11px] uppercase tracking-wide text-ink-muted">
                 {SOURCE_LABEL[l.source] ?? l.source}
               </span>
-              <span className="text-xs text-zinc-300 tabular-nums">
+              <span className="text-xs text-ink-mid tabular-nums">
                 {l.claimed} used, {Math.max(0, l.quantity - l.claimed)} left
               </span>
               {canManage && l.source === "MANUAL" && l.claimed === 0 && (
@@ -110,7 +110,7 @@ export function IncludedPrintsCard({
                   disabled={pending}
                   onClick={() => remove(l.id)}
                   aria-label="Remove this granted print"
-                  className="inline-flex size-8 items-center justify-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-red-400"
+                  className="inline-flex size-8 items-center justify-center rounded-md text-ink-muted hover:bg-control hover:text-ink-red-400"
                 >
                   <Trash2 className="size-3.5" />
                 </button>
@@ -121,8 +121,8 @@ export function IncludedPrintsCard({
       )}
 
       {canManage && (
-      <div className="space-y-2 border-t border-zinc-800 pt-4">
-        <div className="text-xs font-medium text-zinc-300">Grant included print</div>
+      <div className="space-y-2 border-t border-line pt-4">
+        <div className="text-xs font-medium text-ink-mid">Grant included print</div>
         <div className="flex flex-wrap items-end gap-2">
           <select aria-label="Print size" className={field} value={size} onChange={(e) => setSize(e.target.value)}>
             {sizes.map((s) => (
@@ -155,7 +155,7 @@ export function IncludedPrintsCard({
             {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Plus className="size-3.5" />} Grant
           </button>
         </div>
-        {error && <p role="alert" className="text-xs text-red-400">{error}</p>}
+        {error && <p role="alert" className="text-xs text-ink-red-400">{error}</p>}
       </div>
       )}
     </section>

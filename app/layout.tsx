@@ -51,7 +51,7 @@ export default function RootLayout({
     <html lang="en" className="dark" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} font-sans bg-[#09090b] text-[#fafafa] antialiased selection:bg-amber-500/20 selection:text-amber-400 min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans bg-page text-ink antialiased selection:bg-amber-500/20 selection:text-ink-amber-400 min-h-screen flex flex-col`}
       >
         {APP_ENV === "staging" && <StagingBar />}
         {children}

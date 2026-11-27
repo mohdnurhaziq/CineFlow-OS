@@ -53,15 +53,15 @@ export function RetouchNotesModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/90 backdrop-blur-md animate-fadeIn">
       <div className="absolute inset-0" onClick={onClose} />
 
-      <div {...dialog} aria-labelledby="retouch-notes-modal-title" className="relative z-10 max-w-lg w-full rounded-2xl border border-zinc-800 bg-[#121215] overflow-hidden shadow-2xl space-y-5">
+      <div {...dialog} aria-labelledby="retouch-notes-modal-title" className="relative z-10 max-w-lg w-full rounded-2xl border border-line bg-panel overflow-hidden shadow-2xl space-y-5">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between bg-[#15151a]">
+        <div className="px-6 py-4 border-b border-line flex items-center justify-between bg-panel">
           <div className="flex items-center gap-2">
-            <MessageSquare className="size-4 text-amber-400" />
-            <h3 id="retouch-notes-modal-title" className="text-sm font-bold text-white tracking-tight">
+            <MessageSquare className="size-4 text-ink-amber-400" />
+            <h3 id="retouch-notes-modal-title" className="text-sm font-bold text-ink tracking-tight">
               Retouch Feedback // {itemTitle}
             </h3>
           </div>
@@ -72,14 +72,14 @@ export function RetouchNotesModal({
         {/* Content */}
         <form onSubmit={handleSave} className="p-6 space-y-4">
           {thumbnailUrl && (
-            <div className="flex items-center gap-3 p-2.5 rounded-xl bg-zinc-900 border border-zinc-800">
-              <div className="size-14 rounded-lg overflow-hidden bg-zinc-800 shrink-0">
+            <div className="flex items-center gap-3 p-2.5 rounded-xl bg-raised border border-line">
+              <div className="size-14 rounded-lg overflow-hidden bg-control shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={thumbnailUrl} alt={itemTitle} className="size-full object-cover" />
               </div>
               <div className="overflow-hidden">
-                <span className="text-xs font-semibold text-white truncate block">{itemTitle}</span>
-                <span className="text-[11px] font-mono text-zinc-400">
+                <span className="text-xs font-semibold text-ink truncate block">{itemTitle}</span>
+                <span className="text-[11px] font-mono text-ink-muted">
                   Targeted production asset feedback
                 </span>
               </div>
@@ -87,9 +87,9 @@ export function RetouchNotesModal({
           )}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300 flex justify-between">
+            <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid flex justify-between">
               <span>Specific Revision Instructions</span>
-              <span className="text-[11px] font-mono text-zinc-400 font-normal">
+              <span className="text-[11px] font-mono text-ink-muted font-normal">
                 {note.length} / 1000 chars
               </span>
             </label>
@@ -108,7 +108,7 @@ export function RetouchNotesModal({
                   onClick={() =>
                     setNote((prev) => (prev ? `${prev}\n• ${chip}: ` : `• ${chip}: `))
                   }
-                  className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
+                  className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-raised border border-line text-ink-muted hover:text-ink hover:border-line-strong transition-colors cursor-pointer"
                 >
                   + {chip}
                 </button>
@@ -120,7 +120,7 @@ export function RetouchNotesModal({
               placeholder="e.g. Please soften skin blemishes, warm the skin tones by +5%, and remove glare on left spectacles..."
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-xs focus:outline-none focus:border-amber-500 resize-none font-sans leading-relaxed"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-line-strong bg-raised text-ink text-xs focus:outline-none focus:border-amber-500 resize-none font-sans leading-relaxed"
             />
           </div>
 

@@ -30,13 +30,13 @@ function extrasAdded(role: AccessMap | undefined, extra: AccessMap | null): stri
 }
 
 const STATUS_CLASS: Record<TeamMemberStatus, string> = {
-  ACTIVE: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-  INVITED: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-  LINK_EXPIRED: "border-rose-500/30 bg-rose-500/10 text-rose-300",
-  REMOVED: "border-zinc-700 bg-zinc-800/60 text-zinc-400",
+  ACTIVE: "border-emerald-500/30 bg-emerald-500/10 text-ink-emerald-300",
+  INVITED: "border-amber-500/30 bg-amber-500/10 text-ink-amber-300",
+  LINK_EXPIRED: "border-rose-500/30 bg-rose-500/10 text-ink-rose-300",
+  REMOVED: "border-line-strong bg-control/60 text-ink-muted",
 };
 
-const actionCls = "px-2.5 py-1.5 rounded-lg text-sm text-zinc-300 hover:text-white hover:bg-zinc-800 disabled:opacity-40";
+const actionCls = "px-2.5 py-1.5 rounded-lg text-sm text-ink-mid hover:text-ink hover:bg-control disabled:opacity-40";
 
 /** Team tab: who is on the team, and the studio's roles and what each may do. */
 export function TeamTab({ tenant, roles, members }: { tenant: { id: string; slug: string }; roles: TeamRoleRow[]; members: TeamMemberRow[] }) {
@@ -123,20 +123,20 @@ export function TeamTab({ tenant, roles, members }: { tenant: { id: string; slug
     role.members > 0 ? "Move its people to another role first." : roles.length <= 1 ? "A studio needs at least one role." : undefined;
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-[#0b0b0e] px-4 sm:px-6 pb-2">
+    <div className="rounded-2xl border border-line bg-page px-4 sm:px-6 pb-2">
       <SettingsSection title="Members" description="Everyone who can sign in to this studio's admin. Invite people by email; they set their own password.">
         <ul className="space-y-3">
           {members.map((m) => (
-            <li key={m.id} className="rounded-xl border border-zinc-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+            <li key={m.id} className="rounded-xl border border-line p-4 flex flex-col sm:flex-row sm:items-center gap-3">
               <div className="min-w-0 sm:mr-auto">
-                <p className="text-sm font-semibold text-white flex flex-wrap items-center gap-2">
-                  <span className={m.status === "REMOVED" ? "text-zinc-400" : undefined}>{m.name}</span>
+                <p className="text-sm font-semibold text-ink flex flex-wrap items-center gap-2">
+                  <span className={m.status === "REMOVED" ? "text-ink-muted" : undefined}>{m.name}</span>
                   {!m.isOwner && (
                     <span className={`px-2 py-0.5 rounded-full border text-xs font-medium ${STATUS_CLASS[m.status]}`}>{TEAM_MEMBER_STATUS_LABELS[m.status]}</span>
                   )}
                 </p>
-                <p className="text-xs text-zinc-400 mt-0.5 break-all">{m.email}</p>
-                <p className="text-xs text-zinc-300 mt-1 leading-relaxed">{roleLine(m)}</p>
+                <p className="text-xs text-ink-muted mt-0.5 break-all">{m.email}</p>
+                <p className="text-xs text-ink-mid mt-1 leading-relaxed">{roleLine(m)}</p>
               </div>
               {!m.isOwner && (
                 <div className="flex flex-wrap gap-1 -ml-2.5 sm:ml-0">
@@ -158,7 +158,7 @@ export function TeamTab({ tenant, roles, members }: { tenant: { id: string; slug
                         type="button"
                         disabled={busy === m.id}
                         onClick={() => void removeMember(m)}
-                        className={`${actionCls} hover:text-red-400`}
+                        className={`${actionCls} hover:text-ink-red-400`}
                         aria-label={`Remove ${m.name}`}
                       >
                         Remove
@@ -174,27 +174,27 @@ export function TeamTab({ tenant, roles, members }: { tenant: { id: string; slug
           type="button"
           onClick={() => setEditingMember("new")}
           disabled={roles.length === 0}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm text-zinc-200 border border-zinc-700 hover:bg-zinc-800 disabled:opacity-40"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm text-ink-soft border border-line-strong hover:bg-control disabled:opacity-40"
         >
           <UserPlus className="size-4" /> Invite team member
         </button>
       </SettingsSection>
 
       <SettingsSection title="Roles" description="A role is a set of access you give to people. Changes apply right away, with no need to sign out and in.">
-        {roles.length === 0 && <p className="text-sm text-zinc-400">No roles yet.</p>}
+        {roles.length === 0 && <p className="text-sm text-ink-muted">No roles yet.</p>}
         <ul className="space-y-3">
           {roles.map((role) => (
-            <li key={role.id} className="rounded-xl border border-zinc-800 p-4 flex items-start gap-3">
+            <li key={role.id} className="rounded-xl border border-line p-4 flex items-start gap-3">
               <div className="min-w-0 mr-auto">
-                <p className="text-sm font-semibold text-white">
+                <p className="text-sm font-semibold text-ink">
                   {role.name}{" "}
-                  <span className="font-normal text-zinc-400">
+                  <span className="font-normal text-ink-muted">
                     · {role.members} {role.members === 1 ? "person" : "people"}
                   </span>
                 </p>
-                <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{summary(role)}</p>
+                <p className="text-xs text-ink-muted mt-1 leading-relaxed">{summary(role)}</p>
               </div>
-              <button type="button" onClick={() => setEditing(role)} aria-label={`Edit ${role.name}`} className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+              <button type="button" onClick={() => setEditing(role)} aria-label={`Edit ${role.name}`} className="p-2 rounded-lg text-ink-muted hover:text-ink hover:bg-control">
                 <Pencil className="size-4" />
               </button>
               <button
@@ -203,14 +203,14 @@ export function TeamTab({ tenant, roles, members }: { tenant: { id: string; slug
                 disabled={!!deleteBlock(role)}
                 title={deleteBlock(role)}
                 aria-label={`Delete ${role.name}`}
-                className="p-2 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-zinc-800 disabled:opacity-40 disabled:hover:text-zinc-400 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+                className="p-2 rounded-lg text-ink-muted hover:text-ink-red-400 hover:bg-control disabled:opacity-40 disabled:hover:text-ink-muted disabled:hover:bg-transparent disabled:cursor-not-allowed"
               >
                 <Trash2 className="size-4" />
               </button>
             </li>
           ))}
         </ul>
-        <button type="button" onClick={() => setEditing("new")} className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm text-zinc-200 border border-zinc-700 hover:bg-zinc-800">
+        <button type="button" onClick={() => setEditing("new")} className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm text-ink-soft border border-line-strong hover:bg-control">
           <Plus className="size-4" /> New role
         </button>
       </SettingsSection>

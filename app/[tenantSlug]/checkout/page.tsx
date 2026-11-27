@@ -156,7 +156,7 @@ export default async function CheckoutPage({ params, searchParams }: CheckoutPag
 
   if (slot && !client) {
     return (
-      <div className="min-h-screen bg-[#09090b] text-[#fafafa] selection:bg-amber-500/20 selection:text-amber-400">
+      <div className="min-h-screen bg-page text-ink selection:bg-amber-500/20 selection:text-ink-amber-400">
         <StudioPageHeader tenantSlug={tenant.slug} staffView="website" />
         <CheckoutAuthGate tenantSlug={tenant.slug} tenantName={tenant.name} />
       </div>
@@ -164,7 +164,7 @@ export default async function CheckoutPage({ params, searchParams }: CheckoutPag
   }
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] selection:bg-amber-500/20 selection:text-amber-400">
+    <div className="min-h-screen bg-page text-ink selection:bg-amber-500/20 selection:text-ink-amber-400">
       <StudioPageHeader tenantSlug={tenant.slug} staffView="website" />
       <CheckoutShell
         tenant={tenant}

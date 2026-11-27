@@ -23,16 +23,16 @@ export function SignedInRedirect({ name, href }: SignedInRedirectProps) {
     <div
       role="status"
       aria-live="polite"
-      className="w-full max-w-md p-8 rounded-2xl bg-[#121215] border border-zinc-800 shadow-2xl text-center space-y-3"
+      className="w-full max-w-md p-8 rounded-2xl bg-panel border border-line shadow-2xl text-center space-y-3"
     >
-      <CheckCircle2 className="size-8 text-emerald-400 mx-auto" aria-hidden="true" />
-      <div className="text-sm font-bold text-white">You&apos;re signed in as {name}</div>
-      <p className="text-xs text-zinc-400 inline-flex items-center gap-1.5">
+      <CheckCircle2 className="size-8 text-ink-emerald-400 mx-auto" aria-hidden="true" />
+      <div className="text-sm font-bold text-ink">You&apos;re signed in as {name}</div>
+      <p className="text-xs text-ink-muted inline-flex items-center gap-1.5">
         <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
         Taking you there…
       </p>
       <div>
-        <Link href={href} className="text-xs font-mono text-amber-400 hover:text-amber-300">
+        <Link href={href} className="text-xs font-mono text-ink-amber-400 hover:text-ink-amber-300">
           Go now →
         </Link>
       </div>

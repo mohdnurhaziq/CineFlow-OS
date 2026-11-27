@@ -99,7 +99,7 @@ export default async function ProposalPage({ params }: ProposalPageProps) {
   if (proposal.status === "DRAFT" && viewer.role === "CLIENT") notFound();
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] selection:bg-amber-500/20 selection:text-amber-400">
+    <div className="min-h-screen bg-page text-ink selection:bg-amber-500/20 selection:text-ink-amber-400">
       <StudioPageHeader tenantSlug={tenant.slug} />
       <ProposalViewer tenant={tenant} proposal={proposal} viewerIsClient={viewer.id === proposal.client.id} />
     </div>

@@ -49,7 +49,7 @@ export function AssignDialog({ isOpen, onClose, people, excludeIds = [], title, 
 
   return (
     <div
-      className="fixed inset-0 z-[55] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-[55] flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget && !busy) onClose();
       }}
@@ -57,18 +57,18 @@ export function AssignDialog({ isOpen, onClose, people, excludeIds = [], title, 
       <div
         {...dialog}
         aria-labelledby="assign-dialog-title"
-        className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-[#0d0d10] shadow-2xl p-5 space-y-4"
+        className="w-full max-w-sm rounded-2xl border border-line bg-sunken shadow-2xl p-5 space-y-4"
       >
         <div className="space-y-1">
-          <h2 id="assign-dialog-title" className="flex items-center gap-2 text-base font-bold text-white tracking-tight">
-            <UserPlus className="size-4 text-amber-400" aria-hidden="true" />
+          <h2 id="assign-dialog-title" className="flex items-center gap-2 text-base font-bold text-ink tracking-tight">
+            <UserPlus className="size-4 text-ink-amber-400" aria-hidden="true" />
             {title}
           </h2>
-          {description && <p className="text-xs text-zinc-400">{description}</p>}
+          {description && <p className="text-xs text-ink-muted">{description}</p>}
         </div>
 
         {choices.length === 0 ? (
-          <p className="text-xs text-zinc-400">No one else on your team can be added right now.</p>
+          <p className="text-xs text-ink-muted">No one else on your team can be added right now.</p>
         ) : (
           <fieldset className="space-y-1.5 max-h-64 overflow-y-auto">
             <legend className="sr-only">Team member</legend>
@@ -77,7 +77,7 @@ export function AssignDialog({ isOpen, onClose, people, excludeIds = [], title, 
                 key={p.id}
                 className={cn(
                   "flex items-center gap-3 px-3 py-2 rounded-lg border text-xs cursor-pointer transition-colors",
-                  userId === p.id ? "border-amber-500/60 bg-amber-500/10" : "border-zinc-800 hover:bg-zinc-900/60"
+                  userId === p.id ? "border-amber-500/60 bg-amber-500/10" : "border-line hover:bg-raised/60"
                 )}
               >
                 <input
@@ -89,8 +89,8 @@ export function AssignDialog({ isOpen, onClose, people, excludeIds = [], title, 
                   className="accent-amber-500"
                 />
                 <span className="min-w-0">
-                  <span className="block text-zinc-100 truncate">{p.name}</span>
-                  <span className="block text-[11px] text-zinc-400 truncate">{p.roleName}</span>
+                  <span className="block text-ink truncate">{p.name}</span>
+                  <span className="block text-[11px] text-ink-muted truncate">{p.roleName}</span>
                 </span>
               </label>
             ))}
@@ -98,7 +98,7 @@ export function AssignDialog({ isOpen, onClose, people, excludeIds = [], title, 
         )}
 
         {error && (
-          <p role="alert" className="text-xs text-red-300">
+          <p role="alert" className="text-xs text-ink-red-300">
             {error}
           </p>
         )}

@@ -106,16 +106,16 @@ export function ConfiguratorPanel({
   };
 
   return (
-    <div className="rounded-3xl border border-zinc-800 bg-[#0d0d10] shadow-2xl flex flex-col justify-between overflow-hidden">
+    <div className="rounded-3xl border border-line bg-sunken shadow-2xl flex flex-col justify-between overflow-hidden">
       {/* Tab Navigation */}
-      <div className="flex items-center border-b border-zinc-800 bg-zinc-900/60 p-1 text-xs font-mono font-medium">
+      <div className="flex items-center border-b border-line bg-raised/60 p-1 text-xs font-mono font-medium">
         <button
           type="button"
           onClick={() => setActiveTab("PHOTO")}
           className={`flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
             activeTab === "PHOTO"
-              ? "bg-amber-500/15 text-amber-300 font-bold border border-amber-500/30"
-              : "text-zinc-400 hover:text-white"
+              ? "bg-amber-500/15 text-ink-amber-300 font-bold border border-amber-500/30"
+              : "text-ink-muted hover:text-ink"
           }`}
         >
           <ImageIcon className="size-3.5" />
@@ -127,8 +127,8 @@ export function ConfiguratorPanel({
           onClick={() => setActiveTab("SIZE")}
           className={`flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
             activeTab === "SIZE"
-              ? "bg-amber-500/15 text-amber-300 font-bold border border-amber-500/30"
-              : "text-zinc-400 hover:text-white"
+              ? "bg-amber-500/15 text-ink-amber-300 font-bold border border-amber-500/30"
+              : "text-ink-muted hover:text-ink"
           }`}
         >
           <Maximize className="size-3.5" />
@@ -140,8 +140,8 @@ export function ConfiguratorPanel({
           onClick={() => setActiveTab("FRAME")}
           className={`flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
             activeTab === "FRAME"
-              ? "bg-amber-500/15 text-amber-300 font-bold border border-amber-500/30"
-              : "text-zinc-400 hover:text-white"
+              ? "bg-amber-500/15 text-ink-amber-300 font-bold border border-amber-500/30"
+              : "text-ink-muted hover:text-ink"
           }`}
         >
           <Frame className="size-3.5" />
@@ -153,8 +153,8 @@ export function ConfiguratorPanel({
           onClick={() => setActiveTab("MAT")}
           className={`flex-1 py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
             activeTab === "MAT"
-              ? "bg-amber-500/15 text-amber-300 font-bold border border-amber-500/30"
-              : "text-zinc-400 hover:text-white"
+              ? "bg-amber-500/15 text-ink-amber-300 font-bold border border-amber-500/30"
+              : "text-ink-muted hover:text-ink"
           }`}
         >
           <Layers className="size-3.5" />
@@ -168,7 +168,7 @@ export function ConfiguratorPanel({
         {activeTab === "PHOTO" && (
           <div className="space-y-4">
             <div>
-              <h4 className="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold mb-2">
+              <h4 className="text-xs font-mono uppercase tracking-wider text-ink-amber-400 font-semibold mb-2">
                 {photosHeading}
               </h4>
               <div className="grid grid-cols-2 gap-2.5">
@@ -179,11 +179,11 @@ export function ConfiguratorPanel({
                     onClick={() => onPhotoSelect(photo)}
                     className={`relative rounded-xl border overflow-hidden p-1 text-left transition-all cursor-pointer group ${
                       selectedPhoto.id === photo.id
-                        ? "border-amber-400 ring-2 ring-amber-500/20 bg-zinc-900"
-                        : "border-zinc-800 hover:border-zinc-700 bg-zinc-950"
+                        ? "border-amber-400 ring-2 ring-amber-500/20 bg-raised"
+                        : "border-line hover:border-line-strong bg-page"
                     }`}
                   >
-                    <div className="aspect-[4/3] rounded-lg overflow-hidden bg-zinc-900 mb-1.5">
+                    <div className="aspect-[4/3] rounded-lg overflow-hidden bg-raised mb-1.5">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={photo.url}
@@ -192,12 +192,12 @@ export function ConfiguratorPanel({
                       />
                     </div>
                     <div className="px-1 pb-1">
-                      <div className="text-[11px] font-medium text-white truncate">
+                      <div className="text-[11px] font-medium text-ink truncate">
                         {photo.title}
                       </div>
                     </div>
                     {selectedPhoto.id === photo.id && (
-                      <div className="absolute top-2 right-2 p-1 rounded-full bg-amber-500 text-black shadow-md">
+                      <div className="absolute top-2 right-2 p-1 rounded-full bg-amber-500 text-on-accent shadow-md">
                         <Check className="size-2.5 stroke-[3]" />
                       </div>
                     )}
@@ -208,16 +208,16 @@ export function ConfiguratorPanel({
 
             {/* Custom Photo Upload */}
             {allowCustomUpload && (
-            <div className="pt-2 border-t border-zinc-800">
-              <label className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold block mb-2">
+            <div className="pt-2 border-t border-line">
+              <label className="text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold block mb-2">
                 Upload Custom High-Res Photo
               </label>
-              <label className="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-dashed border-zinc-700 bg-zinc-950 hover:border-amber-500/50 hover:bg-zinc-900/40 transition-colors cursor-pointer">
-                <Upload className="size-5 text-amber-400 mb-1" />
-                <span className="text-xs font-medium text-white">
+              <label className="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-dashed border-line-strong bg-page hover:border-amber-500/50 hover:bg-raised/40 transition-colors cursor-pointer">
+                <Upload className="size-5 text-ink-amber-400 mb-1" />
+                <span className="text-xs font-medium text-ink">
                   Drop custom photo or browse
                 </span>
-                <span className="text-[11px] text-zinc-400 font-mono mt-0.5">
+                <span className="text-[11px] text-ink-muted font-mono mt-0.5">
                   JPEG, PNG, WebP up to 50MB
                 </span>
                 <input
@@ -235,7 +235,7 @@ export function ConfiguratorPanel({
         {/* TAB 2: PRINT SIZE */}
         {activeTab === "SIZE" && (
           <div className="space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold">
+            <div className="text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold">
               Select Archival Print Size
             </div>
 
@@ -252,31 +252,31 @@ export function ConfiguratorPanel({
                     className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                       isSelected
                         ? "border-amber-400 bg-amber-500/10 shadow-lg shadow-amber-500/10"
-                        : "border-zinc-800 hover:border-zinc-700 bg-zinc-900/50"
+                        : "border-line hover:border-line-strong bg-raised/50"
                     }`}
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-sm text-white font-mono">
+                        <span className="font-bold text-sm text-ink font-mono">
                           {size.name}
                         </span>
                         {is16R && (
-                          <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center gap-1 font-bold">
+                          <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-ink-amber-400 border border-amber-500/30 flex items-center gap-1 font-bold">
                             <Sparkles className="size-2.5" />
                             <span>GALLERY BESTSELLER</span>
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-zinc-400 font-mono mt-0.5">
+                      <div className="text-xs text-ink-muted font-mono mt-0.5">
                         {size.widthInches}&quot; × {size.heightInches}&quot; Archival Cotton Rag
                       </div>
                     </div>
 
                     <div className="text-right">
-                      <div className="font-bold text-emerald-400 font-mono text-sm">
+                      <div className="font-bold text-ink-emerald-400 font-mono text-sm">
                         {formatMoney(currency, size.basePrice)}
                       </div>
-                      <div className="text-[11px] text-zinc-400 font-mono">Base Print</div>
+                      <div className="text-[11px] text-ink-muted font-mono">Base Print</div>
                     </div>
                   </button>
                 );
@@ -288,7 +288,7 @@ export function ConfiguratorPanel({
         {/* TAB 3: FRAME MOLDING */}
         {activeTab === "FRAME" && (
           <div className="space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold">
+            <div className="text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold">
               Select Custom Frame Molding
             </div>
 
@@ -304,27 +304,27 @@ export function ConfiguratorPanel({
                     className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                       isSelected
                         ? "border-amber-400 bg-amber-500/10 shadow-lg shadow-amber-500/10"
-                        : "border-zinc-800 hover:border-zinc-700 bg-zinc-900/50"
+                        : "border-line hover:border-line-strong bg-raised/50"
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <div
-                        className="size-9 rounded-xl border border-white/20 shadow-inner shrink-0"
+                        className="size-9 rounded-xl border border-ink/20 shadow-inner shrink-0"
                         style={{ backgroundColor: frame.frameColor }}
                       />
                       <div>
-                        <div className="font-bold text-sm text-white">{frame.name}</div>
-                        <div className="text-xs text-zinc-400 font-mono mt-0.5">
+                        <div className="font-bold text-sm text-ink">{frame.name}</div>
+                        <div className="text-xs text-ink-muted font-mono mt-0.5">
                           {frame.material} • {frame.moldingWidth}&quot; Profile
                         </div>
                       </div>
                     </div>
 
                     <div className="text-right">
-                      <div className="font-bold text-amber-400 font-mono text-sm">
+                      <div className="font-bold text-ink-amber-400 font-mono text-sm">
                         {frame.priceOffset > 0 ? `+${formatMoney(currency, frame.priceOffset)}` : "Included"}
                       </div>
-                      <div className="text-[11px] text-zinc-400 font-mono">Frame Markup</div>
+                      <div className="text-[11px] text-ink-muted font-mono">Frame Markup</div>
                     </div>
                   </button>
                 );
@@ -336,7 +336,7 @@ export function ConfiguratorPanel({
         {/* TAB 4: MAT BOARD */}
         {activeTab === "MAT" && (
           <div className="space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold">
+            <div className="text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold">
               Museum Mat Board Border
             </div>
 
@@ -348,16 +348,16 @@ export function ConfiguratorPanel({
                 className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                   matBoard === "NONE"
                     ? "border-amber-400 bg-amber-500/10 shadow-lg shadow-amber-500/10"
-                    : "border-zinc-800 hover:border-zinc-700 bg-zinc-900/50"
+                    : "border-line hover:border-line-strong bg-raised/50"
                 }`}
               >
                 <div>
-                  <div className="font-bold text-sm text-white">Full-Bleed (No Mat)</div>
-                  <div className="text-xs text-zinc-400 mt-0.5">
+                  <div className="font-bold text-sm text-ink">Full-Bleed (No Mat)</div>
+                  <div className="text-xs text-ink-muted mt-0.5">
                     Print extends directly to inner frame molding edge
                   </div>
                 </div>
-                <div className="text-right font-mono text-sm font-bold text-zinc-400">
+                <div className="text-right font-mono text-sm font-bold text-ink-muted">
                   +{formatMoney(currency, 0)}
                 </div>
               </button>
@@ -369,19 +369,19 @@ export function ConfiguratorPanel({
                 className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                   matBoard === "WHITE_2INCH"
                     ? "border-amber-400 bg-amber-500/10 shadow-lg shadow-amber-500/10"
-                    : "border-zinc-800 hover:border-zinc-700 bg-zinc-900/50"
+                    : "border-line hover:border-line-strong bg-raised/50"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="size-8 rounded-lg bg-white border border-zinc-300 shadow-sm shrink-0" />
+                  <div className="size-8 rounded-lg bg-paper border border-line-paper shadow-sm shrink-0" />
                   <div>
-                    <div className="font-bold text-sm text-white">2&quot; Pure Archival White</div>
-                    <div className="text-xs text-zinc-400 mt-0.5">
+                    <div className="font-bold text-sm text-ink">2&quot; Pure Archival White</div>
+                    <div className="text-xs text-ink-muted mt-0.5">
                       45° beveled acid-free core — shaped to your photo
                     </div>
                   </div>
                 </div>
-                <div className="text-right font-mono text-sm font-bold text-amber-400">
+                <div className="text-right font-mono text-sm font-bold text-ink-amber-400">
                   +{formatMoney(currency, matBoardPrice)}
                 </div>
               </button>
@@ -393,19 +393,19 @@ export function ConfiguratorPanel({
                 className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                   matBoard === "OFFWHITE_2INCH"
                     ? "border-amber-400 bg-amber-500/10 shadow-lg shadow-amber-500/10"
-                    : "border-zinc-800 hover:border-zinc-700 bg-zinc-900/50"
+                    : "border-line hover:border-line-strong bg-raised/50"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="size-8 rounded-lg bg-[#f6f4eb] border border-zinc-300 shadow-sm shrink-0" />
+                  <div className="size-8 rounded-lg bg-swatch-offwhite border border-line-paper shadow-sm shrink-0" />
                   <div>
-                    <div className="font-bold text-sm text-white">2&quot; Warm Gallery Off-White</div>
-                    <div className="text-xs text-zinc-400 mt-0.5">
+                    <div className="font-bold text-sm text-ink">2&quot; Warm Gallery Off-White</div>
+                    <div className="text-xs text-ink-muted mt-0.5">
                       Warm museum matting — shaped to your photo
                     </div>
                   </div>
                 </div>
-                <div className="text-right font-mono text-sm font-bold text-amber-400">
+                <div className="text-right font-mono text-sm font-bold text-ink-amber-400">
                   +{formatMoney(currency, matBoardPrice)}
                 </div>
               </button>
@@ -415,28 +415,28 @@ export function ConfiguratorPanel({
       </div>
 
       {/* Bottom Sticky Action Footer */}
-      <div className="p-5 border-t border-zinc-800 bg-zinc-950/90 backdrop-blur-md space-y-3">
+      <div className="p-5 border-t border-line bg-page/90 backdrop-blur-md space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">
+            <div className="text-[11px] font-mono text-ink-muted uppercase tracking-widest">
               Framed Print Price
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono tracking-tight">
+            <div className="text-2xl sm:text-3xl font-extrabold text-ink font-mono tracking-tight">
               {formatMoney(currency, totalPrice)}
             </div>
           </div>
 
           <div className="text-right">
-            <div className="text-[11px] font-mono text-zinc-400">
+            <div className="text-[11px] font-mono text-ink-muted">
               Exterior Frame Footprint
             </div>
-            <div className="text-xs font-mono font-bold text-amber-400">
+            <div className="text-xs font-mono font-bold text-ink-amber-400">
               {totalW.toFixed(1)}&quot; × {totalH.toFixed(1)}&quot;
             </div>
           </div>
         </div>
 
-        {priceNote ? <div className="text-xs font-mono font-semibold text-amber-300">{priceNote}</div> : null}
+        {priceNote ? <div className="text-xs font-mono font-semibold text-ink-amber-300">{priceNote}</div> : null}
 
         {footerActions}
       </div>

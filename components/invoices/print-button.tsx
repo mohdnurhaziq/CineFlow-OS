@@ -63,7 +63,7 @@ export function PrintButton({ doc }: PrintButtonProps) {
       <button
         type="button"
         onClick={handleShareWhatsApp}
-        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-xs font-semibold text-emerald-400 hover:bg-emerald-500/20 transition-colors shadow-sm"
+        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-xs font-semibold text-ink-emerald-400 hover:bg-emerald-500/20 transition-colors shadow-sm"
         title="Share official document via WhatsApp"
       >
         <MessageSquare className="size-3.5" />
@@ -76,7 +76,7 @@ export function PrintButton({ doc }: PrintButtonProps) {
         className={buttonVariants({ variant: "secondary" })}
         title="Copy document link"
       >
-        {copied ? <Check className="size-3.5 text-emerald-400" /> : <Copy className="size-3.5" />}
+        {copied ? <Check className="size-3.5 text-ink-emerald-400" /> : <Copy className="size-3.5" />}
       </button>
     </div>
   );

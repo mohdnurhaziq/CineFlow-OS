@@ -211,7 +211,7 @@ export function CalendarAdminDashboard({
         description={
           <>
             Open time slots for clients to book, block out days, and see who has booked.{" "}
-            <Link href={studioPath(tenantSlug, "/admin/manual/slot-hold")} className="text-amber-400 hover:underline whitespace-nowrap">
+            <Link href={studioPath(tenantSlug, "/admin/manual/slot-hold")} className="text-ink-amber-400 hover:underline whitespace-nowrap">
               How slot holds work
             </Link>
           </>
@@ -257,20 +257,20 @@ export function CalendarAdminDashboard({
 
       {/* Status KPI Summary */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="p-3.5 rounded-2xl border border-zinc-800 bg-[#0d0d10]">
-          <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block">
+        <div className="p-3.5 rounded-2xl border border-line bg-sunken">
+          <span className="text-[11px] font-mono text-ink-muted uppercase tracking-wider block">
             Total Slots
           </span>
-          <span className="text-xl font-bold font-mono text-white mt-1 block">
+          <span className="text-xl font-bold font-mono text-ink mt-1 block">
             {totalSlots}
           </span>
         </div>
 
         <div className="p-3.5 rounded-2xl border border-emerald-500/20 bg-emerald-500/5">
-          <span className="text-[11px] font-mono text-emerald-400 uppercase tracking-wider block flex items-center gap-1">
+          <span className="text-[11px] font-mono text-ink-emerald-400 uppercase tracking-wider block flex items-center gap-1">
             <CheckCircle className="size-3" /> Available
           </span>
-          <span className="text-xl font-bold font-mono text-emerald-400 mt-1 block">
+          <span className="text-xl font-bold font-mono text-ink-emerald-400 mt-1 block">
             {availableSlots}
           </span>
         </div>
@@ -278,39 +278,39 @@ export function CalendarAdminDashboard({
         <div className={`p-3.5 rounded-2xl border transition-all ${
           heldSlots > 0
             ? "border-amber-500/40 bg-amber-500/10 shadow-lg shadow-amber-500/10"
-            : "border-zinc-800 bg-[#0d0d10]"
+            : "border-line bg-sunken"
         }`}>
-          <span className="text-[11px] font-mono text-amber-400 uppercase tracking-wider block flex items-center gap-1">
+          <span className="text-[11px] font-mono text-ink-amber-400 uppercase tracking-wider block flex items-center gap-1">
             <Clock className="size-3" /> In Hold
           </span>
-          <span className="text-xl font-bold font-mono text-amber-400 mt-1 block">
+          <span className="text-xl font-bold font-mono text-ink-amber-400 mt-1 block">
             {heldSlots}
           </span>
         </div>
 
         <div className="p-3.5 rounded-2xl border border-blue-500/20 bg-blue-500/5">
-          <span className="text-[11px] font-mono text-blue-400 uppercase tracking-wider block flex items-center gap-1">
+          <span className="text-[11px] font-mono text-ink-blue-400 uppercase tracking-wider block flex items-center gap-1">
             <UserCheck className="size-3" /> Awaiting verification
           </span>
-          <span className="text-xl font-bold font-mono text-blue-400 mt-1 block">
+          <span className="text-xl font-bold font-mono text-ink-blue-400 mt-1 block">
             {pendingSlots}
           </span>
         </div>
 
         <div className="p-3.5 rounded-2xl border border-purple-500/20 bg-purple-500/5">
-          <span className="text-[11px] font-mono text-purple-400 uppercase tracking-wider block flex items-center gap-1">
+          <span className="text-[11px] font-mono text-ink-purple-400 uppercase tracking-wider block flex items-center gap-1">
             <Calendar className="size-3" /> Booked
           </span>
-          <span className="text-xl font-bold font-mono text-purple-400 mt-1 block">
+          <span className="text-xl font-bold font-mono text-ink-purple-400 mt-1 block">
             {bookedSlots}
           </span>
         </div>
 
-        <div className="p-3.5 rounded-2xl border border-zinc-800 bg-[#0d0d10]">
-          <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block flex items-center gap-1">
+        <div className="p-3.5 rounded-2xl border border-line bg-sunken">
+          <span className="text-[11px] font-mono text-ink-muted uppercase tracking-wider block flex items-center gap-1">
             <Lock className="size-3" /> Blocked
           </span>
-          <span className="text-xl font-bold font-mono text-zinc-400 mt-1 block">
+          <span className="text-xl font-bold font-mono text-ink-muted mt-1 block">
             {blockedSlots}
           </span>
         </div>
@@ -318,7 +318,7 @@ export function CalendarAdminDashboard({
 
       {/* Filter & Search Bar */}
       <div className="flex flex-col sm:flex-row gap-3">
-        <div role="group" aria-label="Calendar view" className="inline-flex self-start rounded-xl border border-zinc-800 bg-zinc-900 p-0.5 shrink-0">
+        <div role="group" aria-label="Calendar view" className="inline-flex self-start rounded-xl border border-line bg-raised p-0.5 shrink-0">
           {([
             ["month", "Month", CalendarDays],
             ["list", "List", List],
@@ -329,7 +329,7 @@ export function CalendarAdminDashboard({
               onClick={() => chooseView(id)}
               aria-pressed={view === id}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-9 rounded-lg text-xs font-mono transition-colors ${
-                view === id ? "bg-amber-500/15 text-amber-400" : "text-zinc-400 hover:text-white"
+                view === id ? "bg-amber-500/15 text-ink-amber-400" : "text-ink-muted hover:text-ink"
               }`}
             >
               <Icon className="size-3.5" />
@@ -338,13 +338,13 @@ export function CalendarAdminDashboard({
           ))}
         </div>
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-zinc-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-ink-muted" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by time, campaign, client name..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-raised border border-line text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
           />
         </div>
 
@@ -364,7 +364,7 @@ export function CalendarAdminDashboard({
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:border-amber-500 transition-colors"
+            className="px-3 py-2 rounded-xl bg-raised border border-line text-xs text-ink-mid focus:outline-none focus:border-amber-500 transition-colors"
           >
             <option value="ALL">All Statuses</option>
             <option value="AVAILABLE">Available</option>
@@ -377,7 +377,7 @@ export function CalendarAdminDashboard({
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:border-amber-500 transition-colors"
+            className="px-3 py-2 rounded-xl bg-raised border border-line text-xs text-ink-mid focus:outline-none focus:border-amber-500 transition-colors"
           >
             <option value="ALL">All Categories</option>
             {categories.map((c) => (
@@ -388,12 +388,12 @@ export function CalendarAdminDashboard({
           </select>
 
           {view === "list" && (
-          <label className="flex items-center gap-2 text-xs text-zinc-400 px-1 min-h-11 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-ink-muted px-1 min-h-11 cursor-pointer">
             <input
               type="checkbox"
               checked={showPast}
               onChange={(e) => setShowPast(e.target.checked)}
-              className="rounded border-zinc-600 text-amber-500 focus:ring-0 size-4"
+              className="rounded border-line-bold text-ink-amber-500 focus:ring-0 size-4"
             />
             Show past slots
           </label>
@@ -408,7 +408,7 @@ export function CalendarAdminDashboard({
                 setSelectedCategory("ALL");
                 setDateFilter("");
               }}
-              className="text-xs font-mono text-amber-400 hover:underline px-2 py-1"
+              className="text-xs font-mono text-ink-amber-400 hover:underline px-2 py-1"
             >
               Reset
             </button>
@@ -428,10 +428,10 @@ export function CalendarAdminDashboard({
           />
           <section aria-labelledby="calendar-day-title" className="space-y-3 min-w-0">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="calendar-day-title" className="text-sm font-semibold text-white">
+              <h2 id="calendar-day-title" className="text-sm font-semibold text-ink">
                 {formatSlotDate(`${selectedDay}T00:00:00.000Z`, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
               </h2>
-              <span className="text-xs font-mono text-zinc-400">
+              <span className="text-xs font-mono text-ink-muted">
                 {selectedSummary
                   ? `${selectedSummary.total} slot${selectedSummary.total === 1 ? "" : "s"} · ${selectedSummary.open} open · ${selectedSummary.booked} booked`
                   : "No slots"}
@@ -462,12 +462,12 @@ export function CalendarAdminDashboard({
                 onSuccess={handleSuccess}
               />
             ) : (
-              <div className="p-8 text-center rounded-2xl border border-zinc-800 bg-[#0d0d10] space-y-1">
-                <p className="text-sm text-zinc-300">
+              <div className="p-8 text-center rounded-2xl border border-line bg-sunken space-y-1">
+                <p className="text-sm text-ink-mid">
                   No slots on this day{selectedStatus !== "ALL" || selectedCategory !== "ALL" || searchQuery ? " that match the filters" : ""}.
                 </p>
                 {canManage && (
-                  <p className="text-xs text-zinc-400">Use &quot;New Slot&quot; or &quot;Batch Generate&quot; to open times for clients to book.</p>
+                  <p className="text-xs text-ink-muted">Use &quot;New Slot&quot; or &quot;Batch Generate&quot; to open times for clients to book.</p>
                 )}
               </div>
             )}

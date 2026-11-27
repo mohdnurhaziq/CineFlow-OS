@@ -52,21 +52,21 @@ export function OneLoginInvite() {
 
   return (
     <section aria-label="Confirm your email" className="relative rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 pr-12 sm:p-5 sm:pr-14">
-      <button type="button" onClick={dismiss} aria-label="Dismiss" className="absolute right-1 top-1 grid size-11 place-items-center rounded-lg text-zinc-400 hover:text-white">
+      <button type="button" onClick={dismiss} aria-label="Dismiss" className="absolute right-1 top-1 grid size-11 place-items-center rounded-lg text-ink-muted hover:text-ink">
         <X className="size-4" aria-hidden="true" />
       </button>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-sm font-semibold text-white">Confirm your email</h2>
-          <p className="mt-1 text-xs text-zinc-400">We&apos;ll email you a link. It also gives you one sign-in for every CineFlow studio you work with or book.</p>
+          <h2 className="text-sm font-semibold text-ink">Confirm your email</h2>
+          <p className="mt-1 text-xs text-ink-muted">We&apos;ll email you a link. It also gives you one sign-in for every CineFlow studio you work with or book.</p>
           {error && (
-            <p role="alert" className="mt-2 text-xs text-rose-300">
+            <p role="alert" className="mt-2 text-xs text-ink-rose-300">
               {error}
             </p>
           )}
         </div>
         {state === "sent" ? (
-          <p role="status" className="flex items-center gap-2 text-sm text-emerald-300">
+          <p role="status" className="flex items-center gap-2 text-sm text-ink-emerald-300">
             <Mail className="size-4" aria-hidden="true" /> Check your email.
           </p>
         ) : (
@@ -74,7 +74,7 @@ export function OneLoginInvite() {
             type="button"
             onClick={send}
             disabled={state === "sending"}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-amber-500 px-4 text-sm font-semibold text-black hover:bg-amber-400 disabled:opacity-60"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-amber-500 px-4 text-sm font-semibold text-on-accent hover:bg-amber-400 disabled:opacity-60"
           >
             {state === "sending" ? "Sending…" : "Email me a link"}
           </button>

@@ -1,34 +1,18 @@
 @import "tailwindcss";
+@import "./theme.css";
 
 @layer base {
   :root {
     /* Nocturne Cine - Force Cinema Dark as Canonical Default */
-    --background: 240 10% 3.9%;            /* #09090b - Obsidian Black */
-    --foreground: 0 0% 98%;                 /* #fafafa - Cinema White */
-
-    --card: 240 7% 7.8%;                    /* #121215 - Elevated Slate Surface */
-    --card-foreground: 0 0% 98%;
-
-    --popover: 240 5.9% 10%;                /* #18181b - Modal & Drawer Surface */
-    --popover-foreground: 0 0% 98%;
-
+    /* Surface, text and border colours are the names in theme.css; these stay in both themes. */
     --primary: 38 92% 50%;                  /* #f59e0b - Brushed Amber Gold */
     --primary-foreground: 0 0% 0%;          /* Pure Black on Amber for High Contrast */
 
-    --secondary: 240 5.9% 10%;              /* #18181b - Titanium Slate */
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 4% 16%;                    /* #27272a - Zinc 800 */
-    --muted-foreground: 240 5% 65%;         /* #a1a1aa - Zinc 400 (EXIF / Captions) */
-
-    --accent: 240 4% 16%;                   /* Surface hover highlight */
     --accent-foreground: 38 92% 50%;        /* Amber text on hover */
 
     --destructive: 0 84.2% 60.2%;           /* #ef4444 - Danger / Expired */
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 4% 16%;                   /* #27272a / rgba(255,255,255,0.08) */
-    --input: 240 4% 16%;
     --ring: 38 92% 50%;                     /* Amber Focus Ring */
 
     --radius: 0.5rem;                       /* 8px Disciplined Corner Radius */
@@ -51,26 +35,24 @@
 }
 
 @theme inline {
-  /* Between zinc-800 and zinc-900; used for subtle skeleton fills and row dividers. */
-  --color-zinc-850: #1f1f23;
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-background: var(--page);
+  --color-foreground: var(--ink);
+  --color-card: var(--panel);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--raised);
+  --color-popover-foreground: var(--ink);
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
+  --color-secondary: var(--raised);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--control);
+  --color-muted-foreground: var(--ink-muted);
+  --color-accent: var(--control);
   --color-accent-foreground: hsl(var(--accent-foreground));
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
+  --color-border: var(--line);
+  --color-input: var(--line);
   --color-ring: hsl(var(--ring));
 
   --color-cine-gold: var(--cine-gold);
@@ -87,8 +69,8 @@
 
 /* Base Body Setup */
 body {
-  background-color: #09090b;
-  color: #fafafa;
+  background-color: var(--page);
+  color: var(--ink);
   font-feature-settings: "rlig" 1, "calt" 1;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

@@ -168,22 +168,22 @@ export function ShotListHud({
   };
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-4 sm:p-5 shadow-xl space-y-5">
+    <div className="rounded-2xl border border-line bg-sunken p-4 sm:p-5 shadow-xl space-y-5">
       {/* HUD Header & Metric Progress */}
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+            <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-ink-emerald-400">
               <Video className="size-4" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-white tracking-tight flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-ink tracking-tight flex items-center gap-2">
                 <span>Visual Shot List HUD</span>
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300 font-mono">
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-control border border-line-strong text-ink-mid font-mono">
                   {completed}/{total} Completed
                 </span>
               </h3>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-ink-muted">
                 Glove-friendly on-set check-off mode (48px+ touch targets)
               </p>
             </div>
@@ -202,10 +202,10 @@ export function ShotListHud({
             )}
 
             <div className="text-right">
-              <div className="text-lg font-bold font-mono text-emerald-400 leading-none">
+              <div className="text-lg font-bold font-mono text-ink-emerald-400 leading-none">
                 {percentage}%
               </div>
-              <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider mt-0.5">
+              <div className="text-[11px] font-mono text-ink-muted uppercase tracking-wider mt-0.5">
                 Target Progress
               </div>
             </div>
@@ -213,7 +213,7 @@ export function ShotListHud({
         </div>
 
         {/* Dynamic Progress Bar */}
-        <div className="w-full h-2 rounded-full bg-zinc-800/80 overflow-hidden relative">
+        <div className="w-full h-2 rounded-full bg-control/80 overflow-hidden relative">
           <div
             className="h-full bg-gradient-to-r from-amber-500 via-emerald-500 to-emerald-400 transition-all duration-300 ease-out"
             style={{ width: `${percentage}%` }}
@@ -222,7 +222,7 @@ export function ShotListHud({
       </div>
 
       {/* Filter and Control Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-zinc-800/80">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-line/80">
         {/* Status Tabs */}
         <div className={chipListClass}>
           <button
@@ -257,13 +257,13 @@ export function ShotListHud({
 
         {/* Scene Filter Selector */}
         {scenes.length > 1 && (
-          <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-            <Filter className="size-3.5 text-zinc-400" />
+          <div className="flex items-center gap-1.5 text-xs text-ink-muted">
+            <Filter className="size-3.5 text-ink-muted" />
             <span>Scene:</span>
             <select
               value={sceneFilter}
               onChange={(e) => setSceneFilter(e.target.value)}
-              className="bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="bg-raised border border-line rounded-lg px-2.5 py-1 text-xs text-ink focus:outline-none focus:border-amber-500"
             >
               <option value="ALL">All Scenes ({scenes.length})</option>
               {scenes.map((sc) => (
@@ -279,13 +279,13 @@ export function ShotListHud({
       {/* Shot Cards Grid */}
       <div className="space-y-3">
         {filteredShots.length === 0 ? (
-          <div className="text-center py-12 px-4 rounded-xl border border-dashed border-zinc-800 space-y-3">
-            <div className="size-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto text-zinc-400">
+          <div className="text-center py-12 px-4 rounded-xl border border-dashed border-line space-y-3">
+            <div className="size-10 rounded-full bg-raised border border-line flex items-center justify-center mx-auto text-ink-muted">
               <Film className="size-5" />
             </div>
             <div>
-              <p className="text-sm font-medium text-zinc-300">No shots found</p>
-              <p className="text-xs text-zinc-400 mt-0.5">
+              <p className="text-sm font-medium text-ink-mid">No shots found</p>
+              <p className="text-xs text-ink-muted mt-0.5">
                 {total === 0
                   ? "Start planning your scene framing, lens optics, and lighting."
                   : "No shots match the selected filter."}
@@ -314,10 +314,10 @@ export function ShotListHud({
                 key={shot.id}
                 className={`rounded-xl border transition-all duration-200 p-3 sm:p-4 ${
                   isCompleted
-                    ? "bg-zinc-900/40 border-emerald-500/30 shadow-emerald-500/5 shadow-md"
+                    ? "bg-raised/40 border-emerald-500/30 shadow-emerald-500/5 shadow-md"
                     : isInProgress
-                    ? "bg-zinc-900/70 border-amber-500/40 shadow-amber-500/5 shadow-md"
-                    : "bg-zinc-900/50 border-zinc-800/80 hover:border-zinc-700"
+                    ? "bg-raised/70 border-amber-500/40 shadow-amber-500/5 shadow-md"
+                    : "bg-raised/50 border-line/80 hover:border-line-strong"
                 }`}
               >
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
@@ -325,26 +325,26 @@ export function ShotListHud({
                   <div className="flex-1 space-y-2.5">
                     {/* Header Badges */}
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-zinc-800 text-white border border-zinc-700">
+                      <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-control text-ink border border-line-strong">
                         SCENE {bareNumber(shot.sceneNumber, "scene")} • SHOT {bareNumber(shot.shotNumber, "shot")}
                       </span>
-                      <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                      <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-amber-500/10 text-ink-amber-400 border border-amber-500/20">
                         {shot.framing}
                       </span>
                       {isCompleted && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/15 text-ink-emerald-400 border border-emerald-500/30">
                           <CheckCircle2 className="size-3" />
                           <span>COMPLETED</span>
                         </span>
                       )}
                       {isInProgress && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 animate-pulse">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-indigo-500/15 text-ink-indigo-400 border border-indigo-500/30 animate-pulse">
                           <Loader2 className="size-3 animate-spin" />
                           <span>ROLLING / IN PROGRESS</span>
                         </span>
                       )}
                       {isPendingShot && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-zinc-800/80 text-zinc-400">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-control/80 text-ink-muted">
                           <Clock className="size-3" />
                           <span>QUEUED</span>
                         </span>
@@ -357,7 +357,7 @@ export function ShotListHud({
                             type="button"
                             onClick={() => handleOpenEdit(shot)}
                             title="Edit shot specs"
-                            className="p-1 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors cursor-pointer"
+                            className="p-1 rounded-lg text-ink-muted hover:text-ink-soft hover:bg-control transition-colors cursor-pointer"
                           >
                             <Pencil className="size-3.5" />
                           </button>
@@ -365,7 +365,7 @@ export function ShotListHud({
                             type="button"
                             onClick={() => handleDeleteShot(shot)}
                             title="Delete shot"
-                            className="p-1 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                            className="p-1 rounded-lg text-ink-muted hover:text-ink-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
                           >
                             <Trash2 className="size-3.5" />
                           </button>
@@ -374,25 +374,25 @@ export function ShotListHud({
                     </div>
 
                     {/* Creative Description */}
-                    <p className="text-sm text-zinc-200 leading-relaxed font-normal">
+                    <p className="text-sm text-ink-soft leading-relaxed font-normal">
                       {shot.description}
                     </p>
 
                     {/* Technical Lens & Lighting Specs */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
-                      <div className="flex items-center gap-1.5 text-zinc-400">
-                        <span className="font-mono text-[11px] text-zinc-400 uppercase">
+                      <div className="flex items-center gap-1.5 text-ink-muted">
+                        <span className="font-mono text-[11px] text-ink-muted uppercase">
                           Lens:
                         </span>
-                        <span className="text-zinc-300 font-mono text-[11px]">
+                        <span className="text-ink-mid font-mono text-[11px]">
                           {shot.cameraLens}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-zinc-400">
-                        <span className="font-mono text-[11px] text-zinc-400 uppercase">
+                      <div className="flex items-center gap-1.5 text-ink-muted">
+                        <span className="font-mono text-[11px] text-ink-muted uppercase">
                           Lighting:
                         </span>
-                        <span className="text-zinc-300 text-[11px] truncate">
+                        <span className="text-ink-mid text-[11px] truncate">
                           {shot.lightingSetup}
                         </span>
                       </div>
@@ -410,8 +410,8 @@ export function ShotListHud({
                         title="Mark Queued (Pending)"
                         className={`min-h-[48px] min-w-[48px] px-3.5 py-2.5 rounded-xl text-xs font-mono font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer select-none active:scale-95 ${
                           isPendingShot
-                            ? "bg-zinc-800 text-white border-2 border-zinc-600 shadow-inner"
-                            : "bg-zinc-900 hover:bg-zinc-800/90 text-zinc-400 hover:text-zinc-300 border border-zinc-800"
+                            ? "bg-control text-ink border-2 border-line-bold shadow-inner"
+                            : "bg-raised hover:bg-control/90 text-ink-muted hover:text-ink-mid border border-line"
                         }`}
                       >
                         <Clock className="size-4 shrink-0" />
@@ -426,8 +426,8 @@ export function ShotListHud({
                         title="Mark In Progress"
                         className={`min-h-[48px] min-w-[48px] px-3.5 py-2.5 rounded-xl text-xs font-mono font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer select-none active:scale-95 ${
                           isInProgress
-                            ? "bg-amber-500/20 text-amber-300 border-2 border-amber-500 shadow-amber-500/20 shadow-md font-bold"
-                            : "bg-zinc-900 hover:bg-zinc-800/90 text-zinc-400 hover:text-amber-400 border border-zinc-800"
+                            ? "bg-amber-500/20 text-ink-amber-300 border-2 border-amber-500 shadow-amber-500/20 shadow-md font-bold"
+                            : "bg-raised hover:bg-control/90 text-ink-muted hover:text-ink-amber-400 border border-line"
                         }`}
                       >
                         <Loader2
@@ -444,8 +444,8 @@ export function ShotListHud({
                         title="Mark Completed"
                         className={`min-h-[48px] min-w-[48px] px-3.5 py-2.5 rounded-xl text-xs font-mono font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer select-none active:scale-95 ${
                           isCompleted
-                            ? "bg-emerald-500 text-black border-2 border-emerald-400 shadow-emerald-500/30 shadow-lg font-bold"
-                            : "bg-zinc-900 hover:bg-emerald-950/30 text-zinc-400 hover:text-emerald-400 border border-zinc-800"
+                            ? "bg-emerald-500 text-on-accent border-2 border-emerald-400 shadow-emerald-500/30 shadow-lg font-bold"
+                            : "bg-raised hover:bg-emerald-950/30 text-ink-muted hover:text-ink-emerald-400 border border-line"
                         }`}
                       >
                         <Check className="size-4 shrink-0 stroke-[3]" />

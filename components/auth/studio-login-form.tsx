@@ -108,30 +108,30 @@ export function StudioLoginForm({ tenantSlug, tenantName, demo, googleEnabled = 
   };
 
   return (
-    <div className="w-full max-w-md p-8 rounded-2xl bg-[#121215] border border-zinc-800 shadow-2xl space-y-6">
+    <div className="w-full max-w-md p-8 rounded-2xl bg-panel border border-line shadow-2xl space-y-6">
       {/* Studio Header */}
       <div className="text-center space-y-2">
-        <div className="size-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mx-auto mb-3">
+        <div className="size-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-ink-amber-400 mx-auto mb-3">
           <Film className="size-6" />
         </div>
-        <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-ink-amber-400">
           Sign in
         </span>
-        <h1 className="text-2xl font-bold tracking-tight text-white">{tenantName}</h1>
-        <p className="text-xs text-zinc-400">
+        <h1 className="text-2xl font-bold tracking-tight text-ink">{tenantName}</h1>
+        <p className="text-xs text-ink-muted">
           Clients: see your bookings, photos and invoices. Studio team: open the admin suite.
         </p>
       </div>
 
       {justReset && !error && (
-        <div role="status" className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-200">
+        <div role="status" className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-ink-emerald-200">
           Password updated. Sign in with your new password.
         </div>
       )}
 
       {offerClient && (
         <div role="status" className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20 space-y-3 text-center">
-          <p className="text-sm text-amber-100">You don&apos;t have an account with {tenantName} yet.</p>
+          <p className="text-sm text-ink-amber-100">You don&apos;t have an account with {tenantName} yet.</p>
           <button type="button" onClick={continueHere} disabled={loading} className={cn(buttonVariants({ size: "lg" }), "h-auto min-h-12 w-full whitespace-normal py-3 text-center")}>
             Continue as a client of {tenantName}
           </button>
@@ -139,15 +139,15 @@ export function StudioLoginForm({ tenantSlug, tenantName, demo, googleEnabled = 
       )}
 
       {googleMessage && !error && (
-        <div role="alert" className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-start gap-2.5 text-xs text-rose-300">
-          <AlertCircle className="size-4 text-rose-400 flex-shrink-0 mt-0.5" />
+        <div role="alert" className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-start gap-2.5 text-xs text-ink-rose-300">
+          <AlertCircle className="size-4 text-ink-rose-400 flex-shrink-0 mt-0.5" />
           <span>{googleMessage}</span>
         </div>
       )}
 
       {error && (
-        <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-start gap-2.5 text-xs text-rose-300">
-          <AlertCircle className="size-4 text-rose-400 flex-shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-start gap-2.5 text-xs text-ink-rose-300">
+          <AlertCircle className="size-4 text-ink-rose-400 flex-shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
@@ -155,8 +155,8 @@ export function StudioLoginForm({ tenantSlug, tenantName, demo, googleEnabled = 
       {/* Main Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label className="text-xs font-mono text-zinc-300 flex items-center gap-1.5">
-            <Mail className="size-3.5 text-amber-400" />
+          <label className="text-xs font-mono text-ink-mid flex items-center gap-1.5">
+            <Mail className="size-3.5 text-ink-amber-400" />
             Email Address
           </label>
           <input
@@ -165,19 +165,19 @@ export function StudioLoginForm({ tenantSlug, tenantName, demo, googleEnabled = 
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/60 text-sm text-white placeholder-zinc-400 outline-none transition-colors"
+            className="w-full px-3.5 py-2.5 rounded-lg bg-raised border border-line focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/60 text-sm text-ink placeholder-ink-muted outline-none transition-colors"
           />
         </div>
 
         <div className="space-y-1.5">
           <div className="flex justify-between items-center">
-            <label className="text-xs font-mono text-zinc-300 flex items-center gap-1.5">
-              <Lock className="size-3.5 text-amber-400" />
+            <label className="text-xs font-mono text-ink-mid flex items-center gap-1.5">
+              <Lock className="size-3.5 text-ink-amber-400" />
               Password
             </label>
             <Link
               href={studioPath(tenantSlug, `/forgot-password${email.trim() ? `?email=${encodeURIComponent(email.trim())}` : ""}`)}
-              className="text-[11px] font-mono text-amber-400 hover:text-amber-300 transition-colors"
+              className="text-[11px] font-mono text-ink-amber-400 hover:text-ink-amber-300 transition-colors"
             >
               Forgot password?
             </Link>
@@ -190,7 +190,7 @@ export function StudioLoginForm({ tenantSlug, tenantName, demo, googleEnabled = 
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Your password"
-              className="w-full pl-3.5 pr-10 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/60 text-sm text-white placeholder-zinc-400 outline-none transition-colors font-mono"
+              className="w-full pl-3.5 pr-10 py-2.5 rounded-lg bg-raised border border-line focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/60 text-sm text-ink placeholder-ink-muted outline-none transition-colors font-mono"
             />
             <PasswordVisibilityToggle visible={showPassword} onToggle={() => setShowPassword((v) => !v)} />
           </div>
@@ -221,34 +221,34 @@ export function StudioLoginForm({ tenantSlug, tenantName, demo, googleEnabled = 
 
       {/* Demo Credentials Quick-Switcher (seeded demo studios only) */}
       {demo && (
-        <div className="pt-4 border-t border-zinc-800/80 space-y-3">
-          <div className="flex items-center gap-1.5 text-[11px] font-mono text-zinc-400">
-            <Sparkles className="size-3.5 text-amber-400" />
+        <div className="pt-4 border-t border-line/80 space-y-3">
+          <div className="flex items-center gap-1.5 text-[11px] font-mono text-ink-muted">
+            <Sparkles className="size-3.5 text-ink-amber-400" />
             <span>Quick Demo Personas (password123):</span>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => setDemoUser(demo.owner)}
-              className="p-2 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-left transition-colors"
+              className="p-2 rounded bg-raised border border-line hover:border-line-strong text-left transition-colors"
             >
-              <div className="text-[11px] font-bold text-zinc-200 flex items-center gap-1">
-                <ShieldCheck className="size-3 text-amber-400" />
+              <div className="text-[11px] font-bold text-ink-soft flex items-center gap-1">
+                <ShieldCheck className="size-3 text-ink-amber-400" />
                 Studio Owner
               </div>
-              <div className="text-[11px] text-zinc-400 truncate">{demo.owner}</div>
+              <div className="text-[11px] text-ink-muted truncate">{demo.owner}</div>
             </button>
 
             <button
               type="button"
               onClick={() => setDemoUser(demo.staff)}
-              className="p-2 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-left transition-colors"
+              className="p-2 rounded bg-raised border border-line hover:border-line-strong text-left transition-colors"
             >
-              <div className="text-[11px] font-bold text-zinc-200 flex items-center gap-1">
-                <UserCheck className="size-3 text-blue-400" />
+              <div className="text-[11px] font-bold text-ink-soft flex items-center gap-1">
+                <UserCheck className="size-3 text-ink-blue-400" />
                 Staff / Photo
               </div>
-              <div className="text-[11px] text-zinc-400 truncate">{demo.staff}</div>
+              <div className="text-[11px] text-ink-muted truncate">{demo.staff}</div>
             </button>
           </div>
         </div>
@@ -261,13 +261,13 @@ export function StudioLoginForm({ tenantSlug, tenantName, demo, googleEnabled = 
               ? studioPath(tenantSlug, `/register?next=${encodeURIComponent(callbackUrl)}`)
               : studioPath(tenantSlug, "/register")
           }
-          className="block text-xs font-mono text-amber-400 hover:text-amber-300 transition-colors"
+          className="block text-xs font-mono text-ink-amber-400 hover:text-ink-amber-300 transition-colors"
         >
           New client? Create a quick account
         </Link>
         <Link
           href={studioPath(tenantSlug)}
-          className="text-xs font-mono text-zinc-400 hover:text-zinc-300 transition-colors"
+          className="text-xs font-mono text-ink-muted hover:text-ink-mid transition-colors"
         >
           ← Back to studio website
         </Link>

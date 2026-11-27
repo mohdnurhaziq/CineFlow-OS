@@ -42,13 +42,13 @@ export function DeliveryTab({ tenant }: { tenant: StudioTenantData }) {
             <label
               key={String(opt.value)}
               className={`flex gap-3 p-4 rounded-xl border cursor-pointer transition-colors ${
-                release === opt.value ? "border-amber-500 bg-amber-500/5" : "border-zinc-800 hover:border-zinc-600"
+                release === opt.value ? "border-amber-500 bg-amber-500/5" : "border-line hover:border-line-bold"
               }`}
             >
               <input type="radio" name="release" checked={release === opt.value} onChange={() => setRelease(opt.value)} className="mt-1 accent-amber-500" />
               <span>
-                <span className="block text-sm font-semibold text-white">{opt.title}</span>
-                <span className="block text-sm text-zinc-400 mt-1 leading-relaxed">{opt.body}</span>
+                <span className="block text-sm font-semibold text-ink">{opt.title}</span>
+                <span className="block text-sm text-ink-muted mt-1 leading-relaxed">{opt.body}</span>
               </span>
             </label>
           ))}
@@ -56,9 +56,9 @@ export function DeliveryTab({ tenant }: { tenant: StudioTenantData }) {
       </SettingsSection>
     </SettingsForm>
     {tenant.hasWallArt && <FramedPrintsSwitch tenant={tenant} />}
-    <p className="text-sm text-zinc-400">
+    <p className="text-sm text-ink-muted">
       Shipping fees for wall art are set in{" "}
-      <Link href={studioPath(tenant.slug, "/admin/frames?tab=shipping")} className="text-amber-400 hover:text-amber-300 underline underline-offset-2">
+      <Link href={studioPath(tenant.slug, "/admin/frames?tab=shipping")} className="text-ink-amber-400 hover:text-ink-amber-300 underline underline-offset-2">
         Frames &amp; Prints → Shipping zones
       </Link>
       .
@@ -97,13 +97,13 @@ function FramedPrintsSwitch({ tenant }: { tenant: StudioTenantData }) {
             <label
               key={String(opt.value)}
               className={`flex gap-3 p-4 rounded-xl border cursor-pointer transition-colors ${
-                offers === opt.value ? "border-amber-500 bg-amber-500/5" : "border-zinc-800 hover:border-zinc-600"
+                offers === opt.value ? "border-amber-500 bg-amber-500/5" : "border-line hover:border-line-bold"
               }`}
             >
               <input type="radio" name="offers-prints" checked={offers === opt.value} onChange={() => setOffers(opt.value)} className="mt-1 accent-amber-500" />
               <span>
-                <span className="block text-sm font-semibold text-white">{opt.title}</span>
-                <span className="block text-sm text-zinc-400 mt-1 leading-relaxed">{opt.body}</span>
+                <span className="block text-sm font-semibold text-ink">{opt.title}</span>
+                <span className="block text-sm text-ink-muted mt-1 leading-relaxed">{opt.body}</span>
               </span>
             </label>
           ))}

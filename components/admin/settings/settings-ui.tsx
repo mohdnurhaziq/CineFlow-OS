@@ -36,9 +36,9 @@ export interface StudioTenantData {
 }
 
 export const inputCls =
-  "w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors";
-export const labelCls = "text-sm font-medium text-zinc-200 block mb-2";
-export const helpCls = "text-xs text-zinc-400 mt-1.5";
+  "w-full px-3.5 py-2.5 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors";
+export const labelCls = "text-sm font-medium text-ink-soft block mb-2";
+export const helpCls = "text-xs text-ink-muted mt-1.5";
 
 // ---------------------------------------------------------------------------
 // Unsaved changes: the tab bar asks before leaving a tab with edits.
@@ -117,10 +117,10 @@ export function SettingsSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="grid gap-4 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-10 py-8 first:pt-2 border-t border-zinc-800/80 first:border-t-0">
+    <section className="grid gap-4 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-10 py-8 first:pt-2 border-t border-line/80 first:border-t-0">
       <div>
-        <h2 className="text-base font-semibold text-white">{title}</h2>
-        {description && <p className="text-sm text-zinc-400 mt-1.5 leading-relaxed">{description}</p>}
+        <h2 className="text-base font-semibold text-ink">{title}</h2>
+        {description && <p className="text-sm text-ink-muted mt-1.5 leading-relaxed">{description}</p>}
       </div>
       <div className="space-y-5 min-w-0">{children}</div>
     </section>
@@ -133,12 +133,12 @@ export function SettingsSection({
  */
 export function SaveBar({ dirty, saving, onDiscard, label = "Save changes" }: { dirty: boolean; saving: boolean; onDiscard: () => void; label?: string }) {
   return (
-    <div className="sticky bottom-0 z-10 -mx-4 sm:mx-0 px-4 sm:px-5 py-3 bg-[#0d0d10] border-t border-zinc-800 sm:rounded-b-2xl flex items-center gap-3">
-      <span className={`text-sm mr-auto ${dirty ? "text-amber-300" : "text-zinc-400"}`} aria-live="polite">
+    <div className="sticky bottom-0 z-10 -mx-4 sm:mx-0 px-4 sm:px-5 py-3 bg-sunken border-t border-line sm:rounded-b-2xl flex items-center gap-3">
+      <span className={`text-sm mr-auto ${dirty ? "text-ink-amber-300" : "text-ink-muted"}`} aria-live="polite">
         {dirty ? "You have unsaved changes" : "All changes saved"}
       </span>
       {dirty && (
-        <button type="button" onClick={onDiscard} disabled={saving} className="px-3.5 py-2 rounded-lg text-sm text-zinc-300 hover:text-white hover:bg-zinc-800 disabled:opacity-50">
+        <button type="button" onClick={onDiscard} disabled={saving} className="px-3.5 py-2 rounded-lg text-sm text-ink-mid hover:text-ink hover:bg-control disabled:opacity-50">
           Discard
         </button>
       )}
@@ -162,7 +162,7 @@ export function SettingsForm({ onSubmit, footer, children }: { onSubmit: () => v
         e.preventDefault();
         onSubmit();
       }}
-      className="rounded-2xl border border-zinc-800 bg-[#0b0b0e]"
+      className="rounded-2xl border border-line bg-page"
     >
       <div className="px-4 sm:px-6 pb-2">{children}</div>
       {footer}
@@ -232,12 +232,12 @@ export function ImageUploadField({
         {label}
       </span>
       <div className="flex flex-wrap items-center gap-3">
-        <div className="size-14 shrink-0 rounded-lg border border-zinc-700 bg-zinc-900 flex items-center justify-center overflow-hidden">
+        <div className="size-14 shrink-0 rounded-lg border border-line-strong bg-raised flex items-center justify-center overflow-hidden">
           {value && isValidImageUrl(value) ? (
             // eslint-disable-next-line @next/next/no-img-element -- any URL the owner uploads or pastes
             <img src={value} alt="" className="size-full object-contain" />
           ) : (
-            <Upload className="size-5 text-zinc-400" aria-hidden />
+            <Upload className="size-5 text-ink-muted" aria-hidden />
           )}
         </div>
         <input ref={inputRef} type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={handleFile} className="hidden" aria-labelledby={`${id}-label`} />
@@ -246,13 +246,13 @@ export function ImageUploadField({
           disabled={uploading}
           onClick={() => inputRef.current?.click()}
           aria-describedby={`${id}-help`}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-zinc-700 bg-zinc-900 hover:border-zinc-500 text-sm text-white disabled:opacity-50 transition-colors"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line-strong bg-raised hover:border-line-bold text-sm text-ink disabled:opacity-50 transition-colors"
         >
           {uploading ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
           {uploading ? "Uploading…" : value ? "Replace" : "Upload"}
         </button>
         {value && !uploading && (
-          <button type="button" onClick={() => onChange("")} className="inline-flex items-center gap-1 text-sm text-zinc-400 hover:text-red-400">
+          <button type="button" onClick={() => onChange("")} className="inline-flex items-center gap-1 text-sm text-ink-muted hover:text-ink-red-400">
             <X className="size-4" /> Remove
           </button>
         )}

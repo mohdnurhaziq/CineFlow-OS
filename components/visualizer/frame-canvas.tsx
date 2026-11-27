@@ -127,7 +127,7 @@ export function FrameCanvas({
           }
         >
           {/* Inner Photo Artwork Container */}
-          <div className="w-full h-full relative overflow-hidden bg-zinc-900 shadow-inner">
+          <div className="w-full h-full relative overflow-hidden bg-raised shadow-inner">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={photoUrl}
@@ -151,16 +151,16 @@ export function FrameCanvas({
       {/* Floating Dimension Pill Badge */}
       {showDimensions && (
         <div className="mt-3 opacity-90 group-hover:opacity-100 transition-opacity">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/85 backdrop-blur-md border border-zinc-700 text-white text-[11px] sm:text-[11px] font-mono shadow-xl">
-            <span className="font-bold text-amber-400">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-scrim/85 backdrop-blur-md border border-line-strong text-on-media text-[11px] sm:text-[11px] font-mono shadow-xl">
+            <span className="font-bold text-ink-amber-400">
               {printWidthInches}&quot; × {printHeightInches}&quot; Print
             </span>
-            <span className="text-zinc-400">•</span>
-            <span className="text-zinc-300">
+            <span className="text-ink-muted">•</span>
+            <span className="text-ink-mid">
               {totalWidthInches.toFixed(1)}&quot; × {totalHeightInches.toFixed(1)}&quot; Frame
             </span>
-            <span className="text-zinc-400">•</span>
-            <span className="text-emerald-400 font-semibold">
+            <span className="text-ink-muted">•</span>
+            <span className="text-ink-emerald-400 font-semibold">
               {percentOfSofa}% Sofa Width
             </span>
           </div>

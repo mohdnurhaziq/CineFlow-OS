@@ -22,7 +22,7 @@ export function GoogleButton({ href, label = "Continue with Google", className, 
       href={href}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-lg border border-zinc-300 bg-white px-4 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400",
+        "inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-lg border border-line-paper bg-paper px-4 text-sm font-semibold text-on-paper transition-colors hover:bg-paper-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400",
         className
       )}
     >
@@ -35,10 +35,10 @@ export function GoogleButton({ href, label = "Continue with Google", className, 
 /** The "or" line between a password form and the Google button. */
 export function OrDivider() {
   return (
-    <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-widest text-zinc-400" role="separator">
-      <span className="h-px flex-1 bg-zinc-800" />
+    <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-widest text-ink-muted" role="separator">
+      <span className="h-px flex-1 bg-control" />
       or
-      <span className="h-px flex-1 bg-zinc-800" />
+      <span className="h-px flex-1 bg-control" />
     </div>
   );
 }

@@ -522,7 +522,7 @@ export async function runTier39LandingPageTests(harness: TestHarness) {
     const read = (f: string) => fs.readFile(path.join(process.cwd(), f), "utf8");
     harness.assert(!/maximumScale|maximum-scale|userScalable/.test(await read("app/layout.tsx")), "The viewport doesn't block pinch-zoom");
     harness.assert(/@media \(max-width: 767px\)[\s\S]{0,1200}font-size: 16px/.test(await read("app/globals.css")), "On phones text fields are at least 16px, so iPhones don't zoom into them");
-    harness.assert(/text-zinc-400">&copy;/.test(await read("components/saas/saas-footer.tsx")), "The footer's copyright line is light enough to read (4.5:1)");
+    harness.assert(/text-ink-muted">&copy;/.test(await read("components/saas/saas-footer.tsx")), "The footer's copyright line is light enough to read (4.5:1)");
 
     const page = await read("app/(saas)/page.tsx");
     harness.assert(/alternates: \{ canonical: "\/" \}/.test(page), "The page names its canonical address");

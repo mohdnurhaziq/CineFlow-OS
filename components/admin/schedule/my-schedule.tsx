@@ -44,32 +44,32 @@ const STATUS_CONFIG: Record<
 > = {
   CONFIRMED: {
     label: "Confirmed",
-    badgeClass: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+    badgeClass: "bg-emerald-500/15 text-ink-emerald-400 border-emerald-500/30",
     icon: CheckCircle2,
   },
   PENDING: {
     label: "Awaiting confirmation",
-    badgeClass: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+    badgeClass: "bg-amber-500/15 text-ink-amber-400 border-amber-500/30",
     icon: Clock,
   },
   COMPLETED: {
     label: "Shoot done",
-    badgeClass: "bg-blue-500/15 text-blue-400 border-blue-500/30",
+    badgeClass: "bg-blue-500/15 text-ink-blue-400 border-blue-500/30",
     icon: Camera,
   },
   DELIVERED: {
     label: "Delivered",
-    badgeClass: "bg-purple-500/15 text-purple-400 border-purple-500/30",
+    badgeClass: "bg-purple-500/15 text-ink-purple-400 border-purple-500/30",
     icon: Sparkles,
   },
   NO_SHOW: {
     label: "No-show",
-    badgeClass: "bg-zinc-800 text-zinc-400 border-zinc-700",
+    badgeClass: "bg-control text-ink-muted border-line-strong",
     icon: AlertCircle,
   },
   CANCELLED: {
     label: "Cancelled",
-    badgeClass: "bg-rose-500/15 text-rose-400 border-rose-500/30",
+    badgeClass: "bg-rose-500/15 text-ink-rose-400 border-rose-500/30",
     icon: AlertCircle,
   },
 };
@@ -90,7 +90,7 @@ function dayHeading(date: string, today: string): string {
 const digitsOf = (phone: string) => phone.replace(/\D/g, "");
 
 const chip =
-  "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-zinc-750 text-xs font-mono text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors";
+  "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-line-strong text-xs font-mono text-ink-mid hover:text-ink hover:bg-control transition-colors";
 
 export function MySchedule({
   tenantSlug,
@@ -111,8 +111,8 @@ export function MySchedule({
     cn(
       "px-3 py-1.5 rounded-lg text-xs font-mono border",
       active
-        ? "bg-amber-500/15 text-amber-400 border-amber-500/30 font-semibold"
-        : "text-zinc-400 border-transparent hover:text-white hover:bg-zinc-800/60"
+        ? "bg-amber-500/15 text-ink-amber-400 border-amber-500/30 font-semibold"
+        : "text-ink-muted border-transparent hover:text-ink hover:bg-control/60"
     );
 
   return (
@@ -128,14 +128,14 @@ export function MySchedule({
       </div>
 
       {days.length === 0 && (
-        <p className="text-sm text-zinc-400">{past ? "No past sessions." : "Nothing assigned to you yet."}</p>
+        <p className="text-sm text-ink-muted">{past ? "No past sessions." : "Nothing assigned to you yet."}</p>
       )}
 
       {days.map((day) => (
         <section key={day.date || "tbc"} className="space-y-3">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-2">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-ink-muted flex items-center gap-2">
             <span>{dayHeading(day.date, today)}</span>
-            <span className="text-[11px] text-zinc-400">({day.sessions.length} sessions)</span>
+            <span className="text-[11px] text-ink-muted">({day.sessions.length} sessions)</span>
           </h2>
 
           <ul className="space-y-3">
@@ -143,7 +143,7 @@ export function MySchedule({
               const digits = digitsOf(s.clientPhone);
               const statusCfg = STATUS_CONFIG[s.status] ?? {
                 label: s.status,
-                badgeClass: "bg-zinc-800 text-zinc-300 border-zinc-700",
+                badgeClass: "bg-control text-ink-mid border-line-strong",
                 icon: Clock,
               };
               const StatusIcon = statusCfg.icon;
@@ -152,23 +152,23 @@ export function MySchedule({
               return (
                 <li
                   key={s.bookingId}
-                  className="p-5 rounded-2xl bg-[#121215] border border-zinc-800/90 shadow-sm hover:border-zinc-700 transition-all space-y-3.5 group"
+                  className="p-5 rounded-2xl bg-panel border border-line/90 shadow-sm hover:border-line-strong transition-all space-y-3.5 group"
                 >
                   {/* Top Header Row */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-zinc-800/70">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-line/70">
                     <div className="flex items-center gap-3 flex-wrap">
-                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-400 tabular-nums font-mono">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-ink-amber-400 tabular-nums font-mono">
                         <CalendarClock className="size-4" aria-hidden="true" />
                         {s.startTime ? `${s.startTime} – ${s.endTime}` : "Time to be confirmed"}
                       </span>
 
                       {s.callSheet?.generalCallTime && (
-                        <span className="text-xs font-mono text-zinc-400">
-                          (Call: <strong className="text-amber-400">{s.callSheet.generalCallTime}</strong>)
+                        <span className="text-xs font-mono text-ink-muted">
+                          (Call: <strong className="text-ink-amber-400">{s.callSheet.generalCallTime}</strong>)
                         </span>
                       )}
 
-                      <span className="text-xs font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2 py-0.5 rounded">
+                      <span className="text-xs font-mono text-ink-muted bg-raised border border-line px-2 py-0.5 rounded">
                         #{s.trackingCode}
                       </span>
                     </div>
@@ -188,8 +188,8 @@ export function MySchedule({
                         className={cn(
                           "px-2 py-0.5 rounded text-[11px] font-mono border uppercase",
                           s.depositPaid
-                            ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                            : "bg-amber-500/10 text-amber-400 border-amber-500/20"
+                            ? "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/20"
+                            : "bg-amber-500/10 text-ink-amber-400 border-amber-500/20"
                         )}
                       >
                         {s.depositPaid ? "Deposit Paid" : "Deposit Due"}
@@ -203,29 +203,29 @@ export function MySchedule({
                       <button
                         type="button"
                         onClick={() => setSelectedSession(s)}
-                        className="text-base sm:text-lg font-black text-white hover:text-amber-400 transition-colors text-left"
+                        className="text-base sm:text-lg font-black text-ink hover:text-ink-amber-400 transition-colors text-left"
                       >
                         {s.clientName}
                       </button>
 
-                      <span className="text-xs font-mono text-zinc-400">
+                      <span className="text-xs font-mono text-ink-muted">
                         {[s.category.replace(/_/g, " ").toLowerCase(), s.packageName].filter(Boolean).join(" · ")}
                       </span>
                     </div>
 
                     {/* Location preview */}
-                    <div className="flex items-center gap-1.5 text-xs text-zinc-400 font-mono pt-0.5">
-                      <MapPin className="size-3.5 text-amber-400 flex-shrink-0" />
+                    <div className="flex items-center gap-1.5 text-xs text-ink-muted font-mono pt-0.5">
+                      <MapPin className="size-3.5 text-ink-amber-400 flex-shrink-0" />
                       <span className="line-clamp-1">{locationDisplay}</span>
                     </div>
 
                     {/* Deliverables preview */}
                     {s.package?.deliverables && (
-                      <div className="flex items-center gap-1.5 text-xs text-zinc-400 font-mono">
-                        <PackageIcon className="size-3.5 text-zinc-400 flex-shrink-0" />
-                        <span>Deliverables: <strong className="text-zinc-200">{s.package.deliverables}</strong></span>
+                      <div className="flex items-center gap-1.5 text-xs text-ink-muted font-mono">
+                        <PackageIcon className="size-3.5 text-ink-muted flex-shrink-0" />
+                        <span>Deliverables: <strong className="text-ink-soft">{s.package.deliverables}</strong></span>
                         {s.package.turnaround && (
-                          <span className="text-zinc-400 hidden sm:inline">({s.package.turnaround})</span>
+                          <span className="text-ink-muted hidden sm:inline">({s.package.turnaround})</span>
                         )}
                       </div>
                     )}
@@ -233,20 +233,20 @@ export function MySchedule({
 
                   {/* Client Notes / Brief Callout */}
                   {s.brief && (
-                    <div className="p-3 rounded-xl bg-amber-500/5 border border-amber-500/15 text-xs text-zinc-300 leading-relaxed italic">
+                    <div className="p-3 rounded-xl bg-amber-500/5 border border-amber-500/15 text-xs text-ink-mid leading-relaxed italic">
                       &ldquo;{s.brief}&rdquo;
                     </div>
                   )}
 
                   {/* Co-shooters / Crew */}
                   {s.others.length > 0 && (
-                    <p className="text-xs text-zinc-400 font-mono">
-                      Crew members: <span className="text-zinc-300">{s.others.join(", ")}</span>
+                    <p className="text-xs text-ink-muted font-mono">
+                      Crew members: <span className="text-ink-mid">{s.others.join(", ")}</span>
                     </p>
                   )}
 
                   {/* Action Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-zinc-800/60">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-line/60">
                     <div className="flex items-center gap-2 flex-wrap">
                       {/* View Shoot Details Button */}
                       <button
@@ -254,10 +254,10 @@ export function MySchedule({
                         onClick={() => setSelectedSession(s)}
                         className={cn(
                           buttonVariants({ variant: "secondary", size: "sm" }),
-                          "h-8 text-xs font-mono border-zinc-700 bg-zinc-800/80 hover:bg-zinc-700 text-zinc-200 hover:text-white flex items-center gap-1.5"
+                          "h-8 text-xs font-mono border-line-strong bg-control/80 hover:bg-control-strong text-ink-soft hover:text-ink flex items-center gap-1.5"
                         )}
                       >
-                        <Eye className="size-3.5 text-amber-400" />
+                        <Eye className="size-3.5 text-ink-amber-400" />
                         <span>View Shoot Details</span>
                       </button>
 
@@ -268,7 +268,7 @@ export function MySchedule({
                             className={chip}
                             title="Call client"
                           >
-                            <Phone className="size-3.5 text-emerald-400" aria-hidden="true" />
+                            <Phone className="size-3.5 text-ink-emerald-400" aria-hidden="true" />
                             <span>Call</span>
                           </a>
 
@@ -279,7 +279,7 @@ export function MySchedule({
                             className={chip}
                             title="Chat on WhatsApp"
                           >
-                            <MessageCircle className="size-3.5 text-emerald-400" aria-hidden="true" />
+                            <MessageCircle className="size-3.5 text-ink-emerald-400" aria-hidden="true" />
                             <span>WhatsApp</span>
                           </a>
                         </>
@@ -293,14 +293,14 @@ export function MySchedule({
                           className={chip}
                           title="Open production project and upload deliverables"
                         >
-                          <Images className="size-3.5 text-amber-400" aria-hidden="true" />
+                          <Images className="size-3.5 text-ink-amber-400" aria-hidden="true" />
                           <span>Open gallery</span>
                         </Link>
                       )}
 
                       <Link
                         href={studioPath(tenantSlug, `/admin/schedule/${s.bookingId}`)}
-                        className="text-[11px] font-mono text-zinc-400 hover:text-zinc-300 transition-colors hidden sm:inline-flex items-center gap-0.5"
+                        className="text-[11px] font-mono text-ink-muted hover:text-ink-mid transition-colors hidden sm:inline-flex items-center gap-0.5"
                         title="Direct link to shoot page"
                       >
                         <span>Full Page</span>

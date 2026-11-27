@@ -80,8 +80,8 @@ interface ProjectWorkspaceProps {
 }
 
 const field =
-  "w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500";
-const small = "text-xs text-zinc-400";
+  "w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500";
+const small = "text-xs text-ink-muted";
 const primary = buttonVariants();
 const day = (iso: string) => formatSlotDate(iso, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
@@ -99,10 +99,10 @@ function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 space-y-4 scroll-mt-44">
+    <section id={id} className="rounded-2xl border border-line bg-sunken p-5 space-y-4 scroll-mt-44">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-sm font-bold text-white flex items-center gap-2">
-          <Icon className="size-4 text-amber-400" /> {title}
+        <h2 className="text-sm font-bold text-ink flex items-center gap-2">
+          <Icon className="size-4 text-ink-amber-400" /> {title}
         </h2>
         {aside}
       </div>
@@ -241,24 +241,24 @@ export function ProjectWorkspace({
             {project.callSheets.length === 0 && !sheetOpen && (
               <p className={small}>{canManageProduction ? "No shoot days yet. Add one to share a call sheet with the crew." : "No shoot days yet."}</p>
             )}
-            <ul className="divide-y divide-zinc-800">
+            <ul className="divide-y divide-line">
               {project.callSheets.map((c) => (
                 <li key={c.id} className="py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm">
                   <div>
-                    <div className="text-white font-medium">{c.title}</div>
-                    <div className="text-xs text-zinc-400">
+                    <div className="text-ink font-medium">{c.title}</div>
+                    <div className="text-xs text-ink-muted">
                       {day(c.shootDate)} · call {c.generalCallTime} · {c.locationName}
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Link href={studioPath(tenantSlug, `/set-hud/${c.id}`)} className="inline-flex items-center gap-1 text-xs text-amber-400 hover:underline">
+                    <Link href={studioPath(tenantSlug, `/set-hud/${c.id}`)} className="inline-flex items-center gap-1 text-xs text-ink-amber-400 hover:underline">
                       Call sheet <ExternalLink className="size-3" />
                     </Link>
                     {canManageProduction && (
                     <button
                       type="button"
                       aria-label={`Delete ${c.title}`}
-                      className="p-1.5 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10"
+                      className="p-1.5 rounded-lg text-ink-muted hover:text-ink-red-400 hover:bg-red-500/10"
                       onClick={async () => {
                         if (!(await confirm({ title: `Delete "${c.title}"?`, message: "The call sheet link stops working.", confirmLabel: "Delete" }))) return;
                         run(() => deleteCallSheet({ tenantId, callSheetId: c.id }), "Shoot day deleted.");
@@ -346,34 +346,34 @@ export function ProjectWorkspace({
             icon={Layers}
             title="Gear"
             aside={
-              <Link href={studioPath(tenantSlug, "/admin/inventory")} className="inline-flex items-center gap-1 text-xs text-amber-400 hover:underline">
+              <Link href={studioPath(tenantSlug, "/admin/inventory")} className="inline-flex items-center gap-1 text-xs text-ink-amber-400 hover:underline">
                 Fleet &amp; Inspections <ExternalLink className="size-3" />
               </Link>
             }
           >
             {project.reservations.length === 0 && <p className={small}>No gear reserved for this project.</p>}
-            <ul className="divide-y divide-zinc-800">
+            <ul className="divide-y divide-line">
               {project.reservations.map((r) => (
                 <li key={r.id} className="py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm">
                   <div>
-                    <div className="text-white">
-                      {r.itemName} <span className="text-[11px] font-mono text-zinc-400">{r.sku}</span>
+                    <div className="text-ink">
+                      {r.itemName} <span className="text-[11px] font-mono text-ink-muted">{r.sku}</span>
                     </div>
-                    <div className="text-xs text-zinc-400">
+                    <div className="text-xs text-ink-muted">
                       {day(r.startDate)} – {day(r.endDate)} · {reservationStatusLabel(r.status)}
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <Link
                       href={studioPath(tenantSlug, "/admin/inventory")}
-                      className="text-xs text-amber-400 hover:underline font-mono text-[11px]"
+                      className="text-xs text-ink-amber-400 hover:underline font-mono text-[11px]"
                     >
                       {r.status === "RESERVED" ? "Check-out →" : r.status === "CHECKED_OUT" ? "Check-in return →" : "View audit →"}
                     </Link>
                     {canManageProduction && r.status === "RESERVED" && (
                       <button
                         type="button"
-                        className="text-xs text-zinc-400 hover:text-red-400"
+                        className="text-xs text-ink-muted hover:text-ink-red-400"
                         onClick={() => run(() => cancelEquipmentReservation({ tenantId, reservationId: r.id }), "Gear released.")}
                       >
                         Release
@@ -441,11 +441,11 @@ export function ProjectWorkspace({
         aside={
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             {canOrderPrints && (
-              <Link href={studioPath(tenantSlug, `/admin/projects/${project.id}/prints`)} className="inline-flex items-center gap-1 text-sm text-amber-400 hover:underline">
+              <Link href={studioPath(tenantSlug, `/admin/projects/${project.id}/prints`)} className="inline-flex items-center gap-1 text-sm text-ink-amber-400 hover:underline">
                 <Frame className="size-3.5" /> Order framed prints for client
               </Link>
             )}
-            <Link href={studioPath(tenantSlug, `/vault/${project.id}`)} className="inline-flex items-center gap-1 text-sm text-amber-400 hover:underline">
+            <Link href={studioPath(tenantSlug, `/vault/${project.id}`)} className="inline-flex items-center gap-1 text-sm text-ink-amber-400 hover:underline">
               See what the client sees <ExternalLink className="size-3.5" />
             </Link>
           </div>
@@ -454,19 +454,19 @@ export function ProjectWorkspace({
         {canEditGallery && <PhotoUploader projectId={project.id} albums={project.galleries.map((g) => g.title)} />}
         {albums.map((g) => (
           <div key={g.id} className="space-y-2">
-            {albums.length > 1 && <div className="text-sm font-semibold text-zinc-300">{g.title}</div>}
+            {albums.length > 1 && <div className="text-sm font-semibold text-ink-mid">{g.title}</div>}
             {(
               <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {g.items.map((i) => (
-                  <li key={i.id} className="relative rounded-lg border border-zinc-800 overflow-hidden bg-black">
+                  <li key={i.id} className="relative rounded-lg border border-line overflow-hidden bg-scrim">
                     {/* Floating Client Badges */}
                     {i.isClientFav && (
-                      <span className="absolute top-2 left-2 z-10 p-1.5 rounded-md bg-black/70 text-red-400" title="The client's favourite">
-                        <Heart className="size-3.5 fill-red-500 text-red-500" aria-label="Client favourite" />
+                      <span className="absolute top-2 left-2 z-10 p-1.5 rounded-md bg-scrim/70 text-ink-red-400" title="The client's favourite">
+                        <Heart className="size-3.5 fill-red-500 text-ink-red-500" aria-label="Client favourite" />
                       </span>
                     )}
                     {i.clientNotes && (
-                      <span className="absolute top-2 right-2 z-10 p-1.5 rounded-md bg-black/70 text-amber-300" title={`Retouch note: ${i.clientNotes}`}>
+                      <span className="absolute top-2 right-2 z-10 p-1.5 rounded-md bg-scrim/70 text-ink-amber-300" title={`Retouch note: ${i.clientNotes}`}>
                         <MessageSquare className="size-3.5" aria-label="Has a retouch note" />
                       </span>
                     )}
@@ -475,17 +475,17 @@ export function ProjectWorkspace({
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={i.previewUrl} alt={i.title} className="aspect-[4/3] w-full object-cover" />
                     ) : (
-                      <div className="aspect-[4/3] flex items-center justify-center text-zinc-400">
+                      <div className="aspect-[4/3] flex items-center justify-center text-ink-muted">
                         <Film className="size-6" />
                       </div>
                     )}
                     <div className="px-2.5 py-2 flex items-center justify-between gap-1">
-                      <span className="text-sm text-zinc-300 truncate">{i.title}</span>
+                      <span className="text-sm text-ink-mid truncate">{i.title}</span>
                       {canEditGallery && (
                       <button
                         type="button"
                         aria-label={`Remove ${i.title}`}
-                        className="p-1 rounded text-zinc-400 hover:text-red-400"
+                        className="p-1 rounded text-ink-muted hover:text-ink-red-400"
                         onClick={async () => {
                           if (!(await confirm({ title: `Remove "${i.title}"?`, message: "The client will no longer see it.", confirmLabel: "Remove" }))) return;
                           run(() => deleteDeliverableItem({ tenantId, itemId: i.id }), "File removed.");
@@ -520,15 +520,15 @@ export function ProjectWorkspace({
         {money.invoices.length === 0 ? (
           <p className={small}>No invoices yet.</p>
         ) : (
-          <ul className="divide-y divide-zinc-800">
+          <ul className="divide-y divide-line">
             {money.invoices.map((inv) => (
               <li key={inv.id} className="py-2 flex items-center justify-between gap-3 text-sm">
-                <Link href={studioPath(tenantSlug, `/admin/invoices/${inv.id}`)} className="font-mono text-amber-400 hover:underline">
+                <Link href={studioPath(tenantSlug, `/admin/invoices/${inv.id}`)} className="font-mono text-ink-amber-400 hover:underline">
                   {inv.invoiceNumber}
                 </Link>
-                <span className="text-xs text-zinc-400">{milestoneLabel(inv.milestoneType)}</span>
-                <span className="font-mono text-zinc-200">{formatMoney(currency, inv.amount)}</span>
-                <span className="text-xs text-zinc-300">{invoiceStatusLabel(inv.status)}</span>
+                <span className="text-xs text-ink-muted">{milestoneLabel(inv.milestoneType)}</span>
+                <span className="font-mono text-ink-soft">{formatMoney(currency, inv.amount)}</span>
+                <span className="text-xs text-ink-mid">{invoiceStatusLabel(inv.status)}</span>
               </li>
             ))}
           </ul>
@@ -536,7 +536,7 @@ export function ProjectWorkspace({
       </Section>
       )}
       {/* Rarely changed, so it lives at the foot of the page. */}
-      <div className="flex flex-wrap items-center gap-3 text-sm text-zinc-400 border-t border-zinc-800 pt-5">
+      <div className="flex flex-wrap items-center gap-3 text-sm text-ink-muted border-t border-line pt-5">
         <label htmlFor="project-kind">Project type</label>
         <select
           id="project-kind"
@@ -548,12 +548,12 @@ export function ProjectWorkspace({
               e.target.value === "SESSION" ? "Now a session: planning tools hidden." : "Now a production: planning tools shown."
             )
           }
-          className="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-500"
+          className="px-2.5 py-1.5 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500"
         >
           <option value="SESSION">Session: photos and payments</option>
           <option value="PRODUCTION">Production: adds shoot days, shot list and gear</option>
         </select>
-        <span className="text-zinc-400">{project.projectNumber}</span>
+        <span className="text-ink-muted">{project.projectNumber}</span>
       </div>
       {confirmDialog}
     </div>

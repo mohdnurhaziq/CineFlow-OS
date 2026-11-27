@@ -37,36 +37,36 @@ export function ClientAccountHeader({ tenant, client, badges, switcher = [] }: C
   const brandColor = tenant.brandColor || "#f59e0b";
 
   return (
-    <header className="border-b border-zinc-800 bg-[#121215]/95 backdrop-blur-md sticky top-0 z-40 print:hidden">
+    <header className="border-b border-line bg-panel/95 backdrop-blur-md sticky top-0 z-40 print:hidden">
       <ToastAnchor />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Tier 1: Studio Brand & Client Identity Bar */}
-        <div className="h-16 flex items-center justify-between border-b border-zinc-800/60 gap-3">
+        <div className="h-16 flex items-center justify-between border-b border-line/60 gap-3">
           {/* Left: Studio Branding & Client Scope */}
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <Link
               href={studioPath(tenant.slug, "/account")}
-              className="flex items-center gap-2.5 group text-zinc-400 hover:text-white transition-colors min-w-0"
+              className="flex items-center gap-2.5 group text-ink-muted hover:text-ink transition-colors min-w-0"
               title="Client Hub Overview"
             >
               <div
-                className="size-8 rounded-lg flex items-center justify-center font-bold text-black text-xs shadow-md group-hover:scale-105 transition-transform flex-shrink-0"
+                className="size-8 rounded-lg flex items-center justify-center font-bold text-on-accent text-xs shadow-md group-hover:scale-105 transition-transform flex-shrink-0"
                 style={{ backgroundColor: brandColor }}
               >
                 {tenant.name.slice(0, 1)}
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="font-bold text-sm tracking-tight text-white group-hover:text-amber-400 transition-colors truncate">
+                <span className="font-bold text-sm tracking-tight text-ink group-hover:text-ink-amber-400 transition-colors truncate">
                   {tenant.name}
                 </span>
-                <span className="text-[11px] font-mono text-amber-400/90 uppercase whitespace-nowrap tracking-normal sm:tracking-widest">
+                <span className="text-[11px] font-mono text-ink-amber-400/90 uppercase whitespace-nowrap tracking-normal sm:tracking-widest">
                   Client portal
                 </span>
               </div>
             </Link>
 
             {tenant.discipline && (
-              <span className="hidden lg:inline-block px-2 py-0.5 rounded text-[11px] font-mono uppercase bg-zinc-800 text-zinc-300 border border-zinc-700/80 truncate">
+              <span className="hidden lg:inline-block px-2 py-0.5 rounded text-[11px] font-mono uppercase bg-control text-ink-mid border border-line-strong/80 truncate">
                 {disciplineLabel(tenant.discipline)}
               </span>
             )}

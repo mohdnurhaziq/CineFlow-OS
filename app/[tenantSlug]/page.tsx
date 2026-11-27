@@ -176,7 +176,7 @@ export default async function TenantShowcasePage({ params, searchParams }: PageP
   const staff = isStaff && session ? { name: session.name, email: session.email, role: session.role } : null;
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] selection:bg-amber-500/20 selection:text-amber-400">
+    <div className="min-h-screen bg-page text-ink selection:bg-amber-500/20 selection:text-ink-amber-400">
       <script
         type="application/ld+json"
         // "<" escaped so studio text (bio, tagline, name) can never close this script tag.

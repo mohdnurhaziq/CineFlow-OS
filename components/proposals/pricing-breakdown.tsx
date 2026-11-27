@@ -21,41 +21,41 @@ export function PricingBreakdown({
   const finalBalance = Math.round((subtotal - depositAmount) * 100) / 100;
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-[#121215] p-6 space-y-6 shadow-xl">
-      <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+    <div className="rounded-2xl border border-line bg-panel p-6 space-y-6 shadow-xl">
+      <div className="flex items-center justify-between border-b border-line pb-3">
         <div className="space-y-0.5">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-ink-amber-400">
             UPDATES AS YOU CHOOSE
           </span>
-          <h4 className="text-base font-bold text-white tracking-tight">
+          <h4 className="text-base font-bold text-ink tracking-tight">
             Price and payments
           </h4>
         </div>
 
-        <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+        <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/10 text-ink-amber-400 border border-amber-500/30">
           50 / 50 Split
         </span>
       </div>
 
       {/* Itemized Calculation */}
       <div className="space-y-3 text-xs font-mono">
-        <div className="flex justify-between items-center text-zinc-300">
+        <div className="flex justify-between items-center text-ink-mid">
           <span className="font-sans">Base Production Package:</span>
-          <span className="tabular-nums font-bold text-white">
+          <span className="tabular-nums font-bold text-ink">
             {formatMoney(currency, basePrice)}
           </span>
         </div>
 
-        <div className="flex justify-between items-center text-zinc-300">
+        <div className="flex justify-between items-center text-ink-mid">
           <span className="font-sans">Selected Production Add-Ons:</span>
-          <span className="tabular-nums font-bold text-amber-400">
+          <span className="tabular-nums font-bold text-ink-amber-400">
             +{formatMoney(currency, addOnsTotal)}
           </span>
         </div>
 
-        <div className="pt-3 border-t border-zinc-800/80 flex justify-between items-center text-sm">
-          <span className="font-sans font-bold text-white">Gross Production Subtotal:</span>
-          <span className="tabular-nums font-black text-white text-base">
+        <div className="pt-3 border-t border-line/80 flex justify-between items-center text-sm">
+          <span className="font-sans font-bold text-ink">Gross Production Subtotal:</span>
+          <span className="tabular-nums font-black text-ink text-base">
             {formatMoney(currency, subtotal)}
           </span>
         </div>
@@ -64,37 +64,37 @@ export function PricingBreakdown({
       {/* 2-Tier Milestone Card Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
         {/* Milestone 1: 50% Deposit Due Now */}
-        <div className="p-4 rounded-xl border border-amber-500/40 bg-gradient-to-br from-amber-950/20 via-[#16161c] to-[#121215] space-y-2 relative overflow-hidden">
+        <div className="p-4 rounded-xl border border-amber-500/40 bg-gradient-to-br from-amber-950/20 via-panel to-panel space-y-2 relative overflow-hidden">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-mono text-[11px] uppercase font-bold text-amber-400">
+            <span className="font-mono text-[11px] uppercase font-bold text-ink-amber-400">
               Payment 1 · When you sign
             </span>
-            <Clock className="size-3.5 text-amber-400" />
+            <Clock className="size-3.5 text-ink-amber-400" />
           </div>
 
-          <div className="text-2xl font-bold font-mono tabular-nums text-white">
+          <div className="text-2xl font-bold font-mono tabular-nums text-ink">
             {formatMoney(currency, depositAmount)}
           </div>
 
-          <p className="text-[11px] text-zinc-400 leading-tight font-sans">
+          <p className="text-[11px] text-ink-muted leading-tight font-sans">
             {depositPercentage}% deposit, due when you sign, to reserve the crew and your shoot dates.
           </p>
         </div>
 
         {/* Milestone 2: 50% Balance on Delivery */}
-        <div className="p-4 rounded-xl border border-zinc-800 bg-[#16161b] space-y-2 relative overflow-hidden">
+        <div className="p-4 rounded-xl border border-line bg-panel space-y-2 relative overflow-hidden">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-mono text-[11px] uppercase font-bold text-zinc-400">
+            <span className="font-mono text-[11px] uppercase font-bold text-ink-muted">
               Payment 2 · On delivery
             </span>
-            <Lock className="size-3.5 text-zinc-400" />
+            <Lock className="size-3.5 text-ink-muted" />
           </div>
 
-          <div className="text-2xl font-bold font-mono tabular-nums text-zinc-300">
+          <div className="text-2xl font-bold font-mono tabular-nums text-ink-mid">
             {formatMoney(currency, finalBalance)}
           </div>
 
-          <p className="text-[11px] text-zinc-400 leading-tight font-sans">
+          <p className="text-[11px] text-ink-muted leading-tight font-sans">
             The remaining {100 - depositPercentage}%, due before your full-quality files unlock in your online gallery.
           </p>
         </div>

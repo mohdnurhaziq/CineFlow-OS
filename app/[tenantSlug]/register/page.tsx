@@ -54,7 +54,7 @@ export default async function ClientRegisterPage({ params, searchParams }: Regis
       : undefined;
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] flex items-center justify-center p-4 selection:bg-amber-500/20 selection:text-amber-400">
+    <div className="min-h-screen bg-page text-ink flex items-center justify-center p-4 selection:bg-amber-500/20 selection:text-ink-amber-400">
       {client && inviteToken && inviteEmail && client.email.toLowerCase() !== inviteEmail ? (
         // An invite for someone else: redirecting would quietly open the wrong account.
         <InviteForAnotherAccount

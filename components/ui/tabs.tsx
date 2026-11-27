@@ -13,12 +13,12 @@ import { cn } from "@/lib/utils";
 /** The row the section tabs sit in. The base line is an inset shadow, so the active
  *  underline covers it without overflowing (which would show a scrollbar). */
 export const tabListClass =
-  "flex gap-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shadow-[inset_0_-1px_0_#27272a]";
+  "flex gap-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shadow-[inset_0_-1px_0_var(--line)]";
 
 export function tabClass(active: boolean, className?: string) {
   return cn(
     "shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap border-b-2 transition-colors cursor-pointer [&_svg]:size-4 [&_svg]:shrink-0",
-    active ? "border-amber-500 text-white [&_svg]:text-amber-400" : "border-transparent text-zinc-400 hover:text-white",
+    active ? "border-amber-500 text-ink [&_svg]:text-ink-amber-400" : "border-transparent text-ink-muted hover:text-ink",
     className
   );
 }
@@ -30,8 +30,8 @@ export function chipClass(active: boolean, className?: string) {
   return cn(
     "shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border whitespace-nowrap transition-colors cursor-pointer",
     active
-      ? "bg-amber-500/15 text-amber-400 border-amber-500/30 font-semibold"
-      : "text-zinc-400 hover:text-white hover:bg-zinc-800/60 border-zinc-800",
+      ? "bg-amber-500/15 text-ink-amber-400 border-amber-500/30 font-semibold"
+      : "text-ink-muted hover:text-ink hover:bg-control/60 border-line",
     className
   );
 }
@@ -40,6 +40,6 @@ export function chipClass(active: boolean, className?: string) {
 export function chipCountClass(active: boolean, alert = false) {
   return cn(
     "px-1.5 rounded-full text-[11px] tabular-nums",
-    alert ? "bg-blue-500 text-white" : active ? "bg-amber-500/20 text-amber-300" : "bg-zinc-800 text-zinc-400"
+    alert ? "bg-blue-500 text-on-solid" : active ? "bg-amber-500/20 text-ink-amber-300" : "bg-control text-ink-muted"
   );
 }

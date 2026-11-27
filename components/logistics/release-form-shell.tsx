@@ -146,28 +146,28 @@ export function ReleaseFormShell({
   return (
     <div className="space-y-8">
       {/* Header Banner */}
-      <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 sm:p-6 shadow-xl relative overflow-hidden">
+      <div className="rounded-2xl border border-line bg-sunken p-5 sm:p-6 shadow-xl relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 font-semibold">
+              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-ink-amber-400 font-semibold">
                 {projectNumber}
               </span>
-              <span className="text-xs text-zinc-400 font-mono">
+              <span className="text-xs text-ink-muted font-mono">
                 {studioName}
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
               On-Set Digital Releases & Clearances
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+            <p className="text-xs sm:text-sm text-ink-muted mt-1">
               Legally binding touchscreen agreements for {projectTitle}
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-zinc-400">Executed Releases:</span>
-            <span className="text-sm font-bold font-mono text-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+            <span className="text-xs font-mono text-ink-muted">Executed Releases:</span>
+            <span className="text-sm font-bold font-mono text-ink-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
               {releases.length} Signed
             </span>
           </div>
@@ -180,11 +180,11 @@ export function ReleaseFormShell({
         <div className="lg:col-span-7 space-y-6">
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 sm:p-6 shadow-xl space-y-5"
+            className="rounded-2xl border border-line bg-sunken p-5 sm:p-6 shadow-xl space-y-5"
           >
             {/* Agreement Type Switcher */}
             <div>
-              <label className="text-xs font-mono font-medium text-zinc-400 uppercase tracking-wider block mb-2">
+              <label className="text-xs font-mono font-medium text-ink-muted uppercase tracking-wider block mb-2">
                 1. Select Clearance Type
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -193,8 +193,8 @@ export function ReleaseFormShell({
                   onClick={() => handleTypeChange("TALENT")}
                   className={`min-h-[48px] px-4 py-3 rounded-xl border text-xs font-mono font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                     releaseType === "TALENT"
-                      ? "bg-amber-500/15 border-amber-500 text-amber-300 shadow-md shadow-amber-500/10"
-                      : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white"
+                      ? "bg-amber-500/15 border-amber-500 text-ink-amber-300 shadow-md shadow-amber-500/10"
+                      : "bg-raised border-line text-ink-muted hover:text-ink"
                   }`}
                 >
                   <UserCheck className="size-4" />
@@ -205,8 +205,8 @@ export function ReleaseFormShell({
                   onClick={() => handleTypeChange("LOCATION")}
                   className={`min-h-[48px] px-4 py-3 rounded-xl border text-xs font-mono font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                     releaseType === "LOCATION"
-                      ? "bg-amber-500/15 border-amber-500 text-amber-300 shadow-md shadow-amber-500/10"
-                      : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white"
+                      ? "bg-amber-500/15 border-amber-500 text-ink-amber-300 shadow-md shadow-amber-500/10"
+                      : "bg-raised border-line text-ink-muted hover:text-ink"
                   }`}
                 >
                   <Building className="size-4" />
@@ -217,23 +217,23 @@ export function ReleaseFormShell({
 
             {/* Legal Agreement Clauses Box */}
             <div>
-              <label className="text-xs font-mono font-medium text-zinc-400 uppercase tracking-wider block mb-2">
+              <label className="text-xs font-mono font-medium text-ink-muted uppercase tracking-wider block mb-2">
                 2. Legal Terms & Clearances
               </label>
-              <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 max-h-40 overflow-y-auto font-mono text-[11px] text-zinc-400 leading-relaxed whitespace-pre-wrap select-all">
+              <div className="rounded-xl border border-line bg-page p-4 max-h-40 overflow-y-auto font-mono text-[11px] text-ink-muted leading-relaxed whitespace-pre-wrap select-all">
                 {currentTerms}
               </div>
             </div>
 
             {/* Signatory Contact Details */}
             <div className="space-y-3">
-              <label className="text-xs font-mono font-medium text-zinc-400 uppercase tracking-wider block">
+              <label className="text-xs font-mono font-medium text-ink-muted uppercase tracking-wider block">
                 3. Signatory Identification
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[11px] text-zinc-400 block mb-1">
+                  <label className="text-[11px] text-ink-muted block mb-1">
                     Legal Full Name *
                   </label>
                   <input
@@ -242,12 +242,12 @@ export function ReleaseFormShell({
                     value={signerName}
                     onChange={(e) => setSignerName(e.target.value)}
                     placeholder="e.g. Sophia Bennett"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-amber-500 font-normal"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-raised border border-line text-sm text-ink focus:outline-none focus:border-amber-500 font-normal"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-zinc-400 block mb-1">
+                  <label className="text-[11px] text-ink-muted block mb-1">
                     Email Address *
                   </label>
                   <input
@@ -256,14 +256,14 @@ export function ReleaseFormShell({
                     value={signerEmail}
                     onChange={(e) => setSignerEmail(e.target.value)}
                     placeholder="sophia@agency.com"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-amber-500 font-normal"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-raised border border-line text-sm text-ink focus:outline-none focus:border-amber-500 font-normal"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[11px] text-zinc-400 block mb-1">
+                  <label className="text-[11px] text-ink-muted block mb-1">
                     Phone Number (Optional)
                   </label>
                   <input
@@ -271,12 +271,12 @@ export function ReleaseFormShell({
                     value={signerPhone}
                     onChange={(e) => setSignerPhone(e.target.value)}
                     placeholder="+1 (555) 234-5678"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-amber-500 font-normal"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-raised border border-line text-sm text-ink focus:outline-none focus:border-amber-500 font-normal"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-zinc-400 block mb-1">
+                  <label className="text-[11px] text-ink-muted block mb-1">
                     Role / Capacity
                   </label>
                   <input
@@ -284,13 +284,13 @@ export function ReleaseFormShell({
                     value={signerRole}
                     onChange={(e) => setSignerRole(e.target.value)}
                     placeholder="e.g. Lead Talent, Property Owner"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-amber-500 font-normal"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-raised border border-line text-sm text-ink focus:outline-none focus:border-amber-500 font-normal"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-[11px] text-zinc-400 block mb-1">
+                <label className="text-[11px] text-ink-muted block mb-1">
                   On-Set Notes / Agency Ref (Optional)
                 </label>
                 <input
@@ -298,14 +298,14 @@ export function ReleaseFormShell({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="e.g. Ford Models contract ref #8891; shoot day 1 only"
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-amber-500 font-normal"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-raised border border-line text-sm text-ink focus:outline-none focus:border-amber-500 font-normal"
                 />
               </div>
             </div>
 
             {/* Signature Pad */}
             <div>
-              <label className="text-xs font-mono font-medium text-zinc-400 uppercase tracking-wider block mb-2">
+              <label className="text-xs font-mono font-medium text-ink-muted uppercase tracking-wider block mb-2">
                 4. Legal Digital Signature *
               </label>
               <ReleaseSignaturePad
@@ -315,16 +315,16 @@ export function ReleaseFormShell({
             </div>
 
             {/* Agreement Consent Checkbox */}
-            <label className="flex items-start gap-2.5 p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 cursor-pointer select-none">
+            <label className="flex items-start gap-2.5 p-3 rounded-xl bg-raised/60 border border-line cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={agreedToTerms}
                 onChange={(e) => setAgreedToTerms(e.target.checked)}
                 className="mt-0.5 size-4 accent-amber-500 rounded cursor-pointer"
               />
-              <span className="text-xs text-zinc-300 leading-normal">
+              <span className="text-xs text-ink-mid leading-normal">
                 I hereby declare that I have read, understood, and voluntarily execute this{" "}
-                <strong className="text-white font-medium">
+                <strong className="text-ink font-medium">
                   {releaseType === "TALENT" ? "Commercial Talent Release" : "Location Filming Agreement"}
                 </strong>
                 . My digital signature above constitutes an authentic and binding electronic signature.
@@ -333,14 +333,14 @@ export function ReleaseFormShell({
 
             {/* Status Feedback Messages */}
             {errorMessage && (
-              <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2">
+              <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-ink-red-400 text-xs flex items-center gap-2">
                 <AlertCircle className="size-4 shrink-0" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
             {successMessage && (
-              <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2">
+              <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-ink-emerald-400 text-xs flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0" />
                 <span>{successMessage}</span>
               </div>
@@ -362,17 +362,17 @@ export function ReleaseFormShell({
 
         {/* Right Column: Executed Releases Archive */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 shadow-xl">
+          <div className="rounded-2xl border border-line bg-sunken p-5 shadow-xl">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-zinc-800 text-zinc-300">
+                <div className="p-1.5 rounded-lg bg-control text-ink-mid">
                   <FileSignature className="size-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white tracking-tight">
+                  <h3 className="text-sm font-semibold text-ink tracking-tight">
                     Executed Clearances Archive
                   </h3>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-ink-muted">
                     Production audit trail for legal clearance
                   </p>
                 </div>
@@ -380,7 +380,7 @@ export function ReleaseFormShell({
             </div>
 
             {releases.length === 0 ? (
-              <div className="text-center py-12 rounded-xl border border-dashed border-zinc-800 text-zinc-400 text-xs font-mono">
+              <div className="text-center py-12 rounded-xl border border-dashed border-line text-ink-muted text-xs font-mono">
                 No releases executed yet for this project.
               </div>
             ) : (
@@ -394,26 +394,26 @@ export function ReleaseFormShell({
                   return (
                     <div
                       key={rel.id}
-                      className="rounded-xl border border-zinc-800/80 bg-zinc-900/60 p-4 hover:border-zinc-700 transition-colors space-y-2.5"
+                      className="rounded-xl border border-line/80 bg-raised/60 p-4 hover:border-line-strong transition-colors space-y-2.5"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="font-semibold text-sm text-white">
+                          <div className="font-semibold text-sm text-ink">
                             {rel.signerName}
                           </div>
-                          <div className="text-xs text-zinc-400">
+                          <div className="text-xs text-ink-muted">
                             {rel.signerRole || "Signatory"} • {rel.signerEmail}
                           </div>
                           {rel.collectedByName && (
-                            <div className="text-[11px] text-zinc-400">Collected by {rel.collectedByName}</div>
+                            <div className="text-[11px] text-ink-muted">Collected by {rel.collectedByName}</div>
                           )}
                         </div>
 
                         <span
                           className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-md border shrink-0 ${
                             rel.releaseType === "TALENT"
-                              ? "bg-amber-500/10 border-amber-500/30 text-amber-400"
-                              : "bg-indigo-500/10 border-indigo-500/30 text-indigo-400"
+                              ? "bg-amber-500/10 border-amber-500/30 text-ink-amber-400"
+                              : "bg-indigo-500/10 border-indigo-500/30 text-ink-indigo-400"
                           }`}
                         >
                           {rel.releaseType}
@@ -422,7 +422,7 @@ export function ReleaseFormShell({
 
                       {/* Signature Preview */}
                       {rel.signatureDataUrl && (
-                        <div className="rounded-lg border border-zinc-800 bg-[#070709] p-2 flex items-center justify-center">
+                        <div className="rounded-lg border border-line bg-page p-2 flex items-center justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={rel.signatureDataUrl}
@@ -432,12 +432,12 @@ export function ReleaseFormShell({
                         </div>
                       )}
 
-                      <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 pt-1 border-t border-zinc-800/60">
+                      <div className="flex items-center justify-between text-[11px] font-mono text-ink-muted pt-1 border-t border-line/60">
                         <span className="flex items-center gap-1">
                           <Calendar className="size-3" />
                           <span>{signedDate}</span>
                         </span>
-                        <span className="text-emerald-400 flex items-center gap-1 font-semibold">
+                        <span className="text-ink-emerald-400 flex items-center gap-1 font-semibold">
                           <CheckCircle2 className="size-3" />
                           <span>Legally Bound</span>
                         </span>

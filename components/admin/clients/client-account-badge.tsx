@@ -2,9 +2,9 @@ import { cn } from "@/lib/utils";
 import { CLIENT_ACCOUNT_STATUS_LABELS, type ClientAccountStatus } from "@/lib/client-directory-labels";
 
 const STYLES: Record<ClientAccountStatus, string> = {
-  REGISTERED: "bg-emerald-500/10 text-emerald-400 border-emerald-500/25",
-  INVITED: "bg-sky-500/10 text-sky-400 border-sky-500/25",
-  GUEST: "bg-zinc-800 text-zinc-400 border-zinc-700",
+  REGISTERED: "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/25",
+  INVITED: "bg-sky-500/10 text-ink-sky-400 border-sky-500/25",
+  GUEST: "bg-control text-ink-muted border-line-strong",
 };
 
 const TITLES: Record<ClientAccountStatus, string> = {

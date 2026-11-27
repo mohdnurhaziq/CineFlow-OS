@@ -18,7 +18,7 @@ const ERRORS: Record<string, string> = {
 };
 
 const inputClass =
-  "w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/60 text-sm text-white placeholder-zinc-400 outline-none transition-colors";
+  "w-full px-3.5 py-2.5 rounded-lg bg-raised border border-line focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/60 text-sm text-ink placeholder-ink-muted outline-none transition-colors";
 
 /**
  * Sign-in on the platform's page: email and password. A person with one login goes to "Your studios";
@@ -62,33 +62,33 @@ export function PlatformAccountLoginForm({ googleEnabled = false, googleError = 
   };
 
   return (
-    <div className="w-full max-w-md space-y-6 rounded-2xl border border-zinc-800 bg-[#121215] p-6 shadow-2xl sm:p-8">
+    <div className="w-full max-w-md space-y-6 rounded-2xl border border-line bg-panel p-6 shadow-2xl sm:p-8">
       <div className="space-y-2 text-center">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400">Sign in</span>
-        <h1 className="text-2xl font-bold tracking-tight text-white">Your CineFlow sign-in</h1>
-        <p className="text-xs text-zinc-400">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-ink-amber-400">Sign in</span>
+        <h1 className="text-2xl font-bold tracking-tight text-ink">Your CineFlow sign-in</h1>
+        <p className="text-xs text-ink-muted">
           Use the email and password you sign in to your studio with. You can also sign in on a studio&apos;s own page.
         </p>
       </div>
 
       {googleMessage && !error && (
-        <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-rose-500/20 bg-rose-500/10 p-3.5 text-xs text-rose-300">
-          <AlertCircle className="mt-0.5 size-4 flex-shrink-0 text-rose-400" aria-hidden="true" />
+        <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-rose-500/20 bg-rose-500/10 p-3.5 text-xs text-ink-rose-300">
+          <AlertCircle className="mt-0.5 size-4 flex-shrink-0 text-ink-rose-400" aria-hidden="true" />
           <span>{googleMessage}</span>
         </div>
       )}
 
       {error && (
-        <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-rose-500/20 bg-rose-500/10 p-3.5 text-xs text-rose-300">
-          <AlertCircle className="mt-0.5 size-4 flex-shrink-0 text-rose-400" aria-hidden="true" />
+        <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-rose-500/20 bg-rose-500/10 p-3.5 text-xs text-ink-rose-300">
+          <AlertCircle className="mt-0.5 size-4 flex-shrink-0 text-ink-rose-400" aria-hidden="true" />
           <span>{error}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label htmlFor="account-email" className="flex items-center gap-1.5 text-xs font-mono text-zinc-300">
-            <Mail className="size-3.5 text-amber-400" aria-hidden="true" />
+          <label htmlFor="account-email" className="flex items-center gap-1.5 text-xs font-mono text-ink-mid">
+            <Mail className="size-3.5 text-ink-amber-400" aria-hidden="true" />
             Email
           </label>
           <input id="account-email" type="email" required autoComplete="username" value={email} onChange={(e) => {
@@ -97,8 +97,8 @@ export function PlatformAccountLoginForm({ googleEnabled = false, googleError = 
           }} placeholder="you@example.com" className={inputClass} />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="account-password" className="flex items-center gap-1.5 text-xs font-mono text-zinc-300">
-            <Lock className="size-3.5 text-amber-400" aria-hidden="true" />
+          <label htmlFor="account-password" className="flex items-center gap-1.5 text-xs font-mono text-ink-mid">
+            <Lock className="size-3.5 text-ink-amber-400" aria-hidden="true" />
             Password
           </label>
           <div className="relative">
@@ -132,7 +132,7 @@ export function PlatformAccountLoginForm({ googleEnabled = false, googleError = 
 
       {choices && (
         <section aria-labelledby="which-studio" className="space-y-2">
-          <h2 id="which-studio" className="text-sm font-semibold text-white">
+          <h2 id="which-studio" className="text-sm font-semibold text-ink">
             Which studio?
           </h2>
           <ul className="space-y-2">
@@ -142,10 +142,10 @@ export function PlatformAccountLoginForm({ googleEnabled = false, googleError = 
                   type="button"
                   disabled={loading}
                   onClick={() => void signIn(c.slug)}
-                  className="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-left text-sm text-white hover:border-amber-500/60 disabled:opacity-60"
+                  className="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg border border-line bg-raised px-3.5 py-2.5 text-left text-sm text-ink hover:border-amber-500/60 disabled:opacity-60"
                 >
                   <span className="min-w-0 truncate">{c.name}</span>
-                  <span className="shrink-0 text-[11px] font-mono uppercase tracking-wider text-zinc-400">{c.role}</span>
+                  <span className="shrink-0 text-[11px] font-mono uppercase tracking-wider text-ink-muted">{c.role}</span>
                 </button>
               </li>
             ))}
@@ -160,9 +160,9 @@ export function PlatformAccountLoginForm({ googleEnabled = false, googleError = 
         </div>
       )}
 
-      <p className="text-center text-xs text-zinc-400">
+      <p className="text-center text-xs text-ink-muted">
         Forgot your password? Reset it on your studio&apos;s own sign-in page. New here?{" "}
-        <Link href={platformUrl("/create-studio")} className="text-amber-400 underline underline-offset-2 hover:text-amber-300">
+        <Link href={platformUrl("/create-studio")} className="text-ink-amber-400 underline underline-offset-2 hover:text-ink-amber-300">
           Start your studio
         </Link>
       </p>

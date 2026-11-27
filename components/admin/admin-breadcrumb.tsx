@@ -15,18 +15,18 @@ export interface Crumb {
 export function AdminBreadcrumb({ items, className }: { items: Crumb[]; className?: string }) {
   return (
     <nav aria-label="Breadcrumb" className={cn("min-w-0", className)}>
-      <ol className="flex items-center gap-1 text-xs font-mono text-zinc-400 min-w-0">
+      <ol className="flex items-center gap-1 text-xs font-mono text-ink-muted min-w-0">
         {items.map((item, i) => {
           const isCurrent = i === items.length - 1;
           return (
             <li key={`${item.label}-${i}`} className={cn("flex items-center gap-1", isCurrent ? "min-w-0" : "shrink-0")}>
-              {i > 0 && <ChevronRight className="size-3 shrink-0 text-zinc-400" aria-hidden="true" />}
+              {i > 0 && <ChevronRight className="size-3 shrink-0 text-ink-muted" aria-hidden="true" />}
               {isCurrent ? (
-                <span aria-current="page" className="truncate text-zinc-200" title={item.label}>
+                <span aria-current="page" className="truncate text-ink-soft" title={item.label}>
                   {item.label}
                 </span>
               ) : item.href ? (
-                <Link href={item.href} className="text-zinc-400 hover:text-white transition-colors">
+                <Link href={item.href} className="text-ink-muted hover:text-ink transition-colors">
                   {item.label}
                 </Link>
               ) : (

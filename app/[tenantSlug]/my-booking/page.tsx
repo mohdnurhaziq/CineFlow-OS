@@ -41,14 +41,14 @@ export default async function MyBookingPage({ params, searchParams }: MyBookingP
   const client = await getSessionClient(tenant.id);
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] selection:bg-amber-500/20 selection:text-amber-400">
+    <div className="min-h-screen bg-page text-ink selection:bg-amber-500/20 selection:text-ink-amber-400">
       <StudioPageHeader tenantSlug={tenant.slug} staffView="website" />
       <main className="flex flex-col items-center px-4 py-12 gap-6">
       {client && (
         <div className="w-full max-w-2xl p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="text-sm">
-            <div className="font-semibold text-white">You&apos;re signed in as {client.name}</div>
-            <div className="text-xs text-zinc-400">All your bookings, invoices and photos are in your account.</div>
+            <div className="font-semibold text-ink">You&apos;re signed in as {client.name}</div>
+            <div className="text-xs text-ink-muted">All your bookings, invoices and photos are in your account.</div>
           </div>
           <Link
             href={studioPath(tenant.slug, "/account")}

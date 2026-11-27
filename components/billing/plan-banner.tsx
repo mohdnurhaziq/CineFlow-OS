@@ -38,10 +38,10 @@ export function PlanBanner({ status, contactEmail, today }: { status: PlanStatus
   const Icon = tone === "stop" ? Lock : Clock;
   const style =
     tone === "stop"
-      ? "border-red-500/30 bg-red-500/10 text-red-200"
+      ? "border-red-500/30 bg-red-500/10 text-ink-red-200"
       : tone === "warn"
-        ? "border-amber-500/30 bg-amber-500/10 text-amber-200"
-        : "border-sky-500/30 bg-sky-500/10 text-sky-200";
+        ? "border-amber-500/30 bg-amber-500/10 text-ink-amber-200"
+        : "border-sky-500/30 bg-sky-500/10 text-ink-sky-200";
   return (
     <div role="status" className={`border-b px-4 py-2.5 text-xs flex items-start gap-2 justify-center ${style}`}>
       <Icon className="size-3.5 mt-0.5 shrink-0" aria-hidden="true" />

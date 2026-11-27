@@ -36,7 +36,7 @@ interface ClientAuthPanelProps {
 }
 
 const inputClass =
-  "w-full pl-9 py-2 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-xs focus:outline-none focus:border-amber-500 placeholder-zinc-400";
+  "w-full pl-9 py-2 rounded-lg border border-line-strong bg-raised text-ink text-xs focus:outline-none focus:border-amber-500 placeholder-ink-muted";
 
 /**
  * Text input with a visible label (placeholders disappear while typing, so they can't be the label).
@@ -54,11 +54,11 @@ function Field({
   const [showPassword, setShowPassword] = useState(false);
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block text-[11px] font-semibold text-zinc-300">
+      <label htmlFor={id} className="block text-[11px] font-semibold text-ink-mid">
         {label}
       </label>
       <div className="relative">
-        <Icon className="absolute left-3 top-2.5 size-4 text-zinc-400 pointer-events-none" aria-hidden="true" />
+        <Icon className="absolute left-3 top-2.5 size-4 text-ink-muted pointer-events-none" aria-hidden="true" />
         <input
           id={id}
           type={isPassword && showPassword ? "text" : type}
@@ -197,19 +197,19 @@ export function ClientAuthPanel({
         aria-live="polite"
         className="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-2"
       >
-        <CheckCircle2 className="size-8 text-emerald-400 mx-auto" />
-        <div className="text-sm font-bold text-white">
+        <CheckCircle2 className="size-8 text-ink-emerald-400 mx-auto" />
+        <div className="text-sm font-bold text-ink">
           {signedIn.kind === "created" ? "Account created" : "Welcome back"}, {signedIn.name.split(" ")[0]}
         </div>
-        <p className="text-xs text-emerald-300">You&apos;re now signed in. Continuing…</p>
-        <Loader2 className="size-3.5 animate-spin text-emerald-400 mx-auto" />
+        <p className="text-xs text-ink-emerald-300">You&apos;re now signed in. Continuing…</p>
+        <Loader2 className="size-3.5 animate-spin text-ink-emerald-400 mx-auto" />
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      <div role="tablist" className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#18181b] border border-zinc-800">
+      <div role="tablist" className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-raised border border-line">
         {(
           [
             ["register", "Create account"],
@@ -223,7 +223,7 @@ export function ClientAuthPanel({
             aria-selected={mode === id}
             onClick={() => switchMode(id)}
             className={`py-1.5 rounded-md text-[11px] font-semibold transition-colors ${
-              mode === id ? "bg-amber-500 text-black" : "text-zinc-400 hover:text-white"
+              mode === id ? "bg-amber-500 text-on-accent" : "text-ink-muted hover:text-ink"
             }`}
           >
             {label}
@@ -235,22 +235,22 @@ export function ClientAuthPanel({
         {error && (
           <div
             role="alert"
-            className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-start gap-2 text-xs text-rose-300"
+            className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-start gap-2 text-xs text-ink-rose-300"
           >
-            <AlertCircle className="size-4 text-rose-400 flex-shrink-0 mt-0.5" />
+            <AlertCircle className="size-4 text-ink-rose-400 flex-shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
         {googleMessage && !error && (
-          <div role="alert" className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-start gap-2 text-xs text-rose-300">
-            <AlertCircle className="size-4 text-rose-400 flex-shrink-0 mt-0.5" />
+          <div role="alert" className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-start gap-2 text-xs text-ink-rose-300">
+            <AlertCircle className="size-4 text-ink-rose-400 flex-shrink-0 mt-0.5" />
             <span>{googleMessage}</span>
           </div>
         )}
         {offerClient && (
-          <div role="status" className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 space-y-2 text-xs text-amber-100">
+          <div role="status" className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 space-y-2 text-xs text-ink-amber-100">
             <p>You don&apos;t have an account with this studio yet.</p>
-            <button type="button" onClick={continueHere} disabled={loading} className="w-full rounded-lg bg-amber-500 px-3 py-2 text-sm font-semibold text-black hover:bg-amber-400 disabled:opacity-60">
+            <button type="button" onClick={continueHere} disabled={loading} className="w-full rounded-lg bg-amber-500 px-3 py-2 text-sm font-semibold text-on-accent hover:bg-amber-400 disabled:opacity-60">
               Continue as a client of this studio
             </button>
           </div>
@@ -258,9 +258,9 @@ export function ClientAuthPanel({
         {notice && (
           <div
             role="status"
-            className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-start gap-2 text-xs text-amber-200"
+            className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-start gap-2 text-xs text-ink-amber-200"
           >
-            <Mail className="size-4 text-amber-400 flex-shrink-0 mt-0.5" />
+            <Mail className="size-4 text-ink-amber-400 flex-shrink-0 mt-0.5" />
             <span>{notice}</span>
           </div>
         )}
@@ -319,7 +319,7 @@ export function ClientAuthPanel({
           <div className="-mt-2 text-right">
             <a
               href={studioPath(tenantSlug, `/forgot-password${email.trim() ? `?email=${encodeURIComponent(email.trim())}` : ""}`)}
-              className="text-[11px] font-mono text-amber-400 hover:text-amber-300 transition-colors"
+              className="text-[11px] font-mono text-ink-amber-400 hover:text-ink-amber-300 transition-colors"
             >
               Forgot password?
             </a>
@@ -329,7 +329,7 @@ export function ClientAuthPanel({
         <button
           type="submit"
           disabled={loading}
-          className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider disabled:opacity-50 transition-colors"
+          className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-on-accent font-bold text-xs uppercase tracking-wider disabled:opacity-50 transition-colors"
         >
           {loading && <Loader2 className="size-3.5 animate-spin" />}
           {mode === "register" ? "Create account & continue" : "Sign in & continue"}

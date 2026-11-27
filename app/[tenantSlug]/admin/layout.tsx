@@ -44,7 +44,7 @@ export default async function AdminLayout({ children, params }: AdminLayoutProps
   await expireUnpaidDeposits(tenant.id);
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] flex flex-col selection:bg-amber-500/20 selection:text-amber-400 print:bg-white print:min-h-0">
+    <div className="min-h-screen bg-page text-ink flex flex-col selection:bg-amber-500/20 selection:text-ink-amber-400 print:bg-paper print:min-h-0">
       <AdminHeader tenant={tenant} user={currentUser} />
       {/* The studio's plan: a heads-up when it is ending, the stop notice when paused (never for platform staff). */}
       {currentUser.role !== "SUPER_ADMIN" && (

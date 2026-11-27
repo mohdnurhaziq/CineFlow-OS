@@ -40,30 +40,30 @@ export function PlatformLoginForm() {
   };
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/60 text-sm text-white placeholder-zinc-400 outline-none transition-colors";
+    "w-full px-3.5 py-2.5 rounded-lg bg-raised border border-line focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/60 text-sm text-ink placeholder-ink-muted outline-none transition-colors";
 
   return (
-    <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-[#121215] border border-zinc-800 shadow-2xl space-y-6">
+    <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-panel border border-line shadow-2xl space-y-6">
       <div className="text-center space-y-2">
-        <div className="size-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mx-auto mb-3">
+        <div className="size-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-ink-amber-400 mx-auto mb-3">
           <ShieldCheck className="size-6" />
         </div>
-        <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400">Platform sign-in</span>
-        <h1 className="text-2xl font-bold tracking-tight text-white">CineFlow OS super-admin</h1>
-        <p className="text-xs text-zinc-400">Studio teams and clients sign in on their studio&apos;s own page.</p>
+        <span className="text-[11px] font-mono uppercase tracking-widest text-ink-amber-400">Platform sign-in</span>
+        <h1 className="text-2xl font-bold tracking-tight text-ink">CineFlow OS super-admin</h1>
+        <p className="text-xs text-ink-muted">Studio teams and clients sign in on their studio&apos;s own page.</p>
       </div>
 
       {error && (
-        <div role="alert" className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-start gap-2.5 text-xs text-rose-300">
-          <AlertCircle className="size-4 text-rose-400 flex-shrink-0 mt-0.5" />
+        <div role="alert" className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-start gap-2.5 text-xs text-ink-rose-300">
+          <AlertCircle className="size-4 text-ink-rose-400 flex-shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label htmlFor="platform-email" className="text-xs font-mono text-zinc-300 flex items-center gap-1.5">
-            <Mail className="size-3.5 text-amber-400" />
+          <label htmlFor="platform-email" className="text-xs font-mono text-ink-mid flex items-center gap-1.5">
+            <Mail className="size-3.5 text-ink-amber-400" />
             Email
           </label>
           <input
@@ -79,8 +79,8 @@ export function PlatformLoginForm() {
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="platform-password" className="text-xs font-mono text-zinc-300 flex items-center gap-1.5">
-            <Lock className="size-3.5 text-amber-400" />
+          <label htmlFor="platform-password" className="text-xs font-mono text-ink-mid flex items-center gap-1.5">
+            <Lock className="size-3.5 text-ink-amber-400" />
             Password
           </label>
           <div className="relative">
@@ -110,9 +110,9 @@ export function PlatformLoginForm() {
         </button>
       </form>
 
-      <p className="text-[11px] text-zinc-400 leading-relaxed">
+      <p className="text-[11px] text-ink-muted leading-relaxed">
         Forgot the password? On the server, in the production folder, run this to set a new one:
-        <code className="block mt-1.5 px-2.5 py-1.5 rounded bg-zinc-900 border border-zinc-800 font-mono text-zinc-300 break-words">
+        <code className="block mt-1.5 px-2.5 py-1.5 rounded bg-raised border border-line font-mono text-ink-mid break-words">
           node scripts/ops.mjs create-super-admin &lt;your email&gt;
         </code>
       </p>

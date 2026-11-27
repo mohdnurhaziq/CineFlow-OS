@@ -44,18 +44,18 @@ export function MonthView({ shown, onShowMonth, summaries, selectedDay, onSelect
   const onTodayMonth = shown.year === todayMonth.year && shown.month === todayMonth.month;
 
   return (
-    <section aria-label="Month" className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-3 sm:p-4 space-y-3">
+    <section aria-label="Month" className="rounded-2xl border border-line bg-sunken p-3 sm:p-4 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => onShowMonth(shiftMonth(shown, -1))}
-          className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+          className="p-2 rounded-lg text-ink-muted hover:text-ink hover:bg-control transition-colors"
           aria-label="Previous month"
         >
           <ChevronLeft className="size-4" />
         </button>
         <div className="flex items-center gap-2 min-w-0">
-          <h2 className="text-sm font-semibold text-white truncate">{monthLabel(shown.year, shown.month)}</h2>
+          <h2 className="text-sm font-semibold text-ink truncate">{monthLabel(shown.year, shown.month)}</h2>
           {!onTodayMonth && (
             <button
               type="button"
@@ -63,7 +63,7 @@ export function MonthView({ shown, onShowMonth, summaries, selectedDay, onSelect
                 onShowMonth(todayMonth);
                 onSelectDay(today);
               }}
-              className="text-[11px] font-mono text-amber-400 hover:underline"
+              className="text-[11px] font-mono text-ink-amber-400 hover:underline"
             >
               Today
             </button>
@@ -72,7 +72,7 @@ export function MonthView({ shown, onShowMonth, summaries, selectedDay, onSelect
         <button
           type="button"
           onClick={() => onShowMonth(shiftMonth(shown, 1))}
-          className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+          className="p-2 rounded-lg text-ink-muted hover:text-ink hover:bg-control transition-colors"
           aria-label="Next month"
         >
           <ChevronRight className="size-4" />
@@ -82,7 +82,7 @@ export function MonthView({ shown, onShowMonth, summaries, selectedDay, onSelect
       <div role="grid" aria-label={monthLabel(shown.year, shown.month)} className="space-y-1">
         <div role="row" className="grid grid-cols-7 gap-1">
           {WEEKDAYS.map((d) => (
-            <div key={d} role="columnheader" className="text-center text-[11px] font-mono uppercase tracking-wider text-zinc-400 py-1">
+            <div key={d} role="columnheader" className="text-center text-[11px] font-mono uppercase tracking-wider text-ink-muted py-1">
               {d.slice(0, 2)}
             </div>
           ))}
@@ -108,15 +108,15 @@ export function MonthView({ shown, onShowMonth, summaries, selectedDay, onSelect
                       selected
                         ? "border-amber-500/70 bg-amber-500/10"
                         : s
-                          ? "border-zinc-800 bg-zinc-900/60 hover:border-zinc-600"
-                          : "border-transparent hover:border-zinc-800",
+                          ? "border-line bg-raised/60 hover:border-line-bold"
+                          : "border-transparent hover:border-line",
                       past && !selected && "opacity-50"
                     )}
                   >
                     <span
                       className={cn(
                         "text-xs font-mono tabular-nums leading-none",
-                        isToday ? "text-amber-400 font-bold" : s ? "text-zinc-100" : "text-zinc-400"
+                        isToday ? "text-ink-amber-400 font-bold" : s ? "text-ink" : "text-ink-muted"
                       )}
                     >
                       {Number(key.slice(8))}
@@ -126,7 +126,7 @@ export function MonthView({ shown, onShowMonth, summaries, selectedDay, onSelect
                         {s.open > 0 && <Count value={s.open} className="bg-emerald-400" />}
                         {s.booked > 0 && <Count value={s.booked} className="bg-purple-400" />}
                         {s.waiting > 0 && <Count value={s.waiting} className="bg-amber-400" />}
-                        {s.blocked > 0 && <Count value={s.blocked} className="bg-zinc-500" />}
+                        {s.blocked > 0 && <Count value={s.blocked} className="bg-dot" />}
                       </span>
                     )}
                   </button>
@@ -137,11 +137,11 @@ export function MonthView({ shown, onShowMonth, summaries, selectedDay, onSelect
         ))}
       </div>
 
-      <div className="flex flex-wrap gap-x-3 gap-y-1 pt-1 text-[11px] font-mono text-zinc-400" aria-hidden="true">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 pt-1 text-[11px] font-mono text-ink-muted" aria-hidden="true">
         <Legend className="bg-emerald-400" label="Open" />
         <Legend className="bg-purple-400" label="Booked" />
         <Legend className="bg-amber-400" label="Held / to check" />
-        <Legend className="bg-zinc-500" label="Blocked" />
+        <Legend className="bg-dot" label="Blocked" />
       </div>
     </section>
   );
@@ -149,7 +149,7 @@ export function MonthView({ shown, onShowMonth, summaries, selectedDay, onSelect
 
 function Count({ value, className }: { value: number; className: string }) {
   return (
-    <span className="inline-flex items-center gap-0.5 text-[11px] font-mono tabular-nums text-zinc-300 leading-none">
+    <span className="inline-flex items-center gap-0.5 text-[11px] font-mono tabular-nums text-ink-mid leading-none">
       <span className={cn("size-1.5 rounded-full", className)} />
       {value}
     </span>

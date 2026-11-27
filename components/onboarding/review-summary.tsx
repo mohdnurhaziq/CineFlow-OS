@@ -34,16 +34,16 @@ export function ReviewSummary({ details, onChange }: { details: ReviewDetails; o
     },
   ];
   return (
-    <div className="divide-y divide-zinc-800 rounded-xl border border-zinc-800 bg-[#0d0d10]">
+    <div className="divide-y divide-line rounded-xl border border-line bg-sunken">
       {groups.map((group) => (
         <section key={group.step} aria-label={group.title} className="p-4">
           <div className="flex items-center justify-between gap-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-300">{group.title}</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-mid">{group.title}</h3>
             <button
               type="button"
               onClick={() => onChange(group.step)}
               aria-label={`Change ${group.title.toLowerCase()}`}
-              className="-my-2 inline-flex min-h-11 items-center px-2 text-xs font-medium text-amber-400 underline underline-offset-2 hover:text-amber-300"
+              className="-my-2 inline-flex min-h-11 items-center px-2 text-xs font-medium text-ink-amber-400 underline underline-offset-2 hover:text-ink-amber-300"
             >
               Change
             </button>
@@ -51,8 +51,8 @@ export function ReviewSummary({ details, onChange }: { details: ReviewDetails; o
           <dl className="mt-2 space-y-1.5">
             {group.rows.map(([label, value]) => (
               <div key={label} className="grid grid-cols-[7rem_1fr] gap-3 text-xs">
-                <dt className="text-zinc-400">{label}</dt>
-                <dd className="min-w-0 break-words text-white">{value}</dd>
+                <dt className="text-ink-muted">{label}</dt>
+                <dd className="min-w-0 break-words text-ink">{value}</dd>
               </div>
             ))}
           </dl>

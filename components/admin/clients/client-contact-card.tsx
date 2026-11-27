@@ -28,7 +28,7 @@ interface ClientContactCardProps {
 }
 
 const inputClass =
-  "w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/60 text-sm text-white placeholder-zinc-400 outline-none transition-colors";
+  "w-full px-3 py-2 rounded-lg bg-raised border border-line focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/60 text-sm text-ink placeholder-ink-muted outline-none transition-colors";
 
 export function ClientContactCard({ tenantId, tenantSlug, client, clientSinceLabel, bookingCount, canManage }: ClientContactCardProps) {
   const router = useRouter();
@@ -67,10 +67,10 @@ export function ClientContactCard({ tenantId, tenantSlug, client, clientSinceLab
   }
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-[#121215] p-5 space-y-4">
+    <div className="rounded-2xl border border-line bg-panel p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight break-words">{client.name}</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight break-words">{client.name}</h1>
           <ClientAccountBadge status={client.accountStatus} />
         </div>
         {canManage && !editing && (
@@ -79,7 +79,7 @@ export function ClientContactCard({ tenantId, tenantSlug, client, clientSinceLab
             onClick={startEditing}
             className={buttonVariants({ variant: "secondary", size: "sm" })}
           >
-            <Pencil className="size-3.5 text-amber-400" aria-hidden="true" />
+            <Pencil className="size-3.5 text-ink-amber-400" aria-hidden="true" />
             Edit details
           </button>
         )}
@@ -88,34 +88,34 @@ export function ClientContactCard({ tenantId, tenantSlug, client, clientSinceLab
       {canManage && editing ? (
         <form onSubmit={save} className="space-y-3">
           {error && (
-            <div role="alert" className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-start gap-2 text-xs text-rose-300">
-              <AlertCircle className="size-4 text-rose-400 shrink-0" aria-hidden="true" />
+            <div role="alert" className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-start gap-2 text-xs text-ink-rose-300">
+              <AlertCircle className="size-4 text-ink-rose-400 shrink-0" aria-hidden="true" />
               <span>{error}</span>
             </div>
           )}
           <div className="grid sm:grid-cols-3 gap-3">
             <label className="space-y-1">
-              <span className="text-xs font-mono text-zinc-400">Name</span>
+              <span className="text-xs font-mono text-ink-muted">Name</span>
               <input required value={name} onChange={(e) => setName(e.target.value)} className={inputClass} autoComplete="off" />
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-mono text-zinc-400">Email</span>
+              <span className="text-xs font-mono text-ink-muted">Email</span>
               <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} autoComplete="off" />
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-mono text-zinc-400">Phone</span>
+              <span className="text-xs font-mono text-ink-muted">Phone</span>
               <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} autoComplete="off" placeholder="Optional" />
             </label>
           </div>
 
           {emailChanged && client.accountStatus === "REGISTERED" && (
-            <p className="text-xs text-amber-300">
+            <p className="text-xs text-ink-amber-300">
               This client signs in with their email. After saving, they will need to sign in with the new address.
             </p>
           )}
 
           {bookingCount > 0 && (
-            <label className="flex items-start gap-2 text-xs text-zinc-300">
+            <label className="flex items-start gap-2 text-xs text-ink-mid">
               <input
                 type="checkbox"
                 checked={syncBookings}
@@ -150,14 +150,14 @@ export function ClientContactCard({ tenantId, tenantSlug, client, clientSinceLab
       ) : (
         <>
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-x-5 text-sm">
-            <a href={`mailto:${client.email}`} className="inline-flex items-center gap-2 text-zinc-300 hover:text-amber-400 transition-colors min-w-0">
-              <Mail className="size-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+            <a href={`mailto:${client.email}`} className="inline-flex items-center gap-2 text-ink-mid hover:text-ink-amber-400 transition-colors min-w-0">
+              <Mail className="size-3.5 text-ink-amber-400 shrink-0" aria-hidden="true" />
               <span className="truncate">{client.email}</span>
             </a>
             {client.phone ? (
               <>
-                <a href={`tel:${client.phone}`} className="inline-flex items-center gap-2 text-zinc-300 hover:text-amber-400 transition-colors">
-                  <Phone className="size-3.5 text-amber-400" aria-hidden="true" />
+                <a href={`tel:${client.phone}`} className="inline-flex items-center gap-2 text-ink-mid hover:text-ink-amber-400 transition-colors">
+                  <Phone className="size-3.5 text-ink-amber-400" aria-hidden="true" />
                   {client.phone}
                 </a>
                 {phoneDigits.length >= 7 && (
@@ -165,21 +165,21 @@ export function ClientContactCard({ tenantId, tenantSlug, client, clientSinceLab
                     href={`https://wa.me/${phoneDigits}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors"
+                    className="inline-flex items-center gap-2 text-ink-mid hover:text-ink-emerald-400 transition-colors"
                   >
-                    <MessageSquare className="size-3.5 text-emerald-400" aria-hidden="true" />
+                    <MessageSquare className="size-3.5 text-ink-emerald-400" aria-hidden="true" />
                     WhatsApp
                   </a>
                 )}
               </>
             ) : (
-              <span className="inline-flex items-center gap-2 text-zinc-400">
+              <span className="inline-flex items-center gap-2 text-ink-muted">
                 <Phone className="size-3.5" aria-hidden="true" />
                 No phone on file
               </span>
             )}
           </div>
-          <p className="text-xs font-mono text-zinc-400">Client since {clientSinceLabel}</p>
+          <p className="text-xs font-mono text-ink-muted">Client since {clientSinceLabel}</p>
         </>
       )}
     </div>

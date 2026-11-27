@@ -109,17 +109,17 @@ export function PhotoUploader({ projectId, albums }: { projectId: string; albums
           if (e.dataTransfer.files.length) add(e.dataTransfer.files);
         }}
         className={`rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
-          dragging ? "border-amber-500 bg-amber-500/5" : "border-zinc-700 bg-zinc-900/40"
+          dragging ? "border-amber-500 bg-amber-500/5" : "border-line-strong bg-raised/40"
         }`}
       >
-        <ImageUp className="size-8 mx-auto text-zinc-400" aria-hidden />
-        <p className="mt-3 text-base font-semibold text-white">
+        <ImageUp className="size-8 mx-auto text-ink-muted" aria-hidden />
+        <p className="mt-3 text-base font-semibold text-ink">
           Drop photos here, or{" "}
-          <button type="button" onClick={() => inputRef.current?.click()} className="text-amber-400 hover:underline">
+          <button type="button" onClick={() => inputRef.current?.click()} className="text-ink-amber-400 hover:underline">
             browse
           </button>
         </p>
-        <p className="mt-1 text-sm text-zinc-400">JPG, PNG, WebP or TIFF, up to 50 MB each. They upload as soon as you add them.</p>
+        <p className="mt-1 text-sm text-ink-muted">JPG, PNG, WebP or TIFF, up to 50 MB each. They upload as soon as you add them.</p>
         <input
           ref={inputRef}
           type="file"
@@ -134,7 +134,7 @@ export function PhotoUploader({ projectId, albums }: { projectId: string; albums
         />
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-400">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-muted">
         {editingAlbum ? (
           <label className="flex items-center gap-2">
             <span>Album</span>
@@ -145,7 +145,7 @@ export function PhotoUploader({ projectId, albums }: { projectId: string; albums
               onChange={(e) => setAlbum(e.target.value)}
               onBlur={() => setEditingAlbum(false)}
               onKeyDown={(e) => e.key === "Enter" && setEditingAlbum(false)}
-              className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-500"
+              className="px-2.5 py-1 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500"
             />
             <datalist id="project-albums">
               {albums.map((a) => (
@@ -155,13 +155,13 @@ export function PhotoUploader({ projectId, albums }: { projectId: string; albums
           </label>
         ) : (
           <span>
-            Album: <span className="text-zinc-200">{album}</span> ·{" "}
-            <button type="button" onClick={() => setEditingAlbum(true)} className="text-amber-400 hover:underline">
+            Album: <span className="text-ink-soft">{album}</span> ·{" "}
+            <button type="button" onClick={() => setEditingAlbum(true)} className="text-ink-amber-400 hover:underline">
               Change
             </button>
           </span>
         )}
-        <button type="button" onClick={() => setShowVideo((v) => !v)} className="text-amber-400 hover:underline" aria-expanded={showVideo}>
+        <button type="button" onClick={() => setShowVideo((v) => !v)} className="text-ink-amber-400 hover:underline" aria-expanded={showVideo}>
           {showVideo ? "Hide video upload" : "Add a video"}
         </button>
         {rows.length > 0 && (
@@ -174,26 +174,26 @@ export function PhotoUploader({ projectId, albums }: { projectId: string; albums
       </div>
 
       {rows.length > 0 && (
-        <ul className="divide-y divide-zinc-800 rounded-xl border border-zinc-800 max-h-64 overflow-y-auto">
+        <ul className="divide-y divide-line rounded-xl border border-line max-h-64 overflow-y-auto">
           {rows.map((r) => (
             <li key={r.id} className="flex items-center gap-3 px-3 py-2 text-sm">
-              <span className="flex-1 min-w-0 truncate text-zinc-200">{r.file.name}</span>
+              <span className="flex-1 min-w-0 truncate text-ink-soft">{r.file.name}</span>
               {r.state === "uploading" || r.state === "queued" ? (
                 <span className="flex items-center gap-2 w-40 shrink-0">
-                  <span className="h-1.5 flex-1 rounded-full bg-zinc-800 overflow-hidden">
+                  <span className="h-1.5 flex-1 rounded-full bg-control overflow-hidden">
                     <span className="block h-full bg-amber-500 transition-[width]" style={{ width: `${r.progress}%` }} />
                   </span>
-                  <Loader2 className="size-4 animate-spin text-zinc-400" aria-label="Uploading" />
+                  <Loader2 className="size-4 animate-spin text-ink-muted" aria-label="Uploading" />
                 </span>
               ) : r.state === "done" ? (
-                <Check className="size-4 text-emerald-400 shrink-0" aria-label="Uploaded" />
+                <Check className="size-4 text-ink-emerald-400 shrink-0" aria-label="Uploaded" />
               ) : (
                 <span className="flex items-center gap-2 shrink-0">
-                  <span className="text-red-300 text-xs">{r.error}</span>
-                  <button type="button" onClick={() => void run([r])} className="inline-flex items-center gap-1 text-amber-400 hover:underline">
+                  <span className="text-ink-red-300 text-xs">{r.error}</span>
+                  <button type="button" onClick={() => void run([r])} className="inline-flex items-center gap-1 text-ink-amber-400 hover:underline">
                     <RotateCcw className="size-3.5" /> Retry
                   </button>
-                  <button type="button" onClick={() => setRows((rs) => rs.filter((x) => x.id !== r.id))} aria-label={`Dismiss ${r.file.name}`} className="grid size-10 shrink-0 place-items-center rounded-lg text-zinc-400 hover:text-white">
+                  <button type="button" onClick={() => setRows((rs) => rs.filter((x) => x.id !== r.id))} aria-label={`Dismiss ${r.file.name}`} className="grid size-10 shrink-0 place-items-center rounded-lg text-ink-muted hover:text-ink">
                     <X className="size-4" />
                   </button>
                 </span>
@@ -210,11 +210,11 @@ export function PhotoUploader({ projectId, albums }: { projectId: string; albums
 
 function VideoUpload({ projectId, album, onDone }: { projectId: string; album: string; onDone: () => void }) {
   const [busy, setBusy] = useState(false);
-  const field = "block w-full text-sm text-zinc-300 file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-white";
+  const field = "block w-full text-sm text-ink-mid file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-control file:text-ink";
 
   return (
     <form
-      className="rounded-xl border border-zinc-800 p-4 space-y-3"
+      className="rounded-xl border border-line p-4 space-y-3"
       onSubmit={async (e) => {
         e.preventDefault();
         const form = new FormData(e.currentTarget);
@@ -237,22 +237,22 @@ function VideoUpload({ projectId, album, onDone }: { projectId: string; album: s
         }
       }}
     >
-      <p className="text-sm text-zinc-400">A video needs two files: a review copy clients stream, and the master they download once it&apos;s released. MP4 or MOV, up to 200 MB each.</p>
+      <p className="text-sm text-ink-muted">A video needs two files: a review copy clients stream, and the master they download once it&apos;s released. MP4 or MOV, up to 200 MB each.</p>
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="space-y-1.5 block text-sm">
-          <span className="text-zinc-200">Title</span>
-          <input name="title" placeholder="Highlight film" className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500" />
+          <span className="text-ink-soft">Title</span>
+          <input name="title" placeholder="Highlight film" className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500" />
         </label>
         <label className="space-y-1.5 block text-sm">
-          <span className="text-zinc-200">Review copy</span>
+          <span className="text-ink-soft">Review copy</span>
           <input name="review" type="file" required accept="video/mp4,video/quicktime" className={field} />
         </label>
         <label className="space-y-1.5 block text-sm">
-          <span className="text-zinc-200">Master</span>
+          <span className="text-ink-soft">Master</span>
           <input name="master" type="file" required accept="video/mp4,video/quicktime" className={field} />
         </label>
       </div>
-      <button type="submit" disabled={busy} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-zinc-800 text-white hover:bg-zinc-700 disabled:opacity-50">
+      <button type="submit" disabled={busy} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-control text-ink hover:bg-control-strong disabled:opacity-50">
         {busy && <Loader2 className="size-4 animate-spin" />} Upload video
       </button>
     </form>

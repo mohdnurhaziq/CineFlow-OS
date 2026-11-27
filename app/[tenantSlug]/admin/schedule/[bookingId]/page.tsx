@@ -198,14 +198,14 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
         {/* Back link */}
         <Link
           href={studioPath(tenant.slug, "/admin/schedule")}
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors group"
+          className="inline-flex items-center gap-1.5 text-xs font-mono text-ink-muted hover:text-ink transition-colors group"
         >
           <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
           <span>Back to My Schedule</span>
         </Link>
 
         {/* Hero Card */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#121215] border border-zinc-800 shadow-xl space-y-6">
+        <div className="p-6 sm:p-8 rounded-2xl bg-panel border border-line shadow-xl space-y-6">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-5">
             <div className="space-y-2">
               <div className="flex items-center gap-2 flex-wrap">
@@ -220,30 +220,30 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
                   {booking.category.replace(/_/g, " ")}
                 </span>
 
-                <span className="text-xs font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2 py-0.5 rounded">
+                <span className="text-xs font-mono text-ink-muted bg-raised border border-line px-2 py-0.5 rounded">
                   #{booking.trackingCode}
                 </span>
 
                 {booking.packageName && (
-                  <span className="text-xs font-mono text-zinc-400 border border-zinc-800/60 px-2 py-0.5 rounded bg-zinc-900/40">
+                  <span className="text-xs font-mono text-ink-muted border border-line/60 px-2 py-0.5 rounded bg-raised/40">
                     {booking.packageName}
                   </span>
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-black text-ink tracking-tight">
                 {booking.packageName ? `${booking.packageName} Shoot Details` : `${booking.category} Shoot`}
               </h1>
 
-              <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-                <span>Client: <strong className="text-white">{booking.clientName}</strong></span>
+              <div className="flex items-center gap-2 text-xs font-mono text-ink-muted">
+                <span>Client: <strong className="text-ink">{booking.clientName}</strong></span>
                 <span>·</span>
-                <span>Discipline: <strong className="text-white">{booking.discipline}</strong></span>
+                <span>Discipline: <strong className="text-ink">{booking.discipline}</strong></span>
               </div>
             </div>
 
             <div className="flex flex-col items-start md:items-end gap-2 flex-shrink-0">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-xs font-mono font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-xs font-mono font-bold uppercase tracking-wide bg-emerald-500/15 text-ink-emerald-400 border-emerald-500/30">
                 <CheckCircle2 className="size-3.5" />
                 <span>{booking.status}</span>
               </span>
@@ -252,8 +252,8 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
                 className={cn(
                   "text-[11px] font-mono px-2 py-0.5 rounded border uppercase",
                   booking.depositPaid
-                    ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                    : "bg-amber-500/10 text-amber-400 border-amber-500/20"
+                    ? "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/20"
+                    : "bg-amber-500/10 text-ink-amber-400 border-amber-500/20"
                 )}
               >
                 Deposit: {booking.depositPaid ? `Paid (${money(depositAmount)})` : "Unpaid"}
@@ -267,40 +267,40 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
           {/* Left Column (2 Cols) */}
           <div className="lg:col-span-2 space-y-6">
             {/* Session Schedule & Location */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-4">
-              <div className="flex items-center gap-2 text-white font-bold text-sm border-b border-zinc-800/80 pb-3">
-                <CalendarClock className="size-4 text-amber-400" />
+            <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-4">
+              <div className="flex items-center gap-2 text-ink font-bold text-sm border-b border-line/80 pb-3">
+                <CalendarClock className="size-4 text-ink-amber-400" />
                 <h2>Appointment & Location</h2>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-1">
-                  <span className="text-[11px] font-mono uppercase text-zinc-400 block">Session Date & Time</span>
-                  <p className="text-base font-bold text-white font-mono">
+                <div className="p-4 rounded-xl bg-raised/60 border border-line space-y-1">
+                  <span className="text-[11px] font-mono uppercase text-ink-muted block">Session Date & Time</span>
+                  <p className="text-base font-bold text-ink font-mono">
                     {booking.slot ? `${booking.slot.startTime} – ${booking.slot.endTime}` : "Time to be confirmed"}
                   </p>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-ink-muted">
                     {booking.slot ? formatDay(booking.slot.date) : "Date TBD"}
                   </p>
                   {booking.project?.callSheets?.[0]?.generalCallTime && (
-                    <p className="text-xs font-mono text-amber-400 font-bold pt-1">
+                    <p className="text-xs font-mono text-ink-amber-400 font-bold pt-1">
                       ⏰ Crew Call Time: {booking.project.callSheets[0].generalCallTime}
                     </p>
                   )}
                 </div>
 
-                <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-1">
+                <div className="p-4 rounded-xl bg-raised/60 border border-line space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono uppercase text-zinc-400 block">Venue / Location</span>
-                    <a href={locationMapUrl} target="_blank" rel="noopener noreferrer" className="text-[11px] font-mono text-amber-400 hover:underline inline-flex items-center gap-1">
+                    <span className="text-[11px] font-mono uppercase text-ink-muted block">Venue / Location</span>
+                    <a href={locationMapUrl} target="_blank" rel="noopener noreferrer" className="text-[11px] font-mono text-ink-amber-400 hover:underline inline-flex items-center gap-1">
                       <span>Maps</span>
                       <ExternalLink className="size-2.5" />
                     </a>
                   </div>
-                  <p className="text-sm font-bold text-white line-clamp-1">{locationName}</p>
-                  <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2">{locationAddress}</p>
+                  <p className="text-sm font-bold text-ink line-clamp-1">{locationName}</p>
+                  <p className="text-xs text-ink-muted leading-relaxed line-clamp-2">{locationAddress}</p>
                   {booking.project?.callSheets?.[0]?.parkingNotes && (
-                    <p className="text-[11px] font-mono text-zinc-400 pt-0.5">
+                    <p className="text-[11px] font-mono text-ink-muted pt-0.5">
                       🚗 {booking.project.callSheets[0].parkingNotes}
                     </p>
                   )}
@@ -309,31 +309,31 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
             </div>
 
             {/* Package Scope & Deliverables */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-4">
-              <div className="flex items-center gap-2 text-white font-bold text-sm border-b border-zinc-800/80 pb-3">
-                <PackageIcon className="size-4 text-amber-400" />
+            <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-4">
+              <div className="flex items-center gap-2 text-ink font-bold text-sm border-b border-line/80 pb-3">
+                <PackageIcon className="size-4 text-ink-amber-400" />
                 <h2>Package Scope & Deliverables Promised</h2>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-xl bg-zinc-900/50 border border-zinc-800 space-y-1">
-                  <span className="text-[11px] font-mono uppercase text-zinc-400 block">Deliverables Expected</span>
-                  <p className="font-semibold text-zinc-200">
+                <div className="p-3.5 rounded-xl bg-raised/50 border border-line space-y-1">
+                  <span className="text-[11px] font-mono uppercase text-ink-muted block">Deliverables Expected</span>
+                  <p className="font-semibold text-ink-soft">
                     {booking.package?.deliverables || "Standard digital softcopy"}
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-zinc-900/50 border border-zinc-800 space-y-1">
-                  <span className="text-[11px] font-mono uppercase text-zinc-400 block">Turnaround Time</span>
-                  <p className="font-semibold text-zinc-200">
+                <div className="p-3.5 rounded-xl bg-raised/50 border border-line space-y-1">
+                  <span className="text-[11px] font-mono uppercase text-ink-muted block">Turnaround Time</span>
+                  <p className="font-semibold text-ink-soft">
                     {booking.package?.turnaround || "5–7 business days"}
                   </p>
                 </div>
               </div>
 
               {booking.package?.description && (
-                <div className="text-xs text-zinc-300 bg-zinc-900/40 p-3.5 rounded-xl border border-zinc-800/60 leading-relaxed">
-                  <strong className="text-white block mb-0.5">Scope:</strong>
+                <div className="text-xs text-ink-mid bg-raised/40 p-3.5 rounded-xl border border-line/60 leading-relaxed">
+                  <strong className="text-ink block mb-0.5">Scope:</strong>
                   {booking.package.description}
                 </div>
               )}
@@ -342,10 +342,10 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
             {/* Client Notes & Creative Brief */}
             {booking.creativeBrief && (
               <div className="p-5 sm:p-6 rounded-2xl bg-amber-500/5 border border-amber-500/20 space-y-2">
-                <span className="text-xs font-bold text-amber-400 font-mono uppercase tracking-wider block">
+                <span className="text-xs font-bold text-ink-amber-400 font-mono uppercase tracking-wider block">
                   Client Requests & Creative Brief
                 </span>
-                <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap italic">
+                <p className="text-xs sm:text-sm text-ink-soft leading-relaxed whitespace-pre-wrap italic">
                   &ldquo;{booking.creativeBrief}&rdquo;
                 </p>
               </div>
@@ -353,19 +353,19 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
 
             {/* Included Prints (if any) */}
             {booking.includedPrints.length > 0 && (
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-3">
-                <div className="flex items-center gap-2 text-white font-bold text-sm border-b border-zinc-800/80 pb-2">
-                  <Layers className="size-4 text-amber-400" />
+              <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-3">
+                <div className="flex items-center gap-2 text-ink font-bold text-sm border-b border-line/80 pb-2">
+                  <Layers className="size-4 text-ink-amber-400" />
                   <h2>Included Prints Promised ({booking.includedPrints.length})</h2>
                 </div>
                 <div className="space-y-2">
                   {booking.includedPrints.map((p) => (
-                    <div key={p.id} className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 flex items-center justify-between text-xs">
+                    <div key={p.id} className="p-3 rounded-xl bg-raised/60 border border-line flex items-center justify-between text-xs">
                       <div>
-                        <span className="font-bold text-white">{p.quantity}x {p.sizeName}</span>
-                        <span className="text-zinc-400 ml-2">Frame: {p.frameName}</span>
+                        <span className="font-bold text-ink">{p.quantity}x {p.sizeName}</span>
+                        <span className="text-ink-muted ml-2">Frame: {p.frameName}</span>
                       </div>
-                      {p.note && <span className="text-[11px] font-mono text-zinc-400">{p.note}</span>}
+                      {p.note && <span className="text-[11px] font-mono text-ink-muted">{p.note}</span>}
                     </div>
                   ))}
                 </div>
@@ -376,17 +376,17 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
           {/* Right Column (1 Col) */}
           <div className="space-y-6">
             {/* Client Contact Box */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-4">
-              <div className="flex items-center gap-2 text-white font-bold text-sm border-b border-zinc-800/80 pb-3">
-                <User className="size-4 text-amber-400" />
+            <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-4">
+              <div className="flex items-center gap-2 text-ink font-bold text-sm border-b border-line/80 pb-3">
+                <User className="size-4 text-ink-amber-400" />
                 <h2>Client Contact</h2>
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <p className="text-base font-bold text-white">{booking.clientName}</p>
-                  <p className="text-xs font-mono text-zinc-400">{booking.clientPhone}</p>
-                  <p className="text-xs text-zinc-400">{booking.clientEmail}</p>
+                  <p className="text-base font-bold text-ink">{booking.clientName}</p>
+                  <p className="text-xs font-mono text-ink-muted">{booking.clientPhone}</p>
+                  <p className="text-xs text-ink-muted">{booking.clientEmail}</p>
                 </div>
 
                 <div className="flex flex-col gap-2 pt-1">
@@ -396,7 +396,7 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
                         href={`tel:${booking.clientPhone.replace(/[^\d+]/g, "")}`}
                         className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "w-full justify-center text-xs font-mono flex items-center gap-1.5")}
                       >
-                        <Phone className="size-3.5 text-emerald-400" />
+                        <Phone className="size-3.5 text-ink-emerald-400" />
                         <span>Call Client</span>
                       </a>
 
@@ -406,7 +406,7 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
                         rel="noopener noreferrer"
                         className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "w-full justify-center text-xs font-mono flex items-center gap-1.5")}
                       >
-                        <MessageCircle className="size-3.5 text-emerald-400" />
+                        <MessageCircle className="size-3.5 text-ink-emerald-400" />
                         <span>Chat via WhatsApp</span>
                       </a>
                     </>
@@ -417,7 +417,7 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
                       href={`mailto:${booking.clientEmail}`}
                       className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "w-full justify-center text-xs font-mono flex items-center gap-1.5")}
                     >
-                      <Mail className="size-3.5 text-blue-400" />
+                      <Mail className="size-3.5 text-ink-blue-400" />
                       <span>Send Email</span>
                     </a>
                   )}
@@ -426,17 +426,17 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
             </div>
 
             {/* Assigned Photographers & Crew */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-3">
-              <div className="flex items-center gap-2 text-white font-bold text-sm border-b border-zinc-800/80 pb-2">
-                <Camera className="size-4 text-amber-400" />
+            <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-3">
+              <div className="flex items-center gap-2 text-ink font-bold text-sm border-b border-line/80 pb-2">
+                <Camera className="size-4 text-ink-amber-400" />
                 <h2>Assigned Crew</h2>
               </div>
 
               <div className="space-y-2">
                 {booking.assignments.map((a) => (
-                  <div key={a.userId} className="p-2.5 rounded-lg bg-zinc-900/60 border border-zinc-800 flex items-center justify-between text-xs font-mono">
-                    <span className="font-semibold text-white">{a.user.name}</span>
-                    <span className="text-[11px] text-zinc-400 bg-zinc-800 px-2 py-0.5 rounded">
+                  <div key={a.userId} className="p-2.5 rounded-lg bg-raised/60 border border-line flex items-center justify-between text-xs font-mono">
+                    <span className="font-semibold text-ink">{a.user.name}</span>
+                    <span className="text-[11px] text-ink-muted bg-control px-2 py-0.5 rounded">
                       {a.user.teamRole?.name || (a.user.role === "STUDIO_OWNER" ? "Studio Owner" : "Photographer")}
                     </span>
                   </div>
@@ -446,16 +446,16 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
 
             {/* Production Project & Actions */}
             {booking.project && (
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-3">
-                <div className="flex items-center gap-2 text-white font-bold text-sm border-b border-zinc-800/80 pb-2">
-                  <Images className="size-4 text-amber-400" />
+              <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-3">
+                <div className="flex items-center gap-2 text-ink font-bold text-sm border-b border-line/80 pb-2">
+                  <Images className="size-4 text-ink-amber-400" />
                   <h2>Production & Gallery</h2>
                 </div>
 
                 <div className="text-xs space-y-1">
-                  <span className="text-zinc-400 font-mono block">Project #{booking.project.projectNumber}</span>
-                  <p className="font-semibold text-white">{booking.project.title}</p>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-zinc-300 inline-block uppercase">
+                  <span className="text-ink-muted font-mono block">Project #{booking.project.projectNumber}</span>
+                  <p className="font-semibold text-ink">{booking.project.title}</p>
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-control border border-line-strong text-ink-mid inline-block uppercase">
                     Status: {booking.project.status}
                   </span>
                 </div>

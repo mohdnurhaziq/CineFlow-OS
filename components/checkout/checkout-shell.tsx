@@ -307,10 +307,10 @@ export function CheckoutShell({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Page Title */}
       <div className="mb-8 space-y-1">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-ink-amber-400">
           CHECKOUT · {tenant.name.toUpperCase()}
         </span>
-        <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+        <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
           {slot ? "Book your session" : "Pay your invoice"}
         </h1>
       </div>
@@ -330,7 +330,7 @@ export function CheckoutShell({
         {/* Right Column: Intake & Payment Forms (7 cols) */}
         <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
           {needsPackage && (
-            <div className="p-6 rounded-2xl border border-zinc-800 bg-[#121215] shadow-xl">
+            <div className="p-6 rounded-2xl border border-line bg-panel shadow-xl">
               <PackagePicker
                 packages={packages}
                 value={packageId}
@@ -342,30 +342,30 @@ export function CheckoutShell({
 
           {/* Client Information Section (Shown for slot bookings or unpopulated invoice) */}
           {!isDirectInvoice && (
-            <div className="p-6 rounded-2xl border border-zinc-800 bg-[#121215] space-y-4 shadow-xl">
-              <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-                <span className="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">
+            <div className="p-6 rounded-2xl border border-line bg-panel space-y-4 shadow-xl">
+              <div className="flex items-center justify-between border-b border-line pb-3">
+                <span className="text-xs font-mono uppercase tracking-wider text-ink-amber-400 font-bold">
                   Step 1: Your details
                 </span>
-                <span className="text-[11px] font-mono text-zinc-400">
+                <span className="text-[11px] font-mono text-ink-muted">
                   So the studio can reach you
                 </span>
               </div>
 
               <div className="space-y-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                     Full Name *
                   </label>
                   <div className="relative">
-                    <User className="absolute left-3.5 top-2.5 size-4 text-zinc-400" />
+                    <User className="absolute left-3.5 top-2.5 size-4 text-ink-muted" />
                     <input
                       type="text"
                       placeholder="e.g. Maya Farhan"
                       value={clientInfo.name}
                       onChange={(e) => setClientInfo((prev) => ({ ...prev, name: e.target.value }))}
                       readOnly={identityLocked}
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-xs focus:outline-none focus:border-amber-500"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-line-strong bg-raised text-ink text-xs focus:outline-none focus:border-amber-500"
                       required
                     />
                   </div>
@@ -373,36 +373,36 @@ export function CheckoutShell({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                       Email Address *
                     </label>
                     <div className="relative">
-                      <Mail className="absolute left-3.5 top-2.5 size-4 text-zinc-400" />
+                      <Mail className="absolute left-3.5 top-2.5 size-4 text-ink-muted" />
                       <input
                         type="email"
                         placeholder="e.g. maya@example.com"
                         value={clientInfo.email}
                         onChange={(e) => setClientInfo((prev) => ({ ...prev, email: e.target.value }))}
                       readOnly={identityLocked}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-xs focus:outline-none focus:border-amber-500"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-line-strong bg-raised text-ink text-xs focus:outline-none focus:border-amber-500"
                         required
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                       Mobile Phone *
                     </label>
                     <div className="relative">
-                      <Phone className="absolute left-3.5 top-2.5 size-4 text-zinc-400" />
+                      <Phone className="absolute left-3.5 top-2.5 size-4 text-ink-muted" />
                       <input
                         type="tel"
                         placeholder="e.g. +60 12-345 6789"
                         value={clientInfo.phone}
                         onChange={(e) => setClientInfo((prev) => ({ ...prev, phone: e.target.value }))}
                       readOnly={identityLocked}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-xs font-mono focus:outline-none focus:border-amber-500"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-line-strong bg-raised text-ink text-xs font-mono focus:outline-none focus:border-amber-500"
                         required
                       />
                     </div>
@@ -410,7 +410,7 @@ export function CheckoutShell({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                     Notes for the studio (optional)
                   </label>
                   <textarea
@@ -418,7 +418,7 @@ export function CheckoutShell({
                     placeholder="Brief description of wardrobe, mood, or deliverables requested..."
                     value={clientInfo.brief}
                     onChange={(e) => setClientInfo((prev) => ({ ...prev, brief: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-xs focus:outline-none focus:border-amber-500 resize-none font-sans"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-line-strong bg-raised text-ink text-xs focus:outline-none focus:border-amber-500 resize-none font-sans"
                   />
                 </div>
               </div>
@@ -426,29 +426,29 @@ export function CheckoutShell({
           )}
 
           {/* Payment Method Selector & Interactive Forms */}
-          <div className="p-6 rounded-2xl border border-zinc-800 bg-[#121215] space-y-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-              <span className="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">
+          <div className="p-6 rounded-2xl border border-line bg-panel space-y-6 shadow-xl">
+            <div className="flex items-center justify-between border-b border-line pb-3">
+              <span className="text-xs font-mono uppercase tracking-wider text-ink-amber-400 font-bold">
                 {isDirectInvoice ? "Choose how to pay" : "Step 2: Choose Payment Method"}
               </span>
             </div>
 
             {needsPackage && !chosenPackage ? (
-              <p className="py-6 text-center text-xs text-zinc-400">
+              <p className="py-6 text-center text-xs text-ink-muted">
                 Choose a package above to see your deposit and payment options.
               </p>
             ) : (
             <>
             {/* Payment Method Tabs */}
-            <div className={`grid ${cardMode === "OFF" ? "grid-cols-2" : "grid-cols-3"} gap-2.5 p-1 rounded-xl bg-[#18181b] border border-zinc-800`}>
+            <div className={`grid ${cardMode === "OFF" ? "grid-cols-2" : "grid-cols-3"} gap-2.5 p-1 rounded-xl bg-raised border border-line`}>
               {cardMode !== "OFF" && (
               <button
                 type="button"
                 onClick={() => setActiveTab("CARD")}
                 className={`py-2.5 px-3 rounded-lg text-xs font-medium font-mono flex items-center justify-center gap-2 transition-all cursor-pointer ${
                   activeTab === "CARD"
-                    ? "bg-amber-500 text-black font-bold shadow-md"
-                    : "text-zinc-400 hover:text-white hover:bg-zinc-800/60"
+                    ? "bg-amber-500 text-on-accent font-bold shadow-md"
+                    : "text-ink-muted hover:text-ink hover:bg-control/60"
                 }`}
               >
                 <CreditCard className="size-4" />
@@ -462,8 +462,8 @@ export function CheckoutShell({
                 onClick={() => setActiveTab("QR_CODE")}
                 className={`py-2.5 px-3 rounded-lg text-xs font-medium font-mono flex items-center justify-center gap-2 transition-all cursor-pointer ${
                   activeTab === "QR_CODE"
-                    ? "bg-amber-500 text-black font-bold shadow-md"
-                    : "text-zinc-400 hover:text-white hover:bg-zinc-800/60"
+                    ? "bg-amber-500 text-on-accent font-bold shadow-md"
+                    : "text-ink-muted hover:text-ink hover:bg-control/60"
                 }`}
               >
                 <QrCode className="size-4" />
@@ -476,8 +476,8 @@ export function CheckoutShell({
                 onClick={() => setActiveTab("CASH")}
                 className={`py-2.5 px-3 rounded-lg text-xs font-medium font-mono flex items-center justify-center gap-2 transition-all cursor-pointer ${
                   activeTab === "CASH"
-                    ? "bg-amber-500 text-black font-bold shadow-md"
-                    : "text-zinc-400 hover:text-white hover:bg-zinc-800/60"
+                    ? "bg-amber-500 text-on-accent font-bold shadow-md"
+                    : "text-ink-muted hover:text-ink hover:bg-control/60"
                 }`}
               >
                 <Banknote className="size-4" />

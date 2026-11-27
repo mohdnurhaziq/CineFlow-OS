@@ -27,7 +27,7 @@ function ModalShell({ labelledBy, onClose, children }: { labelledBy: string; onC
   const dialog = useDialog(true, onClose);
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -35,7 +35,7 @@ function ModalShell({ labelledBy, onClose, children }: { labelledBy: string; onC
       <div
         {...dialog}
         aria-labelledby={labelledBy}
-        className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-800 bg-[#121215] p-5 sm:p-6 shadow-2xl"
+        className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-panel p-5 sm:p-6 shadow-2xl"
       >
         {children}
       </div>
@@ -48,10 +48,10 @@ function InviteLinkPanel({ sent, onDone }: { sent: InviteSent; onDone: () => voi
   const emailed = sent.emailDelivery === "SENT";
   return (
     <div className="space-y-5">
-      <h2 id="team-invite-link-title" className="text-base font-semibold text-white">
+      <h2 id="team-invite-link-title" className="text-base font-semibold text-ink">
         Link for {sent.name}
       </h2>
-      <p role="status" className={`flex gap-2.5 text-sm ${emailed ? "text-emerald-300" : "text-amber-300"}`}>
+      <p role="status" className={`flex gap-2.5 text-sm ${emailed ? "text-ink-emerald-300" : "text-ink-amber-300"}`}>
         {emailed ? <CheckCircle2 className="size-4 mt-0.5 shrink-0" aria-hidden="true" /> : <MailWarning className="size-4 mt-0.5 shrink-0" aria-hidden="true" />}
         <span>
           {emailed
@@ -163,7 +163,7 @@ export function TeamMemberDialog({
   return (
     <ModalShell labelledBy="team-member-title" onClose={onClose}>
       <form onSubmit={submit} className="space-y-5">
-        <h2 id="team-member-title" className="text-base font-semibold text-white">
+        <h2 id="team-member-title" className="text-base font-semibold text-ink">
           {member ? `Edit ${member.name}` : "Invite team member"}
         </h2>
         <div>
@@ -175,7 +175,7 @@ export function TeamMemberDialog({
         {member ? (
           <div>
             <p className={labelCls}>Email</p>
-            <p className="text-sm text-zinc-300 break-all">{member.email}</p>
+            <p className="text-sm text-ink-mid break-all">{member.email}</p>
           </div>
         ) : (
           <div>
@@ -211,8 +211,8 @@ export function TeamMemberDialog({
           <label className="flex gap-3 cursor-pointer">
             <input type="checkbox" className="mt-1 accent-amber-500" checked={extrasOn} onChange={(e) => setExtrasOn(e.target.checked)} />
             <span>
-              <span className="block text-sm font-medium text-white">Extra access for this person</span>
-              <span className="block text-xs text-zinc-400 mt-0.5 leading-relaxed">
+              <span className="block text-sm font-medium text-ink">Extra access for this person</span>
+              <span className="block text-xs text-ink-muted mt-0.5 leading-relaxed">
                 On top of {role ? role.name : "their role"}. Only higher levels are offered; what the role already gives stays.
               </span>
             </span>

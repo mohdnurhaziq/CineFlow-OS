@@ -159,9 +159,9 @@ export function SlotTable({
 
   if (slots.length === 0) {
     return (
-      <div className="p-8 text-center rounded-2xl border border-zinc-800 bg-[#0d0d10]">
-        <p className="text-sm text-zinc-400">No calendar booking slots found matching filters.</p>
-        <p className="text-xs text-zinc-400 mt-1">Use &quot;New Slot&quot; or &quot;Batch Generate&quot; to populate studio availability.</p>
+      <div className="p-8 text-center rounded-2xl border border-line bg-sunken">
+        <p className="text-sm text-ink-muted">No calendar booking slots found matching filters.</p>
+        <p className="text-xs text-ink-muted mt-1">Use &quot;New Slot&quot; or &quot;Batch Generate&quot; to populate studio availability.</p>
       </div>
     );
   }
@@ -169,7 +169,7 @@ export function SlotTable({
   return (
     <div className="space-y-3">
       {errorMessage && (
-        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
+        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-ink-red-400 text-xs">
           {errorMessage}
         </div>
       )}
@@ -177,7 +177,7 @@ export function SlotTable({
       {/* Batch Actions Bar */}
       {canManage && selectedIds.length > 0 && (
         <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between animate-in fade-in-0">
-          <span className="text-xs font-mono text-amber-300">
+          <span className="text-xs font-mono text-ink-amber-300">
             {selectedIds.length} slot(s) selected
           </span>
           <div className="flex items-center gap-2">
@@ -185,7 +185,7 @@ export function SlotTable({
               type="button"
               onClick={handleBatchDelete}
               disabled={isBatchDeleting}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-red-500/20 text-red-400 border border-red-500/30 hover:bg-red-500/30 transition-colors disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-red-500/20 text-ink-red-400 border border-red-500/30 hover:bg-red-500/30 transition-colors disabled:opacity-50"
             >
               {isBatchDeleting ? (
                 <Loader2 className="size-3.5 animate-spin" />
@@ -197,7 +197,7 @@ export function SlotTable({
             <button
               type="button"
               onClick={() => setSelectedIds([])}
-              className="text-xs font-mono text-zinc-400 hover:text-white px-2 py-1"
+              className="text-xs font-mono text-ink-muted hover:text-ink px-2 py-1"
             >
               Deselect All
             </button>
@@ -206,10 +206,10 @@ export function SlotTable({
       )}
 
       {/* Table Container */}
-      <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] overflow-hidden">
+      <div className="rounded-2xl border border-line bg-sunken overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-zinc-300">
-            <thead className="text-[11px] font-mono uppercase bg-zinc-900/60 text-zinc-400 border-b border-zinc-800">
+          <table className="w-full text-left text-sm text-ink-mid">
+            <thead className="text-[11px] font-mono uppercase bg-raised/60 text-ink-muted border-b border-line">
               <tr>
                 <th scope="col" className="px-4 py-3 w-8">
                   {canManage && (
@@ -217,7 +217,7 @@ export function SlotTable({
                       type="checkbox"
                       checked={selectedIds.length === slots.length && slots.length > 0}
                       onChange={toggleSelectAll}
-                      className="rounded border-zinc-700 bg-zinc-900 text-amber-500 focus:ring-0"
+                      className="rounded border-line-strong bg-raised text-ink-amber-500 focus:ring-0"
                     />
                   )}
                 </th>
@@ -226,10 +226,10 @@ export function SlotTable({
                 <th scope="col" className="px-4 py-3">Pricing</th>
                 <th scope="col" className="px-4 py-3">Status / Booking Info</th>
                 {/* Actions stay pinned on the right when the table scrolls sideways on phones. */}
-                <th scope="col" className="px-4 py-3 text-right sticky right-0 bg-[#141417]">Actions</th>
+                <th scope="col" className="px-4 py-3 text-right sticky right-0 bg-panel">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60 font-mono text-xs">
+            <tbody className="divide-y divide-line/60 font-mono text-xs">
               {slots.map((slot) => {
                 const dateStr = formatSlotDate(slot.date, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
                 const categoryObj = categories.find((c) => c.slug === slot.category);
@@ -246,7 +246,7 @@ export function SlotTable({
                 return (
                   <tr
                     key={slot.id}
-                    className={`hover:bg-zinc-900/30 transition-colors ${
+                    className={`hover:bg-raised/30 transition-colors ${
                       isSelected ? "bg-amber-500/5" : ""
                     } ${pastOpen ? "opacity-60" : ""}`}
                   >
@@ -256,16 +256,16 @@ export function SlotTable({
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelect(slot.id)}
-                          className="rounded border-zinc-700 bg-zinc-900 text-amber-500 focus:ring-0"
+                          className="rounded border-line-strong bg-raised text-ink-amber-500 focus:ring-0"
                         />
                       )}
                     </td>
 
                     {/* Date & Time */}
                     <td className="px-4 py-3 font-sans">
-                      <div className="font-bold text-white text-xs whitespace-nowrap">{dateStr}</div>
-                      <div className="text-[11px] font-mono text-zinc-400 mt-0.5 flex items-start gap-1">
-                        <Clock className="size-3 mt-0.5 shrink-0 text-amber-400" />
+                      <div className="font-bold text-ink text-xs whitespace-nowrap">{dateStr}</div>
+                      <div className="text-[11px] font-mono text-ink-muted mt-0.5 flex items-start gap-1">
+                        <Clock className="size-3 mt-0.5 shrink-0 text-ink-amber-400" />
                         <span className="flex flex-wrap gap-x-1">
                           <span className="whitespace-nowrap">{slot.startTime} –</span>
                           <span className="whitespace-nowrap">{slot.endTime}</span>
@@ -275,12 +275,12 @@ export function SlotTable({
 
                     {/* Category */}
                     <td className="px-4 py-3 font-sans whitespace-nowrap">
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-mono bg-zinc-800 text-zinc-300 border border-zinc-700">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-mono bg-control text-ink-mid border border-line-strong">
                         {categoryObj?.badgeIcon ? `${categoryObj.badgeIcon} ` : ""}
                         {categoryObj?.name || slot.category}
                       </span>
                       {slot.campaignTitle && (
-                        <div className="text-[11px] text-zinc-400 mt-1 truncate max-w-[150px]">
+                        <div className="text-[11px] text-ink-muted mt-1 truncate max-w-[150px]">
                           {slot.campaignTitle}
                         </div>
                       )}
@@ -290,27 +290,27 @@ export function SlotTable({
                     <td className="px-4 py-3">
                       {slot.booking?.moneyHidden ? (
                         // No Invoices access: what was booked, without what the client pays.
-                        <div className="text-zinc-300 text-xs">{slot.booking.packageName ?? "Booked"}</div>
+                        <div className="text-ink-mid text-xs">{slot.booking.packageName ?? "Booked"}</div>
                       ) : slot.booking && (slot.booking.packageName || slot.booking.sessionPrice != null) ? (
                         // Booked: show what the client is actually paying, not the slot's default rate.
                         <>
-                          <div className="text-white font-medium">
+                          <div className="text-ink font-medium">
                             {slot.booking.sessionPrice != null ? formatPrice(slot.booking.sessionPrice) : "Price not set"}
                           </div>
-                          <div className="text-[11px] text-zinc-400">
+                          <div className="text-[11px] text-ink-muted">
                             Dep: {formatPrice(slot.booking.depositAmount ?? 0)}
                             {slot.booking.packageName ? ` · ${slot.booking.packageName}` : ""}
                           </div>
                         </>
                       ) : slot.price > 0 ? (
                         <>
-                          <div className="text-white font-medium">{formatPrice(slot.price)}</div>
-                          <div className="text-[11px] text-zinc-400">Dep: {formatPrice(slot.depositRequired)}</div>
+                          <div className="text-ink font-medium">{formatPrice(slot.price)}</div>
+                          <div className="text-[11px] text-ink-muted">Dep: {formatPrice(slot.depositRequired)}</div>
                         </>
                       ) : (
                         <>
-                          <div className="text-zinc-300 text-xs">By package</div>
-                          <div className="text-[11px] text-zinc-400">Dep: {formatPrice(slot.depositRequired)} if none</div>
+                          <div className="text-ink-mid text-xs">By package</div>
+                          <div className="text-[11px] text-ink-muted">Dep: {formatPrice(slot.depositRequired)} if none</div>
                         </>
                       )}
                     </td>
@@ -318,26 +318,26 @@ export function SlotTable({
                     {/* Status Pill & Details */}
                     <td className="px-4 py-3 font-sans">
                       {slot.status === "AVAILABLE" && pastOpen && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-zinc-800 text-zinc-400 border border-zinc-700">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-control text-ink-muted border border-line-strong">
                           <Clock className="size-3" /> Passed · not booked
                         </span>
                       )}
                       {slot.status === "AVAILABLE" && !pastOpen && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-ink-emerald-400 border border-emerald-500/20">
                           <CheckCircle className="size-3" /> Available
                         </span>
                       )}
 
                       {slot.status === "HELD" && (
                         <div className="space-y-1">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-ink-amber-300 border border-amber-500/40 animate-pulse">
                             <Clock className="size-3" /> Held in Checkout
                           </span>
                           {canManage && (
                             <button
                               type="button"
                               onClick={() => onForceRelease(slot)}
-                              className="block text-[11px] font-mono text-amber-400 hover:underline"
+                              className="block text-[11px] font-mono text-ink-amber-400 hover:underline"
                             >
                               Force release hold
                             </button>
@@ -347,7 +347,7 @@ export function SlotTable({
 
                       {slot.status === "PENDING_VERIFICATION" && (
                         <div className="space-y-0.5">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-blue-500/10 text-ink-blue-400 border border-blue-500/20">
                             Awaiting verification
                           </span>
                           {slot.booking && (
@@ -358,7 +358,7 @@ export function SlotTable({
 
                       {slot.status === "BOOKED" && (
                         <div className="space-y-0.5">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-purple-500/10 text-ink-purple-400 border border-purple-500/20">
                             Booked Session
                           </span>
                           {slot.booking && <BookingClientLink slot={slot} onViewBooking={onViewBooking} />}
@@ -366,14 +366,14 @@ export function SlotTable({
                       )}
 
                       {slot.status === "BLOCKED" && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-zinc-800 text-zinc-400 border border-zinc-700">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-control text-ink-muted border border-line-strong">
                           <Lock className="size-3" /> Blocked / Blackout
                         </span>
                       )}
                     </td>
 
                     {/* Actions */}
-                    <td className="px-4 py-3 text-right sticky right-0 bg-[#0f0f12]">
+                    <td className="px-4 py-3 text-right sticky right-0 bg-sunken">
                       {canManage && (
                       <div className="flex items-center justify-end gap-1">
                         {/* Book on behalf of a customer */}
@@ -381,7 +381,7 @@ export function SlotTable({
                           <button
                             type="button"
                             onClick={() => onBookForCustomer(slot)}
-                            className="p-1.5 rounded-lg text-amber-400 hover:bg-amber-500/20 transition-colors"
+                            className="p-1.5 rounded-lg text-ink-amber-400 hover:bg-amber-500/20 transition-colors"
                             title="Book for Customer"
                           >
                             <CalendarPlus className="size-3.5" />
@@ -394,13 +394,13 @@ export function SlotTable({
                             type="button"
                             onClick={() => handleToggleBlock(slot)}
                             disabled={togglingBlockId === slot.id}
-                            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+                            className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-control transition-colors"
                             title={slot.status === "BLOCKED" ? "Unblock Slot" : "Block Slot"}
                           >
                             {togglingBlockId === slot.id ? (
                               <Loader2 className="size-3.5 animate-spin" />
                             ) : slot.status === "BLOCKED" ? (
-                              <Unlock className="size-3.5 text-amber-400" />
+                              <Unlock className="size-3.5 text-ink-amber-400" />
                             ) : (
                               <Lock className="size-3.5" />
                             )}
@@ -412,7 +412,7 @@ export function SlotTable({
                           <button
                             type="button"
                             onClick={() => onForceRelease(slot)}
-                            className="p-1.5 rounded-lg text-amber-400 hover:bg-amber-500/20 transition-colors"
+                            className="p-1.5 rounded-lg text-ink-amber-400 hover:bg-amber-500/20 transition-colors"
                             title="Force Release Hold"
                           >
                             <AlertTriangle className="size-3.5" />
@@ -424,7 +424,7 @@ export function SlotTable({
                           type="button"
                           onClick={() => onEdit(slot)}
                           disabled={!!lockedReason}
-                          className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                          className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-control transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                           title={lockedReason ?? "Edit Slot"}
                           aria-label={lockedReason ? `Edit Slot: ${lockedReason}` : "Edit Slot"}
                         >
@@ -436,7 +436,7 @@ export function SlotTable({
                           type="button"
                           onClick={() => handleDelete(slot)}
                           disabled={deletingId === slot.id || !!lockedReason}
-                          className="p-1.5 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                          className="p-1.5 rounded-lg text-ink-muted hover:text-ink-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                           title={lockedReason ?? "Delete Slot"}
                           aria-label={lockedReason ? `Delete Slot: ${lockedReason}` : "Delete Slot"}
                         >
@@ -474,19 +474,19 @@ function BookingClientLink({
   const name = slot.booking?.clientName;
   const content = (
     <>
-      {withIcon && <User className="size-3 text-zinc-400" />}
+      {withIcon && <User className="size-3 text-ink-muted" />}
       <span>{name}</span>
     </>
   );
   if (!onViewBooking) {
-    return <div className="text-[11px] text-zinc-300 font-medium flex items-center gap-1">{content}</div>;
+    return <div className="text-[11px] text-ink-mid font-medium flex items-center gap-1">{content}</div>;
   }
   return (
     <button
       type="button"
       onClick={() => onViewBooking(slot)}
       title="View booking details"
-      className="text-[11px] text-zinc-200 font-medium flex items-center gap-1 underline decoration-zinc-600 underline-offset-2 hover:text-amber-400 hover:decoration-amber-400 transition-colors"
+      className="text-[11px] text-ink-soft font-medium flex items-center gap-1 underline decoration-line-bold underline-offset-2 hover:text-ink-amber-400 hover:decoration-amber-400 transition-colors"
     >
       {content}
     </button>

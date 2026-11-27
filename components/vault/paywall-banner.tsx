@@ -30,7 +30,7 @@ export function PaywallBanner({
   );
 
   return (
-    <div className="relative rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-950/30 via-[#15151a] to-[#121215] p-6 sm:p-7 shadow-2xl overflow-hidden animate-fadeIn">
+    <div className="relative rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-950/30 via-panel to-panel p-6 sm:p-7 shadow-2xl overflow-hidden animate-fadeIn">
       {/* Background Ambient Glow */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -38,17 +38,17 @@ export function PaywallBanner({
         {/* Left Information */}
         <div className="space-y-3 max-w-2xl">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono uppercase font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center gap-1.5">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono uppercase font-bold bg-amber-500/10 text-ink-amber-400 border border-amber-500/30 flex items-center gap-1.5">
               <Lock className="size-3" />
               Final Balance Due
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
             {filesReleased ? "Your photos are ready. The balance is still due" : "Pay the balance to download your photos"}
           </h2>
 
-          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-sans">
+          <p className="text-xs sm:text-sm text-ink-mid leading-relaxed font-sans">
             {filesReleased
               ? "You can view and download the full-resolution files below now. Please pay the remaining balance when you can."
               : "You can view watermarked previews and pick your favourites below. The full-resolution files unlock as soon as the balance is paid."}
@@ -56,12 +56,12 @@ export function PaywallBanner({
         </div>
 
         {/* Right CTA & Price Box */}
-        <div className="shrink-0 flex flex-col sm:items-end justify-between gap-3 p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
+        <div className="shrink-0 flex flex-col sm:items-end justify-between gap-3 p-4 rounded-xl bg-raised/60 border border-line/80">
           <div>
-            <span className="text-[11px] font-mono uppercase text-zinc-400 block text-left sm:text-right">
+            <span className="text-[11px] font-mono uppercase text-ink-muted block text-left sm:text-right">
               Balance due
             </span>
-            <div className="text-3xl font-bold font-mono tabular-nums text-amber-400 tracking-tight text-left sm:text-right">
+            <div className="text-3xl font-bold font-mono tabular-nums text-ink-amber-400 tracking-tight text-left sm:text-right">
               {formatMoney(currency, balanceAmount)}
             </div>
           </div>

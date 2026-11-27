@@ -158,16 +158,16 @@ export function PrintSizeDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in-0">
-      <div {...dialog} aria-labelledby="print-size-dialog-title" className="relative w-full max-w-md rounded-2xl border border-zinc-800 bg-[#0d0d10] p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm animate-in fade-in-0">
+      <div {...dialog} aria-labelledby="print-size-dialog-title" className="relative w-full max-w-md rounded-2xl border border-line bg-sunken p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
+        <div className="flex items-center justify-between pb-4 border-b border-line">
           <div>
-            <h3 id="print-size-dialog-title" className="text-base font-bold text-white tracking-tight flex items-center gap-2">
-              {isEditing ? <Edit2 className="size-4 text-amber-400" /> : <Plus className="size-4 text-amber-400" />}
+            <h3 id="print-size-dialog-title" className="text-base font-bold text-ink tracking-tight flex items-center gap-2">
+              {isEditing ? <Edit2 className="size-4 text-ink-amber-400" /> : <Plus className="size-4 text-ink-amber-400" />}
               <span>{isEditing ? "Edit Print Dimension" : "Add Print Dimension"}</span>
             </h3>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Available sizes scale to scale in the living room visualizer
             </p>
           </div>
@@ -177,7 +177,7 @@ export function PrintSizeDialog({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="space-y-4 pt-4">
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-ink-red-400 text-xs flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
@@ -185,7 +185,7 @@ export function PrintSizeDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Size Code * (e.g. 12R)
               </label>
               <input
@@ -194,12 +194,12 @@ export function PrintSizeDialog({
                 value={code}
                 onChange={(e) => handleCodeChange(e.target.value)}
                 placeholder="12R"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors uppercase"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors uppercase"
               />
             </div>
 
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Base Print Price ({currency}) *
               </label>
               <input
@@ -210,13 +210,13 @@ export function PrintSizeDialog({
                 value={basePrice}
                 onChange={(e) => setBasePrice(e.target.value)}
                 placeholder="85"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-mono text-zinc-400 block mb-1">
+            <label className="text-xs font-mono text-ink-muted block mb-1">
               Display Name *
             </label>
             <input
@@ -225,13 +225,13 @@ export function PrintSizeDialog({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="12R (12 x 18 in)"
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+              className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Width (Inches) *
               </label>
               <input
@@ -242,12 +242,12 @@ export function PrintSizeDialog({
                 value={widthInches}
                 onChange={(e) => handleWidthChange(e.target.value)}
                 placeholder="12"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
 
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Height (Inches) *
               </label>
               <input
@@ -258,18 +258,18 @@ export function PrintSizeDialog({
                 value={heightInches}
                 onChange={(e) => handleHeightChange(e.target.value)}
                 placeholder="18"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-line">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-lg text-xs font-mono text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+              className="px-4 py-2 rounded-lg text-xs font-mono text-ink-muted hover:text-ink hover:bg-control transition-colors"
             >
               Cancel
             </button>

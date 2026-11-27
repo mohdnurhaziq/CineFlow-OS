@@ -109,14 +109,14 @@ export default async function BookingPage({ params, searchParams }: BookingPageP
   const open = await bookingsOpen(tenant.id);
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] selection:bg-amber-500/20 selection:text-amber-400">
+    <div className="min-h-screen bg-page text-ink selection:bg-amber-500/20 selection:text-ink-amber-400">
       {/* A client keeps their account's bar while booking; visitors and the team see the website's. */}
       <StudioPageHeader tenantSlug={tenant.slug} staffView="website" />
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {!open ? (
-          <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-8 text-center space-y-2">
-            <h1 className="text-lg font-semibold text-white">{tenant.name}</h1>
-            <p className="text-sm text-zinc-400">{BOOKINGS_CLOSED_MESSAGE}</p>
+          <div className="rounded-2xl border border-line bg-sunken p-8 text-center space-y-2">
+            <h1 className="text-lg font-semibold text-ink">{tenant.name}</h1>
+            <p className="text-sm text-ink-muted">{BOOKINGS_CLOSED_MESSAGE}</p>
           </div>
         ) : (
         <CinemaBookingShell

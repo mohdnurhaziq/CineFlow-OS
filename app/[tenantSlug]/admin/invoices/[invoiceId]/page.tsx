@@ -63,7 +63,7 @@ export default async function AdminInvoicePage({ params }: AdminInvoicePageProps
             {doc.status === "PENDING_VERIFICATION" && (
               <Link
                 href={studioPath(tenant.slug, "/admin/verification")}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-blue-500 text-white text-xs font-bold hover:bg-blue-400 transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-blue-500 text-on-solid text-xs font-bold hover:bg-blue-400 transition-colors"
               >
                 <ShieldCheck className="size-4" />
                 Verify payment

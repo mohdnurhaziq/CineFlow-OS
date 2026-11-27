@@ -101,35 +101,35 @@ export function CallSheetShell({
   return (
     <div className="space-y-6">
       {/* Set Companion Header */}
-      <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 sm:p-6 shadow-xl relative overflow-hidden">
+      <div className="rounded-2xl border border-line bg-sunken p-5 sm:p-6 shadow-xl relative overflow-hidden">
         {/* Subtle decorative glow */}
         <div className="absolute top-0 right-0 w-80 h-32 bg-amber-500/5 blur-3xl pointer-events-none rounded-full" />
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
-              <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400">
+              <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-ink-amber-400">
                 {callSheet.project.projectNumber}
               </span>
-              <span className="text-xs font-mono text-zinc-400">
+              <span className="text-xs font-mono text-ink-muted">
                 {callSheet.project.tenant.name}
               </span>
-              <span className="text-xs text-zinc-400">•</span>
-              <span className="text-xs font-mono text-emerald-400">
+              <span className="text-xs text-ink-muted">•</span>
+              <span className="text-xs font-mono text-ink-emerald-400">
                 ON-SET ACTIVE COMPANION
               </span>
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
               {callSheet.title}
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-300 mt-1 flex flex-wrap items-center gap-3">
+            <p className="text-xs sm:text-sm text-ink-mid mt-1 flex flex-wrap items-center gap-3">
               <span className="flex items-center gap-1.5">
-                <Calendar className="size-3.5 text-zinc-400" />
+                <Calendar className="size-3.5 text-ink-muted" />
                 <span>{formattedDate}</span>
               </span>
-              <span className="flex items-center gap-1.5 font-mono text-amber-400 font-bold">
-                <Clock className="size-3.5 text-amber-400" />
+              <span className="flex items-center gap-1.5 font-mono text-ink-amber-400 font-bold">
+                <Clock className="size-3.5 text-ink-amber-400" />
                 <span>General Call: {callSheet.generalCallTime}</span>
               </span>
             </p>
@@ -142,9 +142,9 @@ export function CallSheetShell({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all cursor-pointer active:scale-95"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-on-accent font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all cursor-pointer active:scale-95"
             >
-              <MessageSquare className="size-4 fill-black" />
+              <MessageSquare className="size-4 fill-scrim" />
               <span>1-Click WhatsApp Dispatch</span>
             </a>
 
@@ -156,12 +156,12 @@ export function CallSheetShell({
             >
               {copied ? (
                 <>
-                  <Check className="size-3.5 text-emerald-400" />
-                  <span className="text-emerald-400">Copied!</span>
+                  <Check className="size-3.5 text-ink-emerald-400" />
+                  <span className="text-ink-emerald-400">Copied!</span>
                 </>
               ) : (
                 <>
-                  <Copy className="size-3.5 text-zinc-400" />
+                  <Copy className="size-3.5 text-ink-muted" />
                   <span>Copy Text</span>
                 </>
               )}
@@ -180,7 +180,7 @@ export function CallSheetShell({
             <button
               type="button"
               onClick={() => window.print()}
-              className="min-h-[44px] p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="min-h-[44px] p-2.5 rounded-xl bg-raised border border-line text-ink-muted hover:text-ink transition-colors cursor-pointer"
               title="Print Call Sheet"
             >
               <Printer className="size-4" />
@@ -199,27 +199,27 @@ export function CallSheetShell({
       {/* Logistics & Safety Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Card 1: Location & Map Directions */}
-        <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-4 sm:p-5 shadow-xl flex flex-col justify-between">
+        <div className="rounded-2xl border border-line bg-sunken p-4 sm:p-5 shadow-xl flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-amber-400 mb-2">
+            <div className="flex items-center gap-2 text-xs font-mono text-ink-amber-400 mb-2">
               <MapPin className="size-4" />
               <span className="font-semibold uppercase tracking-wider">Filming Location</span>
             </div>
-            <h4 className="text-base font-bold text-white leading-snug">
+            <h4 className="text-base font-bold text-ink leading-snug">
               {callSheet.locationName}
             </h4>
-            <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+            <p className="text-xs text-ink-muted mt-1 leading-relaxed">
               {callSheet.locationAddress}
             </p>
           </div>
 
           {callSheet.locationPinUrl && (
-            <div className="mt-4 pt-3 border-t border-zinc-800/80">
+            <div className="mt-4 pt-3 border-t border-line/80">
               <a
                 href={callSheet.locationPinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-amber-400 hover:text-amber-300 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ink-amber-400 hover:text-ink-amber-300 hover:underline"
               >
                 <span>Open Google Maps Pin</span>
                 <ExternalLink className="size-3" />
@@ -229,17 +229,17 @@ export function CallSheetShell({
         </div>
 
         {/* Card 2: Parking & Basecamp Notes */}
-        <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-4 sm:p-5 shadow-xl flex flex-col justify-between">
+        <div className="rounded-2xl border border-line bg-sunken p-4 sm:p-5 shadow-xl flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 mb-2">
-              <Car className="size-4 text-zinc-300" />
+            <div className="flex items-center gap-2 text-xs font-mono text-ink-muted mb-2">
+              <Car className="size-4 text-ink-mid" />
               <span className="font-semibold uppercase tracking-wider">Parking & Basecamp</span>
             </div>
-            <p className="text-xs text-zinc-300 leading-relaxed">
+            <p className="text-xs text-ink-mid leading-relaxed">
               {callSheet.parkingNotes || "Free on-site parking at facility lot. Loading dock available for grip van."}
             </p>
           </div>
-          <div className="mt-4 pt-3 border-t border-zinc-800/80 flex items-center gap-1.5 text-[11px] font-mono text-zinc-400">
+          <div className="mt-4 pt-3 border-t border-line/80 flex items-center gap-1.5 text-[11px] font-mono text-ink-muted">
             <Info className="size-3" />
             <span>Heavy equipment unload at Bay 2</span>
           </div>
@@ -248,18 +248,18 @@ export function CallSheetShell({
         {/* Card 3: Emergency Medical Hospital */}
         <div className="rounded-2xl border border-red-500/20 bg-red-950/10 p-4 sm:p-5 shadow-xl flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-red-400 mb-2">
+            <div className="flex items-center gap-2 text-xs font-mono text-ink-red-400 mb-2">
               <HeartPulse className="size-4" />
               <span className="font-semibold uppercase tracking-wider">Nearest Emergency Hospital</span>
             </div>
-            <h4 className="text-sm font-bold text-white leading-snug">
+            <h4 className="text-sm font-bold text-ink leading-snug">
               {callSheet.hospitalName || "Emergency Hospital"}
             </h4>
-            <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+            <p className="text-xs text-ink-muted mt-1 leading-relaxed">
               {callSheet.hospitalAddress || "Dial 911 in emergency"}
             </p>
           </div>
-          <div className="mt-4 pt-3 border-t border-red-500/20 flex items-center gap-1.5 text-[11px] font-mono text-red-400">
+          <div className="mt-4 pt-3 border-t border-red-500/20 flex items-center gap-1.5 text-[11px] font-mono text-ink-red-400">
             <ShieldAlert className="size-3" />
             <span>24/7 Level 1 Trauma Care</span>
           </div>
@@ -281,12 +281,12 @@ export function CallSheetShell({
 
       {/* Production Notes */}
       {callSheet.notes && (
-        <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-4 sm:p-5 shadow-xl">
-          <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-400 mb-2 flex items-center gap-1.5">
-            <Info className="size-3.5 text-amber-400" />
+        <div className="rounded-2xl border border-line bg-sunken p-4 sm:p-5 shadow-xl">
+          <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted mb-2 flex items-center gap-1.5">
+            <Info className="size-3.5 text-ink-amber-400" />
             <span>Production Notes & On-Set Protocol</span>
           </h4>
-          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
+          <p className="text-xs sm:text-sm text-ink-mid leading-relaxed whitespace-pre-line">
             {callSheet.notes}
           </p>
         </div>

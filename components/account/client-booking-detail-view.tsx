@@ -172,37 +172,37 @@ const STATUS_CONFIG: Record<
 > = {
   CONFIRMED: {
     label: "Confirmed",
-    badgeClass: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+    badgeClass: "bg-emerald-500/15 text-ink-emerald-400 border-emerald-500/30",
     icon: CheckCircle2,
     desc: "Your booking is locked in and scheduled on the studio calendar.",
   },
   PENDING: {
     label: "Awaiting Verification",
-    badgeClass: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+    badgeClass: "bg-amber-500/15 text-ink-amber-400 border-amber-500/30",
     icon: Clock,
     desc: "Your booking request is pending deposit payment or verification by studio staff.",
   },
   COMPLETED: {
     label: "Session Completed",
-    badgeClass: "bg-blue-500/15 text-blue-400 border-blue-500/30",
+    badgeClass: "bg-blue-500/15 text-ink-blue-400 border-blue-500/30",
     icon: Camera,
     desc: "Your photo shoot has wrapped! Your files are currently in post-production & editing.",
   },
   DELIVERED: {
     label: "Delivered & Ready",
-    badgeClass: "bg-purple-500/15 text-purple-400 border-purple-500/30",
+    badgeClass: "bg-purple-500/15 text-ink-purple-400 border-purple-500/30",
     icon: Sparkles,
     desc: "Your session files and proofs are ready in your private client photo vault.",
   },
   CANCELLED: {
     label: "Cancelled",
-    badgeClass: "bg-rose-500/15 text-rose-400 border-rose-500/30",
+    badgeClass: "bg-rose-500/15 text-ink-rose-400 border-rose-500/30",
     icon: AlertCircle,
     desc: "This booking has been cancelled.",
   },
   NO_SHOW: {
     label: "Missed",
-    badgeClass: "bg-zinc-800 text-zinc-400 border-zinc-700",
+    badgeClass: "bg-control text-ink-muted border-line-strong",
     icon: AlertCircle,
     desc: "The session was marked as missed.",
   },
@@ -233,17 +233,17 @@ function getPaymentMethodLabel(method?: string | null) {
 function getInvoiceStatusBadge(status: string) {
   switch (status) {
     case "PAID":
-      return { label: "Paid", className: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" };
+      return { label: "Paid", className: "bg-emerald-500/15 text-ink-emerald-400 border-emerald-500/30" };
     case "PENDING":
-      return { label: "Unpaid", className: "bg-amber-500/15 text-amber-400 border-amber-500/30" };
+      return { label: "Unpaid", className: "bg-amber-500/15 text-ink-amber-400 border-amber-500/30" };
     case "PENDING_VERIFICATION":
-      return { label: "Under Review", className: "bg-blue-500/15 text-blue-400 border-blue-500/30" };
+      return { label: "Under Review", className: "bg-blue-500/15 text-ink-blue-400 border-blue-500/30" };
     case "OVERDUE":
-      return { label: "Overdue", className: "bg-rose-500/15 text-rose-400 border-rose-500/30" };
+      return { label: "Overdue", className: "bg-rose-500/15 text-ink-rose-400 border-rose-500/30" };
     case "REJECTED":
-      return { label: "Rejected", className: "bg-rose-500/15 text-rose-400 border-rose-500/30" };
+      return { label: "Rejected", className: "bg-rose-500/15 text-ink-rose-400 border-rose-500/30" };
     default:
-      return { label: status, className: "bg-zinc-800 text-zinc-400 border-zinc-700" };
+      return { label: status, className: "bg-control text-ink-muted border-line-strong" };
   }
 }
 
@@ -261,7 +261,7 @@ export function ClientBookingDetailView({
   const statusInfo =
     STATUS_CONFIG[booking.status] ?? {
       label: humanize(booking.status),
-      badgeClass: "bg-zinc-800 text-zinc-400 border-zinc-700",
+      badgeClass: "bg-control text-ink-muted border-line-strong",
       icon: Clock,
       desc: "Booking status: " + booking.status,
     };
@@ -318,7 +318,7 @@ export function ClientBookingDetailView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:hidden">
         <Link
           href={studioPath(tenant.slug, "/account?tab=bookings")}
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors group"
+          className="inline-flex items-center gap-1.5 text-xs font-mono text-ink-muted hover:text-ink transition-colors group"
         >
           <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
           <span>Back to all bookings</span>
@@ -330,10 +330,10 @@ export function ClientBookingDetailView({
             onClick={handleCopyCode}
             className={cn(
               buttonVariants({ variant: "secondary", size: "sm" }),
-              "h-8 text-xs font-mono border-zinc-800 bg-[#121215] text-zinc-300 hover:text-white hover:bg-zinc-800/80"
+              "h-8 text-xs font-mono border-line bg-panel text-ink-mid hover:text-ink hover:bg-control/80"
             )}
           >
-            {copiedCode ? <Check className="size-3.5 text-emerald-400" /> : <Copy className="size-3.5" />}
+            {copiedCode ? <Check className="size-3.5 text-ink-emerald-400" /> : <Copy className="size-3.5" />}
             <span>{copiedCode ? "Copied" : "Copy Code"}</span>
           </button>
 
@@ -342,7 +342,7 @@ export function ClientBookingDetailView({
             onClick={handlePrint}
             className={cn(
               buttonVariants({ variant: "secondary", size: "sm" }),
-              "h-8 text-xs font-mono border-zinc-800 bg-[#121215] text-zinc-300 hover:text-white hover:bg-zinc-800/80"
+              "h-8 text-xs font-mono border-line bg-panel text-ink-mid hover:text-ink hover:bg-control/80"
             )}
           >
             <Printer className="size-3.5" />
@@ -368,7 +368,7 @@ export function ClientBookingDetailView({
       {/* ──────────────────────────────────────────────────────────── */}
       {/* 2. MAIN BOOKING HEADER HERO                                  */}
       {/* ──────────────────────────────────────────────────────────── */}
-      <div className="p-6 sm:p-8 rounded-2xl bg-[#121215] border border-zinc-800 shadow-xl space-y-6">
+      <div className="p-6 sm:p-8 rounded-2xl bg-panel border border-line shadow-xl space-y-6">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-5">
           <div className="space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
@@ -383,24 +383,24 @@ export function ClientBookingDetailView({
                 {categoryName(categories, booking.category)}
               </span>
 
-              <span className="text-xs font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-2 py-0.5 rounded">
+              <span className="text-xs font-mono text-ink-muted bg-raised border border-line px-2 py-0.5 rounded">
                 #{booking.trackingCode}
               </span>
 
               {booking.packageName && (
-                <span className="text-xs font-mono text-zinc-400 border border-zinc-800/60 px-2 py-0.5 rounded bg-zinc-900/40">
+                <span className="text-xs font-mono text-ink-muted border border-line/60 px-2 py-0.5 rounded bg-raised/40">
                   {booking.packageName}
                 </span>
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-ink tracking-tight">
               {booking.packageName
                 ? `${booking.packageName} Session`
                 : `${categoryName(categories, booking.category)} Booking`}
             </h1>
 
-            <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-ink-muted max-w-2xl leading-relaxed">
               {statusInfo.desc}
             </p>
           </div>
@@ -417,15 +417,15 @@ export function ClientBookingDetailView({
               <span>{statusInfo.label}</span>
             </div>
 
-            <span className="text-[11px] font-mono text-zinc-400">
+            <span className="text-[11px] font-mono text-ink-muted">
               Booked on {formatStudioDate(booking.createdAt)}
             </span>
           </div>
         </div>
 
         {/* Lifecycle Stage Indicator */}
-        <div className="pt-2 border-t border-zinc-800/80">
-          <div className="text-[11px] font-mono uppercase text-zinc-400 tracking-wider mb-3">
+        <div className="pt-2 border-t border-line/80">
+          <div className="text-[11px] font-mono uppercase text-ink-muted tracking-wider mb-3">
             Booking & Production Progress
           </div>
 
@@ -434,14 +434,14 @@ export function ClientBookingDetailView({
             <div
               className={cn(
                 "p-3 rounded-xl border flex flex-col gap-1 transition-all",
-                "bg-emerald-500/5 border-emerald-500/20 text-emerald-400"
+                "bg-emerald-500/5 border-emerald-500/20 text-ink-emerald-400"
               )}
             >
               <div className="flex items-center justify-between text-xs font-bold font-mono">
                 <span>1. Placed</span>
-                <CheckCircle2 className="size-3.5 text-emerald-400" />
+                <CheckCircle2 className="size-3.5 text-ink-emerald-400" />
               </div>
-              <span className="text-[11px] text-zinc-400 leading-tight">
+              <span className="text-[11px] text-ink-muted leading-tight">
                 {formatStudioDate(booking.createdAt)}
               </span>
             </div>
@@ -451,19 +451,19 @@ export function ClientBookingDetailView({
               className={cn(
                 "p-3 rounded-xl border flex flex-col gap-1 transition-all",
                 isDepositPaid || isConfirmed
-                  ? "bg-emerald-500/5 border-emerald-500/20 text-emerald-400"
-                  : "bg-zinc-900/60 border-zinc-800 text-zinc-400"
+                  ? "bg-emerald-500/5 border-emerald-500/20 text-ink-emerald-400"
+                  : "bg-raised/60 border-line text-ink-muted"
               )}
             >
               <div className="flex items-center justify-between text-xs font-bold font-mono">
                 <span>2. Deposit</span>
                 {isDepositPaid || isConfirmed ? (
-                  <CheckCircle2 className="size-3.5 text-emerald-400" />
+                  <CheckCircle2 className="size-3.5 text-ink-emerald-400" />
                 ) : (
-                  <Clock className="size-3.5 text-zinc-400" />
+                  <Clock className="size-3.5 text-ink-muted" />
                 )}
               </div>
-              <span className="text-[11px] text-zinc-400 leading-tight">
+              <span className="text-[11px] text-ink-muted leading-tight">
                 {isDepositPaid ? `Paid (${money(depositAmount)})` : "Awaiting Deposit"}
               </span>
             </div>
@@ -473,21 +473,21 @@ export function ClientBookingDetailView({
               className={cn(
                 "p-3 rounded-xl border flex flex-col gap-1 transition-all",
                 isCompleted
-                  ? "bg-emerald-500/5 border-emerald-500/20 text-emerald-400"
+                  ? "bg-emerald-500/5 border-emerald-500/20 text-ink-emerald-400"
                   : isConfirmed
-                  ? "bg-amber-500/5 border-amber-500/30 text-amber-400"
-                  : "bg-zinc-900/60 border-zinc-800 text-zinc-400"
+                  ? "bg-amber-500/5 border-amber-500/30 text-ink-amber-400"
+                  : "bg-raised/60 border-line text-ink-muted"
               )}
             >
               <div className="flex items-center justify-between text-xs font-bold font-mono">
                 <span>3. Session</span>
                 {isCompleted ? (
-                  <CheckCircle2 className="size-3.5 text-emerald-400" />
+                  <CheckCircle2 className="size-3.5 text-ink-emerald-400" />
                 ) : (
                   <Camera className="size-3.5" />
                 )}
               </div>
-              <span className="text-[11px] text-zinc-400 leading-tight">
+              <span className="text-[11px] text-ink-muted leading-tight">
                 {booking.slot ? booking.slot.startTime : "Scheduled"}
               </span>
             </div>
@@ -497,19 +497,19 @@ export function ClientBookingDetailView({
               className={cn(
                 "p-3 rounded-xl border flex flex-col gap-1 transition-all",
                 isDelivered
-                  ? "bg-purple-500/10 border-purple-500/30 text-purple-400"
-                  : "bg-zinc-900/60 border-zinc-800 text-zinc-400"
+                  ? "bg-purple-500/10 border-purple-500/30 text-ink-purple-400"
+                  : "bg-raised/60 border-line text-ink-muted"
               )}
             >
               <div className="flex items-center justify-between text-xs font-bold font-mono">
                 <span>4. Delivery</span>
                 {isDelivered ? (
-                  <Sparkles className="size-3.5 text-purple-400" />
+                  <Sparkles className="size-3.5 text-ink-purple-400" />
                 ) : (
-                  <Layers className="size-3.5 text-zinc-400" />
+                  <Layers className="size-3.5 text-ink-muted" />
                 )}
               </div>
-              <span className="text-[11px] text-zinc-400 leading-tight">
+              <span className="text-[11px] text-ink-muted leading-tight">
                 {isDelivered ? "Vault Ready" : "Post-Production"}
               </span>
             </div>
@@ -526,23 +526,23 @@ export function ClientBookingDetailView({
         {/* ======================================================== */}
         <div className="lg:col-span-2 space-y-6">
           {/* Card: Appointment Schedule & Time */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-4">
-            <div className="flex items-center gap-2 text-white font-bold text-sm border-b border-zinc-800/80 pb-3">
-              <CalendarCheck className="size-4 text-amber-400" />
+          <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-4">
+            <div className="flex items-center gap-2 text-ink font-bold text-sm border-b border-line/80 pb-3">
+              <CalendarCheck className="size-4 text-ink-amber-400" />
               <h2>Appointment & Schedule</h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Date */}
-              <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80 flex items-start gap-3">
-                <div className="size-10 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center text-amber-400 flex-shrink-0">
+              <div className="p-4 rounded-xl bg-raised/60 border border-line/80 flex items-start gap-3">
+                <div className="size-10 rounded-lg bg-control border border-line-strong flex items-center justify-center text-ink-amber-400 flex-shrink-0">
                   <Calendar className="size-5" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[11px] font-mono uppercase text-zinc-400 block">
+                  <span className="text-[11px] font-mono uppercase text-ink-muted block">
                     Session Date
                   </span>
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-bold text-ink">
                     {booking.slot
                       ? formatSlotDate(
                           booking.slot.date,
@@ -554,20 +554,20 @@ export function ClientBookingDetailView({
               </div>
 
               {/* Time */}
-              <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80 flex items-start gap-3">
-                <div className="size-10 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center text-amber-400 flex-shrink-0">
+              <div className="p-4 rounded-xl bg-raised/60 border border-line/80 flex items-start gap-3">
+                <div className="size-10 rounded-lg bg-control border border-line-strong flex items-center justify-center text-ink-amber-400 flex-shrink-0">
                   <Clock className="size-5" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[11px] font-mono uppercase text-zinc-400 block">
+                  <span className="text-[11px] font-mono uppercase text-ink-muted block">
                     Session Time
                   </span>
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-bold text-ink">
                     {booking.slot
                       ? `${booking.slot.startTime} – ${booking.slot.endTime}`
                       : "Time confirmed with studio"}
                   </p>
-                  <span className="text-[11px] font-mono text-zinc-400">
+                  <span className="text-[11px] font-mono text-ink-muted">
                     Studio timezone ({STUDIO_TIME_ZONE})
                   </span>
                 </div>
@@ -575,25 +575,25 @@ export function ClientBookingDetailView({
             </div>
 
             {/* Location & Studio Studio Details */}
-            <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80 flex items-start gap-3">
-              <div className="size-10 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center text-amber-400 flex-shrink-0">
+            <div className="p-4 rounded-xl bg-raised/60 border border-line/80 flex items-start gap-3">
+              <div className="size-10 rounded-lg bg-control border border-line-strong flex items-center justify-center text-ink-amber-400 flex-shrink-0">
                 <MapPin className="size-5" />
               </div>
               <div className="space-y-1 flex-1">
-                <span className="text-[11px] font-mono uppercase text-zinc-400 block">
+                <span className="text-[11px] font-mono uppercase text-ink-muted block">
                   Location & Studio
                 </span>
-                <p className="text-sm font-bold text-white">
+                <p className="text-sm font-bold text-ink">
                   {latestCallSheet?.locationName || tenant.name}
                 </p>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-xs text-ink-muted leading-relaxed">
                   {latestCallSheet?.locationAddress ||
                     tenant.bio ||
                     "Studio headquarters & private creative bay"}
                 </p>
 
                 {latestCallSheet?.parkingNotes && (
-                  <p className="text-[11px] font-mono text-zinc-400 pt-1">
+                  <p className="text-[11px] font-mono text-ink-muted pt-1">
                     🚗 Parking: {latestCallSheet.parkingNotes}
                   </p>
                 )}
@@ -603,7 +603,7 @@ export function ClientBookingDetailView({
                     href={latestCallSheet.locationPinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-mono text-amber-400 hover:underline pt-1"
+                    className="inline-flex items-center gap-1 text-xs font-mono text-ink-amber-400 hover:underline pt-1"
                   >
                     <span>Open in Google Maps</span>
                     <ExternalLink className="size-3" />
@@ -613,29 +613,29 @@ export function ClientBookingDetailView({
             </div>
 
             {/* Assigned Team / Photographer */}
-            <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80 flex items-start gap-3">
-              <div className="size-10 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center text-amber-400 flex-shrink-0">
+            <div className="p-4 rounded-xl bg-raised/60 border border-line/80 flex items-start gap-3">
+              <div className="size-10 rounded-lg bg-control border border-line-strong flex items-center justify-center text-ink-amber-400 flex-shrink-0">
                 <User className="size-5" />
               </div>
               <div className="space-y-1 flex-1">
-                <span className="text-[11px] font-mono uppercase text-zinc-400 block">
+                <span className="text-[11px] font-mono uppercase text-ink-muted block">
                   Studio Lead & Assigned Team
                 </span>
                 {booking.assignments.length > 0 ? (
                   <div className="space-y-1">
                     {booking.assignments.map((a) => (
                       <div key={a.id} className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-white">{a.user.name}</span>
-                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-zinc-300">
+                        <span className="text-sm font-bold text-ink">{a.user.name}</span>
+                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-control border border-line-strong text-ink-mid">
                           {a.user.teamRole?.name || (a.user.role === "STUDIO_OWNER" ? "Studio Owner" : "Photographer")}
                         </span>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm font-medium text-white">
+                  <p className="text-sm font-medium text-ink">
                     {studioOwner?.name || tenant.name}
-                    <span className="text-xs text-zinc-400 font-normal block">
+                    <span className="text-xs text-ink-muted font-normal block">
                       Lead Studio Team
                     </span>
                   </p>
@@ -645,54 +645,54 @@ export function ClientBookingDetailView({
           </div>
 
           {/* Card: Service Package & Inclusions */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-4">
-            <div className="flex items-center gap-2 text-white font-bold text-sm border-b border-zinc-800/80 pb-3">
-              <PackageIcon className="size-4 text-amber-400" />
+          <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-4">
+            <div className="flex items-center gap-2 text-ink font-bold text-sm border-b border-line/80 pb-3">
+              <PackageIcon className="size-4 text-ink-amber-400" />
               <h2>Package & Deliverables</h2>
             </div>
 
             <div className="space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-4 rounded-xl bg-zinc-900/70 border border-zinc-800">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-4 rounded-xl bg-raised/70 border border-line">
                 <div>
-                  <h3 className="text-base font-bold text-white">
+                  <h3 className="text-base font-bold text-ink">
                     {booking.package?.name || booking.packageName || "Custom Session"}
                   </h3>
-                  <span className="text-xs font-mono text-zinc-400">
+                  <span className="text-xs font-mono text-ink-muted">
                     Discipline: {booking.discipline} · Tier: {booking.serviceTier}
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-lg font-black text-white font-mono">
+                  <span className="text-lg font-black text-ink font-mono">
                     {money(sessionPrice)}
                   </span>
-                  <span className="text-[11px] font-mono text-zinc-400 block">
+                  <span className="text-[11px] font-mono text-ink-muted block">
                     Total Session Price
                   </span>
                 </div>
               </div>
 
               {booking.package?.description && (
-                <div className="text-xs text-zinc-300 bg-zinc-900/40 p-3.5 rounded-xl border border-zinc-800/60 leading-relaxed">
-                  <strong className="text-white block mb-1">Package Scope:</strong>
+                <div className="text-xs text-ink-mid bg-raised/40 p-3.5 rounded-xl border border-line/60 leading-relaxed">
+                  <strong className="text-ink block mb-1">Package Scope:</strong>
                   {booking.package.description}
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-xl bg-zinc-900/40 border border-zinc-800/60 space-y-1">
-                  <span className="text-[11px] font-mono uppercase text-zinc-400 block">
+                <div className="p-3.5 rounded-xl bg-raised/40 border border-line/60 space-y-1">
+                  <span className="text-[11px] font-mono uppercase text-ink-muted block">
                     Deliverables
                   </span>
-                  <p className="font-semibold text-zinc-200">
+                  <p className="font-semibold text-ink-soft">
                     {booking.package?.deliverables || "High-resolution digital files & proofing vault"}
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-zinc-900/40 border border-zinc-800/60 space-y-1">
-                  <span className="text-[11px] font-mono uppercase text-zinc-400 block">
+                <div className="p-3.5 rounded-xl bg-raised/40 border border-line/60 space-y-1">
+                  <span className="text-[11px] font-mono uppercase text-ink-muted block">
                     Turnaround Time
                   </span>
-                  <p className="font-semibold text-zinc-200">
+                  <p className="font-semibold text-ink-soft">
                     {booking.package?.turnaround || "5–7 business days"}
                   </p>
                 </div>
@@ -702,9 +702,9 @@ export function ClientBookingDetailView({
 
           {/* Card: Included Prints Entitlements (if any) */}
           {booking.includedPrints.length > 0 && (
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-4">
-              <div className="flex items-center gap-2 text-white font-bold text-sm border-b border-zinc-800/80 pb-3">
-                <Layers className="size-4 text-amber-400" />
+            <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-4">
+              <div className="flex items-center gap-2 text-ink font-bold text-sm border-b border-line/80 pb-3">
+                <Layers className="size-4 text-ink-amber-400" />
                 <h2>Included Framed Prints & Keepsakes</h2>
               </div>
 
@@ -712,29 +712,29 @@ export function ClientBookingDetailView({
                 {booking.includedPrints.map((print) => (
                   <div
                     key={print.id}
-                    className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 flex items-center justify-between gap-4"
+                    className="p-4 rounded-xl bg-raised/60 border border-line flex items-center justify-between gap-4"
                   >
                     <div className="space-y-0.5">
-                      <h4 className="text-sm font-bold text-white">
+                      <h4 className="text-sm font-bold text-ink">
                         {print.quantity}x {print.sizeName} ({print.widthInches}&quot; × {print.heightInches}&quot;)
                       </h4>
-                      <p className="text-xs text-zinc-400">
-                        Frame: <strong className="text-zinc-200">{print.frameName}</strong>
+                      <p className="text-xs text-ink-muted">
+                        Frame: <strong className="text-ink-soft">{print.frameName}</strong>
                       </p>
                       {print.note && (
-                        <p className="text-[11px] text-zinc-400 font-mono">{print.note}</p>
+                        <p className="text-[11px] text-ink-muted font-mono">{print.note}</p>
                       )}
                     </div>
 
                     <div className="text-right flex-shrink-0">
-                      <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-zinc-300">
+                      <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-control border border-line-strong text-ink-mid">
                         {print.remaining > 0 ? `${print.remaining} Available` : "Claimed"}
                       </span>
                     </div>
                   </div>
                 ))}
 
-                <p className="text-[11px] text-zinc-400 font-mono pt-1">
+                <p className="text-[11px] text-ink-muted font-mono pt-1">
                   💡 You can select and frame your photos directly inside your photo vault once your proofs are ready.
                 </p>
               </div>
@@ -743,12 +743,12 @@ export function ClientBookingDetailView({
 
           {/* Card: Client Notes & Creative Brief (if provided) */}
           {booking.creativeBrief && (
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-3">
-              <div className="flex items-center gap-2 text-white font-bold text-sm border-b border-zinc-800/80 pb-3">
-                <MessageSquare className="size-4 text-amber-400" />
+            <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-3">
+              <div className="flex items-center gap-2 text-ink font-bold text-sm border-b border-line/80 pb-3">
+                <MessageSquare className="size-4 text-ink-amber-400" />
                 <h2>Your Notes & Special Requests</h2>
               </div>
-              <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/70 text-xs sm:text-sm text-zinc-300 italic leading-relaxed">
+              <div className="p-4 rounded-xl bg-raised/50 border border-line/70 text-xs sm:text-sm text-ink-mid italic leading-relaxed">
                 &ldquo;{booking.creativeBrief}&rdquo;
               </div>
             </div>
@@ -756,15 +756,15 @@ export function ClientBookingDetailView({
 
           {/* Card: Photo Vault & Delivered Deliverables (if present) */}
           {booking.project && allDeliverableItems.length > 0 && (
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-4">
-              <div className="flex items-center justify-between border-b border-zinc-800/80 pb-3">
-                <div className="flex items-center gap-2 text-white font-bold text-sm">
-                  <ImageIcon className="size-4 text-purple-400" />
+            <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-4">
+              <div className="flex items-center justify-between border-b border-line/80 pb-3">
+                <div className="flex items-center gap-2 text-ink font-bold text-sm">
+                  <ImageIcon className="size-4 text-ink-purple-400" />
                   <h2>Delivered Photos & Vault ({allDeliverableItems.length})</h2>
                 </div>
                 <Link
                   href={studioPath(tenant.slug, `/vault/${booking.project.id}`)}
-                  className="text-xs font-mono text-amber-400 hover:underline flex items-center gap-1"
+                  className="text-xs font-mono text-ink-amber-400 hover:underline flex items-center gap-1"
                 >
                   <span>Open Full Vault</span>
                   <ChevronRight className="size-3" />
@@ -776,7 +776,7 @@ export function ClientBookingDetailView({
                 {allDeliverableItems.slice(0, 6).map((item) => (
                   <div
                     key={item.id}
-                    className="aspect-square rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden relative group"
+                    className="aspect-square rounded-xl bg-raised border border-line overflow-hidden relative group"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -784,8 +784,8 @@ export function ClientBookingDetailView({
                       alt={item.title}
                       className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-1 text-center">
-                      <span className="text-[11px] text-white font-mono line-clamp-1">
+                    <div className="absolute inset-0 bg-scrim/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-1 text-center">
+                      <span className="text-[11px] text-ink font-mono line-clamp-1">
                         {item.title}
                       </span>
                     </div>
@@ -794,7 +794,7 @@ export function ClientBookingDetailView({
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-ink-muted">
                   {photosCount} photo proofs ready for viewing, favorites and high-res download.
                 </p>
                 <Link
@@ -814,37 +814,37 @@ export function ClientBookingDetailView({
         {/* ======================================================== */}
         <div className="space-y-6">
           {/* Card: Financial Breakdown & Payments */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-4">
-            <div className="flex items-center gap-2 text-white font-bold text-sm border-b border-zinc-800/80 pb-3">
-              <Receipt className="size-4 text-amber-400" />
+          <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-4">
+            <div className="flex items-center gap-2 text-ink font-bold text-sm border-b border-line/80 pb-3">
+              <Receipt className="size-4 text-ink-amber-400" />
               <h2>Payment Summary</h2>
             </div>
 
             <div className="space-y-3">
               {/* Total Session Price */}
-              <div className="flex items-center justify-between text-xs py-1 border-b border-zinc-800/60">
-                <span className="text-zinc-400">Total Session Price</span>
-                <span className="font-bold text-white font-mono text-sm">
+              <div className="flex items-center justify-between text-xs py-1 border-b border-line/60">
+                <span className="text-ink-muted">Total Session Price</span>
+                <span className="font-bold text-ink font-mono text-sm">
                   {money(sessionPrice)}
                 </span>
               </div>
 
               {/* Deposit Required */}
-              <div className="flex items-center justify-between text-xs py-1 border-b border-zinc-800/60">
+              <div className="flex items-center justify-between text-xs py-1 border-b border-line/60">
                 <div className="space-y-0.5">
-                  <span className="text-zinc-400 block">Initial Deposit</span>
+                  <span className="text-ink-muted block">Initial Deposit</span>
                   <span
                     className={cn(
                       "text-[11px] font-mono px-1.5 py-0.5 rounded border uppercase",
                       isDepositPaid
-                        ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-                        : "bg-amber-500/10 text-amber-400 border-amber-500/30"
+                        ? "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/30"
+                        : "bg-amber-500/10 text-ink-amber-400 border-amber-500/30"
                     )}
                   >
                     {isDepositPaid ? "Paid" : "Unpaid"}
                   </span>
                 </div>
-                <span className="font-bold text-white font-mono">
+                <span className="font-bold text-ink font-mono">
                   {money(depositAmount)}
                 </span>
               </div>
@@ -852,13 +852,13 @@ export function ClientBookingDetailView({
               {/* Remaining Balance */}
               <div className="flex items-center justify-between text-xs py-1">
                 <div className="space-y-0.5">
-                  <span className="text-zinc-400 block">Remaining Balance</span>
+                  <span className="text-ink-muted block">Remaining Balance</span>
                   <span
                     className={cn(
                       "text-[11px] font-mono px-1.5 py-0.5 rounded border uppercase",
                       balanceRemaining === 0 || booking.project?.isFinalBalancePaid
-                        ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-                        : "bg-amber-500/10 text-amber-400 border-amber-500/30"
+                        ? "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/30"
+                        : "bg-amber-500/10 text-ink-amber-400 border-amber-500/30"
                     )}
                   >
                     {balanceRemaining === 0 || booking.project?.isFinalBalancePaid
@@ -866,21 +866,21 @@ export function ClientBookingDetailView({
                       : "Pending"}
                   </span>
                 </div>
-                <span className="font-black text-amber-400 font-mono text-sm">
+                <span className="font-black text-ink-amber-400 font-mono text-sm">
                   {money(balanceRemaining)}
                 </span>
               </div>
 
               {/* Payment Method Badge */}
-              <div className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 text-xs font-mono space-y-1">
-                <span className="text-[11px] uppercase text-zinc-400 block">
+              <div className="p-3 rounded-xl bg-raised/60 border border-line text-xs font-mono space-y-1">
+                <span className="text-[11px] uppercase text-ink-muted block">
                   Payment Method
                 </span>
-                <p className="font-semibold text-zinc-200">
+                <p className="font-semibold text-ink-soft">
                   {getPaymentMethodLabel(booking.paymentMethod)}
                 </p>
                 {tenant.bankDetails && (
-                  <p className="text-[11px] text-zinc-400 pt-0.5">
+                  <p className="text-[11px] text-ink-muted pt-0.5">
                     Studio Bank: {tenant.bankDetails}
                   </p>
                 )}
@@ -889,16 +889,16 @@ export function ClientBookingDetailView({
           </div>
 
           {/* Card: Linked Milestone Invoices */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-4">
-            <div className="flex items-center justify-between border-b border-zinc-800/80 pb-3">
-              <div className="flex items-center gap-2 text-white font-bold text-sm">
-                <CreditCard className="size-4 text-amber-400" />
+          <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-4">
+            <div className="flex items-center justify-between border-b border-line/80 pb-3">
+              <div className="flex items-center gap-2 text-ink font-bold text-sm">
+                <CreditCard className="size-4 text-ink-amber-400" />
                 <h2>Official Invoices ({booking.invoices.length})</h2>
               </div>
             </div>
 
             {booking.invoices.length === 0 ? (
-              <p className="text-xs text-zinc-400 py-2">
+              <p className="text-xs text-ink-muted py-2">
                 No invoices have been generated for this booking yet.
               </p>
             ) : (
@@ -910,12 +910,12 @@ export function ClientBookingDetailView({
                   return (
                     <div
                       key={inv.id}
-                      className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800/80 space-y-2.5 transition-colors hover:border-zinc-700"
+                      className="p-3.5 rounded-xl bg-raised/60 border border-line/80 space-y-2.5 transition-colors hover:border-line-strong"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-white font-mono">
+                            <span className="text-xs font-bold text-ink font-mono">
                               #{inv.invoiceNumber}
                             </span>
                             <span
@@ -927,7 +927,7 @@ export function ClientBookingDetailView({
                               {invBadge.label}
                             </span>
                           </div>
-                          <span className="text-[11px] text-zinc-400 block pt-0.5">
+                          <span className="text-[11px] text-ink-muted block pt-0.5">
                             {inv.milestoneType === "BOOKING_DEPOSIT"
                               ? "Deposit Milestone"
                               : inv.milestoneType === "BOOKING_BALANCE"
@@ -936,15 +936,15 @@ export function ClientBookingDetailView({
                           </span>
                         </div>
 
-                        <span className="text-xs font-bold font-mono text-white">
+                        <span className="text-xs font-bold font-mono text-ink">
                           {money(inv.amount)}
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 pt-1 border-t border-zinc-800/60">
+                      <div className="flex items-center justify-between gap-2 pt-1 border-t border-line/60">
                         <Link
                           href={studioPath(tenant.slug, `/account/invoices/${inv.id}`)}
-                          className="text-[11px] font-mono text-zinc-400 hover:text-white inline-flex items-center gap-1"
+                          className="text-[11px] font-mono text-ink-muted hover:text-ink inline-flex items-center gap-1"
                         >
                           <FileText className="size-3" />
                           <span>View Invoice</span>
@@ -972,31 +972,31 @@ export function ClientBookingDetailView({
           </div>
 
           {/* Card: Studio Support & Contact */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#121215] border border-zinc-800 space-y-3">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <ShieldCheck className="size-4 text-amber-400" />
+          <div className="p-5 sm:p-6 rounded-2xl bg-panel border border-line space-y-3">
+            <h3 className="text-sm font-bold text-ink flex items-center gap-2">
+              <ShieldCheck className="size-4 text-ink-amber-400" />
               <span>Studio Assistance</span>
             </h3>
 
-            <p className="text-xs text-zinc-400 leading-relaxed">
+            <p className="text-xs text-ink-muted leading-relaxed">
               Need to reschedule your session or have inquiries regarding your creative requirements? Contact our studio directly:
             </p>
 
             <div className="space-y-1.5 text-xs font-mono pt-1">
-              <div className="text-zinc-300">
+              <div className="text-ink-mid">
                 <strong>{tenant.name}</strong>
               </div>
               {studioOwner?.email && (
-                <div className="flex items-center gap-1.5 text-zinc-400">
-                  <Mail className="size-3 text-amber-400" />
+                <div className="flex items-center gap-1.5 text-ink-muted">
+                  <Mail className="size-3 text-ink-amber-400" />
                   <a href={`mailto:${studioOwner.email}`} className="hover:underline">
                     {studioOwner.email}
                   </a>
                 </div>
               )}
               {studioOwner?.phone && (
-                <div className="flex items-center gap-1.5 text-zinc-400">
-                  <Phone className="size-3 text-amber-400" />
+                <div className="flex items-center gap-1.5 text-ink-muted">
+                  <Phone className="size-3 text-ink-amber-400" />
                   <a href={`tel:${studioOwner.phone}`} className="hover:underline">
                     {studioOwner.phone}
                   </a>

@@ -100,8 +100,8 @@ export function StudioTab({ tenant, host }: { tenant: StudioTenantData; host: st
             <label htmlFor="studio-slug" className={labelCls}>
               Studio address
             </label>
-            <div className="flex items-stretch rounded-lg border border-zinc-700 bg-zinc-900 focus-within:border-amber-500 overflow-hidden">
-              <span className="px-3 flex items-center text-sm text-zinc-400 border-r border-zinc-700 select-none">{host}/</span>
+            <div className="flex items-stretch rounded-lg border border-line-strong bg-raised focus-within:border-amber-500 overflow-hidden">
+              <span className="px-3 flex items-center text-sm text-ink-muted border-r border-line-strong select-none">{host}/</span>
               <input
                 id="studio-slug"
                 required
@@ -109,10 +109,10 @@ export function StudioTab({ tenant, host }: { tenant: StudioTenantData; host: st
                 value={v.slug}
                 onChange={(e) => set("slug", e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
                 aria-describedby="studio-slug-help"
-                className="flex-1 min-w-0 px-3 py-2.5 bg-transparent text-sm text-white focus:outline-none"
+                className="flex-1 min-w-0 px-3 py-2.5 bg-transparent text-sm text-ink focus:outline-none"
               />
             </div>
-            <p id="studio-slug-help" className={slugChanged ? "text-xs text-amber-300 mt-1.5" : helpCls}>
+            <p id="studio-slug-help" className={slugChanged ? "text-xs text-ink-amber-300 mt-1.5" : helpCls}>
               {slugChanged
                 ? `Links you've already shared use ${host}/${tenant.slug} and will stop working.`
                 : "Lowercase letters, numbers and hyphens."}
@@ -120,7 +120,7 @@ export function StudioTab({ tenant, host }: { tenant: StudioTenantData; host: st
           </div>
           <div>
             <label htmlFor="studio-domain" className={labelCls}>
-              Custom domain <span className="text-zinc-400 font-normal">(optional)</span>
+              Custom domain <span className="text-ink-muted font-normal">(optional)</span>
             </label>
             <input
               id="studio-domain"
@@ -146,7 +146,7 @@ export function StudioTab({ tenant, host }: { tenant: StudioTenantData; host: st
                 aria-label="Pick a colour"
                 value={/^#[0-9a-fA-F]{6}$/.test(v.brandColor) ? v.brandColor : "#f59e0b"}
                 onChange={(e) => set("brandColor", e.target.value)}
-                className="size-10 rounded-lg cursor-pointer border border-zinc-700 bg-transparent p-0.5"
+                className="size-10 rounded-lg cursor-pointer border border-line-strong bg-transparent p-0.5"
               />
               <input
                 aria-label="Colour code"
@@ -163,7 +163,7 @@ export function StudioTab({ tenant, host }: { tenant: StudioTenantData; host: st
                     aria-label={p.label}
                     aria-pressed={v.brandColor.toLowerCase() === p.hex}
                     className={`size-7 rounded-full transition-transform hover:scale-110 ${
-                      v.brandColor.toLowerCase() === p.hex ? "ring-2 ring-white ring-offset-2 ring-offset-[#0b0b0e]" : ""
+                      v.brandColor.toLowerCase() === p.hex ? "ring-2 ring-ink ring-offset-2 ring-offset-page" : ""
                     }`}
                     style={{ backgroundColor: p.hex }}
                   />

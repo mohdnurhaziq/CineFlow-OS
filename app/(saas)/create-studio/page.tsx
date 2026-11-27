@@ -373,19 +373,19 @@ export default function CreateStudioPage() {
 
   if (inviteState !== "none") {
     return (
-      <div className="min-h-[70vh] bg-[#09090b] text-[#fafafa] flex items-center justify-center px-4 py-16">
-        <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-[#121215] border border-zinc-800 text-center space-y-3">
+      <div className="min-h-[70vh] bg-page text-ink flex items-center justify-center px-4 py-16">
+        <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-panel border border-line text-center space-y-3">
           {inviteState === "checking" ? (
-            <p role="status" className="text-sm text-zinc-300">
+            <p role="status" className="text-sm text-ink-mid">
               Checking your invite…
             </p>
           ) : (
             <>
-              <h1 className="text-xl font-bold tracking-tight text-white">This invite link doesn&apos;t work any more</h1>
-              <p className="text-sm text-zinc-400">
+              <h1 className="text-xl font-bold tracking-tight text-ink">This invite link doesn&apos;t work any more</h1>
+              <p className="text-sm text-ink-muted">
                 {inviteMessage?.startsWith("Too many") ? inviteMessage : "It may have expired, been used, or been replaced by a newer one. Check for a newer email from us, or ask for an invite again."}
               </p>
-              <Link href="/#invite" className="inline-flex min-h-11 items-center text-sm text-amber-400 underline underline-offset-2 hover:text-amber-300">
+              <Link href="/#invite" className="inline-flex min-h-11 items-center text-sm text-ink-amber-400 underline underline-offset-2 hover:text-ink-amber-300">
                 Back to CineFlow OS
               </Link>
             </>
@@ -398,13 +398,13 @@ export default function CreateStudioPage() {
   // Production without an invite code: sign-up is closed during the beta.
   if (signup && !signup.open && !invite) {
     return (
-      <div className="min-h-[70vh] bg-[#09090b] text-[#fafafa] flex items-center justify-center px-4 py-16">
-        <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-[#121215] border border-zinc-800 text-center space-y-3">
-          <h1 className="text-xl font-bold tracking-tight text-white">Studio sign-up is closed for now</h1>
-          <p className="text-sm text-zinc-400">
+      <div className="min-h-[70vh] bg-page text-ink flex items-center justify-center px-4 py-16">
+        <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-panel border border-line text-center space-y-3">
+          <h1 className="text-xl font-bold tracking-tight text-ink">Studio sign-up is closed for now</h1>
+          <p className="text-sm text-ink-muted">
             CineFlow OS is in a private beta. If you&apos;d like to join, ask us for an invite.
           </p>
-          <Link href="/" className="inline-block text-xs font-mono text-zinc-400 hover:text-zinc-200 transition-colors">
+          <Link href="/" className="inline-block text-xs font-mono text-ink-muted hover:text-ink-soft transition-colors">
             ← Back to CineFlow OS
           </Link>
         </div>
@@ -413,34 +413,34 @@ export default function CreateStudioPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-page text-ink py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Breadcrumb / Top Bar */}
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex min-h-11 sm:min-h-0 items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+            className="inline-flex min-h-11 sm:min-h-0 items-center gap-1.5 text-xs font-mono text-ink-muted hover:text-ink transition-colors"
           >
             <ArrowLeft className="size-3.5" />
             Back to Platform
           </Link>
-          <div className="text-xs font-mono text-zinc-400">
+          <div className="text-xs font-mono text-ink-muted">
             STEP 0{currentStep} / 04 // ONBOARDING
           </div>
         </div>
 
         {/* Header */}
         <div className="space-y-2">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
             Launch Your Studio Digital Workspace
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-ink-muted">
             Provision your branded showcase, online booking calendar, and delivery paywall in 60 seconds.
           </p>
         </div>
 
         {/* Step Indicator Rail */}
-        <div className="grid grid-cols-4 gap-2 border-b border-zinc-800 pb-4">
+        <div className="grid grid-cols-4 gap-2 border-b border-line pb-4">
           {[
             { num: 1, title: "Studio Identity" },
             { num: 2, title: "Brand Styling" },
@@ -451,10 +451,10 @@ export default function CreateStudioPage() {
               key={s.num}
               className={`flex flex-col gap-1 text-xs transition-colors ${
                 currentStep === s.num
-                  ? "text-amber-400 font-bold"
+                  ? "text-ink-amber-400 font-bold"
                   : currentStep > s.num
-                  ? "text-emerald-400 font-medium"
-                  : "text-zinc-400"
+                  ? "text-ink-emerald-400 font-medium"
+                  : "text-ink-muted"
               }`}
             >
               <div className="flex items-center gap-1.5">
@@ -467,7 +467,7 @@ export default function CreateStudioPage() {
                     ? "bg-amber-500"
                     : currentStep > s.num
                     ? "bg-emerald-500"
-                    : "bg-zinc-800"
+                    : "bg-control"
                 }`}
               />
             </div>
@@ -477,14 +477,14 @@ export default function CreateStudioPage() {
         {/* Main Content Layout: Form Left, Real-Time Preview Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Form Wizard Column */}
-          <div className="lg:col-span-7 rounded-2xl border border-zinc-800 bg-[#121215] p-6 sm:p-8 space-y-6">
+          <div className="lg:col-span-7 rounded-2xl border border-line bg-panel p-6 sm:p-8 space-y-6">
             {googleMessage && (
-              <div role="alert" className="rounded-lg border border-rose-500/20 bg-rose-500/10 p-3.5 text-xs text-rose-300">
+              <div role="alert" className="rounded-lg border border-rose-500/20 bg-rose-500/10 p-3.5 text-xs text-ink-rose-300">
                 {googleMessage}
               </div>
             )}
             {submitError && (
-              <div role="alert" className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3.5 text-sm text-rose-200">
+              <div role="alert" className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3.5 text-sm text-ink-rose-200">
                 {submitError.message}
               </div>
             )}
@@ -492,15 +492,15 @@ export default function CreateStudioPage() {
             {currentStep === 1 && (
               <div className="space-y-6 animate-fadeIn">
                 <div className="space-y-1">
-                  <h2 className="text-xl font-bold text-white tracking-tight">Studio Identity &amp; Discipline</h2>
-                  <p className="text-xs text-zinc-400">Name your workspace and choose your creative focus.</p>
+                  <h2 className="text-xl font-bold text-ink tracking-tight">Studio Identity &amp; Discipline</h2>
+                  <p className="text-xs text-ink-muted">Name your workspace and choose your creative focus.</p>
                 </div>
 
                 <div className="space-y-4">
                   {/* Invite code: during the beta, sign-up needs the code we hand out */}
                   {signup?.needsCode && !invite && (
                     <div className="space-y-1.5">
-                      <label htmlFor="signup-code" className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label htmlFor="signup-code" className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                         Invite code *
                       </label>
                       <input
@@ -515,11 +515,11 @@ export default function CreateStudioPage() {
                         }}
                         aria-invalid={codeError ? true : undefined}
                         aria-describedby={codeError ? "signup-code-error" : undefined}
-                        className={`w-full px-3.5 py-2.5 rounded-lg border bg-[#18181b] text-white text-sm font-mono focus:outline-none focus:border-amber-500 transition-colors ${codeError ? "border-red-500" : "border-zinc-700"}`}
+                        className={`w-full px-3.5 py-2.5 rounded-lg border bg-raised text-ink text-sm font-mono focus:outline-none focus:border-amber-500 transition-colors ${codeError ? "border-red-500" : "border-line-strong"}`}
                         required
                       />
                       {codeError && (
-                        <p id="signup-code-error" role="alert" className="text-xs text-red-400">
+                        <p id="signup-code-error" role="alert" className="text-xs text-ink-red-400">
                           {codeError}
                         </p>
                       )}
@@ -528,7 +528,7 @@ export default function CreateStudioPage() {
 
                   {/* Studio Name */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                       Studio Name *
                     </label>
                     <input
@@ -536,7 +536,7 @@ export default function CreateStudioPage() {
                       placeholder="e.g. Velox Cinema Works"
                       value={formData.name}
                       onChange={handleNameChange}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-sm focus:outline-none focus:border-amber-500 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-line-strong bg-raised text-ink text-sm focus:outline-none focus:border-amber-500 transition-colors"
                       required
                     />
                   </div>
@@ -544,26 +544,26 @@ export default function CreateStudioPage() {
                   {/* Slug */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                         {subdomains ? "Studio address" : "Subpath URL Slug"} *
                       </label>
                       {slugChecking && (
-                        <span className="text-[11px] text-zinc-400 font-mono flex items-center gap-1">
+                        <span className="text-[11px] text-ink-muted font-mono flex items-center gap-1">
                           <Loader2 className="size-3 animate-spin" /> checking...
                         </span>
                       )}
                       {addressChecked && slugStatus.available === true && (
-                        <span className="text-[11px] text-emerald-400 font-mono">✓ Available</span>
+                        <span className="text-[11px] text-ink-emerald-400 font-mono">✓ Available</span>
                       )}
                       {addressChecked && slugStatus.available === false && (
-                        <span className="text-[11px] text-red-400 font-mono">
+                        <span className="text-[11px] text-ink-red-400 font-mono">
                           ✕ {slugStatus.error || "Slug taken"}
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center rounded-lg border border-zinc-700 bg-[#18181b] overflow-hidden focus-within:border-amber-500">
+                    <div className="flex items-center rounded-lg border border-line-strong bg-raised overflow-hidden focus-within:border-amber-500">
                       {!subdomains && (
-                        <span className="px-3 text-xs font-mono text-zinc-400 border-r border-zinc-800">
+                        <span className="px-3 text-xs font-mono text-ink-muted border-r border-line">
                           {APP_DOMAIN}/
                         </span>
                       )}
@@ -579,11 +579,11 @@ export default function CreateStudioPage() {
                         }}
                         aria-label="Studio web address"
                         aria-invalid={addressChecked && slugStatus.available === false ? true : undefined}
-                        className="w-full min-w-0 px-3 py-2 bg-transparent text-white text-sm font-mono focus:outline-none"
+                        className="w-full min-w-0 px-3 py-2 bg-transparent text-ink text-sm font-mono focus:outline-none"
                         required
                       />
                       {subdomains && (
-                        <span className="px-3 text-xs font-mono text-zinc-400 border-l border-zinc-800 whitespace-nowrap">
+                        <span className="px-3 text-xs font-mono text-ink-muted border-l border-line whitespace-nowrap">
                           .{APP_DOMAIN}
                         </span>
                       )}
@@ -592,7 +592,7 @@ export default function CreateStudioPage() {
 
                   {/* Discipline Selector */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                       Creative Discipline
                     </label>
                     <div className="grid grid-cols-3 gap-3">
@@ -615,8 +615,8 @@ export default function CreateStudioPage() {
                             }
                             className={`p-3 rounded-lg border text-left flex flex-col items-center justify-center gap-1.5 transition-all ${
                               isSelected
-                                ? "bg-amber-500/10 border-amber-500 text-amber-300 font-bold"
-                                : "bg-[#18181b] border-zinc-800 text-zinc-400 hover:border-zinc-700"
+                                ? "bg-amber-500/10 border-amber-500 text-ink-amber-300 font-bold"
+                                : "bg-raised border-line text-ink-muted hover:border-line-strong"
                             }`}
                           >
                             <Icon className="size-5" />
@@ -628,7 +628,7 @@ export default function CreateStudioPage() {
                   </div>
 
                   {/* Currency: Malaysian ringgit for now, so there is nothing to choose */}
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-ink-muted">
                     Prices, invoices and payments are in Malaysian ringgit (RM).
                   </p>
                 </div>
@@ -651,14 +651,14 @@ export default function CreateStudioPage() {
             {currentStep === 2 && (
               <div className="space-y-6 animate-fadeIn">
                 <div className="space-y-1">
-                  <h2 className="text-xl font-bold text-white tracking-tight">Brand Styling &amp; Narrative</h2>
-                  <p className="text-xs text-zinc-400">Establish your visual signature and brand accents.</p>
+                  <h2 className="text-xl font-bold text-ink tracking-tight">Brand Styling &amp; Narrative</h2>
+                  <p className="text-xs text-ink-muted">Establish your visual signature and brand accents.</p>
                 </div>
 
                 <div className="space-y-4">
                   {/* Tagline */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                       Studio Tagline
                     </label>
                     <input
@@ -666,13 +666,13 @@ export default function CreateStudioPage() {
                       placeholder="e.g. Cinematic Narrative &amp; High-Fashion Visuals"
                       value={formData.tagline}
                       onChange={(e) => setFormData((prev) => ({ ...prev, tagline: e.target.value }))}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-sm focus:outline-none focus:border-amber-500"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-line-strong bg-raised text-ink text-sm focus:outline-none focus:border-amber-500"
                     />
                   </div>
 
                   {/* Bio */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                       Studio Bio / Philosophy
                     </label>
                     <textarea
@@ -680,13 +680,13 @@ export default function CreateStudioPage() {
                       placeholder="Crafting emotional milestone imagery with medium format precision..."
                       value={formData.bio}
                       onChange={(e) => setFormData((prev) => ({ ...prev, bio: e.target.value }))}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-sm focus:outline-none focus:border-amber-500 resize-none"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-line-strong bg-raised text-ink text-sm focus:outline-none focus:border-amber-500 resize-none"
                     />
                   </div>
 
                   {/* Brand Color Presets */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                       Brand Accent Color
                     </label>
                     <div className="flex flex-wrap gap-2.5">
@@ -697,12 +697,12 @@ export default function CreateStudioPage() {
                           onClick={() => setFormData((prev) => ({ ...prev, brandColor: color.hex }))}
                           className={`flex min-h-11 sm:min-h-0 items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
                             formData.brandColor === color.hex
-                              ? "border-white bg-zinc-800 text-white"
-                              : "border-zinc-800 bg-[#18181b] text-zinc-400 hover:border-zinc-700"
+                              ? "border-ink bg-control text-ink"
+                              : "border-line bg-raised text-ink-muted hover:border-line-strong"
                           }`}
                         >
                           <span
-                            className="size-3 rounded-full border border-black/40"
+                            className="size-3 rounded-full border border-scrim/40"
                             style={{ backgroundColor: color.hex }}
                           />
                           <span>{color.name}</span>
@@ -713,16 +713,16 @@ export default function CreateStudioPage() {
 
                   {/* Logo Upload */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                       Studio Logo (Optional)
                     </label>
                     <div className="flex items-center gap-3">
-                      <div className="size-14 shrink-0 rounded-xl border border-zinc-700 bg-[#18181b] flex items-center justify-center overflow-hidden">
+                      <div className="size-14 shrink-0 rounded-xl border border-line-strong bg-raised flex items-center justify-center overflow-hidden">
                         {formData.logoUrl ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={formData.logoUrl} alt="Studio logo" className="size-full object-contain" />
                         ) : (
-                          <Camera className="size-5 text-zinc-400" />
+                          <Camera className="size-5 text-ink-muted" />
                         )}
                       </div>
                       <input
@@ -749,14 +749,14 @@ export default function CreateStudioPage() {
                         <button
                           type="button"
                           onClick={() => setFormData((prev) => ({ ...prev, logoUrl: "" }))}
-                          className="inline-flex items-center gap-1 text-xs font-mono text-zinc-400 hover:text-red-400"
+                          className="inline-flex items-center gap-1 text-xs font-mono text-ink-muted hover:text-ink-red-400"
                         >
                           <X className="size-3.5" />
                           Remove
                         </button>
                       )}
                     </div>
-                    <p className="text-[11px] text-zinc-400">PNG, JPG or WebP, up to 5MB.</p>
+                    <p className="text-[11px] text-ink-muted">PNG, JPG or WebP, up to 5MB.</p>
                   </div>
                 </div>
 
@@ -764,7 +764,7 @@ export default function CreateStudioPage() {
                   <button
                     type="button"
                     onClick={() => goBack(1)}
-                    className="inline-flex min-h-11 items-center justify-center whitespace-nowrap px-4 py-2 text-xs font-mono text-zinc-400 hover:text-white"
+                    className="inline-flex min-h-11 items-center justify-center whitespace-nowrap px-4 py-2 text-xs font-mono text-ink-muted hover:text-ink"
                   >
                     ← Back to Step 1
                   </button>
@@ -784,8 +784,8 @@ export default function CreateStudioPage() {
             {currentStep === 3 && (
               <div className="space-y-6 animate-fadeIn">
                 <div className="space-y-1">
-                  <h2 className="text-xl font-bold text-white tracking-tight">Studio Owner Credentials</h2>
-                  <p className="text-xs text-zinc-400">Create your administrative account to manage this studio.</p>
+                  <h2 className="text-xl font-bold text-ink tracking-tight">Studio Owner Credentials</h2>
+                  <p className="text-xs text-ink-muted">Create your administrative account to manage this studio.</p>
                 </div>
 
                 <div className="space-y-4">
@@ -797,11 +797,11 @@ export default function CreateStudioPage() {
                   )}
                   {/* Owner Name */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                       Owner Full Name *
                     </label>
                     <div className="relative">
-                      <User className="absolute left-3.5 top-3 size-4 text-zinc-400" />
+                      <User className="absolute left-3.5 top-3 size-4 text-ink-muted" />
                       <input
                         type="text"
                         placeholder="e.g. Maya Lin"
@@ -809,7 +809,7 @@ export default function CreateStudioPage() {
                         onChange={(e) => setFormData((prev) => ({ ...prev, ownerName: e.target.value }))}
                         onBlur={() => setNameTouched(true)}
                         aria-invalid={nameTouched && formData.ownerName.trim().length < 2 ? true : undefined}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-sm focus:outline-none focus:border-amber-500"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-line-strong bg-raised text-ink text-sm focus:outline-none focus:border-amber-500"
                         required
                       />
                     </div>
@@ -817,11 +817,11 @@ export default function CreateStudioPage() {
 
                   {/* Owner Email */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                       Owner Email Address *
                     </label>
                     <div className="relative">
-                      <Mail className="absolute left-3.5 top-3 size-4 text-zinc-400" />
+                      <Mail className="absolute left-3.5 top-3 size-4 text-ink-muted" />
                       <input
                         type="email"
                         placeholder="e.g. maya@veloxcinema.com"
@@ -831,7 +831,7 @@ export default function CreateStudioPage() {
                         aria-invalid={(emailTouched && formData.ownerEmail !== "" && !isFullEmail(formData.ownerEmail)) || submitError?.field === "ownerEmail" ? true : undefined}
                         // Google confirmed this address, or the invite was sent to it: it can't be changed here.
                         readOnly={googleSignedIn || invite !== null}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-sm focus:outline-none focus:border-amber-500 read-only:text-zinc-400"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-line-strong bg-raised text-ink text-sm focus:outline-none focus:border-amber-500 read-only:text-ink-muted"
                         required
                       />
                     </div>
@@ -839,53 +839,53 @@ export default function CreateStudioPage() {
 
                   {/* Owner Password: not needed when Google confirmed the email */}
                   {googleSignedIn ? (
-                    <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3.5 text-xs text-emerald-300">
+                    <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3.5 text-xs text-ink-emerald-300">
                       Signed in with Google. You won&apos;t need a password: you can add one later from the sign-in page.
                     </div>
                   ) : (
                     <>
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                         Password (min 8 chars) *
                       </label>
                       <div className="relative">
-                        <Lock className="absolute left-3.5 top-3 size-4 text-zinc-400" />
+                        <Lock className="absolute left-3.5 top-3 size-4 text-ink-muted" />
                         <input
                           type={showPassword ? "text" : "password"}
                           placeholder="At least 8 characters"
                           value={formData.password}
                           onChange={(e) => setFormData((prev) => ({ ...prev, password: e.target.value }))}
-                          className="w-full pl-10 pr-10 py-2.5 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-sm focus:outline-none focus:border-amber-500"
+                          className="w-full pl-10 pr-10 py-2.5 rounded-lg border border-line-strong bg-raised text-ink text-sm focus:outline-none focus:border-amber-500"
                           autoComplete="new-password"
                           required
                         />
                         <PasswordVisibilityToggle visible={showPassword} onToggle={() => setShowPassword((v) => !v)} />
                       </div>
-                      {invite && <p className="text-xs text-zinc-400">Your invite is for this email.</p>}
+                      {invite && <p className="text-xs text-ink-muted">Your invite is for this email.</p>}
                       {(formData.password ?? "").length > 0 && (formData.password ?? "").length < 8 && (
-                        <p className="text-xs text-rose-300">{8 - (formData.password ?? "").length} more characters needed</p>
+                        <p className="text-xs text-ink-rose-300">{8 - (formData.password ?? "").length} more characters needed</p>
                       )}
                       {emailTouched && formData.ownerEmail !== "" && !isFullEmail(formData.ownerEmail) && (
-                        <p className="text-xs text-rose-300">Enter a full email address, like name@example.com</p>
+                        <p className="text-xs text-ink-rose-300">Enter a full email address, like name@example.com</p>
                       )}
-                      {nameTouched && formData.ownerName.trim().length < 2 && <p className="text-xs text-rose-300">Enter your full name</p>}
+                      {nameTouched && formData.ownerName.trim().length < 2 && <p className="text-xs text-ink-rose-300">Enter your full name</p>}
                     </div>
                     </>
                   )}
 
                   {/* Owner Phone */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink-mid">
                       Contact Mobile (for WhatsApp dispatch)
                     </label>
                     <div className="relative">
-                      <Phone className="absolute left-3.5 top-3 size-4 text-zinc-400" />
+                      <Phone className="absolute left-3.5 top-3 size-4 text-ink-muted" />
                       <input
                         type="tel"
                         placeholder="e.g. +60 12-345 6789"
                         value={formData.ownerPhone}
                         onChange={(e) => setFormData((prev) => ({ ...prev, ownerPhone: e.target.value }))}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-zinc-700 bg-[#18181b] text-white text-sm font-mono focus:outline-none focus:border-amber-500"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-line-strong bg-raised text-ink text-sm font-mono focus:outline-none focus:border-amber-500"
                       />
                     </div>
                   </div>
@@ -895,7 +895,7 @@ export default function CreateStudioPage() {
                   <button
                     type="button"
                     onClick={() => goBack(2)}
-                    className="inline-flex min-h-11 items-center justify-center whitespace-nowrap px-4 py-2 text-xs font-mono text-zinc-400 hover:text-white"
+                    className="inline-flex min-h-11 items-center justify-center whitespace-nowrap px-4 py-2 text-xs font-mono text-ink-muted hover:text-ink"
                   >
                     ← Back to Step 2
                   </button>
@@ -916,8 +916,8 @@ export default function CreateStudioPage() {
             {currentStep === 4 && (
               <div className="space-y-6 animate-fadeIn">
                 <div className="space-y-1">
-                  <h2 className="text-xl font-bold text-white tracking-tight">Review and choose your plan</h2>
-                  <p className="text-xs text-zinc-400">Check your answers, then pick the plan you want after your free 14-day trial. The trial has everything included.</p>
+                  <h2 className="text-xl font-bold text-ink tracking-tight">Review and choose your plan</h2>
+                  <p className="text-xs text-ink-muted">Check your answers, then pick the plan you want after your free 14-day trial. The trial has everything included.</p>
                 </div>
 
                 <ReviewSummary
@@ -953,22 +953,22 @@ export default function CreateStudioPage() {
                       }
                       className={`w-full p-4 rounded-xl border text-left flex items-center justify-between transition-all ${
                         formData.subscriptionTier === tier.id
-                          ? "bg-amber-500/10 border-amber-500 text-white"
-                          : "bg-[#18181b] border-zinc-800 text-zinc-400 hover:border-zinc-700"
+                          ? "bg-amber-500/10 border-amber-500 text-ink"
+                          : "bg-raised border-line text-ink-muted hover:border-line-strong"
                       }`}
                     >
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-sm text-white">{tier.name}</span>
+                          <span className="font-bold text-sm text-ink">{tier.name}</span>
                           {tier.id === "PRO" && (
-                            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500 text-black font-bold">
+                            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500 text-on-accent font-bold">
                               RECOMMENDED
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-zinc-400">{tier.detail}</p>
+                        <p className="text-xs text-ink-muted">{tier.detail}</p>
                       </div>
-                      <span className="font-mono text-sm font-bold text-amber-400 tabular-nums">
+                      <span className="font-mono text-sm font-bold text-ink-amber-400 tabular-nums">
                         {tier.price}
                       </span>
                     </button>
@@ -977,7 +977,7 @@ export default function CreateStudioPage() {
 
                 {/* Framed prints (the wall-art plan only): set up by default; a studio that sells none skips them and can switch them on later */}
                 {formData.subscriptionTier === "STUDIO_UNLIMITED" && (
-                  <label className="flex items-start gap-3 rounded-xl border border-zinc-800 bg-[#18181b] p-4 cursor-pointer has-[:checked]:border-amber-500/60">
+                  <label className="flex items-start gap-3 rounded-xl border border-line bg-raised p-4 cursor-pointer has-[:checked]:border-amber-500/60">
                     <input
                       type="checkbox"
                       checked={formData.offersPrints === false}
@@ -985,8 +985,8 @@ export default function CreateStudioPage() {
                       className="mt-0.5 size-4 accent-amber-500"
                     />
                     <span>
-                      <span className="block text-sm font-semibold text-white">I don&apos;t sell framed prints</span>
-                      <span className="block text-xs text-zinc-400 mt-0.5">
+                      <span className="block text-sm font-semibold text-ink">I don&apos;t sell framed prints</span>
+                      <span className="block text-xs text-ink-muted mt-0.5">
                         We&apos;ll skip the wall-art setup, and your clients won&apos;t see Wall Art. You can switch it on later in Settings.
                       </span>
                     </span>
@@ -994,11 +994,11 @@ export default function CreateStudioPage() {
                 )}
 
                 {/* Provisioning summary list */}
-                <div className="p-4 rounded-xl border border-zinc-800 bg-[#09090b] space-y-2 text-xs">
-                  <span className="font-mono uppercase tracking-wider text-zinc-400">
+                <div className="p-4 rounded-xl border border-line bg-page space-y-2 text-xs">
+                  <span className="font-mono uppercase tracking-wider text-ink-muted">
                     Auto-Provisioned Digital Assets:
                   </span>
-                  <div className="grid grid-cols-2 gap-2 text-zinc-300">
+                  <div className="grid grid-cols-2 gap-2 text-ink-mid">
                     <div>✓ 4 Standard Campaign Categories</div>
                     {formData.offersPrints !== false && <div>✓ 3 Frame Moldings (Black, Walnut, Gold)</div>}
                     {formData.offersPrints !== false && <div>✓ 3 Wall Print Sizing Specs (8R, 12R, 16R)</div>}
@@ -1008,13 +1008,13 @@ export default function CreateStudioPage() {
                   </div>
                 </div>
 
-                <p className="pt-2 text-xs text-zinc-400">
+                <p className="pt-2 text-xs text-ink-muted">
                   By deploying your studio you agree to the{" "}
-                  <Link href="/terms" target="_blank" className="text-amber-400 underline-offset-2 hover:underline">
+                  <Link href="/terms" target="_blank" className="text-ink-amber-400 underline-offset-2 hover:underline">
                     Terms of Service
                   </Link>{" "}
                   and the{" "}
-                  <Link href="/privacy" target="_blank" className="text-amber-400 underline-offset-2 hover:underline">
+                  <Link href="/privacy" target="_blank" className="text-ink-amber-400 underline-offset-2 hover:underline">
                     Privacy Policy
                   </Link>
                   .
@@ -1024,7 +1024,7 @@ export default function CreateStudioPage() {
                   <button
                     type="button"
                     onClick={() => goBack(3)}
-                    className="inline-flex min-h-11 items-center justify-center whitespace-nowrap px-4 py-2 text-xs font-mono text-zinc-400 hover:text-white"
+                    className="inline-flex min-h-11 items-center justify-center whitespace-nowrap px-4 py-2 text-xs font-mono text-ink-muted hover:text-ink"
                   >
                     ← Back to Step 3
                   </button>
@@ -1054,13 +1054,13 @@ export default function CreateStudioPage() {
           {/* Real-Time Live Showcase Preview Column */}
           <div className="lg:col-span-5 sticky top-24 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+              <span className="text-xs font-mono uppercase tracking-wider text-ink-muted">
                 LIVE SHOWCASE CARD PREVIEW
               </span>
-              <span className="text-[11px] font-mono text-amber-400">REAL-TIME</span>
+              <span className="text-[11px] font-mono text-ink-amber-400">REAL-TIME</span>
             </div>
 
-            <div className="rounded-2xl border border-zinc-800 bg-[#121215] p-6 shadow-2xl space-y-6 relative overflow-hidden">
+            <div className="rounded-2xl border border-line bg-panel p-6 shadow-2xl space-y-6 relative overflow-hidden">
               <div
                 className="absolute top-0 right-0 w-64 h-64 rounded-full blur-[80px] pointer-events-none opacity-20"
                 style={{ backgroundColor: formData.brandColor || "#f59e0b" }}
@@ -1070,32 +1070,32 @@ export default function CreateStudioPage() {
                 {/* Header */}
                 <div className="flex items-center gap-3">
                   {formData.logoUrl ? (
-                    <div className="size-12 rounded-xl overflow-hidden bg-zinc-900 border border-zinc-800 shadow-md">
+                    <div className="size-12 rounded-xl overflow-hidden bg-raised border border-line shadow-md">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={formData.logoUrl} alt="Studio logo" className="size-full object-contain" />
                     </div>
                   ) : (
                     <div
-                      className="size-12 rounded-xl flex items-center justify-center font-bold text-black text-lg shadow-md"
+                      className="size-12 rounded-xl flex items-center justify-center font-bold text-on-accent text-lg shadow-md"
                       style={{ backgroundColor: formData.brandColor || "#f59e0b" }}
                     >
                       {formData.name.slice(0, 1).toUpperCase() || "C"}
                     </div>
                   )}
                   <div>
-                    <h3 className="text-lg font-bold text-white tracking-tight">
+                    <h3 className="text-lg font-bold text-ink tracking-tight">
                       {formData.name || "Your Studio Name"}
                     </h3>
-                    <p className="text-xs text-zinc-400 line-clamp-2">
+                    <p className="text-xs text-ink-muted line-clamp-2">
                       {formData.tagline || "Your tagline will show here. Leave it blank to show none."}
                     </p>
                   </div>
                 </div>
 
                 {/* Subdomain URL Badge */}
-                <div className="p-2.5 rounded-lg border border-zinc-800 bg-zinc-900/60 flex items-center justify-between text-xs font-mono text-zinc-400">
+                <div className="p-2.5 rounded-lg border border-line bg-raised/60 flex items-center justify-between text-xs font-mono text-ink-muted">
                   <span>URL:</span>
-                  <span className="text-white">
+                  <span className="text-ink">
                     {subdomains
                       ? `${formData.slug || "your-slug"}.${APP_DOMAIN}`
                       : `${APP_DOMAIN}/${formData.slug || "your-slug"}`}
@@ -1114,16 +1114,16 @@ export default function CreateStudioPage() {
                   >
                     {disciplineLabel(formData.discipline)}
                   </span>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300">
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-control text-ink-mid">
                     Currency: {formData.currency}
                   </span>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300">
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-control text-ink-mid">
                     Plan after the trial: {PLANS[formData.subscriptionTier as keyof typeof PLANS]?.name ?? formData.subscriptionTier}
                   </span>
                 </div>
 
                 {/* Bio */}
-                <p className="text-xs text-zinc-400 leading-relaxed border-t border-zinc-800/80 pt-3">
+                <p className="text-xs text-ink-muted leading-relaxed border-t border-line/80 pt-3">
                   {formData.bio ||
                     "Your studio bio will show here. Leave it blank to show none."}
                 </p>
@@ -1133,7 +1133,7 @@ export default function CreateStudioPage() {
                   <button
                     type="button"
                     disabled
-                    className="w-full py-2.5 rounded-lg text-xs font-bold text-black shadow-md opacity-80 cursor-default"
+                    className="w-full py-2.5 rounded-lg text-xs font-bold text-on-accent shadow-md opacity-80 cursor-default"
                     style={{ backgroundColor: formData.brandColor || "#f59e0b" }}
                   >
                     Sample Booking CTA

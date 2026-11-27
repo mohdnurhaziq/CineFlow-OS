@@ -37,7 +37,7 @@ function FramedItem({ item, money }: { item: PrintOrderPreviewItem; money: (n: n
 
   return (
     <li className="flex flex-col sm:flex-row gap-4 py-4 first:pt-0 last:pb-0">
-      <div className="shrink-0 grid place-items-center rounded-xl bg-zinc-800/60 p-3" style={{ width: PREVIEW_PX + 24, height: PREVIEW_PX + 24 }}>
+      <div className="shrink-0 grid place-items-center rounded-xl bg-control/60 p-3" style={{ width: PREVIEW_PX + 24, height: PREVIEW_PX + 24 }}>
         {item.previewUrl ? (
           <FrameCanvas
             pixelsPerInch={PREVIEW_PX / outer}
@@ -53,21 +53,21 @@ function FramedItem({ item, money }: { item: PrintOrderPreviewItem; money: (n: n
             showDimensions={false}
           />
         ) : (
-          <span className="text-[11px] text-zinc-400 text-center">Photo no longer in the gallery</span>
+          <span className="text-[11px] text-ink-muted text-center">Photo no longer in the gallery</span>
         )}
       </div>
       <div className="min-w-0 flex-1 space-y-0.5 text-xs">
-        <p className="text-sm text-white truncate">{item.photoTitle}</p>
-        <p className="text-zinc-300">
+        <p className="text-sm text-ink truncate">{item.photoTitle}</p>
+        <p className="text-ink-mid">
           {item.sizeCode} · {fit ? formatPrintInches(fit) : item.sizeName}
         </p>
-        <p className="text-zinc-400">
+        <p className="text-ink-muted">
           {item.frameName} · {MAT_BOARD_LABELS[item.matBoardType] ?? item.matBoardType}
         </p>
-        <p className="font-mono text-zinc-400">
-          {price} · <span className="text-white tabular-nums">{money(item.lineAmount)}</span>
+        <p className="font-mono text-ink-muted">
+          {price} · <span className="text-ink tabular-nums">{money(item.lineAmount)}</span>
         </p>
-        <PrintFitNote item={item} className="pt-1 text-[11px] text-amber-300/90" />
+        <PrintFitNote item={item} className="pt-1 text-[11px] text-ink-amber-300/90" />
       </div>
     </li>
   );
@@ -80,20 +80,20 @@ export function PrintOrderPreviewDialog({ order, tenantSlug, currency, onClose }
   const ship = order.fulfilment === "SHIP";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/85 backdrop-blur-sm" onClick={onClose}>
       <div
         {...dialog}
         aria-labelledby="print-order-preview-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-800 bg-[#121215] p-5 sm:p-6 space-y-5 shadow-2xl"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-panel p-5 sm:p-6 space-y-5 shadow-2xl"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">
-            <h2 id="print-order-preview-title" className="text-sm font-semibold text-white">
+            <h2 id="print-order-preview-title" className="text-sm font-semibold text-ink">
               Framed prints · <span className="font-mono">{order.orderNumber}</span>
             </h2>
             <span
-              className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${PRINT_ORDER_STATUS_STYLES[order.status] ?? "bg-zinc-800 text-zinc-400 border-zinc-700"}`}
+              className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${PRINT_ORDER_STATUS_STYLES[order.status] ?? "bg-control text-ink-muted border-line-strong"}`}
             >
               {printOrderStatusLabel(order.status)}
             </span>
@@ -101,20 +101,20 @@ export function PrintOrderPreviewDialog({ order, tenantSlug, currency, onClose }
           <DialogCloseButton onClick={onClose} />
         </div>
 
-        <ul className="divide-y divide-zinc-800/70" aria-label="Prints">
+        <ul className="divide-y divide-line/70" aria-label="Prints">
           {order.items.map((item) => (
             <FramedItem key={item.id} item={item} money={money} />
           ))}
         </ul>
 
-        <div className="grid sm:grid-cols-2 gap-4 border-t border-zinc-800 pt-4 text-xs">
+        <div className="grid sm:grid-cols-2 gap-4 border-t border-line pt-4 text-xs">
           <div className="space-y-1">
-            <p className="flex items-center gap-1.5 font-semibold text-white">
-              {ship ? <MapPin className="size-3.5 text-amber-400" /> : <Store className="size-3.5 text-amber-400" />}
+            <p className="flex items-center gap-1.5 font-semibold text-ink">
+              {ship ? <MapPin className="size-3.5 text-ink-amber-400" /> : <Store className="size-3.5 text-ink-amber-400" />}
               {ship ? "Ship" : "Pickup at the studio"}
             </p>
             {ship && (
-              <address className="not-italic text-zinc-300 leading-relaxed">
+              <address className="not-italic text-ink-mid leading-relaxed">
                 {order.address.map((line, i) => (
                   <span key={i} className="block">
                     {line}
@@ -124,17 +124,17 @@ export function PrintOrderPreviewDialog({ order, tenantSlug, currency, onClose }
             )}
           </div>
           <dl className="space-y-1">
-            <div className="flex justify-between text-zinc-400">
+            <div className="flex justify-between text-ink-muted">
               <dt>Prints</dt>
               <dd className="font-mono tabular-nums">{money(order.itemsTotal)}</dd>
             </div>
             {ship && (
-              <div className="flex justify-between text-zinc-400">
+              <div className="flex justify-between text-ink-muted">
                 <dt>Shipping{order.shippingZoneName ? ` (${order.shippingZoneName})` : ""}</dt>
                 <dd className="font-mono tabular-nums">{money(order.shippingFee)}</dd>
               </div>
             )}
-            <div className="flex justify-between text-white font-semibold">
+            <div className="flex justify-between text-ink font-semibold">
               <dt>Total</dt>
               <dd className="font-mono tabular-nums">{money(order.totalAmount)}</dd>
             </div>

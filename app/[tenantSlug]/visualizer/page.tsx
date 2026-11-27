@@ -60,11 +60,11 @@ export default async function VisualizerPage({
   // A Production-plan feature the studio can switch off: without it the page says so and nothing is offered.
   if (!(await printsOffered(tenant.id))) {
     return (
-      <div className="min-h-screen bg-[#09090b] text-[#fafafa] flex items-center justify-center p-6">
-        <div className="max-w-md rounded-2xl border border-zinc-800 bg-[#0d0d10] p-8 text-center space-y-3">
-          <h1 className="text-lg font-semibold text-white">{tenant.name}</h1>
-          <p className="text-sm text-zinc-400">The wall-art visualizer isn&apos;t available right now.</p>
-          <Link href={studioPath(tenant.slug, "/")} className="inline-block text-xs font-mono text-amber-400 hover:underline">Back to the studio</Link>
+      <div className="min-h-screen bg-page text-ink flex items-center justify-center p-6">
+        <div className="max-w-md rounded-2xl border border-line bg-sunken p-8 text-center space-y-3">
+          <h1 className="text-lg font-semibold text-ink">{tenant.name}</h1>
+          <p className="text-sm text-ink-muted">The wall-art visualizer isn&apos;t available right now.</p>
+          <Link href={studioPath(tenant.slug, "/")} className="inline-block text-xs font-mono text-ink-amber-400 hover:underline">Back to the studio</Link>
         </div>
       </div>
     );
@@ -146,7 +146,7 @@ export default async function VisualizerPage({
       loadClientHeaderBadges(tenant.id, project.clientId),
     ]);
     return (
-      <div className="min-h-screen bg-[#09090b] text-[#fafafa] flex flex-col selection:bg-amber-500/20 selection:text-amber-400">
+      <div className="min-h-screen bg-page text-ink flex flex-col selection:bg-amber-500/20 selection:text-ink-amber-400">
         {client && <ClientAccountHeader tenant={tenant} client={client} badges={badges} />}
         <main className="flex-1 py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">{shell}</main>
       </div>
@@ -169,7 +169,7 @@ export default async function VisualizerPage({
   const signInHref = studioPath(tenant.slug, `/login?callbackUrl=${encodeURIComponent(studioPath(tenant.slug, "/account"))}`);
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] selection:bg-amber-500/20 selection:text-amber-400">
+    <div className="min-h-screen bg-page text-ink selection:bg-amber-500/20 selection:text-ink-amber-400">
       <ShowcaseNav
         tenant={tenant}
         studioLead={studioLead}
@@ -180,9 +180,9 @@ export default async function VisualizerPage({
         {!project && (
           <Link
             href={signInHref}
-            className="flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#121215] px-4 py-3 text-sm text-zinc-300 hover:border-zinc-700 hover:text-white transition-colors"
+            className="flex items-center gap-2 rounded-xl border border-line bg-panel px-4 py-3 text-sm text-ink-mid hover:border-line-strong hover:text-ink transition-colors"
           >
-            <LogIn className="size-4 text-amber-400 shrink-0" />
+            <LogIn className="size-4 text-ink-amber-400 shrink-0" />
             <span>Ordering is done from your gallery — sign in</span>
           </Link>
         )}

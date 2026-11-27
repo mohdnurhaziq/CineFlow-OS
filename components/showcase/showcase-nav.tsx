@@ -37,21 +37,21 @@ export function ShowcaseNav({ tenant, studioLead, client = null, staff = null, s
   )}`;
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-line/80 bg-page/85 backdrop-blur-md">
       <ToastAnchor />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand. No link back to the platform: this is the studio's own website, for its clients. */}
         <div className="flex items-center gap-3">
           <Link href={studioPath(tenant.slug)} className="flex items-center gap-2.5 group">
             <div
-              className="size-8 rounded-lg flex items-center justify-center font-bold text-black text-sm shadow-md transition-transform group-hover:scale-105"
+              className="size-8 rounded-lg flex items-center justify-center font-bold text-on-accent text-sm shadow-md transition-transform group-hover:scale-105"
               style={{ backgroundColor: brandColor }}
             >
               {tenant.name.slice(0, 1)}
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-bold tracking-tight text-white text-sm sm:text-base">
+                <span className="font-bold tracking-tight text-ink text-sm sm:text-base">
                   {tenant.name}
                 </span>
                 <span
@@ -74,9 +74,9 @@ export function ShowcaseNav({ tenant, studioLead, client = null, staff = null, s
           {showWallArt && (
           <Link
             href={studioPath(tenant.slug, "/visualizer")}
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 hover:border-zinc-700 bg-[#121215] text-xs font-mono text-zinc-300 hover:text-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line hover:border-line-strong bg-panel text-xs font-mono text-ink-mid hover:text-ink transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
           >
-            <Aperture className="size-3.5 text-amber-400" />
+            <Aperture className="size-3.5 text-ink-amber-400" />
             <span>Wall Art</span>
           </Link>
           )}
@@ -87,9 +87,9 @@ export function ShowcaseNav({ tenant, studioLead, client = null, staff = null, s
             rel="noopener noreferrer"
             aria-label={`Inquire with ${tenant.name} on WhatsApp`}
             // For visitors. A signed-in team member's Admin and sign-out buttons need the room on a phone.
-            className={`${staff ? "hidden sm:inline-flex" : "inline-flex"} items-center justify-center gap-1.5 px-3 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 rounded-lg border border-zinc-800 hover:border-zinc-700 bg-[#121215] text-xs font-semibold text-zinc-300 hover:text-white transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500`}
+            className={`${staff ? "hidden sm:inline-flex" : "inline-flex"} items-center justify-center gap-1.5 px-3 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 rounded-lg border border-line hover:border-line-strong bg-panel text-xs font-semibold text-ink-mid hover:text-ink transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500`}
           >
-            <MessageSquare className="size-3.5 text-emerald-400" />
+            <MessageSquare className="size-3.5 text-ink-emerald-400" />
             <span className="hidden sm:inline">WhatsApp</span>
           </a>
 
@@ -98,7 +98,7 @@ export function ShowcaseNav({ tenant, studioLead, client = null, staff = null, s
           <Link
             href={studioPath(tenant.slug, "/book")}
             aria-label={`Book production session with ${tenant.name}`}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-11 sm:min-h-0 rounded-lg text-xs sm:text-sm font-bold text-black shadow-lg active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-amber-500"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-11 sm:min-h-0 rounded-lg text-xs sm:text-sm font-bold text-on-accent shadow-lg active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-amber-500"
             style={{
               backgroundColor: brandColor,
               boxShadow: `0 4px 14px ${brandColor}30`,

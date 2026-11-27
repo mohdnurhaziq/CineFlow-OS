@@ -31,7 +31,7 @@ export function BookingDetailView({
 }) {
   const router = useRouter();
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10]">
+    <div className="rounded-2xl border border-line bg-sunken">
       <BookingDetailsBody
         booking={booking}
         tenantSlug={tenantSlug}

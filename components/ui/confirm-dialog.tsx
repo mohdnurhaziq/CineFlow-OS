@@ -50,7 +50,7 @@ function ConfirmDialog({ options, onSettle }: { options: ConfirmOptions | null; 
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onSettle(false);
       }}
@@ -59,16 +59,16 @@ function ConfirmDialog({ options, onSettle }: { options: ConfirmOptions | null; 
         {...dialog}
         aria-labelledby="confirm-dialog-title"
         aria-describedby={options.message ? "confirm-dialog-message" : undefined}
-        className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-[#121215] p-5 space-y-4 shadow-2xl"
+        className="w-full max-w-sm rounded-2xl border border-line bg-panel p-5 space-y-4 shadow-2xl"
       >
         <div className="flex items-start gap-3">
-          {destructive && <AlertTriangle className="size-5 text-red-400 shrink-0 mt-0.5" />}
+          {destructive && <AlertTriangle className="size-5 text-ink-red-400 shrink-0 mt-0.5" />}
           <div className="space-y-1.5">
-            <h2 id="confirm-dialog-title" className="text-sm font-bold text-white">
+            <h2 id="confirm-dialog-title" className="text-sm font-bold text-ink">
               {options.title}
             </h2>
             {options.message && (
-              <p id="confirm-dialog-message" className="text-xs text-zinc-400 leading-relaxed">
+              <p id="confirm-dialog-message" className="text-xs text-ink-muted leading-relaxed">
                 {options.message}
               </p>
             )}

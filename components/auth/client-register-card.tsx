@@ -34,11 +34,11 @@ export function ClientRegisterCard({
   const router = useRouter();
 
   return (
-    <div className="w-full max-w-md p-8 rounded-2xl bg-[#121215] border border-zinc-800 shadow-2xl space-y-5">
+    <div className="w-full max-w-md p-8 rounded-2xl bg-panel border border-line shadow-2xl space-y-5">
       <div className="space-y-2 text-center">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400">Client Account</span>
-        <h1 className="text-2xl font-bold tracking-tight text-white">{tenantName}</h1>
-        <p className="text-xs text-zinc-400">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-ink-amber-400">Client Account</span>
+        <h1 className="text-2xl font-bold tracking-tight text-ink">{tenantName}</h1>
+        <p className="text-xs text-ink-muted">
           {inviteToken
             ? `${tenantName} set up an account for you. Choose a password to continue.`
             : "Create a quick account to book sessions, track your booking status and see your photos, invoices and deliveries in one place."}
@@ -60,11 +60,11 @@ export function ClientRegisterCard({
         onSuccess={() => router.replace(next || studioPath(tenantSlug, "/account"))}
       />
 
-      <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
-        <Link href={studioPath(tenantSlug)} className="hover:text-zinc-300 transition-colors">
+      <div className="flex items-center justify-between text-xs font-mono text-ink-muted">
+        <Link href={studioPath(tenantSlug)} className="hover:text-ink-mid transition-colors">
           ← Back to studio website
         </Link>
-        <Link href={studioPath(tenantSlug, "/login")} className="hover:text-zinc-300 transition-colors">
+        <Link href={studioPath(tenantSlug, "/login")} className="hover:text-ink-mid transition-colors">
           Studio staff login
         </Link>
       </div>

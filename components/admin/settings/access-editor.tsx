@@ -35,7 +35,7 @@ export function AccessEditor({
           return (
             <fieldset key={area} className="grid gap-2 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-center">
               <legend className="sr-only">{AREA_LABELS[area]}</legend>
-              <span className="text-sm text-zinc-200" aria-hidden="true">
+              <span className="text-sm text-ink-soft" aria-hidden="true">
                 {AREA_LABELS[area]}
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -43,7 +43,7 @@ export function AccessEditor({
                   <label
                     key={level}
                     className={`px-3 py-1.5 rounded-full border text-sm cursor-pointer select-none ${
-                      current === level ? "border-amber-500 bg-amber-500/10 text-white" : "border-zinc-700 text-zinc-300 hover:border-zinc-500"
+                      current === level ? "border-amber-500 bg-amber-500/10 text-ink" : "border-line-strong text-ink-mid hover:border-line-bold"
                     }`}
                   >
                     <input
@@ -60,7 +60,7 @@ export function AccessEditor({
             </fieldset>
           );
         })}
-        <p className="text-xs text-zinc-400 leading-relaxed">{VIEW_LEVEL_NOTE}</p>
+        <p className="text-xs text-ink-muted leading-relaxed">{VIEW_LEVEL_NOTE}</p>
       </div>
 
       <div className="space-y-3">
@@ -76,8 +76,8 @@ export function AccessEditor({
                 onChange={(e) => onChange({ ...value, ticks: { ...value.ticks, [tick]: e.target.checked } })}
               />
               <span>
-                <span className="block text-sm font-medium text-white">{TICK_LABELS[tick].title}</span>
-                <span className="block text-xs text-zinc-400 mt-0.5 leading-relaxed">{TICK_LABELS[tick].description}</span>
+                <span className="block text-sm font-medium text-ink">{TICK_LABELS[tick].title}</span>
+                <span className="block text-xs text-ink-muted mt-0.5 leading-relaxed">{TICK_LABELS[tick].description}</span>
               </span>
             </label>
           );

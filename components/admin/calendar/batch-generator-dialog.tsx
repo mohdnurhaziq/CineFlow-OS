@@ -180,16 +180,16 @@ export function BatchGeneratorDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in-0">
-      <div {...dialog} aria-labelledby="batch-generator-dialog-title" className="relative w-full max-w-xl rounded-2xl border border-zinc-800 bg-[#0d0d10] p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm animate-in fade-in-0">
+      <div {...dialog} aria-labelledby="batch-generator-dialog-title" className="relative w-full max-w-xl rounded-2xl border border-line bg-sunken p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
+        <div className="flex items-center justify-between pb-4 border-b border-line">
           <div>
-            <h3 id="batch-generator-dialog-title" className="text-base font-bold text-white tracking-tight flex items-center gap-2">
-              <Sparkles className="size-4 text-amber-400" />
+            <h3 id="batch-generator-dialog-title" className="text-base font-bold text-ink tracking-tight flex items-center gap-2">
+              <Sparkles className="size-4 text-ink-amber-400" />
               <span>Algorithmic Batch Slot Generator</span>
             </h3>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Rapidly generate recurring shooting blocks across customized date ranges
             </p>
           </div>
@@ -199,14 +199,14 @@ export function BatchGeneratorDialog({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="space-y-4 pt-4">
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-ink-red-400 text-xs flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
           )}
 
           {resultMessage && (
-            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-ink-emerald-400 text-xs flex items-center gap-2">
               <Check className="size-4 shrink-0" />
               <span>{resultMessage}</span>
             </div>
@@ -215,7 +215,7 @@ export function BatchGeneratorDialog({
           {/* Date Range */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Start Date *
               </label>
               <DatePicker
@@ -228,7 +228,7 @@ export function BatchGeneratorDialog({
               />
             </div>
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 End Date *
               </label>
               <DatePicker
@@ -243,14 +243,14 @@ export function BatchGeneratorDialog({
           {/* Days of Week */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-mono text-zinc-400">
+              <label className="text-xs font-mono text-ink-muted">
                 Operating Days *
               </label>
-              <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400">
+              <div className="flex items-center gap-2 text-[11px] font-mono text-ink-muted">
                 <button
                   type="button"
                   onClick={() => setPreset("ALL")}
-                  className="hover:text-amber-400 underline"
+                  className="hover:text-ink-amber-400 underline"
                 >
                   All
                 </button>
@@ -258,7 +258,7 @@ export function BatchGeneratorDialog({
                 <button
                   type="button"
                   onClick={() => setPreset("WEEKDAYS")}
-                  className="hover:text-amber-400 underline"
+                  className="hover:text-ink-amber-400 underline"
                 >
                   Weekdays
                 </button>
@@ -266,7 +266,7 @@ export function BatchGeneratorDialog({
                 <button
                   type="button"
                   onClick={() => setPreset("WEEKENDS")}
-                  className="hover:text-amber-400 underline"
+                  className="hover:text-ink-amber-400 underline"
                 >
                   Weekends
                 </button>
@@ -283,8 +283,8 @@ export function BatchGeneratorDialog({
                     onClick={() => toggleDay(d.value)}
                     className={`flex-1 py-1.5 text-xs font-mono rounded-lg border transition-all ${
                       isSelected
-                        ? "bg-amber-500/20 text-amber-300 border-amber-500/40 font-bold"
-                        : "bg-zinc-900 text-zinc-400 border-zinc-800 hover:border-zinc-700"
+                        ? "bg-amber-500/20 text-ink-amber-300 border-amber-500/40 font-bold"
+                        : "bg-raised text-ink-muted border-line hover:border-line-strong"
                     }`}
                   >
                     {d.label}
@@ -297,13 +297,13 @@ export function BatchGeneratorDialog({
           {/* Daily Time Window */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Day Start Time *
               </label>
               <TimePicker value={dayStartTime} onChange={setDayStartTime} placeholder="Select start time" />
             </div>
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Day End Time *
               </label>
               <TimePicker value={dayEndTime} onChange={setDayEndTime} placeholder="Select end time" />
@@ -313,13 +313,13 @@ export function BatchGeneratorDialog({
           {/* Durations & Buffers */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Slot Duration (Minutes) *
               </label>
               <select
                 value={slotDurationMinutes}
                 onChange={(e) => setSlotDurationMinutes(parseInt(e.target.value, 10))}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono focus:outline-none focus:border-amber-500 transition-colors"
               >
                 <option value={30}>30 mins</option>
                 <option value={45}>45 mins</option>
@@ -330,13 +330,13 @@ export function BatchGeneratorDialog({
             </div>
 
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Buffer / Reset Time (Minutes)
               </label>
               <select
                 value={bufferMinutes}
                 onChange={(e) => setBufferMinutes(parseInt(e.target.value, 10))}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono focus:outline-none focus:border-amber-500 transition-colors"
               >
                 <option value={0}>0 mins (Back-to-back)</option>
                 <option value={15}>15 mins</option>
@@ -348,13 +348,13 @@ export function BatchGeneratorDialog({
           {/* Category & Campaign */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Campaign Category *
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500 transition-colors"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.slug}>
@@ -365,7 +365,7 @@ export function BatchGeneratorDialog({
             </div>
 
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Campaign Title
               </label>
               <input
@@ -373,7 +373,7 @@ export function BatchGeneratorDialog({
                 value={campaignTitle}
                 onChange={(e) => setCampaignTitle(e.target.value)}
                 placeholder="e.g. Peak Weekend Sessions"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
           </div>
@@ -384,7 +384,7 @@ export function BatchGeneratorDialog({
           ) : canSetPrices ? (
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-mono text-zinc-400 block mb-1">
+                <label className="text-xs font-mono text-ink-muted block mb-1">
                   Session Fee ({currency})
                 </label>
                 <input
@@ -393,12 +393,12 @@ export function BatchGeneratorDialog({
                   min="0"
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                  className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-mono text-zinc-400 block mb-1">
+                <label className="text-xs font-mono text-ink-muted block mb-1">
                   Deposit Required ({currency})
                 </label>
                 <input
@@ -407,37 +407,37 @@ export function BatchGeneratorDialog({
                   min="0"
                   value={depositRequired}
                   onChange={(e) => setDepositRequired(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                  className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
                 />
               </div>
             </div>
           ) : (
-            <p className="text-[11px] text-zinc-400 p-3 rounded-xl bg-zinc-900/60 border border-zinc-800">
+            <p className="text-[11px] text-ink-muted p-3 rounded-xl bg-raised/60 border border-line">
               Priced by this category&apos;s packages. Only the studio owner can set a slot fee or deposit.
             </p>
           )}
 
-          <p className="text-[11px] text-zinc-400">
+          <p className="text-[11px] text-ink-muted">
             Times that overlap an existing slot, or have already passed, are skipped automatically.
           </p>
 
           {/* Live Estimate Badge */}
           <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-between">
-            <span className="text-xs font-mono text-amber-300">
+            <span className="text-xs font-mono text-ink-amber-300">
               Estimated Total Slots to Generate:
             </span>
-            <span className="text-base font-bold font-mono text-amber-400">
+            <span className="text-base font-bold font-mono text-ink-amber-400">
               ~{estimatedCount} slots
             </span>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-line">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-lg text-xs font-mono text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+              className="px-4 py-2 rounded-lg text-xs font-mono text-ink-muted hover:text-ink hover:bg-control transition-colors"
             >
               Cancel
             </button>

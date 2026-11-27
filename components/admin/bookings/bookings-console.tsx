@@ -184,7 +184,7 @@ export function BookingsConsole({
         )}
         <label className="relative block w-full sm:w-72">
           <span className="sr-only">Search bookings</span>
-          <Search className="size-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="size-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={query}
@@ -193,7 +193,7 @@ export function BookingsConsole({
               setTicked(new Set());
             }}
             placeholder="Name, email, phone or code"
-            className="w-full pl-8 pr-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500"
+            className="w-full pl-8 pr-3 py-2 rounded-lg bg-raised border border-line-strong text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500"
           />
         </label>
           </>
@@ -237,7 +237,7 @@ export function BookingsConsole({
 
       {canManage && ticked.size > 0 && (
         <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5">
-          <span className="text-xs text-amber-200">{ticked.size} selected</span>
+          <span className="text-xs text-ink-amber-200">{ticked.size} selected</span>
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => setTicked(new Set())} className={buttonVariants({ variant: "secondary" })}>
               Clear
@@ -250,10 +250,10 @@ export function BookingsConsole({
         </div>
       )}
 
-      <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] overflow-hidden">
+      <div className="rounded-2xl border border-line bg-sunken overflow-hidden">
         <div className="hidden md:flex items-center">
           {canManage && (
-            <label className="w-11 shrink-0 flex items-center justify-center py-2.5 border-b border-zinc-800">
+            <label className="w-11 shrink-0 flex items-center justify-center py-2.5 border-b border-line">
               <span className="sr-only">Select all shown bookings</span>
               <input
                 type="checkbox"
@@ -266,7 +266,7 @@ export function BookingsConsole({
           )}
           <div
             className={cn(
-              "flex-1 grid gap-4 py-2.5 border-b border-zinc-800 text-[11px] font-mono uppercase tracking-widest text-zinc-400",
+              "flex-1 grid gap-4 py-2.5 border-b border-line text-[11px] font-mono uppercase tracking-widest text-ink-muted",
               canManage ? "pr-5" : "px-5",
               columns
             )}
@@ -282,16 +282,16 @@ export function BookingsConsole({
 
         {visible.length === 0 ? (
           <div className="py-14 px-6 text-center space-y-2">
-            <Inbox className="size-8 text-zinc-400 mx-auto" />
-            <p className="text-sm text-zinc-300">
+            <Inbox className="size-8 text-ink-muted mx-auto" />
+            <p className="text-sm text-ink-mid">
               {query ? "No bookings match your search." : "No bookings here yet."}
             </p>
             {!query && filter === "upcoming" && (
-              <p className="text-xs text-zinc-400">New bookings from your booking page will appear here.</p>
+              <p className="text-xs text-ink-muted">New bookings from your booking page will appear here.</p>
             )}
           </div>
         ) : (
-          <ul className="divide-y divide-zinc-800/70">
+          <ul className="divide-y divide-line/70">
             {visible.map((b) => (
               <li key={b.id} className="flex items-stretch">
                 {canManage && (
@@ -303,11 +303,11 @@ export function BookingsConsole({
                 <button
                   type="button"
                   onClick={() => setSelectedId(b.id)}
-                  className={cn("flex-1 min-w-0 text-left py-3.5 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 items-center hover:bg-zinc-900/60 focus-visible:bg-zinc-900/60 focus-visible:outline-none transition-colors", canManage ? "pr-5" : "px-5", columns)}
+                  className={cn("flex-1 min-w-0 text-left py-3.5 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 items-center hover:bg-raised/60 focus-visible:bg-raised/60 focus-visible:outline-none transition-colors", canManage ? "pr-5" : "px-5", columns)}
                 >
                   <span className="min-w-0">
-                    <span className="block text-xs font-semibold text-white">{formatSessionDate(b.sessionDate)}</span>
-                    <span className="block text-[11px] font-mono text-zinc-400">
+                    <span className="block text-xs font-semibold text-ink">{formatSessionDate(b.sessionDate)}</span>
+                    <span className="block text-[11px] font-mono text-ink-muted">
                       {b.slot ? `${b.slot.startTime} – ${b.slot.endTime}` : "Slot released"}
                     </span>
                   </span>
@@ -317,23 +317,23 @@ export function BookingsConsole({
                   </span>
 
                   <span className="min-w-0 col-span-2 md:col-span-1">
-                    <span className="block text-xs text-zinc-200 truncate">{b.clientName}</span>
-                    <span className="block text-[11px] text-zinc-400 truncate">{b.clientEmail}</span>
+                    <span className="block text-xs text-ink-soft truncate">{b.clientName}</span>
+                    <span className="block text-[11px] text-ink-muted truncate">{b.clientEmail}</span>
                   </span>
 
-                  <span className="hidden md:block text-[11px] font-mono text-amber-400/90 truncate">{b.trackingCode}</span>
+                  <span className="hidden md:block text-[11px] font-mono text-ink-amber-400/90 truncate">{b.trackingCode}</span>
 
-                  <span className="min-w-0 col-span-2 md:col-span-1 text-[11px] text-zinc-400">
+                  <span className="min-w-0 col-span-2 md:col-span-1 text-[11px] text-ink-muted">
                     {b.money && (
                       <>
-                        <span className="text-zinc-200">{formatMoney(currency, b.depositAmount)}</span>
-                        <span className="text-zinc-400"> · {formatPaymentMethod(b.paymentMethod)}</span>
+                        <span className="text-ink-soft">{formatMoney(currency, b.depositAmount)}</span>
+                        <span className="text-ink-muted"> · {formatPaymentMethod(b.paymentMethod)}</span>
                       </>
                     )}
                   </span>
 
-                  <span className="min-w-0 col-span-2 md:col-span-1 text-[11px] text-zinc-400 truncate">
-                    <span className="md:hidden text-zinc-400">Team: </span>
+                  <span className="min-w-0 col-span-2 md:col-span-1 text-[11px] text-ink-muted truncate">
+                    <span className="md:hidden text-ink-muted">Team: </span>
                     {b.assignees.length > 0 ? b.assignees.map((a) => a.name.split(" ")[0]).join(", ") : "—"}
                   </span>
 

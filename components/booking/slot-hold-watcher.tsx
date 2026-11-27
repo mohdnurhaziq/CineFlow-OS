@@ -36,9 +36,9 @@ export function SlotHoldWatcher({ heldUntil, onExpired }: SlotHoldWatcherProps) 
   return (
     <div
       role="status"
-      className="px-3 py-2 rounded-lg border bg-amber-500/10 border-amber-500/60 text-amber-300 flex items-center gap-2 text-xs"
+      className="px-3 py-2 rounded-lg border bg-amber-500/10 border-amber-500/60 text-ink-amber-300 flex items-center gap-2 text-xs"
     >
-      <AlertTriangle className="size-4 shrink-0 text-amber-400" aria-hidden="true" />
+      <AlertTriangle className="size-4 shrink-0 text-ink-amber-400" aria-hidden="true" />
       <span>Please continue soon to keep this time.</span>
     </div>
   );

@@ -49,30 +49,30 @@ export async function AdminHeader({ tenant, user }: AdminHeaderProps) {
   ]);
 
   return (
-    <header className="border-b border-zinc-800 bg-[#121215]/95 backdrop-blur-md sticky top-0 z-40 print:hidden">
+    <header className="border-b border-line bg-panel/95 backdrop-blur-md sticky top-0 z-40 print:hidden">
       <ToastAnchor />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Brand Bar */}
-        <div className="h-16 flex items-center justify-between border-b border-zinc-800/60">
+        <div className="h-16 flex items-center justify-between border-b border-line/60">
           {/* Brand & Studio Scope */}
           <div className="flex items-center gap-4">
             <Link
               href={studioPath(tenant.slug, "/admin")}
               title="Admin dashboard"
-              className="flex items-center gap-2 group text-zinc-400 hover:text-white transition-colors"
+              className="flex items-center gap-2 group text-ink-muted hover:text-ink transition-colors"
             >
-              <div className="size-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+              <div className="size-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-ink-amber-400 group-hover:scale-105 transition-transform">
                 <Film className="size-4" />
               </div>
               <div className="flex flex-col">
-                <span className="font-bold text-sm tracking-tight text-white group-hover:text-amber-400 transition-colors">
+                <span className="font-bold text-sm tracking-tight text-ink group-hover:text-ink-amber-400 transition-colors">
                   {tenant.name}
                 </span>
-                <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">Studio admin</span>
+                <span className="text-[11px] font-mono text-ink-muted uppercase tracking-widest">Studio admin</span>
               </div>
             </Link>
 
-            <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[11px] font-mono uppercase bg-zinc-800 text-zinc-300 border border-zinc-700">
+            <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[11px] font-mono uppercase bg-control text-ink-mid border border-line-strong">
               {disciplineLabel(tenant.discipline)}
             </span>
           </div>
@@ -81,12 +81,12 @@ export async function AdminHeader({ tenant, user }: AdminHeaderProps) {
           <div className="flex items-center gap-3">
             <Link
               href={studioPath(tenant.slug)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-ink-muted hover:text-ink hover:bg-control/80 transition-colors"
             >
-              <Globe className="size-3.5 text-amber-400" />
+              <Globe className="size-3.5 text-ink-amber-400" />
               <span className="hidden sm:inline">View studio website</span>
             </Link>
-            <div className="h-4 w-px bg-zinc-800" />
+            <div className="h-4 w-px bg-control" />
             <AdminUserNav tenantSlug={tenant.slug} user={user} roleLabel={roleLabel} switcher={switcher} />
           </div>
         </div>

@@ -33,7 +33,7 @@ const MOVE_LABELS: Record<string, string> = {
 };
 
 const field =
-  "w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500";
+  "w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500";
 
 /** Move the order along, add courier and tracking when it ships, or cancel it (confirmed in place). */
 export function PrintOrderActions({ tenantId, tenantSlug, orderId, status, fulfilment, paid, hasInvoice, canRecordPayments }: PrintOrderActionsProps) {
@@ -75,11 +75,11 @@ export function PrintOrderActions({ tenantId, tenantSlug, orderId, status, fulfi
     );
 
   return (
-    <section className="rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 space-y-4" aria-label="Order actions">
-      <h2 className="text-sm font-semibold text-white">Next step</h2>
+    <section className="rounded-2xl border border-line bg-sunken p-5 space-y-4" aria-label="Order actions">
+      <h2 className="text-sm font-semibold text-ink">Next step</h2>
 
       {status === "AWAITING_PAYMENT" && (
-        <p className="text-xs text-zinc-400">This order starts once its invoice is paid. Record the payment on the invoice.</p>
+        <p className="text-xs text-ink-muted">This order starts once its invoice is paid. Record the payment on the invoice.</p>
       )}
 
       {moves.map((next) =>
@@ -87,11 +87,11 @@ export function PrintOrderActions({ tenantId, tenantSlug, orderId, status, fulfi
           <div key={next} className="space-y-3">
             <div className="grid sm:grid-cols-2 gap-3">
               <label className="block space-y-1">
-                <span className="text-[11px] text-zinc-400">Courier</span>
+                <span className="text-[11px] text-ink-muted">Courier</span>
                 <input value={courier} onChange={(e) => setCourier(e.target.value)} placeholder="e.g. J&T Express" maxLength={100} className={field} />
               </label>
               <label className="block space-y-1">
-                <span className="text-[11px] text-zinc-400">Tracking number</span>
+                <span className="text-[11px] text-ink-muted">Tracking number</span>
                 <input value={trackingNumber} onChange={(e) => setTrackingNumber(e.target.value)} maxLength={100} className={`${field} font-mono`} />
               </label>
             </div>
@@ -109,19 +109,19 @@ export function PrintOrderActions({ tenantId, tenantSlug, orderId, status, fulfi
       )}
 
       {cancellable && hasInvoice && !canRecordPayments && (
-        <p className="pt-4 border-t border-zinc-800 text-xs text-zinc-400">Cancelling an order that has a payment needs the record-payments permission.</p>
+        <p className="pt-4 border-t border-line text-xs text-ink-muted">Cancelling an order that has a payment needs the record-payments permission.</p>
       )}
 
       {cancellable && (!hasInvoice || canRecordPayments) && (
-        <div className="pt-4 border-t border-zinc-800 space-y-3">
+        <div className="pt-4 border-t border-line space-y-3">
           {paid && (
-            <p className="text-xs text-amber-300/90">
+            <p className="text-xs text-ink-amber-300/90">
               This order is paid. Cancelling keeps its invoice paid: refund this order&apos;s payment outside the app.
             </p>
           )}
           {confirmCancel ? (
             <div className="space-y-2" role="group" aria-label="Confirm cancelling the order">
-              <p className="text-xs text-zinc-300">Cancel this order? Any included prints go back to the client{hasInvoice && !paid ? " and its unpaid invoice is cancelled" : ""}.</p>
+              <p className="text-xs text-ink-mid">Cancel this order? Any included prints go back to the client{hasInvoice && !paid ? " and its unpaid invoice is cancelled" : ""}.</p>
               <div className="flex flex-wrap gap-2">
                 <Button variant="destructive" disabled={pending} onClick={() => run(() => cancelPrintOrder({ tenantId, tenantSlug, orderId }), "Order cancelled.")}>
                   {pending && <Loader2 className="animate-spin" />}
@@ -141,7 +141,7 @@ export function PrintOrderActions({ tenantId, tenantSlug, orderId, status, fulfi
       )}
 
       {error && (
-        <p role="alert" className="text-xs text-red-400">
+        <p role="alert" className="text-xs text-ink-red-400">
           {error}
         </p>
       )}

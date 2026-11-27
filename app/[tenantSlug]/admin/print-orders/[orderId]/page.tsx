@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PrintOrderPageProps): Promise
 
 const INVOICE_STATE: Record<string, string> = { PAID: "paid", VOID: "cancelled", PENDING_VERIFICATION: "payment being checked" };
 
-const card = "rounded-2xl border border-zinc-800 bg-[#0d0d10] p-5 space-y-3";
+const card = "rounded-2xl border border-line bg-sunken p-5 space-y-3";
 
 // Print orders VIEW; moving or cancelling the order needs MANAGE.
 export default async function AdminPrintOrderPage({ params }: PrintOrderPageProps) {
@@ -71,7 +71,7 @@ export default async function AdminPrintOrderPage({ params }: PrintOrderPageProp
         title={<span className="font-mono">{order.orderNumber}</span>}
         badge={
           <span
-            className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${PRINT_ORDER_STATUS_STYLES[order.status] ?? "bg-zinc-800 text-zinc-400 border-zinc-700"}`}
+            className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${PRINT_ORDER_STATUS_STYLES[order.status] ?? "bg-control text-ink-muted border-line-strong"}`}
           >
             {printOrderStatusLabel(order.status)}
           </span>
@@ -79,7 +79,7 @@ export default async function AdminPrintOrderPage({ params }: PrintOrderPageProp
         description={
           <>
             Placed {formatStudioDate(order.createdAt.toISOString())} for {order.client.name}, from{" "}
-            <Link href={studioPath(tenant.slug, `/admin/projects/${order.project.id}`)} className="text-amber-400 hover:underline">
+            <Link href={studioPath(tenant.slug, `/admin/projects/${order.project.id}`)} className="text-ink-amber-400 hover:underline">
               {order.project.title}
             </Link>
             .
@@ -89,30 +89,30 @@ export default async function AdminPrintOrderPage({ params }: PrintOrderPageProp
 
       <div className="grid lg:grid-cols-[1fr_20rem] gap-6 items-start">
         <section className={card} aria-label="Prints">
-          <h2 className="text-sm font-semibold text-white">
+          <h2 className="text-sm font-semibold text-ink">
             Prints ({order.items.length})
           </h2>
-          <ul className="divide-y divide-zinc-800/70">
+          <ul className="divide-y divide-line/70">
             {order.items.map((item) => {
               const photo = item.deliverableItemId ? photoById.get(item.deliverableItemId) : undefined;
               const preview = photo?.previewUrl;
               return (
                 <li key={item.id} className="flex gap-3 py-3 first:pt-0 last:pb-0">
-                  <div className="size-16 shrink-0 overflow-hidden rounded-lg bg-zinc-900 border border-zinc-800">
+                  <div className="size-16 shrink-0 overflow-hidden rounded-lg bg-raised border border-line">
                     {preview && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={preview} alt="" className="size-full object-contain" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1 space-y-0.5">
-                    <p className="text-sm text-white truncate">{item.photoTitle}</p>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-sm text-ink truncate">{item.photoTitle}</p>
+                    <p className="text-xs text-ink-muted">
                       Size ordered: {item.sizeName} ({item.widthInches} × {item.heightInches} in) · {item.orientation === "PORTRAIT" ? "Portrait" : "Landscape"}
                     </p>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-ink-muted">
                       {item.frameName} · {MAT_BOARD_LABELS[item.matBoardType] ?? item.matBoardType}
                     </p>
-                    <p className="text-[11px] font-mono text-zinc-400">
+                    <p className="text-[11px] font-mono text-ink-muted">
                       {item.kind === "INCLUDED" ? `Included${item.upgradeAmount > 0 ? ` + ${money(item.upgradeAmount)} upgrade` : ""}` : money(item.lineAmount)}
                     </p>
                     <PrintFitNote
@@ -135,32 +135,32 @@ export default async function AdminPrintOrderPage({ params }: PrintOrderPageProp
                       <Download /> <span className="hidden sm:inline">Full-res</span>
                     </a>
                   ) : (
-                    <span className="self-center text-[11px] text-zinc-400 text-right max-w-24">Original file not available</span>
+                    <span className="self-center text-[11px] text-ink-muted text-right max-w-24">Original file not available</span>
                   )}
                 </li>
               );
             })}
           </ul>
-          <dl className="pt-3 border-t border-zinc-800 space-y-1 text-xs">
-            <div className="flex justify-between text-zinc-400">
+          <dl className="pt-3 border-t border-line space-y-1 text-xs">
+            <div className="flex justify-between text-ink-muted">
               <dt>Prints</dt>
               <dd className="font-mono tabular-nums">{money(order.itemsTotal)}</dd>
             </div>
             {ship && (
-              <div className="flex justify-between text-zinc-400">
+              <div className="flex justify-between text-ink-muted">
                 <dt>Shipping{order.shippingZoneName ? ` (${order.shippingZoneName})` : ""}</dt>
                 <dd className="font-mono tabular-nums">{money(order.shippingFee)}</dd>
               </div>
             )}
-            <div className="flex justify-between text-white font-semibold">
+            <div className="flex justify-between text-ink font-semibold">
               <dt>Total</dt>
               <dd className="font-mono tabular-nums">{money(order.totalAmount)}</dd>
             </div>
           </dl>
           {order.notes && (
-            <div className="pt-3 border-t border-zinc-800">
-              <p className="text-[11px] font-mono uppercase tracking-widest text-zinc-400">Notes</p>
-              <p className="text-xs text-zinc-300 whitespace-pre-line mt-1">{order.notes}</p>
+            <div className="pt-3 border-t border-line">
+              <p className="text-[11px] font-mono uppercase tracking-widest text-ink-muted">Notes</p>
+              <p className="text-xs text-ink-mid whitespace-pre-line mt-1">{order.notes}</p>
             </div>
           )}
         </section>
@@ -181,13 +181,13 @@ export default async function AdminPrintOrderPage({ params }: PrintOrderPageProp
           )}
 
           <section className={card} aria-label="Fulfilment">
-            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-              {ship ? <MapPin className="size-4 text-amber-400" /> : <Store className="size-4 text-amber-400" />}
+            <h2 className="text-sm font-semibold text-ink flex items-center gap-2">
+              {ship ? <MapPin className="size-4 text-ink-amber-400" /> : <Store className="size-4 text-ink-amber-400" />}
               {ship ? "Deliver to" : "Pickup at the studio"}
             </h2>
             {ship ? (
               <>
-                <address className="not-italic text-xs text-zinc-300 leading-relaxed">
+                <address className="not-italic text-xs text-ink-mid leading-relaxed">
                   {address.map((line, i) => (
                     <span key={i} className="block">
                       {line}
@@ -197,32 +197,32 @@ export default async function AdminPrintOrderPage({ params }: PrintOrderPageProp
                 <CopyButton text={address.join("\n")} label="Copy address" />
               </>
             ) : (
-              <p className="text-xs text-zinc-400">The client collects the prints. They&apos;re emailed when you mark the order ready.</p>
+              <p className="text-xs text-ink-muted">The client collects the prints. They&apos;re emailed when you mark the order ready.</p>
             )}
             {order.courier && order.trackingNumber && (
-              <p className="text-xs text-zinc-300 pt-2 border-t border-zinc-800">
+              <p className="text-xs text-ink-mid pt-2 border-t border-line">
                 {order.courier} · <span className="font-mono">{order.trackingNumber}</span>
               </p>
             )}
           </section>
 
           <section className={card} aria-label="Client and invoice">
-            <h2 className="text-sm font-semibold text-white">Client</h2>
-            <div className="text-xs text-zinc-300 space-y-0.5">
+            <h2 className="text-sm font-semibold text-ink">Client</h2>
+            <div className="text-xs text-ink-mid space-y-0.5">
               <p>{order.client.name}</p>
-              <p className="text-zinc-400">{order.client.email}</p>
-              {order.client.phone && <p className="text-zinc-400">{order.client.phone}</p>}
+              <p className="text-ink-muted">{order.client.email}</p>
+              {order.client.phone && <p className="text-ink-muted">{order.client.phone}</p>}
             </div>
             {order.invoice ? (
               <Link
                 href={studioPath(tenant.slug, `/admin/invoices/${order.invoice.id}`)}
-                className="inline-flex items-center gap-1 text-xs text-amber-400 hover:underline"
+                className="inline-flex items-center gap-1 text-xs text-ink-amber-400 hover:underline"
               >
                 Invoice {order.invoice.invoiceNumber} ({INVOICE_STATE[order.invoice.status] ?? "unpaid"})
                 <ExternalLink className="size-3" />
               </Link>
             ) : (
-              <p className="text-xs text-zinc-400">No invoice: only included prints, nothing to pay.</p>
+              <p className="text-xs text-ink-muted">No invoice: only included prints, nothing to pay.</p>
             )}
           </section>
         </div>

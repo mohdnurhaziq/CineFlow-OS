@@ -93,10 +93,10 @@ export function PortfolioGrid({
 }: PortfolioGridProps) {
   if (items.length === 0) {
     return (
-      <div className="py-16 text-center rounded-2xl border border-zinc-800 bg-[#121215] space-y-3">
-        <Camera className="size-8 mx-auto text-zinc-400" />
-        <h4 className="text-base font-bold text-white">No Portfolio Works in this Category</h4>
-        <p className="text-xs text-zinc-400 max-w-sm mx-auto">
+      <div className="py-16 text-center rounded-2xl border border-line bg-panel space-y-3">
+        <Camera className="size-8 mx-auto text-ink-muted" />
+        <h4 className="text-base font-bold text-ink">No Portfolio Works in this Category</h4>
+        <p className="text-xs text-ink-muted max-w-sm mx-auto">
           The studio is curating new deliverables for this campaign. Check out other categories or explore our service packages below.
         </p>
       </div>
@@ -118,10 +118,10 @@ export function PortfolioGrid({
                 onOpenLightbox(item);
               }
             }}
-            className="group relative rounded-xl border border-zinc-800 bg-[#121215] overflow-hidden cursor-pointer hover:border-zinc-700 hover:bg-[#151518] transition-all duration-200 active:scale-[0.98] shadow-lg flex flex-col justify-between"
+            className="group relative rounded-xl border border-line bg-panel overflow-hidden cursor-pointer hover:border-line-strong hover:bg-panel transition-all duration-200 active:scale-[0.98] shadow-lg flex flex-col justify-between"
           >
             {/* Image Thumbnail Container */}
-            <div className="relative aspect-[4/3] bg-zinc-900 overflow-hidden">
+            <div className="relative aspect-[4/3] bg-raised overflow-hidden">
               <CoverImage
                 src={showcaseCover(item.coverImageUrl)}
                 alt={item.title}
@@ -130,12 +130,12 @@ export function PortfolioGrid({
               />
 
               {/* Gradient Vignette Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-scrim/80 via-scrim/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
               {/* Discipline / Media Type Badge */}
               <div className="absolute top-3 left-3">
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm border border-white/10 text-white">
-                  {isVideo ? <Film className="size-3 text-cyan-400" /> : <Camera className="size-3 text-amber-400" />}
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-scrim/60 backdrop-blur-sm border border-ink/10 text-on-media">
+                  {isVideo ? <Film className="size-3 text-ink-cyan-400" /> : <Camera className="size-3 text-ink-amber-400" />}
                   <span>{categoryName(categories, item.category)}</span>
                 </span>
               </div>
@@ -143,7 +143,7 @@ export function PortfolioGrid({
               {/* Center Play/Inspect Overlay */}
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                 <div
-                  className="size-12 rounded-full flex items-center justify-center text-black font-bold shadow-xl transition-transform group-hover:scale-110"
+                  className="size-12 rounded-full flex items-center justify-center text-on-accent font-bold shadow-xl transition-transform group-hover:scale-110"
                   style={{ backgroundColor: brandColor || "#f59e0b" }}
                 >
                   {isVideo ? <Play className="size-5 ml-0.5" /> : <Eye className="size-5" />}
@@ -152,8 +152,8 @@ export function PortfolioGrid({
 
               {/* Bottom Attribution on Image */}
               <div className="absolute bottom-3 left-3 right-3">
-                <div className="text-xs font-mono text-zinc-300">Client: {item.clientName}</div>
-                <h3 className="text-sm font-bold text-white tracking-tight line-clamp-1">
+                <div className="text-xs font-mono text-ink-mid">Client: {item.clientName}</div>
+                <h3 className="text-sm font-bold text-ink tracking-tight line-clamp-1">
                   {item.title}
                 </h3>
               </div>
@@ -161,9 +161,9 @@ export function PortfolioGrid({
 
             {/* Bottom Card Footer with Package Link if attached */}
             {item.servicePackage && (
-              <div className="p-3 border-t border-zinc-800/80 bg-[#15151a] flex items-center justify-between text-[11px] font-mono text-zinc-400">
+              <div className="p-3 border-t border-line/80 bg-panel flex items-center justify-between text-[11px] font-mono text-ink-muted">
                 <span className="line-clamp-1">{item.servicePackage.name}</span>
-                <span className="text-amber-400 font-bold tabular-nums shrink-0">
+                <span className="text-ink-amber-400 font-bold tabular-nums shrink-0">
                   {formatMoney(currency, item.servicePackage.price)}
                 </span>
               </div>

@@ -156,7 +156,7 @@ export default async function ProjectVaultPage({ params }: VaultPageProps) {
     }));
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] selection:bg-amber-500/20 selection:text-amber-400">
+    <div className="min-h-screen bg-page text-ink selection:bg-amber-500/20 selection:text-ink-amber-400">
       <StudioPageHeader tenantSlug={tenant.slug} />
       <VaultShell
         back={

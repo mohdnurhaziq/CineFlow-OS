@@ -18,7 +18,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
   };
   return (
     <button type="button" onClick={copy} className={buttonVariants({ variant: "secondary", size: "sm" })} aria-live="polite">
-      {copied ? <Check className="text-emerald-400" /> : <Copy />}
+      {copied ? <Check className="text-ink-emerald-400" /> : <Copy />}
       {copied ? "Copied" : label}
     </button>
   );

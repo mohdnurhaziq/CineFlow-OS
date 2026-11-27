@@ -221,16 +221,16 @@ export function PackageDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in-0">
-      <div {...dialog} aria-labelledby="package-dialog-title" className="relative w-full max-w-xl rounded-2xl border border-zinc-800 bg-[#0d0d10] p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-sm animate-in fade-in-0">
+      <div {...dialog} aria-labelledby="package-dialog-title" className="relative w-full max-w-xl rounded-2xl border border-line bg-sunken p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
+        <div className="flex items-center justify-between pb-4 border-b border-line">
           <div>
-            <h3 id="package-dialog-title" className="text-base font-bold text-white tracking-tight flex items-center gap-2">
-              {isEditing ? <Edit2 className="size-4 text-amber-400" /> : <Plus className="size-4 text-amber-400" />}
+            <h3 id="package-dialog-title" className="text-base font-bold text-ink tracking-tight flex items-center gap-2">
+              {isEditing ? <Edit2 className="size-4 text-ink-amber-400" /> : <Plus className="size-4 text-ink-amber-400" />}
               <span>{isEditing ? "Edit Service Package" : "Create New Service Package"}</span>
             </h3>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Configure production tier scope, pricing, turnaround, and deliverables
             </p>
           </div>
@@ -240,14 +240,14 @@ export function PackageDialog({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="space-y-4 pt-4">
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-ink-red-400 text-xs flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
           )}
 
           <div>
-            <label className="text-xs font-mono text-zinc-400 block mb-1">
+            <label className="text-xs font-mono text-ink-muted block mb-1">
               Package Title *
             </label>
             <input
@@ -256,19 +256,19 @@ export function PackageDialog({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Cinematic Brand Hero Campaign"
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+              className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Discipline *
               </label>
               <select
                 value={discipline}
                 onChange={(e) => setDiscipline(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500 transition-colors"
               >
                 {DISCIPLINES.map((d) => (
                   <option key={d} value={d}>
@@ -279,13 +279,13 @@ export function PackageDialog({
             </div>
 
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Campaign Category *
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink focus:outline-none focus:border-amber-500 transition-colors"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.slug}>
@@ -298,7 +298,7 @@ export function PackageDialog({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Total Price ({currency}) *
               </label>
               <input
@@ -309,12 +309,12 @@ export function PackageDialog({
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder="2500"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
 
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Deposit Price ({currency}) *
               </label>
               <input
@@ -328,12 +328,12 @@ export function PackageDialog({
                   // Suggest half the price, the usual studio deposit, without pre-filling a number.
                   parseFloat(price) > 0 ? `e.g. ${Math.round(parseFloat(price) / 2)}` : "e.g. 1250"
                 }
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white font-mono placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink font-mono placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
 
             <div>
-              <label className="text-xs font-mono text-zinc-400 block mb-1">
+              <label className="text-xs font-mono text-ink-muted block mb-1">
                 Turnaround *
               </label>
               <input
@@ -342,13 +342,13 @@ export function PackageDialog({
                 value={turnaround}
                 onChange={(e) => setTurnaround(e.target.value)}
                 placeholder="7 Business Days"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-mono text-zinc-400 block mb-1">
+            <label className="text-xs font-mono text-ink-muted block mb-1">
               Deliverables Scope *
             </label>
             <input
@@ -357,12 +357,12 @@ export function PackageDialog({
               value={deliverables}
               onChange={(e) => setDeliverables(e.target.value)}
               placeholder="e.g. 1x 90s Master Video, 3x 9:16 Social Cuts, 25 High-Res Stills"
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors"
+              className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors"
             />
           </div>
 
           <div>
-            <label className="text-xs font-mono text-zinc-400 block mb-1">
+            <label className="text-xs font-mono text-ink-muted block mb-1">
               Description *
             </label>
             <textarea
@@ -371,16 +371,16 @@ export function PackageDialog({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Detailed description of coverage hours, crew count, post-production color grading, and deliverables..."
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500 transition-colors resize-none"
+              className="w-full px-3 py-2 rounded-lg bg-raised border border-line-strong text-sm text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500 transition-colors resize-none"
             />
           </div>
 
           {/* Included framed prints: not offered by a studio that sells none. */}
           {showPrints && (
-            <div className="space-y-2 p-3 rounded-xl bg-zinc-900/60 border border-zinc-800">
+            <div className="space-y-2 p-3 rounded-xl bg-raised/60 border border-line">
               <div className="flex items-center gap-2">
-                <Frame className="size-4 text-amber-400" />
-                <span className="text-xs font-medium text-white">Included framed prints</span>
+                <Frame className="size-4 text-ink-amber-400" />
+                <span className="text-xs font-medium text-ink">Included framed prints</span>
               </div>
 
               {prints.map((row, i) => (
@@ -390,7 +390,7 @@ export function PackageDialog({
                     aria-label={`Print size for line ${i + 1}`}
                     value={row.printSizeId}
                     onChange={(e) => updatePrint(i, { printSizeId: e.target.value })}
-                    className="w-full min-w-0 px-2 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-full min-w-0 px-2 py-2 rounded-lg bg-raised border border-line-strong text-xs text-ink focus:outline-none focus:border-amber-500 transition-colors"
                   >
                     {!printSizes.some((s) => s.id === row.printSizeId) && (
                       <option value={row.printSizeId}>Hidden size</option>
@@ -403,7 +403,7 @@ export function PackageDialog({
                     aria-label={`Frame for line ${i + 1}`}
                     value={row.frameDesignId}
                     onChange={(e) => updatePrint(i, { frameDesignId: e.target.value })}
-                    className="w-full min-w-0 px-2 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-full min-w-0 px-2 py-2 rounded-lg bg-raised border border-line-strong text-xs text-ink focus:outline-none focus:border-amber-500 transition-colors"
                   >
                     {!frames.some((f) => f.id === row.frameDesignId) && (
                       <option value={row.frameDesignId}>Hidden frame</option>
@@ -422,13 +422,13 @@ export function PackageDialog({
                     onChange={(e) =>
                       updatePrint(i, { quantity: Math.min(20, Math.max(1, Math.floor(Number(e.target.value)) || 1)) })
                     }
-                    className="w-full px-2 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white font-mono focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-full px-2 py-2 rounded-lg bg-raised border border-line-strong text-xs text-ink font-mono focus:outline-none focus:border-amber-500 transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => removePrint(i)}
                     aria-label={`Remove print line ${i + 1}`}
-                    className="grid size-10 shrink-0 place-items-center rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                    className="grid size-10 shrink-0 place-items-center rounded-lg text-ink-muted hover:text-ink-red-400 hover:bg-red-500/10 transition-colors"
                   >
                     <X className="size-3.5" />
                   </button>
@@ -440,19 +440,19 @@ export function PackageDialog({
                   type="button"
                   onClick={addPrint}
                   disabled={!canAddPrint}
-                  className="inline-flex items-center gap-1 text-xs font-mono text-amber-400 hover:text-amber-300 disabled:opacity-40 transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-mono text-ink-amber-400 hover:text-ink-amber-300 disabled:opacity-40 transition-colors"
                 >
                   <Plus className="size-3.5" />
                   <span>Add framed print</span>
                 </button>
-                <span className="text-[11px] text-zinc-400 text-right">
+                <span className="text-[11px] text-ink-muted text-right">
                   {printTotal > 0
                     ? `Shown to clients as: "${printTotal} framed ${printTotal === 1 ? "print" : "prints"} included"`
                     : "Softcopy only: no prints included"}
                 </span>
               </div>
               {(printSizes.length === 0 || frames.length === 0) && (
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[11px] text-ink-muted">
                   Add a print size and a frame under Frames &amp; prints to include prints.
                 </p>
               )}
@@ -460,12 +460,12 @@ export function PackageDialog({
           )}
 
           {/* Featured Toggle */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-900/60 border border-zinc-800">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-raised/60 border border-line">
             <div className="flex items-center gap-2">
-              <Sparkles className="size-4 text-amber-400" />
+              <Sparkles className="size-4 text-ink-amber-400" />
               <div>
-                <span className="text-xs font-medium text-white block">Featured Package</span>
-                <span className="text-[11px] text-zinc-400">Prominently highlighted on studio showcase</span>
+                <span className="text-xs font-medium text-ink block">Featured Package</span>
+                <span className="text-[11px] text-ink-muted">Prominently highlighted on studio showcase</span>
               </div>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">
@@ -475,17 +475,17 @@ export function PackageDialog({
                 onChange={(e) => setIsFeatured(e.target.checked)}
                 className="sr-only peer"
               />
-              <div className="w-10 h-5 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
+              <div className="w-10 h-5 bg-control-strong peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-paper after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-paper after:border-line-paper after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
             </label>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-line">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-lg text-xs font-mono text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+              className="px-4 py-2 rounded-lg text-xs font-mono text-ink-muted hover:text-ink hover:bg-control transition-colors"
             >
               Cancel
             </button>

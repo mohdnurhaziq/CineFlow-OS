@@ -54,16 +54,16 @@ export default async function ResetPasswordPage({ params, searchParams }: ResetP
   const hasLogin = valid && !!account && (!!account.loginId || !!(await findLogin(account.email)));
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa] flex items-center justify-center p-4 selection:bg-amber-500/20 selection:text-amber-400">
+    <div className="min-h-screen bg-page text-ink flex items-center justify-center p-4 selection:bg-amber-500/20 selection:text-ink-amber-400">
       {valid && account ? (
         <ResetPasswordForm tenantSlug={tenant.slug} tenantName={tenant.name} email={account.email} token={token as string} welcome={welcome} join={join} hasLogin={hasLogin} googleHref={googleHref} googleError={google ?? null} />
       ) : (
-        <div role="alert" className="w-full max-w-md p-8 rounded-2xl bg-[#121215] border border-zinc-800 shadow-2xl text-center space-y-4">
-          <div className="size-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 mx-auto">
+        <div role="alert" className="w-full max-w-md p-8 rounded-2xl bg-panel border border-line shadow-2xl text-center space-y-4">
+          <div className="size-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-ink-rose-400 mx-auto">
             <LinkIcon className="size-6" aria-hidden="true" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">{welcome ? "This invite link has expired" : "This reset link has expired"}</h1>
-          <p className="text-sm text-zinc-400">
+          <h1 className="text-2xl font-bold tracking-tight text-ink">{welcome ? "This invite link has expired" : "This reset link has expired"}</h1>
+          <p className="text-sm text-ink-muted">
             {welcome
               ? "Invite links work once and expire after 30 days. Ask the studio for a new one, or request a new link below."
               : "Reset links work once and expire after an hour. Request a new one and use the latest email."}
@@ -75,7 +75,7 @@ export default async function ResetPasswordPage({ params, searchParams }: ResetP
             >
               Send a new link
             </Link>
-            <Link href={studioPath(tenant.slug, "/login")} className="text-xs font-mono text-zinc-400 hover:text-zinc-200 transition-colors">
+            <Link href={studioPath(tenant.slug, "/login")} className="text-xs font-mono text-ink-muted hover:text-ink-soft transition-colors">
               ← Back to sign in
             </Link>
           </div>

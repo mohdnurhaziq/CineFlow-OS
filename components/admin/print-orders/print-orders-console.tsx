@@ -81,19 +81,19 @@ export function PrintOrdersConsole({ tenantSlug, currency, orders }: { tenantSlu
         </div>
         <label className="relative block sm:w-64">
           <span className="sr-only">Search print orders</span>
-          <Search className="size-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="size-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Order, client or gallery"
-            className="w-full pl-8 pr-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-amber-500"
+            className="w-full pl-8 pr-3 py-2 rounded-lg bg-raised border border-line-strong text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-amber-500"
           />
         </label>
       </div>
 
-      <div className="rounded-2xl border border-zinc-800 bg-[#0d0d10] overflow-hidden">
-        <div className={`hidden md:grid ${COLS} gap-4 px-5 py-2.5 border-b border-zinc-800 text-[11px] font-mono uppercase tracking-widest text-zinc-400`}>
+      <div className="rounded-2xl border border-line bg-sunken overflow-hidden">
+        <div className={`hidden md:grid ${COLS} gap-4 px-5 py-2.5 border-b border-line text-[11px] font-mono uppercase tracking-widest text-ink-muted`}>
           <span>Order</span>
           <span>Client</span>
           <span>Prints</span>
@@ -104,15 +104,15 @@ export function PrintOrdersConsole({ tenantSlug, currency, orders }: { tenantSlu
 
         {visible.length === 0 ? (
           <div className="py-14 px-6 text-center space-y-2">
-            <Inbox className="size-8 text-zinc-400 mx-auto" />
-            <p className="text-sm text-zinc-300">{query ? "No print orders match." : "No print orders here yet."}</p>
+            <Inbox className="size-8 text-ink-muted mx-auto" />
+            <p className="text-sm text-ink-mid">{query ? "No print orders match." : "No print orders here yet."}</p>
           </div>
         ) : (
-          <ul className="divide-y divide-zinc-800/70">
+          <ul className="divide-y divide-line/70">
             {visible.map((o) => {
               const badge = (
                 <span
-                  className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-mono border whitespace-nowrap ${PRINT_ORDER_STATUS_STYLES[o.status] ?? "bg-zinc-800 text-zinc-400 border-zinc-700"}`}
+                  className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-mono border whitespace-nowrap ${PRINT_ORDER_STATUS_STYLES[o.status] ?? "bg-control text-ink-muted border-line-strong"}`}
                 >
                   {printOrderStatusLabel(o.status)}
                 </span>
@@ -121,30 +121,30 @@ export function PrintOrdersConsole({ tenantSlug, currency, orders }: { tenantSlu
                 <li key={o.id}>
                   <Link
                     href={studioPath(tenantSlug, `/admin/print-orders/${o.id}`)}
-                    className={`grid grid-cols-[1fr_auto] ${COLS} gap-x-4 gap-y-1.5 px-5 py-3.5 items-center hover:bg-zinc-900/60 focus-visible:bg-zinc-900/60 focus-visible:outline-none transition-colors`}
+                    className={`grid grid-cols-[1fr_auto] ${COLS} gap-x-4 gap-y-1.5 px-5 py-3.5 items-center hover:bg-raised/60 focus-visible:bg-raised/60 focus-visible:outline-none transition-colors`}
                   >
                     <span className="min-w-0">
-                      <span className="block text-xs font-mono text-white">{o.orderNumber}</span>
-                      <span className="block text-[11px] text-zinc-400">Placed {formatStudioDate(o.createdAt)}</span>
+                      <span className="block text-xs font-mono text-ink">{o.orderNumber}</span>
+                      <span className="block text-[11px] text-ink-muted">Placed {formatStudioDate(o.createdAt)}</span>
                     </span>
                     <span className="md:hidden justify-self-end">{badge}</span>
                     <span className="min-w-0 col-span-2 md:col-span-1">
-                      <span className="block text-xs text-zinc-200 truncate">{o.clientName}</span>
-                      <span className="block text-[11px] text-zinc-400 truncate">{o.projectTitle}</span>
+                      <span className="block text-xs text-ink-soft truncate">{o.clientName}</span>
+                      <span className="block text-[11px] text-ink-muted truncate">{o.projectTitle}</span>
                     </span>
                     <span className="flex items-center gap-2 min-w-0 col-span-2 md:col-span-1">
                       <span className="flex -space-x-2 shrink-0">
                         {o.thumbnails.map((src, i) => (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img key={i} src={src} alt="" className="size-8 rounded-md object-cover border-2 border-[#0d0d10] bg-zinc-900" />
+                          <img key={i} src={src} alt="" className="size-8 rounded-md object-cover border-2 border-sunken bg-raised" />
                         ))}
                       </span>
-                      <span className="text-xs text-zinc-300">
+                      <span className="text-xs text-ink-mid">
                         {o.itemCount} print{o.itemCount === 1 ? "" : "s"}
                       </span>
                     </span>
-                    <span className="text-[11px] text-zinc-400">{o.fulfilment === "SHIP" ? "Delivery" : "Pickup"}</span>
-                    <span className="text-xs font-mono tabular-nums text-white md:text-right">{formatMoney(currency, o.totalAmount)}</span>
+                    <span className="text-[11px] text-ink-muted">{o.fulfilment === "SHIP" ? "Delivery" : "Pickup"}</span>
+                    <span className="text-xs font-mono tabular-nums text-ink md:text-right">{formatMoney(currency, o.totalAmount)}</span>
                     <span className="hidden md:block justify-self-end">{badge}</span>
                   </Link>
                 </li>
