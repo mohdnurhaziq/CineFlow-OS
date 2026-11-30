@@ -80,7 +80,7 @@ export function ClientAccountHeader({ tenant, client, badges, switcher = [] }: C
               data-tour="client-book"
               className={buttonVariants({ size: "sm" })}
             >
-              <CalendarPlus className="size-3.5" />
+              <CalendarPlus className="hidden size-3.5 sm:block" />
               <span className="hidden sm:inline">Book Session</span>
               <span className="sm:hidden">Book</span>
             </Link>

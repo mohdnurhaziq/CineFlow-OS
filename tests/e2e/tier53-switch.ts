@@ -16,9 +16,11 @@ const read = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 export async function runTier53SwitchTests(harness: TestHarness) {
   await provideReactGlobal();
   const { themeCookieString } = await import("@/lib/theme/choice");
-  const { ThemeSwitch } = await import("@/components/theme/theme-switch");
+  const { ThemeSwitch, ThemeMenuChoices } = await import("@/components/theme/theme-switch");
   const { ThemeChoiceProvider } = await import("@/components/theme/area-theme-marker");
   const { SessionMenu } = await import("@/components/auth/session-menu");
+  const { AdminUserNav } = await import("@/components/admin/admin-user-nav");
+  const { ClientUserNav } = await import("@/components/account/client-user-nav");
   const DropdownMenu = await import("@radix-ui/react-dropdown-menu");
 
   /** Renders `child` as a page at `pathname` would, for someone whose saved choice is `choice`. */
@@ -59,7 +61,7 @@ export async function runTier53SwitchTests(harness: TestHarness) {
     const menu = page(
       "/lumina-cine/admin",
       "system",
-      createElement(DropdownMenu.Root, { open: true }, createElement(DropdownMenu.Content, { forceMount: true }, createElement(ThemeSwitch, { variant: "menu" }))),
+      createElement(DropdownMenu.Root, { open: true }, createElement(DropdownMenu.Content, { forceMount: true }, createElement(ThemeMenuChoices))),
     );
     for (const word of ["Theme", "Dark", "Light", "Match my device"]) harness.assert(menu.includes(word), `The menu says ${word}`);
     harness.assertEqual((menu.match(/role="menuitemradio"/g) ?? []).length, 3, "Three menu radios");
@@ -67,21 +69,39 @@ export async function runTier53SwitchTests(harness: TestHarness) {
     harness.assert((menu.match(/min-h-1[01]/g) ?? []).length >= 3, "Each is at least 40px high");
   });
 
-  await harness.test("T53-SWITCH-03: it is in the account menus and CineFlow's footer, not on studios' pages or the landing page", async () => {
-    const treeOf = (themeChoice?: boolean) => {
+  await harness.test("T53-SWITCH-03: it is a button in the admin and client portal, and in CineFlow's footer, not on studios' pages or the landing page", async () => {
+    /** The element tree `component` returns on a signed-in page. */
+    const treeOf = (component: () => ReactElement) => {
       let tree: ReactElement | null = null;
       const Probe = () => {
-        tree = SessionMenu({ tenantSlug: "lumina-cine", entries: [], themeChoice });
+        tree = component();
         return null;
       };
       page("/lumina-cine/admin", "dark", createElement(Probe));
       return tree;
     };
-    harness.assert(propsOf(treeOf(true), ThemeSwitch)?.variant === "menu", "The account menu has it when asked");
-    harness.assert(propsOf(treeOf(), ThemeSwitch) === undefined, "…and only then");
-    for (const file of ["components/admin/admin-user-nav.tsx", "components/account/client-user-nav.tsx"])
-      harness.assert(/<SessionMenu [^>]*themeChoice/.test(read(file)), `${file} asks for it`);
-    harness.assert(!read("components/account/client-account-menu.tsx").includes("themeChoice"), "The menu on studios' public pages doesn't");
+    const user = { id: "u", email: "a@example.com", name: "Alex Tan", role: "STUDIO_OWNER", tenantId: "t", tenantSlug: "lumina-cine" } as const;
+    const admin = treeOf(() => AdminUserNav({ tenantSlug: "lumina-cine", user: { ...user } }));
+    harness.assert(propsOf(admin, ThemeSwitch)?.variant === "button", "The admin's top bar has the theme button");
+    const client = treeOf(() => ClientUserNav({ tenantSlug: "lumina-cine", client: { name: "Elena", email: "e@example.com" } }));
+    harness.assert(propsOf(client, ThemeSwitch)?.variant === "button", "So does the client portal's");
+    const studios = treeOf(() => SessionMenu({ tenantSlug: "lumina-cine", entries: [] }));
+    harness.assert(propsOf(studios, ThemeSwitch) === undefined && propsOf(studios, ThemeMenuChoices) === undefined, "The studios and sign-out menu no longer holds it");
+    for (const file of ["components/account/client-account-menu.tsx", "components/auth/session-menu.tsx"])
+      harness.assert(!read(file).includes("theme-switch"), `${file}, used on studios' public pages, doesn't offer it`);
+
+    // The button says what is chosen, with a matching picture, and is big enough to tap.
+    for (const [choice, words, icon] of [["dark", "Dark", "lucide-moon"], ["light", "Light", "lucide-sun"], ["system", "Match my device", "lucide-sun-moon"]] as const) {
+      const out = page("/lumina-cine/admin", choice, createElement(ThemeSwitch, { variant: "button" }));
+      harness.assert(out.startsWith("<button") && out.includes(`aria-label="Theme: ${words}"`) && out.includes('title="Theme"'), `${choice}: a button named for the choice`, out);
+      harness.assert(new RegExp(`class="[^"]*${icon}(?![\\w-])`).test(out), `${choice}: shows ${icon}`, out);
+      harness.assert(/min-h-11/.test(out) && /min-w-11/.test(out), `${choice}: 44px on a phone`, out);
+    }
+    const menu = treeOf(() => {
+      const button = ThemeSwitch({ variant: "button" }) as ReactElement;
+      return (button.type as (props: object) => ReactElement)(button.props as object);
+    });
+    harness.assert(propsOf(menu, ThemeMenuChoices) !== undefined, "Pressing it opens the three choices");
 
     harness.assert(read("components/saas/saas-footer.tsx").includes('<ThemeSwitch variant="footer" />'), "CineFlow's footer has it");
     harness.assertEqual(page("/", "dark", createElement(ThemeSwitch, { variant: "footer" })), "", "Not on the landing page");

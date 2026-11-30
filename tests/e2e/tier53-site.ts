@@ -90,6 +90,6 @@ export async function runTier53SiteTests(harness: TestHarness) {
     harness.assert(/siteTheme: v\.siteTheme/.test(tab), "Save sends it");
     const manual = read("app/[tenantSlug]/admin/manual/settings-and-team/page.tsx");
     harness.assert(manual.includes(">Website theme</Ui>"), "The manual explains the setting");
-    harness.assert(manual.includes("Match my device") && manual.includes("Studios and sign out"), "…and where each person picks their own theme");
+    harness.assert(manual.includes("Match my device") && manual.includes("<Ui>Theme</Ui> button") && !manual.includes("Studios and sign out"), "…and where each person picks their own theme");
   });
 }

@@ -103,7 +103,8 @@ export default async function SettingsManualPage({ params }: SettingsManualPageP
         />
         <ManualP>
           The admin console and the client portal use each person&apos;s own theme: <Ui>Dark</Ui>, <Ui>Light</Ui> or{" "}
-          <Ui>Match my device</Ui>, in the <Ui>Studios and sign out</Ui> menu at the top. It is remembered in that browser.
+          <Ui>Match my device</Ui>. Choose it with the <Ui>Theme</Ui> button at the top right, which shows a sun or a moon.
+          It is remembered in that browser.
         </ManualP>
         <ManualCallout tone="warning" title="Changing your studio address breaks old links">
           Links you have already sent to clients (bookings, galleries, invoices) contain the old address and stop working. The

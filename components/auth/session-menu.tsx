@@ -7,7 +7,6 @@ import { signOutEverywhere } from "@/lib/actions/one-login";
 import { signedOutHref } from "@/lib/auth/signed-out";
 import { studioPath } from "@/lib/domain-name";
 import type { SwitcherEntry } from "@/lib/auth/switcher";
-import { ThemeSwitch } from "@/components/theme/theme-switch";
 
 /** One studio in the list: its name, the person's role there, and a mark on the one they are in. */
 export function SwitcherRow({ entry }: { entry: SwitcherEntry }) {
@@ -32,10 +31,8 @@ const item = "flex cursor-pointer items-center rounded-lg px-3 py-2.5 outline-no
 /**
  * The account menu's studios and sign-out part: "Switch studio" when the person belongs to more than
  * one (a link per studio, the current one marked), and "Sign out everywhere" for everyone signed in.
- * `themeChoice` adds the person's theme, in the admin and client portal (not on studios' websites,
- * which take the studio's theme).
  */
-export function SessionMenu({ tenantSlug, entries, themeChoice }: { tenantSlug: string; entries: SwitcherEntry[]; themeChoice?: boolean }) {
+export function SessionMenu({ tenantSlug, entries }: { tenantSlug: string; entries: SwitcherEntry[] }) {
   const [pending, startTransition] = useTransition();
 
   const signOutAll = () =>
@@ -68,12 +65,6 @@ export function SessionMenu({ tenantSlug, entries, themeChoice }: { tenantSlug: 
                   </a>
                 </DropdownMenu.Item>
               ))}
-              <DropdownMenu.Separator className="my-1 h-px bg-control" />
-            </>
-          )}
-          {themeChoice && (
-            <>
-              <ThemeSwitch variant="menu" />
               <DropdownMenu.Separator className="my-1 h-px bg-control" />
             </>
           )}

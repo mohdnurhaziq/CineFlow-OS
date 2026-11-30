@@ -20,6 +20,7 @@ import { signedOutHref } from "@/lib/auth/signed-out";
 import { signOutNavigate } from "@/lib/auth/handoff-client";
 import { studioPath } from "@/lib/domain-name";
 import { SessionMenu } from "@/components/auth/session-menu";
+import { ThemeSwitch } from "@/components/theme/theme-switch";
 import type { SwitcherEntry } from "@/lib/auth/switcher";
 
 interface ClientUserNavProps {
@@ -62,8 +63,9 @@ export function ClientUserNav({ tenantSlug, client, switcher = [] }: ClientUserN
   const clientInitials = initials(client.name);
 
   return (
-    <div className="flex items-center gap-1">
-      <SessionMenu tenantSlug={tenantSlug} entries={switcher} themeChoice />
+    <div className="flex items-center sm:gap-1">
+      <ThemeSwitch variant="button" />
+      <SessionMenu tenantSlug={tenantSlug} entries={switcher} />
       <DropdownMenu.Root open={open} onOpenChange={setOpen}>
         <DropdownMenu.Trigger
           aria-label={`Client account menu for ${client.name}`}
@@ -81,7 +83,7 @@ export function ClientUserNav({ tenantSlug, client, switcher = [] }: ClientUserN
             </span>
           </div>
           <ChevronDown
-            className={`size-3 text-ink-muted group-hover:text-ink-soft transition-transform duration-200 ${
+            className={`hidden sm:block size-3 text-ink-muted group-hover:text-ink-soft transition-transform duration-200 ${
               open ? "rotate-180 text-ink-amber-400" : ""
             }`}
           />

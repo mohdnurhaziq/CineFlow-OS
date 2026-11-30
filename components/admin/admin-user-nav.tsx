@@ -8,6 +8,7 @@ import { signedOutHref } from "@/lib/auth/signed-out";
 import { signOutNavigate } from "@/lib/auth/handoff-client";
 import { studioPath } from "@/lib/domain-name";
 import { SessionMenu } from "@/components/auth/session-menu";
+import { ThemeSwitch } from "@/components/theme/theme-switch";
 import type { SwitcherEntry } from "@/lib/auth/switcher";
 
 interface AdminUserNavProps {
@@ -56,8 +57,9 @@ export function AdminUserNav({ tenantSlug, user, roleLabel, switcher = [] }: Adm
     : "U";
 
   return (
-    <div data-tour="account" className="flex items-center gap-2.5">
-      <div className="flex items-center gap-2">
+    <div data-tour="account" className="flex items-center gap-1 sm:gap-2.5">
+      {/* Who is signed in. Left out on a phone, where the buttons need the room. */}
+      <div className="hidden sm:flex items-center gap-2">
         <div className="size-7 rounded-full bg-control border border-line-strong flex items-center justify-center text-[11px] font-bold text-ink-amber-400">
           {initials}
         </div>
@@ -76,7 +78,9 @@ export function AdminUserNav({ tenantSlug, user, roleLabel, switcher = [] }: Adm
         <PlayCircle className="size-3.5" />
       </Link>
 
-      <SessionMenu tenantSlug={tenantSlug} entries={switcher} themeChoice />
+      <ThemeSwitch variant="button" />
+
+      <SessionMenu tenantSlug={tenantSlug} entries={switcher} />
 
       <button
         type="button"

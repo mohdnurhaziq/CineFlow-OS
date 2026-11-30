@@ -3,7 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Check, Monitor, Moon, Sun } from "lucide-react";
+import { Check, Monitor, Moon, Sun, SunMoon } from "lucide-react";
 import { useThemeChoice } from "./area-theme-marker";
 import { themeChoiceFrom, themeCookieString, type ThemeChoice } from "@/lib/theme/choice";
 import { applyThemeChoice } from "@/lib/theme/apply";
@@ -31,16 +31,46 @@ function useThemeSetting() {
   return { choice, choose };
 }
 
-/** Dark, Light or Match my device: in the account menu, or in the footer of CineFlow's own pages. */
-export function ThemeSwitch({ variant }: { variant: "menu" | "footer" }) {
+/** Dark, Light or Match my device: a button in the admin and client portal, or in the footer of CineFlow's own pages. */
+export function ThemeSwitch({ variant }: { variant: "button" | "footer" }) {
   const pathname = usePathname();
   // The landing page is always dark, so a choice there would do nothing.
   if (variant === "footer" && pathname === "/") return null;
-  return variant === "menu" ? <MenuChoices /> : <FooterChoices />;
+  return variant === "button" ? <ThemeButton /> : <FooterChoices />;
 }
 
-function MenuChoices() {
+/** The top bar's button: its picture shows the choice (moon, sun, or both for the device's). */
+function ThemeButton() {
   const { choice, choose } = useThemeSetting();
+  const label = OPTIONS.find((option) => option.value === choice)!.label;
+  const Icon = choice === "system" ? SunMoon : choice === "light" ? Sun : Moon;
+  return (
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger
+        aria-label={`Theme: ${label}`}
+        title="Theme"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-ink-muted outline-none transition-colors hover:bg-control hover:text-ink focus-visible:ring-2 focus-visible:ring-amber-500 sm:min-h-8 sm:min-w-8"
+      >
+        <Icon className="size-3.5" aria-hidden="true" />
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content
+          align="end"
+          sideOffset={8}
+          className="z-50 min-w-[200px] rounded-xl border border-line bg-panel/98 p-1.5 shadow-2xl shadow-scrim/80 backdrop-blur-xl focus:outline-none"
+        >
+          {/* Handed the choice, so the button's picture changes with the tick. */}
+          <ThemeMenuChoices setting={{ choice, choose }} />
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
+  );
+}
+
+/** The three choices, as items of a dropdown menu. */
+export function ThemeMenuChoices({ setting }: { setting?: ReturnType<typeof useThemeSetting> }) {
+  const own = useThemeSetting();
+  const { choice, choose } = setting ?? own;
   return (
     <>
       <DropdownMenu.Label className="px-3 pb-1 pt-2 text-[11px] font-mono uppercase tracking-widest text-ink-muted">Theme</DropdownMenu.Label>
@@ -49,8 +79,6 @@ function MenuChoices() {
           <DropdownMenu.RadioItem
             key={value}
             value={value}
-            // The menu stays open, so the person sees the page change.
-            onSelect={(event) => event.preventDefault()}
             className="flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-soft outline-none data-[highlighted]:bg-control/80"
           >
             <Icon className="size-3.5 text-ink-muted" aria-hidden="true" />
