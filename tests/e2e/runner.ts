@@ -71,6 +71,7 @@ import { runTier50ReadableUiTests } from "./tier50-readable-ui.test";
 import { runTier51SignupFlowTests } from "./tier51-signup-flow.test";
 import { runTier52InviteApprovalTests } from "./tier52-invite-approval.test";
 import { runTier53ThemeTests } from "./tier53-theme.test";
+import { demoTeamAsOlderAccounts, runDemoTeamTests } from "./tier00-demo-team";
 
 // The suite creates and mutates lots of records; refuse to run against anything but the
 // throwaway test database (use `npm run test:e2e`, which builds prisma/test.db).
@@ -108,6 +109,9 @@ async function runMasterTestSuite() {
   });
 
   try {
+    await runDemoTeamTests(harness);
+    await demoTeamAsOlderAccounts();
+
     // --------------------------------------------------------------------------
     // Tier 1: Modular Feature Suites (Features 1–47)
     // --------------------------------------------------------------------------

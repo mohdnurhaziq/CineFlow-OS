@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { setupPlaceholderAssets } from "./setup-assets";
+import { STARTER_ROLES, serializeAccess } from "@/lib/auth/access";
 
 const prisma = new PrismaClient();
 
@@ -230,6 +231,19 @@ async function main() {
     },
   });
   console.log("✓ Studio staff and clients seeded for both studios");
+
+  // The built-in team roles, as a new studio gets them. Without them the demo team would count as
+  // accounts from before team roles, and keep access to every area.
+  for (const studio of [luminaTenant, apexTenant]) {
+    for (const [sortOrder, starter] of STARTER_ROLES.entries()) {
+      const role = await prisma.teamRole.create({
+        data: { tenantId: studio.id, name: starter.name, access: serializeAccess(starter.access), sortOrder },
+      });
+      // "Photographer" is the role of the PHOTOGRAPHER accounts, and so on. Nobody starts as Front desk.
+      await prisma.user.updateMany({ where: { tenantId: studio.id, role: starter.name.toUpperCase() }, data: { teamRoleId: role.id } });
+    }
+  }
+  console.log("✓ Team roles seeded for both studios");
 
   // ============================================================================
   // 4. CAMPAIGN CATEGORIES

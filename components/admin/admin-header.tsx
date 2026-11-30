@@ -3,7 +3,7 @@ import { Film, Globe } from "lucide-react";
 import { db } from "@/lib/db";
 import { AdminNavBar } from "@/components/admin/admin-nav-bar";
 import { AdminUserNav } from "@/components/admin/admin-user-nav";
-import { disciplineLabel } from "@/lib/labels";
+import { disciplineLabel, staffAreaName } from "@/lib/labels";
 import { ToastAnchor } from "@/components/ui/toast-anchor";
 import type { SessionUser } from "@/lib/auth/session";
 import { levelAtLeast, loadAccess } from "@/lib/auth/access";
@@ -58,7 +58,7 @@ export async function AdminHeader({ tenant, user }: AdminHeaderProps) {
           <div className="flex min-w-0 items-center gap-4">
             <Link
               href={studioPath(tenant.slug, "/admin")}
-              title="Admin dashboard"
+              title={isOwner ? "Admin dashboard" : "Studio dashboard"}
               className="flex min-w-0 items-center gap-2 group text-ink-muted hover:text-ink transition-colors"
             >
               <div className="size-8 shrink-0 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-ink-amber-400 group-hover:scale-105 transition-transform">
@@ -68,7 +68,7 @@ export async function AdminHeader({ tenant, user }: AdminHeaderProps) {
                 <span className="line-clamp-2 break-words font-bold text-sm tracking-tight text-ink group-hover:text-ink-amber-400 transition-colors">
                   {tenant.name}
                 </span>
-                <span className="truncate text-[11px] font-mono text-ink-muted uppercase tracking-normal sm:tracking-widest">Studio admin</span>
+                <span className="truncate text-[11px] font-mono text-ink-muted uppercase tracking-normal sm:tracking-widest">{staffAreaName(isOwner)}</span>
               </div>
             </Link>
 

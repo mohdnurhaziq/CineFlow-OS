@@ -99,6 +99,11 @@ export const RESERVATION_STATUS_LABELS: Record<string, string> = {
 };
 export const reservationStatusLabel = lookup(RESERVATION_STATUS_LABELS);
 
+/** What the staff side of a studio is called for this person: only its owner (or the platform's) runs it. */
+export function staffAreaName(isOwner: boolean): "Studio admin" | "Studio team" {
+  return isOwner ? "Studio admin" : "Studio team";
+}
+
 /** The studio's admin, for a browser tab: "Lumina CineWorks Studio Admin", and "Haz Studio Admin" rather than "Haz Studio Studio Admin". */
 export function studioAdminName(name: string | undefined): string {
   const studio = name?.trim();

@@ -8,6 +8,7 @@ import { logoutAction } from "@/lib/auth/session";
 import { signedOutHref } from "@/lib/auth/signed-out";
 import { signOutNavigate } from "@/lib/auth/handoff-client";
 import { studioPath } from "@/lib/domain-name";
+import { staffAreaName } from "@/lib/labels";
 import { SessionMenu } from "@/components/auth/session-menu";
 import type { SwitcherEntry } from "@/lib/auth/switcher";
 
@@ -30,23 +31,26 @@ function initials(name: string): string {
   return (first + last).toUpperCase() || "?";
 }
 
-/** Header control: "Studio Admin" when staff is signed in, "My account" when client is signed in, otherwise "Sign in". */
+/** Header control: "Studio admin" or "Studio team" when staff is signed in, "My account" when client is signed in, otherwise "Sign in". */
 export function ClientAccountMenu({ tenantSlug, client, staff, returnTo, switcher = [] }: ClientAccountMenuProps) {
   const [isPending, startTransition] = useTransition();
 
   if (staff) {
+    // `staff` is only someone of this studio (or the platform), so their account type is enough.
+    const isOwner = staff.role === "STUDIO_OWNER" || staff.role === "SUPER_ADMIN";
+    const area = staffAreaName(isOwner);
     return (
       <div className="inline-flex items-center rounded-lg border border-amber-500/30 bg-amber-500/10">
         <Link
           href={studioPath(tenantSlug, "/admin")}
           title={`Signed in as ${staff.name}`}
-          aria-label={`Studio admin (signed in as ${staff.name})`}
+          aria-label={`${area} (signed in as ${staff.name})`}
           className="inline-flex items-center gap-1.5 pl-2.5 pr-2.5 sm:pr-3 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 rounded-l-lg text-xs font-semibold text-ink-amber-300 hover:text-ink-amber-200 hover:bg-amber-500/15 transition-colors"
         >
           <ShieldCheck className="size-3.5 text-ink-amber-400" />
           <span className="hidden sm:inline max-w-[10rem] truncate">{staff.name}</span>
-          <span className="hidden sm:inline text-ink-amber-400/80">· Studio Admin</span>
-          <span className="sm:hidden font-mono text-[11px]">Admin</span>
+          <span className="hidden sm:inline text-ink-amber-400/80">{`· ${area}`}</span>
+          <span className="sm:hidden font-mono text-[11px]">{isOwner ? "Admin" : "Team"}</span>
         </Link>
         <SessionMenu tenantSlug={tenantSlug} entries={switcher} />
         <button

@@ -120,6 +120,49 @@ export async function runTier24TeamAccessTests(harness: TestHarness) {
     }
   });
 
+  await harness.test("T24-AREA-01: the owner's side is 'Studio admin', a team member's is 'Studio team'", async () => {
+    await provideReactGlobal();
+    const { AdminHeader } = await import("@/components/admin/admin-header");
+    const { ClientAccountMenu } = await import("@/components/account/client-account-menu");
+    const studio = await db.tenant.findUniqueOrThrow({ where: { slug: "lumina-cine" } });
+    for (const [email, words, not] of [
+      ["alex@luminacine.com", "Studio admin", "Studio team"],
+      ["sarah@luminacine.com", "Studio team", "Studio admin<"],
+    ] as const) {
+      const row = await db.user.findFirstOrThrow({ where: { tenantId: studio.id, email } });
+      const user = { id: row.id, email: row.email, name: row.name, role: row.role, tenantId: row.tenantId, tenantSlug: "lumina-cine" };
+      const tree = await withSession(user, () => AdminHeader({ tenant: studio, user }));
+      const out = renderToStaticMarkup(await asPage(tree, "/lumina-cine/admin"));
+      harness.assert(out.includes(`>${words}<`) && !out.includes(`>${not.replace("<", "")}<`), `${email}: the top bar says ${words}`);
+    }
+    /** The staff button on the studio's public pages. */
+    const button = async (role: string) =>
+      renderToStaticMarkup(await asPage(createElement(ClientAccountMenu, { tenantSlug: "lumina-cine", staff: { name: "Sam", role } }), "/lumina-cine"));
+    for (const role of ["STUDIO_OWNER", "SUPER_ADMIN"]) {
+      const out = await button(role);
+      harness.assert(out.includes("· Studio admin") && out.includes('aria-label="Studio admin (signed in as Sam)"') && !/Studio team/i.test(out), `${role}: Studio admin`, out);
+    }
+    const team = await button("PHOTOGRAPHER");
+    harness.assert(team.includes("· Studio team") && team.includes('aria-label="Studio team (signed in as Sam)"') && !/Studio admin|>Admin</i.test(team), "A photographer: Studio team, on phones too", team);
+  });
+
+  await harness.test("T24-NOTE-01: the Proposals page says why there is no New proposal button", async () => {
+    await provideReactGlobal();
+    const { ProposalAdminDashboard } = await import("@/components/admin/proposals/proposal-admin-dashboard");
+    const words = "Creating a proposal needs the Set prices permission. Ask your studio owner.";
+    const draw = async (canSend: boolean, canManage: boolean) =>
+      renderToStaticMarkup(
+        await asPage(
+          createElement(ProposalAdminDashboard, { tenantId: "t", tenantSlug: "lumina-cine", currency: "MYR", initialTemplates: [], initialProposals: [], canManage, canSend }),
+          "/lumina-cine/admin/proposals",
+        ),
+      );
+    for (const canManage of [true, false]) {
+      harness.assert((await draw(false, canManage)).includes(words), `Without Set prices (manage ${canManage}): it says why`);
+      harness.assert(!(await draw(true, canManage)).includes(words), `With Set prices (manage ${canManage}): no note`);
+    }
+  });
+
   await harness.test("T24-ACCESS-01: parse, merge and levels", async () => {
     harness.assertEqual(JSON.stringify(parseAccess(null)), JSON.stringify(NO_ACCESS), "null parses to no access");
     harness.assertEqual(parseAccess("not json").areas.bookings, "NONE", "invalid JSON is no access");

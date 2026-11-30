@@ -14,7 +14,7 @@ interface DashboardTourProps {
 const STOPS: TourStop[] = [
   {
     anchor: null,
-    title: "Welcome to your studio admin",
+    title: "Welcome to your studio",
     description: "Here's a 1-minute look around, so you know where everything lives.",
   },
   {

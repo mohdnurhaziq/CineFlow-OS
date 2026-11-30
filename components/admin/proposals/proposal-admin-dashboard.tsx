@@ -115,6 +115,13 @@ export function ProposalAdminDashboard({
         }
       />
 
+      {/* "New proposal" is hidden without this permission, so say why. */}
+      {!canSend && (
+        <p className="rounded-xl border border-line bg-sunken px-4 py-3 text-sm text-ink-mid">
+          Creating a proposal needs the Set prices permission. Ask your studio owner.
+        </p>
+      )}
+
       {/* KPI Metrics Summary Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         <div className="p-4 rounded-2xl border border-line bg-sunken">
