@@ -12,6 +12,7 @@ import { googleErrorMessage } from "@/lib/auth/google-messages";
 import { googleStartHref } from "@/lib/auth/google-links";
 import { PasswordVisibilityToggle } from "@/components/auth/password-visibility-toggle";
 import { studioPath } from "@/lib/domain-name";
+import { signInErrorMessage } from "@/lib/auth/sign-in-messages";
 
 interface ClientAuthPanelProps {
   tenantSlug: string;
@@ -163,17 +164,7 @@ export function ClientAuthPanel({
           return;
         }
         if (!res.success) {
-          setError(
-            res.error === "RATE_LIMITED"
-              ? "Too many attempts. Please wait a few minutes and try again."
-              : res.error === "TENANT_MISMATCH"
-                ? "This account belongs to a different studio."
-                : res.error === "INVALID_CREDENTIALS"
-                  ? "Invalid email or password."
-                  : res.error === "ACCOUNT_REMOVED"
-                    ? "This account was removed by the studio."
-                    : "Sign-in is temporarily unavailable. Please retry."
-          );
+          setError(signInErrorMessage(res.error));
           return;
         }
         if (res.user?.role !== "CLIENT") {

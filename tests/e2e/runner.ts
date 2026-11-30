@@ -73,6 +73,7 @@ import { runTier52InviteApprovalTests } from "./tier52-invite-approval.test";
 import { runTier53ThemeTests } from "./tier53-theme.test";
 import { runTier54TopBarTests } from "./tier54-top-bars.test";
 import { runTier55HonestInfoTests } from "./tier55-honest-info.test";
+import { runTier56OneStepBookingTests } from "./tier56-one-step-booking.test";
 import { demoTeamAsOlderAccounts, runDemoTeamTests } from "./tier00-demo-team";
 
 // The suite creates and mutates lots of records; refuse to run against anything but the
@@ -276,6 +277,7 @@ async function runMasterTestSuite() {
     await runTier53ThemeTests(harness);
     await runTier54TopBarTests(harness);
     await runTier55HonestInfoTests(harness);
+    await runTier56OneStepBookingTests(harness);
   } catch (err) {
     console.error("\n\x1b[31m[CRITICAL RUNNER ERROR]\x1b[0m Unhandled exception in test runner:", err);
   } finally {
