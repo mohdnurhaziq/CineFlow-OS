@@ -156,7 +156,7 @@ export default async function ClientsManualPage({ params }: ClientsManualPagePro
         <ManualSteps
           items={[
             <>
-              Open <ManualLink href={`${admin}/proposals`}>Finance → Proposals</ManualLink> and press <Ui>New proposal</Ui>.
+              Open <ManualLink href={`${admin}/proposals`}>Proposals</ManualLink> in the menu and press <Ui>New proposal</Ui>.
             </>,
             <>Choose an existing client, or enter a new client&apos;s name, email and optional phone.</>,
             <>Enter the project title, the category and the discipline (photography or videography).</>,

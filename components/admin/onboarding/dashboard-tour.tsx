@@ -23,6 +23,11 @@ const STOPS: TourStop[] = [
     description: "Revenue, bookings and anything that needs your attention. Click a card to open the details.",
   },
   {
+    anchor: "nav-proposals",
+    title: "Proposals",
+    description: "Quote a bigger job here. When the client signs online, the job and its deposit invoice are created for you.",
+  },
+  {
     anchor: "nav-production",
     title: "Production",
     description: "Projects, bookings, your calendar and gear: everything about the shoots themselves.",
@@ -30,7 +35,7 @@ const STOPS: TourStop[] = [
   {
     anchor: "nav-finance",
     title: "Finance",
-    description: "Invoices, payments waiting for your check, and proposals for new clients.",
+    description: "Your invoices, and the payments waiting for your check.",
   },
   {
     anchor: "nav-catalog",

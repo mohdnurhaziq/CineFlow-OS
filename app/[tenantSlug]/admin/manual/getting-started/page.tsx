@@ -154,6 +154,7 @@ export default async function GettingStartedManualPage({ params }: GettingStarte
             ],
             [<Ui key="ms">My schedule</Ui>, "", "Your own upcoming sessions, with the client's contact details and brief. Everyone on the team sees it, and team members land here after signing in."],
             [<Ui key="c">Clients</Ui>, "", "Look up a client, their bookings, galleries and balance, and keep private notes."],
+            [<Ui key="pr">Proposals</Ui>, "", "Send quotes for larger jobs and manage optional extras."],
             [
               <Ui key="p">Production</Ui>,
               "Galleries",
@@ -165,7 +166,6 @@ export default async function GettingStartedManualPage({ params }: GettingStarte
             ["", "Gear & Fleet", "Track equipment, kits, reservations and checks."],
             [<Ui key="f">Finance</Ui>, "Invoices", "See and manage every invoice."],
             ["", "Verification", "Approve or reject bank-transfer and cash payments."],
-            ["", "Proposals", "Send quotes for larger jobs and manage optional extras."],
             [
               <Ui key="cat">Catalog &amp; CMS</Ui>,
               "Services",

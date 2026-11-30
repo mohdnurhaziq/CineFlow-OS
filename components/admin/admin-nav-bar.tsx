@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import type { AccessMap } from "@/lib/auth/access";
 import type { PlanFeature } from "@/lib/billing/plans";
 import { visibleNavItems, type AdminNavEntry, type NavBadge } from "@/components/admin/admin-nav-items";
+import { studioPath } from "@/lib/domain-name";
 
 interface AdminNavBarProps {
   tenantSlug: string;
@@ -60,7 +61,9 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
       <nav aria-label="Studio admin sections" className="flex items-center gap-1.5 flex-wrap">
         {entries.map((entry) => {
           if (entry.kind === "link") {
-            const active = isActive(entry.href, entry.id === "overview");
+            // The team also sees this menu on a single proposal, which lives outside the console.
+            const active =
+              isActive(entry.href, entry.id === "overview") || (entry.id === "proposals" && pathname.startsWith(studioPath(tenantSlug, "/proposals/")));
             const LinkIcon = entry.icon;
             return (
               <Link
@@ -72,6 +75,7 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
               >
                 <LinkIcon className={cn("size-3.5", active ? "text-ink-amber-400" : "text-ink-muted")} />
                 <span>{entry.label}</span>
+                {isLocked(entry.feature) && <Lock className="size-3 text-ink-muted" aria-label="Not on your plan" />}
               </Link>
             );
           }

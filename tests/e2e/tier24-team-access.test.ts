@@ -71,7 +71,9 @@ import AdminCalendarPage from "@/app/[tenantSlug]/admin/calendar/page";
 import AdminClientsPage from "@/app/[tenantSlug]/admin/clients/page";
 import { quarantineGearItem, releaseGearFromMaintenance } from "@/lib/actions/gear";
 import { projectPagePowers } from "@/lib/auth/page-powers";
-import { findProp, provideReactGlobal } from "./react-tree";
+import { asPage, findProp, provideReactGlobal } from "./react-tree";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
 export async function runTier24TeamAccessTests(harness: TestHarness) {
   harness.setSuite("Tier 24", "Team Access");
@@ -920,6 +922,83 @@ export async function runTier24TeamAccessTests(harness: TestHarness) {
     harness.assert(!approverHrefs.includes("/lumina-cine/admin/invoices"), "but not Invoices");
     // Settings stays owner-only, even with every area.
     harness.assert(!menuHrefs(visibleNavItems("lumina-cine", FULL_ACCESS, false)).includes("/lumina-cine/admin/settings"), "Settings is owner-only");
+  });
+
+  await harness.test("T24-MENU-03: Proposals is its own menu item, right after Clients", async () => {
+    const owner = visibleNavItems("lumina-cine", FULL_ACCESS, true);
+    harness.assertDeepEqual(
+      owner.map((e) => e.id),
+      ["overview", "schedule", "clients", "proposals", "production", "finance", "catalog", "settings", "manual"],
+      "The owner's menu, in order",
+    );
+    const finance = owner.find((e) => e.id === "finance");
+    harness.assertDeepEqual(finance?.kind === "group" ? finance.items.map((i) => i.label) : [], ["Invoices", "Verification"], "Finance keeps invoices and payment checks");
+    const proposals = owner.find((e) => e.id === "proposals");
+    harness.assert(
+      proposals?.kind === "link" && proposals.href === "/lumina-cine/admin/proposals" && proposals.feature === "proposals" && proposals.tour === "nav-proposals",
+      "A link to the proposals list, which knows its plan feature and its tour stop",
+      JSON.stringify(proposals && { ...proposals, icon: undefined }),
+    );
+    // Who sees it hasn't changed: the proposals area alone decides.
+    const only = visibleNavItems("lumina-cine", parseAccess(accessJson({ proposals: "VIEW" })), false);
+    harness.assert(menuHrefs(only).includes("/lumina-cine/admin/proposals"), "Proposals alone is enough to see it");
+    harness.assert(!only.some((e) => e.id === "finance" || e.id === "clients"), "…without a Finance menu or a Clients tab");
+    const allButProposals = visibleNavItems("lumina-cine", parseAccess(accessJson({ clients: "MANAGE", invoices: "MANAGE" })), false);
+    harness.assert(!menuHrefs(allButProposals).includes("/lumina-cine/admin/proposals"), "Clients and invoices don't show it");
+  });
+
+  await harness.test("T24-MENU-04: the Proposals tab shows the plan lock, and is marked on both proposal pages", async () => {
+    await provideReactGlobal();
+    const { AdminNavBar } = await import("@/components/admin/admin-nav-bar");
+    /** The menu as drawn at `pathname`, and the opening tag and contents of its Proposals link. */
+    const draw = async (pathname: string, lockedFeatures: "proposals"[] = []) => {
+      const bar = createElement(AdminNavBar, { tenantSlug: "lumina-cine", access: FULL_ACCESS, isOwner: true, pendingVerificationCount: 0, lockedFeatures });
+      const out = renderToStaticMarkup(await asPage(bar, pathname));
+      const link = out.match(/<a [^>]*href="\/lumina-cine\/admin\/proposals"[^>]*>.*?<\/a>/)?.[0] ?? "";
+      return { out, link, current: /aria-current="page"/.test(link), marked: (out.match(/aria-current="page"/g) ?? []).length };
+    };
+
+    harness.assert((await draw("/lumina-cine/admin", ["proposals"])).link.includes('aria-label="Not on your plan"'), "A plan without proposals gets the lock");
+    harness.assert(!(await draw("/lumina-cine/admin")).link.includes("Not on your plan"), "…and only then");
+
+    for (const path of ["/lumina-cine/admin/proposals", "/lumina-cine/proposals/some-proposal"]) {
+      const shown = await draw(path);
+      harness.assert(shown.current && shown.marked === 1, `${path}: Proposals is the one marked`, shown.link);
+      harness.assert(!shown.out.includes("Finance:"), `${path}: no Finance bar underneath`);
+    }
+    const invoices = await draw("/lumina-cine/admin/invoices");
+    harness.assert(!invoices.current && invoices.out.includes("Finance:"), "On invoices: Finance, not Proposals");
+  });
+
+  await harness.test("T24-MENU-05: the first-time tour and the manual put Proposals where the menu has it", async () => {
+    await provideReactGlobal();
+    const { DashboardTour } = await import("@/components/admin/onboarding/dashboard-tour");
+    let stops: { anchor: string | null; title: string; description: string }[] = [];
+    const Probe = () => {
+      stops = (DashboardTour({ tenantSlug: "lumina-cine", autoStart: false }) as { props: { stops: typeof stops } }).props.stops;
+      return null;
+    };
+    renderToStaticMarkup(createElement(Probe));
+    const anchors = stops.map((s) => s.anchor);
+    harness.assertDeepEqual(
+      anchors.slice(anchors.indexOf("kpis"), anchors.indexOf("nav-catalog")),
+      ["kpis", "nav-proposals", "nav-production", "nav-finance"],
+      "The tour follows the menu's order",
+    );
+    harness.assert(!/proposal/i.test(stops.find((s) => s.anchor === "nav-finance")!.description), "The Finance stop no longer mentions proposals");
+    harness.assert(!/\d+\s?%/.test(stops.find((s) => s.anchor === "nav-proposals")!.description), "No fixed deposit share: each proposal sets its own");
+
+    const params = Promise.resolve({ tenantSlug: "lumina-cine" });
+    const textOf = async (page: (props: { params: typeof params }) => unknown) =>
+      renderToStaticMarkup((await page({ params })) as Parameters<typeof renderToStaticMarkup>[0]).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const quoting = await textOf((await import("@/app/[tenantSlug]/admin/manual/clients-and-proposals/page")).default as never);
+    harness.assert(!quoting.includes("Finance → Proposals") && /Open Proposals/.test(quoting), "The manual says to open Proposals from the menu");
+    const start = await textOf((await import("@/app/[tenantSlug]/admin/manual/getting-started/page")).default as never);
+    const at = (words: string) => start.indexOf(words);
+    harness.assert(
+      at("Look up a client") > -1 && at("Look up a client") < at("Send quotes for larger jobs") && at("Send quotes for larger jobs") < at("Upload and deliver photos"),
+      "The menu table lists Proposals between Clients and Production",
+    );
   });
 
   await harness.test("T24-MENU-02: pages and components decide with the access model, not the owner role", async () => {

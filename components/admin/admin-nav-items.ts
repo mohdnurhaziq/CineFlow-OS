@@ -44,7 +44,7 @@ export interface NavSubItem {
 }
 
 export type AdminNavEntry =
-  | { kind: "link"; id: "schedule" | "overview" | "clients" | "settings" | "manual"; href: string; label: string; icon: Icon; tour?: string }
+  | { kind: "link"; id: "schedule" | "overview" | "clients" | "proposals" | "settings" | "manual"; href: string; label: string; icon: Icon; tour?: string; feature?: PlanFeature }
   | { kind: "group"; id: "production" | "finance" | "catalog"; label: string; icon: Icon; items: NavSubItem[] };
 
 /** Who may see an item: an area at a level, a check of their own, or everyone. */
@@ -68,6 +68,10 @@ export function visibleNavItems(tenantSlug: string, access: AccessMap, isOwner: 
     // Clients: their own tab, since a client spans bookings, projects and invoices.
     ...(can({ area: "clients", level: "VIEW" }, access, isOwner)
       ? [{ kind: "link" as const, id: "clients" as const, href: `${base}/clients`, label: "Clients", icon: Users }]
+      : []),
+    // Proposals: next to Clients, since a proposal is how the studio wins a job. Its own area.
+    ...(can({ area: "proposals", level: "VIEW" }, access, isOwner)
+      ? [{ kind: "link" as const, id: "proposals" as const, href: `${base}/proposals`, label: "Proposals", icon: FileText, feature: "proposals" as const, tour: "nav-proposals" }]
       : []),
     ...group({
       kind: "group",
@@ -128,13 +132,6 @@ export function visibleNavItems(tenantSlug: string, access: AccessMap, isOwner: 
           description: "Offline QR receipts & bank transfer approvals",
           icon: Shield,
           badge: "verification",
-        }),
-        ...item({ area: "proposals", level: "VIEW" }, {
-          href: `${base}/proposals`,
-          label: "Proposals",
-          description: "Client quotes, custom scopes & digital contracts",
-          icon: FileText,
-          feature: "proposals",
         }),
       ],
     }),

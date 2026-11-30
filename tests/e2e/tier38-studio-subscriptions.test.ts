@@ -401,7 +401,7 @@ export async function runTier38StudioSubscriptionsTests(harness: TestHarness) {
     const paused = html(PlanBanner({ status: mk({ pausedAt: day(-1) }), contactEmail: "owner@cineflow.test" }));
     harness.assert(/Contact us to renew/.test(paused) && /owner@cineflow\.test/.test(paused), "Paused: renew, with the contact");
     const entries = visibleNavItems("lumina-cine", await loadAccess({ id: owner.id, role: "STUDIO_OWNER", tenantId: lumina.id }), true);
-    const feats = entries.flatMap((e) => (e.kind === "group" ? e.items.map((i) => i.feature) : [])).filter(Boolean);
+    const feats = entries.flatMap((e) => (e.kind === "group" ? e.items.map((i) => i.feature) : [e.feature])).filter(Boolean);
     harness.assert(feats.includes("gear") && feats.includes("wallArt") && feats.includes("proposals"), "Menu items carry the feature they need", JSON.stringify(feats));
   });
 
