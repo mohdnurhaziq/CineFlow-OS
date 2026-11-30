@@ -31,7 +31,8 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { formatMoney } from "@/lib/money";
+import { formatMoney } from "@/lib/money";
+import { bookingPriceSummary } from "@/lib/bookings/price-summary";
 import { formatSlotDate, formatStudioDate, STUDIO_TIME_ZONE } from "@/lib/slot-time";
 import { categoryName } from "@/lib/bookings/category-name";
 import { studioPath } from "@/lib/domain-name";
@@ -284,9 +285,13 @@ export function ClientBookingDetailView({
   };
 
   // Pricing calculations
-  const sessionPrice = booking.sessionPrice ?? booking.package?.price ?? 0;
   const depositAmount = booking.depositAmount;
-  const balanceRemaining = Math.max(0, sessionPrice - depositAmount);
+  const price = bookingPriceSummary({
+    sessionPrice: booking.sessionPrice,
+    packagePrice: booking.package?.price,
+    depositAmount,
+    finalBalancePaid: booking.project?.isFinalBalancePaid,
+  });
 
   // Delivered deliverables count
   const allDeliverableItems =
@@ -664,7 +669,7 @@ export function ClientBookingDetailView({
                 </div>
                 <div className="text-right">
                   <span className="text-lg font-black text-ink font-mono">
-                    {money(sessionPrice)}
+                    {price.total === null ? "Price not set" : money(price.total)}
                   </span>
                   <span className="text-[11px] font-mono text-ink-muted block">
                     Total Session Price
@@ -685,7 +690,7 @@ export function ClientBookingDetailView({
                     Deliverables
                   </span>
                   <p className="font-semibold text-ink-soft">
-                    {booking.package?.deliverables || "High-resolution digital files & proofing vault"}
+                    {booking.package?.deliverables || "To be confirmed by the studio"}
                   </p>
                 </div>
 
@@ -694,7 +699,7 @@ export function ClientBookingDetailView({
                     Turnaround Time
                   </span>
                   <p className="font-semibold text-ink-soft">
-                    {booking.package?.turnaround || "5–7 business days"}
+                    {booking.package?.turnaround || "To be confirmed by the studio"}
                   </p>
                 </div>
               </div>
@@ -826,7 +831,7 @@ export function ClientBookingDetailView({
               <div className="flex items-center justify-between text-xs py-1 border-b border-line/60">
                 <span className="text-ink-muted">Total Session Price</span>
                 <span className="font-bold text-ink font-mono text-sm">
-                  {money(sessionPrice)}
+                  {price.total === null ? "Price not set" : money(price.total)}
                 </span>
               </div>
 
@@ -857,18 +862,18 @@ export function ClientBookingDetailView({
                   <span
                     className={cn(
                       "text-[11px] font-mono px-1.5 py-0.5 rounded border uppercase",
-                      balanceRemaining === 0 || booking.project?.isFinalBalancePaid
+                      price.state === "settled"
                         ? "bg-emerald-500/10 text-ink-emerald-400 border-emerald-500/30"
-                        : "bg-amber-500/10 text-ink-amber-400 border-amber-500/30"
+                        : price.state === "pending"
+                          ? "bg-amber-500/10 text-ink-amber-400 border-amber-500/30"
+                          : "bg-control text-ink-mid border-line-strong"
                     )}
                   >
-                    {balanceRemaining === 0 || booking.project?.isFinalBalancePaid
-                      ? "Settled"
-                      : "Pending"}
+                    {price.state === "settled" ? "Settled" : price.state === "pending" ? "Pending" : "To be confirmed"}
                   </span>
                 </div>
                 <span className="font-black text-ink-amber-400 font-mono text-sm">
-                  {money(balanceRemaining)}
+                  {price.remaining === null ? "Price not set" : money(price.remaining)}
                 </span>
               </div>
 

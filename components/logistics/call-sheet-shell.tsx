@@ -15,7 +15,6 @@ import {
   Calendar,
   Clock,
   ExternalLink,
-  ShieldAlert,
   Info,
 } from "lucide-react";
 import type { SolarTimes } from "@/lib/solar";
@@ -190,11 +189,8 @@ export function CallSheetShell({
       </div>
 
       {/* Solar & Golden Hour Calculation Engine Strip */}
-      <SolarHudStrip
-        solarTimes={solarTimes}
-        temperature={callSheet.temperature}
-        weatherSummary={callSheet.weatherSummary}
-      />
+      {/* No weather: nobody can enter it, so it could only be made up. */}
+      <SolarHudStrip solarTimes={solarTimes} />
 
       {/* Logistics & Safety Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -236,12 +232,8 @@ export function CallSheetShell({
               <span className="font-semibold uppercase tracking-wider">Parking & Basecamp</span>
             </div>
             <p className="text-xs text-ink-mid leading-relaxed">
-              {callSheet.parkingNotes || "Free on-site parking at facility lot. Loading dock available for grip van."}
+              {callSheet.parkingNotes || "No parking notes added."}
             </p>
-          </div>
-          <div className="mt-4 pt-3 border-t border-line/80 flex items-center gap-1.5 text-[11px] font-mono text-ink-muted">
-            <Info className="size-3" />
-            <span>Heavy equipment unload at Bay 2</span>
           </div>
         </div>
 
@@ -252,16 +244,15 @@ export function CallSheetShell({
               <HeartPulse className="size-4" />
               <span className="font-semibold uppercase tracking-wider">Nearest Emergency Hospital</span>
             </div>
-            <h4 className="text-sm font-bold text-ink leading-snug">
-              {callSheet.hospitalName || "Emergency Hospital"}
-            </h4>
-            <p className="text-xs text-ink-muted mt-1 leading-relaxed">
-              {callSheet.hospitalAddress || "Dial 911 in emergency"}
-            </p>
-          </div>
-          <div className="mt-4 pt-3 border-t border-red-500/20 flex items-center gap-1.5 text-[11px] font-mono text-ink-red-400">
-            <ShieldAlert className="size-3" />
-            <span>24/7 Level 1 Trauma Care</span>
+            {/* Only what the studio entered: no made-up hospital, emergency number or level of care. */}
+            {callSheet.hospitalName || callSheet.hospitalAddress ? (
+              <>
+                {callSheet.hospitalName && <h4 className="text-sm font-bold text-ink leading-snug">{callSheet.hospitalName}</h4>}
+                {callSheet.hospitalAddress && <p className="text-xs text-ink-muted mt-1 leading-relaxed">{callSheet.hospitalAddress}</p>}
+              </>
+            ) : (
+              <p className="text-xs text-ink-mid leading-relaxed">No hospital added.</p>
+            )}
           </div>
         </div>
       </div>

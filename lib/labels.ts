@@ -42,8 +42,9 @@ export const paymentMethodLabel = lookup(PAYMENT_METHOD_LABELS);
 export const MILESTONE_TITLES: Record<string, string> = {
   BOOKING_DEPOSIT: "Booking deposit",
   BOOKING_BALANCE: "Session balance",
-  RETAINER_50: "Project retainer (50%)",
-  FINAL_BALANCE_50: "Project final balance (50%)",
+  // No share in the name: a proposal's deposit is whatever the studio chose (10 to 100%).
+  RETAINER_50: "Project retainer",
+  FINAL_BALANCE_50: "Project final balance",
   PRINT_FRAME_ORDER: "Print & frame order",
   CUSTOM: "Invoice",
 };

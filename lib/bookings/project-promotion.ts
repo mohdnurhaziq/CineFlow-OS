@@ -244,7 +244,6 @@ export async function provisionProjectForBooking(
         generalCallTime: booking.slot?.startTime ?? "08:00 AM",
         locationName: "Main Venue / Studio Location",
         locationAddress: "To be confirmed with client",
-        weatherSummary: "Production shoot schedule",
       },
     });
   }

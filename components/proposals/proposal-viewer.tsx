@@ -11,6 +11,7 @@ import { acceptProposal, declineProposal } from "@/lib/actions/proposals";
 import { disciplineLabel } from "@/lib/labels";
 import { formatStudioDate } from "@/lib/slot-time";
 import { formatMoney } from "@/lib/money";
+import { paymentSplitLabel } from "@/lib/proposals/payment-split";
 
 interface ProposalViewerProps {
   tenant: {
@@ -134,22 +135,6 @@ export function ProposalViewer({ tenant, proposal, viewerIsClient = false }: Pro
   const subtotal = Math.round((proposal.basePrice + addOnsTotal) * 100) / 100;
   const depositAmount = Math.round(((subtotal * proposal.depositPercentage) / 100) * 100) / 100;
 
-  // Dynamic Legal Clauses Engine
-  const selectedAddonNames = proposal.addOns
-    .filter((a) => selectedAddOnIds.has(a.id))
-    .map((a) => a.name.toLowerCase());
-
-  const hasDrone = selectedAddonNames.some((n) => n.includes("drone") || n.includes("aerial"));
-  const hasRawSsd = selectedAddonNames.some(
-    (n) => n.includes("raw") || n.includes("ssd") || n.includes("drive")
-  );
-  const hasSecondCam = selectedAddonNames.some(
-    (n) => n.includes("second") || n.includes("2nd") || n.includes("operator")
-  );
-  const hasRush = selectedAddonNames.some(
-    (n) => n.includes("rush") || n.includes("expedited") || n.includes("48-hour")
-  );
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -256,20 +241,9 @@ export function ProposalViewer({ tenant, proposal, viewerIsClient = false }: Pro
 
         <div className="p-4 rounded-xl border border-line bg-panel space-y-1">
           <div className="text-[11px] font-mono uppercase text-ink-muted">Payments</div>
-          <div className="font-semibold text-ink-amber-400 font-mono">50% deposit / 50% on delivery</div>
+          <div className="font-semibold text-ink-amber-400 font-mono">{paymentSplitLabel(proposal.depositPercentage)}</div>
           <div className="text-xs text-ink-muted">Final files unlock when paid in full</div>
         </div>
-      </div>
-
-      {/* 3. Base Scope & Production Narrative */}
-      <div className="p-6 rounded-2xl border border-line bg-panel space-y-3 shadow-md">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-ink-amber-400">
-          CORE PRODUCTION SCOPE
-        </span>
-        <h3 className="text-base font-bold text-ink">Baseline Deliverables &amp; Crew Allocation</h3>
-        <p className="text-xs sm:text-sm text-ink-mid leading-relaxed font-sans">
-          {proposal.contractTerms}
-        </p>
       </div>
 
       {/* 4. Interactive Add-On Selector */}
@@ -290,7 +264,7 @@ export function ProposalViewer({ tenant, proposal, viewerIsClient = false }: Pro
         depositPercentage={proposal.depositPercentage}
       />
 
-      {/* 6. Dynamic Contract Terms & Injected Addenda */}
+      {/* 6. The studio's terms */}
       <div className="p-6 rounded-2xl border border-line bg-panel space-y-4 shadow-xl">
         <div className="flex items-center justify-between border-b border-line pb-3">
           <span className="text-xs font-mono uppercase tracking-wider text-ink-amber-400 font-bold">
@@ -298,62 +272,8 @@ export function ProposalViewer({ tenant, proposal, viewerIsClient = false }: Pro
           </span>
         </div>
 
-        <div className="space-y-3 text-xs text-ink-mid leading-relaxed font-sans">
-          <p>
-            1. <strong>Deposit:</strong> A non-refundable 50% deposit is due when you sign this agreement. It secures the crew, the studio and your dates.
-          </p>
-          <p>
-            2. <strong>Final files:</strong> Full-quality video files, full-resolution photo downloads (ZIP) and any RAW files stay locked in your online gallery until the final 50% balance has been paid in full and confirmed by the studio.
-          </p>
-          <p>
-            3. <strong>Reviewing your work:</strong> Before the balance is paid, you get watermarked photo previews and preview videos to choose favourites and ask for changes.
-          </p>
-
-          {/* Dynamically Injected Addenda */}
-          {hasDrone && (
-            <div className="p-3.5 rounded-xl border border-amber-500/30 bg-wash-amber/20 text-ink-amber-200 space-y-1 animate-fadeIn">
-              <span className="font-mono text-[11px] uppercase font-bold text-ink-amber-400 block">
-                Addendum A (FAA Airspace &amp; Drone Flight Clearance)
-              </span>
-              <p className="text-xs leading-relaxed">
-                All drone operations are conducted under FAA Part 107 / CAAM guidelines. Flights are contingent on safe meteorological conditions (&lt;20 knot sustained winds, no active precipitation). Postponement due to weather warrants rescheduling without client forfeiture.
-              </p>
-            </div>
-          )}
-
-          {hasRawSsd && (
-            <div className="p-3.5 rounded-xl border border-blue-500/30 bg-wash-blue/20 text-ink-blue-200 space-y-1 animate-fadeIn">
-              <span className="font-mono text-[11px] uppercase font-bold text-ink-blue-400 block">
-                Addendum B (Archival Negatives &amp; Data Custody)
-              </span>
-              <p className="text-xs leading-relaxed">
-                Uncompressed RAW sensor media is archived to an encrypted NVMe solid-state drive with 12-month studio backup retention. Master camera originals are released following final milestone settlement.
-              </p>
-            </div>
-          )}
-
-          {hasSecondCam && (
-            <div className="p-3.5 rounded-xl border border-emerald-500/30 bg-wash-emerald/20 text-ink-emerald-200 space-y-1 animate-fadeIn">
-              <span className="font-mono text-[11px] uppercase font-bold text-ink-emerald-400 block">
-                Addendum C (Second Unit Cinematographer Operations)
-              </span>
-              <p className="text-xs leading-relaxed">
-                The secondary cinematographer operates under direct supervision of the Principal Director/DP, executing synchronized B-roll and continuous alternate camera angles throughout scheduled production hours.
-              </p>
-            </div>
-          )}
-
-          {hasRush && (
-            <div className="p-3.5 rounded-xl border border-purple-500/30 bg-wash-purple/20 text-ink-purple-200 space-y-1 animate-fadeIn">
-              <span className="font-mono text-[11px] uppercase font-bold text-ink-purple-400 block">
-                Addendum D (Faster editing turnaround)
-              </span>
-              <p className="text-xs leading-relaxed">
-                Turnaround clock commences at formal shoot wrap. Requires client round-1 revision feedback within 12 hours of rough cut dispatch to preserve expedited milestone delivery.
-              </p>
-            </div>
-          )}
-        </div>
+        {/* What the studio wrote for this client, as written. Nothing is added to it. */}
+        <p className="text-xs sm:text-sm text-ink-mid leading-relaxed font-sans whitespace-pre-line">{proposal.contractTerms}</p>
       </div>
 
       {/* 7. Answer: declined, a draft (studio only), or sign / decline */}

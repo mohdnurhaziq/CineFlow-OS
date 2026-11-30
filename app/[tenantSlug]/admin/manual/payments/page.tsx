@@ -96,12 +96,12 @@ export default async function PaymentsManualPage({ params }: PaymentsManualPageP
               "Unlocks the full-resolution photos in the booking's gallery.",
             ],
             [
-              <Ui key="r">Project retainer (50%)</Ui>,
+              <Ui key="r">Project retainer</Ui>,
               "A client accepts a proposal for a production.",
               "Starts the project and issues the final balance invoice.",
             ],
             [
-              <Ui key="f">Project final balance (50%)</Ui>,
+              <Ui key="f">Project final balance</Ui>,
               "The retainer is paid. It is the project budget minus the retainer.",
               "Unlocks the client's master files in their delivery vault.",
             ],

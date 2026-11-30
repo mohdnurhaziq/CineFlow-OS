@@ -605,7 +605,7 @@ export async function sendNotification(
           <table width="100%" style="font-size: 13px; font-family: monospace;">
             <tr><td style="color: #a1a1aa; padding: 4px 0;">Proposal Ref:</td><td style="color: #ffffff; font-weight: bold; text-align: right;">${esc(payload.proposalNumber)}</td></tr>
             <tr><td style="color: #a1a1aa; padding: 4px 0;">Total Production:</td><td style="color: #ffffff; text-align: right;">${esc(formatMoney(payload.currency, payload.totalPrice))}</td></tr>
-            <tr><td style="color: #a1a1aa; padding: 4px 0;">50% Retainer Due:</td><td style="color: #f59e0b; font-weight: bold; text-align: right;">${esc(formatMoney(payload.currency, payload.depositRequired))}</td></tr>
+            <tr><td style="color: #a1a1aa; padding: 4px 0;">Deposit due:</td><td style="color: #f59e0b; font-weight: bold; text-align: right;">${esc(formatMoney(payload.currency, payload.depositRequired))}</td></tr>
           </table>
         </div>
         <p>Our production team has moved the project into Pre-Production.</p>
@@ -619,7 +619,7 @@ export async function sendNotification(
       emailSubject = `Masters Ready: ${payload.projectTitle} Delivery Vault Unlocked`;
       bodyHtml = `
         <p>Hi <strong>${esc(payload.clientName)}</strong>,</p>
-        <p>The final balance for <strong>${esc(payload.projectTitle)}</strong> has been cleared. The 50% milestone paywall is officially removed!</p>
+        <p>The final balance for <strong>${esc(payload.projectTitle)}</strong> has been paid, so your full-quality files are unlocked.</p>
         <p>Your high-resolution master photographs, cinema video reels, and print-ready assets are available for uncompressed PKZIP download.</p>
         <div style="text-align: center; margin: 30px 0;">
           <a href="${esc(payload.vaultUrl)}" style="display: inline-block; padding: 14px 28px; background-color: #f59e0b; color: #000000; font-weight: bold; text-decoration: none; border-radius: 8px; font-size: 14px;">

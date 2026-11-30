@@ -430,7 +430,7 @@ export async function onboardStudio(formData: OnboardStudioInput): Promise<Onboa
           price: data.currency === "MYR" ? 2400.0 : 850.0,
           depositPrice: data.currency === "MYR" ? 1200.0 : 425.0,
           description: "High-impact creative production session with full color grading and private gallery vault delivery.",
-          deliverables: "High-resolution edited masters, private deliverables vault, 50% milestone paywall protection.",
+          deliverables: "Edited high-resolution files, delivered in a private online gallery.",
           turnaround: "7 business days",
           isFeatured: true,
           isActive: false,

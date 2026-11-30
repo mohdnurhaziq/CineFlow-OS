@@ -121,13 +121,7 @@ export function generateWhatsAppCallSheetUrl(
   lines.push(`• Morning Golden Hour: ${ghMorn}`);
   lines.push(`• Evening Golden Hour: ${ghEve}`);
 
-  if (callSheet.weatherSummary || callSheet.temperature) {
-    lines.push(
-      `⛅ *Weather:* ${callSheet.weatherSummary || "Clear"}${
-        callSheet.temperature ? ` (${callSheet.temperature})` : ""
-      }`
-    );
-  }
+  // No weather: nobody can enter it, and an old placeholder must not read as a forecast.
   lines.push("");
 
   // Emergency Medical Hospital

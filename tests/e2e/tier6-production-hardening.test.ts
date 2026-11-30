@@ -166,7 +166,7 @@ export async function runTier6ProductionHardeningTests(harness: TestHarness) {
 
     harness.assert(vaultResult.success, "Vault unlocked notification dispatched");
     harness.assert(
-      vaultResult.emailHtml.includes("50% milestone paywall is officially removed"),
+      vaultResult.emailHtml.includes("your full-quality files are unlocked"),
       "HTML confirms paywall removed"
     );
     harness.assert(

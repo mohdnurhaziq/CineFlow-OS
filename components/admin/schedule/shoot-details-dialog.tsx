@@ -132,9 +132,7 @@ export function ShootDetailsDialog({
 ⏰ *Time:* ${session.startTime} – ${session.endTime} (${STUDIO_TIME_ZONE})
 ${session.callSheet?.generalCallTime ? `⏱️ *Crew Call Time:* ${session.callSheet.generalCallTime}\n` : ""}📍 *Location:* ${locationName} (${locationAddress})
 👤 *Client:* ${session.clientName} (${session.clientPhone})
-📦 *Deliverables:* ${session.package?.deliverables || "Standard photo package"}
-⏳ *Turnaround:* ${session.package?.turnaround || "5–7 business days"}
-💰 *Deposit:* ${session.depositPaid ? `Paid (${money(session.depositAmount)})` : "Unpaid"}
+${session.package?.deliverables ? `📦 *Deliverables:* ${session.package.deliverables}\n` : ""}${session.package?.turnaround ? `⏳ *Turnaround:* ${session.package.turnaround}\n` : ""}💰 *Deposit:* ${session.depositPaid ? `Paid (${money(session.depositAmount)})` : "Unpaid"}
 ${session.brief ? `📝 *Client Notes:* "${session.brief}"\n` : ""}${session.others.length > 0 ? `👥 *Crew:* ${session.others.join(", ")}\n` : ""}`;
 
     try {
@@ -364,7 +362,7 @@ ${session.brief ? `📝 *Client Notes:* "${session.brief}"\n` : ""}${session.oth
                   Expected Deliverables
                 </span>
                 <p className="font-semibold text-ink-soft">
-                  {session.package?.deliverables || "Standard digital softcopy"}
+                  {session.package?.deliverables || "Not agreed yet"}
                 </p>
               </div>
 
@@ -373,7 +371,7 @@ ${session.brief ? `📝 *Client Notes:* "${session.brief}"\n` : ""}${session.oth
                   Promised Turnaround
                 </span>
                 <p className="font-semibold text-ink-soft">
-                  {session.package?.turnaround || "5–7 business days"}
+                  {session.package?.turnaround || "Not agreed yet"}
                 </p>
               </div>
             </div>

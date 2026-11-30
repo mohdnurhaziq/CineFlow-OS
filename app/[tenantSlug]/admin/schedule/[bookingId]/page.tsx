@@ -320,14 +320,14 @@ export default async function AdminShootDetailPage({ params }: ShootPageProps) {
                 <div className="p-3.5 rounded-xl bg-raised/50 border border-line space-y-1">
                   <span className="text-[11px] font-mono uppercase text-ink-muted block">Deliverables Expected</span>
                   <p className="font-semibold text-ink-soft">
-                    {booking.package?.deliverables || "Standard digital softcopy"}
+                    {booking.package?.deliverables || "Not agreed yet"}
                   </p>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-raised/50 border border-line space-y-1">
                   <span className="text-[11px] font-mono uppercase text-ink-muted block">Turnaround Time</span>
                   <p className="font-semibold text-ink-soft">
-                    {booking.package?.turnaround || "5–7 business days"}
+                    {booking.package?.turnaround || "Not agreed yet"}
                   </p>
                 </div>
               </div>

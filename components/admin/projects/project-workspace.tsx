@@ -144,7 +144,7 @@ export function ProjectWorkspace({
 
   // ---- Call sheet form
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [sheet, setSheet] = useState({ title: "", shootDate: "", generalCallTime: "07:00 AM", locationName: "", locationAddress: "", locationPinUrl: "", notes: "" });
+  const [sheet, setSheet] = useState({ title: "", shootDate: "", generalCallTime: "07:00 AM", locationName: "", locationAddress: "", locationPinUrl: "", hospitalName: "", hospitalAddress: "", notes: "" });
   const [crewText, setCrewText] = useState("");
   const crew = crewText
     .split("\n")
@@ -281,7 +281,7 @@ export function ProjectWorkspace({
                     "Shoot day added.",
                     () => {
                       setSheetOpen(false);
-                      setSheet({ title: "", shootDate: "", generalCallTime: "07:00 AM", locationName: "", locationAddress: "", locationPinUrl: "", notes: "" });
+                      setSheet({ title: "", shootDate: "", generalCallTime: "07:00 AM", locationName: "", locationAddress: "", locationPinUrl: "", hospitalName: "", hospitalAddress: "", notes: "" });
                       setCrewText("");
                     }
                   );
@@ -311,6 +311,14 @@ export function ProjectWorkspace({
                   <label className="space-y-1 block">
                     <span className={small}>Map link (optional)</span>
                     <input type="url" value={sheet.locationPinUrl} onChange={(e) => setSheet({ ...sheet, locationPinUrl: e.target.value })} placeholder="https://maps.google.com/…" className={field} />
+                  </label>
+                  <label className="space-y-1 block">
+                    <span className={small}>Nearest hospital (optional)</span>
+                    <input value={sheet.hospitalName} onChange={(e) => setSheet({ ...sheet, hospitalName: e.target.value })} maxLength={160} className={field} />
+                  </label>
+                  <label className="sm:col-span-2 space-y-1 block">
+                    <span className={small}>Hospital address (optional)</span>
+                    <input value={sheet.hospitalAddress} onChange={(e) => setSheet({ ...sheet, hospitalAddress: e.target.value })} maxLength={300} className={field} />
                   </label>
                   <label className="sm:col-span-3 space-y-1 block">
                     <span className={small}>Crew, one per line: name, role, call time, phone</span>

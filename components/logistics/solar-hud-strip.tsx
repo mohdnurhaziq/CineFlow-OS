@@ -5,21 +5,16 @@ import type { SolarTimes } from "@/lib/solar";
 
 interface SolarHudStripProps {
   solarTimes: SolarTimes;
-  temperature?: string | null;
-  weatherSummary?: string | null;
 }
 
-export function SolarHudStrip({
-  solarTimes,
-  temperature,
-  weatherSummary,
-}: SolarHudStripProps) {
+/** Sunrise, sunset and golden hours, worked out from the location and date. No weather: nobody enters it. */
+export function SolarHudStrip({ solarTimes }: SolarHudStripProps) {
   return (
     <div className="rounded-2xl border border-line bg-sunken p-4 sm:p-5 shadow-xl relative overflow-hidden">
       {/* Background radial glow */}
       <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-96 h-28 bg-amber-500/10 blur-3xl pointer-events-none rounded-full" />
 
-      {/* Header with Weather Tag */}
+      {/* Header */}
       <div className="flex items-center justify-between gap-3 mb-4 relative z-10">
         <div className="flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-ink-amber-400">
@@ -38,16 +33,6 @@ export function SolarHudStrip({
           </div>
         </div>
 
-        {(weatherSummary || temperature) && (
-          <div className="text-right">
-            <div className="text-xs font-mono font-medium text-ink-amber-400">
-              {temperature || "Clear"}
-            </div>
-            <div className="text-[11px] text-ink-muted">
-              {weatherSummary || "Clear conditions"}
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Grid of Key Solar Milestones */}
