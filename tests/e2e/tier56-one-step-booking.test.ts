@@ -2,7 +2,10 @@
  * Tier 56: the booking form's one button creates the account (or signs in), then books, then goes on.
  */
 import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { TestHarness } from "./test-harness";
+import { asPage, provideReactGlobal } from "./react-tree";
 
 const read = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 
@@ -12,6 +15,35 @@ export async function runTier56OneStepBookingTests(harness: TestHarness) {
   const { signInErrorMessage } = await import("@/lib/auth/sign-in-messages");
   type Deps = Parameters<typeof confirmBooking>[0];
   type Input = Parameters<typeof confirmBooking>[1];
+
+  await provideReactGlobal();
+  const Dialog = await import("@radix-ui/react-dialog");
+  const { BookingIntakeContent } = await import("@/components/booking/booking-intake-modal");
+  const drawForm = async (clientAccount: { name: string; email: string; phone: string } | null) =>
+    renderToStaticMarkup(
+      await asPage(
+        createElement(
+          Dialog.Root,
+          { open: true },
+          createElement(BookingIntakeContent, {
+            onClose: () => {},
+            tenantId: "t",
+            tenantSlug: "lumina-cine",
+            currency: "MYR",
+            slot: { id: "s", startTime: "01:00 PM", endTime: "03:00 PM", date: "2026-12-01", price: 0, depositRequired: 0, category: "commercial" },
+            sessionId: "x",
+            clientAccount,
+            packages: [
+              { id: "p1", name: "Brand Hero", category: "commercial", price: 6500, depositPrice: 3250, description: "", deliverables: "" },
+              { id: "p2", name: "Short Edit", category: "commercial", price: 1200, depositPrice: 600, description: "", deliverables: "" },
+            ] as never,
+            categoryName: "Commercial",
+            onBookingConfirmed: () => {},
+          }),
+        ),
+        "/lumina-cine/book",
+      ),
+    );
 
   const typed = { name: "Nur Aina", email: "aina@example.com", phone: "+60 12-345 6789", password: "a-good-password" };
   const account = { name: "Elena Rostova", email: "elena@example.com", phone: "+1 555 876 5432" };
@@ -176,5 +208,46 @@ export async function runTier56OneStepBookingTests(harness: TestHarness) {
     harness.assertEqual(signInErrorMessage(undefined), "Sign-in is temporarily unavailable. Please retry.", "Anything else");
     const panel = read("components/auth/client-auth-panel.tsx");
     harness.assert(panel.includes("signInErrorMessage(") && !panel.includes('"Invalid email or password."'), "The sign-in panel uses them");
+  });
+
+  await harness.test("T56-FORM-01: one form: package, your details with a password, payment, then notes", async () => {
+    const html = await drawForm(null);
+    const words = html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
+    const at = (w: string) => words.indexOf(w);
+    harness.assert(at("Your package") > -1 && at("Your package") < at("Your details") && at("Your details") < at("Payment") && at("Payment") < at("Notes for the studio (optional)"), "Package, details, payment, notes", words.slice(0, 600));
+    harness.assert(words.includes("Your password lets you see your booking, photos and invoices later."), "Says what the password is for");
+    harness.assert(words.includes("Already a client? Sign in"), "Returning clients can sign in here");
+    for (const gone of ["Create account & continue", "Continue with Google"]) harness.assert(!words.includes(gone), `No "${gone}"`);
+    harness.assert(!html.includes('role="tablist"'), "No account tabs");
+    for (const label of ["Full name", "Email address", "Mobile number (WhatsApp)", "Password"]) harness.assert(words.includes(label), `A "${label}" field`);
+    // Every field has a label: a <label for> pointing at it, or a <label> around it.
+    const unlabelled = [...html.matchAll(/<(input|textarea)\b[^>]*>/g)].map((m) => m[0]).filter((tag) => {
+      const id = tag.match(/ id="([^"]+)"/)?.[1];
+      if (id && html.includes(`for="${id}"`)) return false;
+      const before = html.slice(0, html.indexOf(tag));
+      return before.lastIndexOf("<label") <= before.lastIndexOf("</label>");
+    });
+    harness.assertDeepEqual(unlabelled, [], "Every field is labelled");
+    const confirm = [...html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)].filter((m) => m[2]!.replace(/<[^>]+>/g, "").trim() === "Confirm booking");
+    harness.assertEqual(confirm.length, 1, "One Confirm booking button");
+    harness.assert(!/\sdisabled(=|\s|$)/.test(confirm[0]?.[1] ?? ""), "It can be pressed (no disabled attribute; a class like disabled:opacity-50 is fine)");
+  });
+
+  await harness.test("T56-FORM-02: the deposit and Confirm booking stay in view", async () => {
+    const html = await drawForm(null);
+    const footer = html.indexOf("data-booking-footer");
+    const scroller = html.indexOf("data-booking-scroll");
+    harness.assert(scroller > -1 && footer > scroller, "A footer after the scrolling area");
+    const inFooter = html.slice(footer);
+    harness.assert(inFooter.includes("Deposit due now") && inFooter.includes("Confirm booking"), "…holding the deposit and the button");
+    harness.assert(!html.slice(scroller, footer).includes("Confirm booking"), "Not inside the scrolling area");
+  });
+
+  await harness.test("T56-FORM-03: signed in: 'Booking as', no password; a phone only if the account has none", async () => {
+    const words = (await drawForm(account)).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    harness.assert(words.includes("Booking as") && words.includes(account.name) && words.includes("Not you?"), "Booking as the account");
+    harness.assert(!words.includes("Password") && !words.includes("Mobile number (WhatsApp)"), "No password, no phone");
+    const noPhone = (await drawForm({ ...account, phone: "" })).replace(/<[^>]+>/g, " ");
+    harness.assert(noPhone.includes("Mobile number (WhatsApp)") && !noPhone.includes("Password"), "No phone on the account: asks for one");
   });
 }

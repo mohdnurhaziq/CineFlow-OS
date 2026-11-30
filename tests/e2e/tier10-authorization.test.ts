@@ -41,6 +41,7 @@ const PUBLIC_ACTIONS: Record<string, string> = {
   "booking.holdBookingSlot": "public booking flow",
   "booking.releaseBookingSlot": "public booking flow (session-scoped)",
   "booking.createClientBooking": "public booking flow",
+  "booking-contact.signedInClientContact": "booking form: the signed-in client's own name, email and phone (getSessionClient), null for anyone else",
   "onboarding.checkSlugAvailability": "public studio sign-up",
   "onboarding.studioSignupStatus": "public studio sign-up: only says whether it's open and needs a code",
   "onboarding.checkSignupCode": "public studio sign-up: checks the invite code early (limited per visitor; onboardStudio checks it again)",

@@ -5,16 +5,19 @@ import { useRouter } from "next/navigation";
 import { X, CheckCircle2, Loader2, Calendar } from "lucide-react";
 import { toast } from "sonner";
 import * as Dialog from "@radix-ui/react-dialog";
-import { createClientBooking, type CreateBookingInput } from "@/lib/actions/booking";
+import { createClientBooking } from "@/lib/actions/booking";
+import { signedInClientContact } from "@/lib/actions/booking-contact";
+import { registerClient } from "@/lib/actions/client-auth";
+import { loginWithCredentials, logoutAction } from "@/lib/auth/session";
+import { handoffNavigate } from "@/lib/auth/handoff-client";
+import { confirmBooking, missingBookingFields, type BookingDetails, type DetailField } from "@/lib/bookings/confirm-booking";
 import { formatSlotDate } from "@/lib/slot-time";
-import { ClientAuthPanel } from "@/components/auth/client-auth-panel";
-import { logoutAction } from "@/lib/auth/session";
 import { PackagePicker, packagesFor, type BookingPackageOption } from "./package-picker";
+import { BookingDetailsSection, detailFieldId } from "./booking-details-section";
 import { studioPath } from "@/lib/domain-name";
 import { formatMoney } from "@/lib/money";
 
-interface BookingIntakeModalProps {
-  isOpen: boolean;
+interface BookingIntakeContentProps {
   onClose: () => void;
   tenantId: string;
   tenantSlug: string;
@@ -27,7 +30,7 @@ interface BookingIntakeModalProps {
     price: number;
     depositRequired: number;
     category: string;
-  } | null;
+  };
   sessionId: string;
   brandColor?: string | null;
   /** Signed-in client for this studio, if any. Bookings are made under this account. */
@@ -41,8 +44,35 @@ interface BookingIntakeModalProps {
   onBookingConfirmed: (trackingCode: string) => void;
 }
 
-export function BookingIntakeModal({
-  isOpen,
+interface BookingIntakeModalProps extends Omit<BookingIntakeContentProps, "slot"> {
+  isOpen: boolean;
+  slot: BookingIntakeContentProps["slot"] | null;
+}
+
+export function BookingIntakeModal({ isOpen, slot, ...rest }: BookingIntakeModalProps) {
+  if (!isOpen || !slot) return null;
+  return (
+    <Dialog.Root open onOpenChange={(open) => !open && rest.onClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-scrim/90 backdrop-blur-md animate-fadeIn" />
+        <Dialog.Content
+          aria-describedby={undefined}
+          className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] rounded-2xl border border-line bg-panel overflow-hidden shadow-2xl flex flex-col focus:outline-none"
+        >
+          <BookingIntakeContent {...rest} slot={slot} />
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+const EMPTY: BookingDetails = { name: "", email: "", phone: "", password: "" };
+
+/**
+ * The booking form inside its dialog: package, your details, payment and notes, with the deposit and
+ * one Confirm booking button always in view. Confirming makes the account (or signs in) and books.
+ */
+export function BookingIntakeContent({
   onClose,
   tenantId,
   tenantSlug,
@@ -54,24 +84,25 @@ export function BookingIntakeModal({
   categoryName,
   initialPackageId,
   onBookingConfirmed,
-}: BookingIntakeModalProps) {
+}: BookingIntakeContentProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
-  const [formData, setFormData] = useState({
-    clientName: "",
-    clientEmail: "",
-    clientPhone: "",
-    creativeBrief: "",
-    paymentMethod: "CARD" as "CARD" | "QR_CODE" | "CASH",
-  });
+  const [details, setDetails] = useState<BookingDetails>(EMPTY);
+  const [entryMode, setEntryMode] = useState<"register" | "signIn">("register");
+  const [errors, setErrors] = useState<Partial<Record<DetailField, string>>>({});
+  const [message, setMessage] = useState<{ text: string; tone: "error" | "note" } | null>(null);
+  const [creativeBrief, setCreativeBrief] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<"CARD" | "QR_CODE" | "CASH">("CARD");
 
   const [confirmedCode, setConfirmedCode] = useState<string | null>(null);
   const [depositPaid, setDepositPaid] = useState(false);
   const [confirmedInvoiceId, setConfirmedInvoiceId] = useState<string | null>(null);
+  const [passwordLinkSent, setPasswordLinkSent] = useState(false);
   const [packageId, setPackageId] = useState<string | null>(initialPackageId ?? null);
 
-  if (!isOpen || !slot) return null;
+  const mode = clientAccount ? "signedIn" : entryMode;
+  const needsPhone = Boolean(clientAccount) && (clientAccount?.phone ?? "").trim().length < 6;
 
   const offered = packagesFor(packages, slot.category);
   // With a single package on offer there is nothing to choose; select it.
@@ -81,268 +112,265 @@ export function BookingIntakeModal({
 
   const slotDateStr = formatSlotDate(slot.date, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
-  // Not a <form> submit: the account panel inside this dialog has its own <form>,
-  // and forms cannot nest.
-  const handleSubmit = () => {
-    if (!clientAccount) {
-      toast.error("Please sign in or create a quick account to continue.");
+  /** Brings a field into view and puts the cursor in it. */
+  const focusField = (field: DetailField) => {
+    const el =
+      field === "package"
+        ? document.querySelector<HTMLInputElement>('input[name="booking-package"]')
+        : document.getElementById(detailFieldId(field));
+    el?.scrollIntoView({ block: "center" });
+    el?.focus({ preventScroll: true });
+  };
+
+  const handleConfirm = () => {
+    const missing = missingBookingFields(mode, details, !needsPackage || Boolean(chosen), needsPhone);
+    setMessage(null);
+    if (missing.length > 0) {
+      setErrors(Object.fromEntries(missing.map((m) => [m.field, m.message])));
+      focusField(missing[0]!.field);
       return;
     }
-    if (needsPackage && !chosen) {
-      toast.error("Please choose a package.");
-      return;
-    }
+    setErrors({});
 
     startTransition(async () => {
-      const payload: CreateBookingInput = {
-        tenantId,
-        slotId: slot.id,
-        sessionId,
-        clientName: clientAccount.name,
-        clientEmail: clientAccount.email,
-        clientPhone: clientAccount.phone,
-        creativeBrief: formData.creativeBrief.trim() || undefined,
-        serviceTier: "STANDARD",
-        discipline: "PHOTOGRAPHY",
-        category: slot.category,
-        paymentMethod: formData.paymentMethod,
-        packageId: chosen?.id,
-      };
+      const result = await confirmBooking(
+        {
+          register: (i) =>
+            registerClient({ tenantSlug, ...i, next: `${window.location.pathname}${window.location.search}` }),
+          login: (email, password) => loginWithCredentials(email, password, tenantSlug),
+          logout: () => logoutAction(),
+          contact: () => signedInClientContact(tenantId),
+          book: async (who) => {
+            const res = await createClientBooking({
+              tenantId,
+              slotId: slot.id,
+              sessionId,
+              ...who,
+              creativeBrief: creativeBrief.trim() || undefined,
+              serviceTier: "STANDARD",
+              discipline: "PHOTOGRAPHY",
+              category: slot.category,
+              paymentMethod,
+              packageId: chosen?.id,
+            });
+            return res.success && res.bookingId && res.trackingCode
+              ? { success: true as const, bookingId: res.bookingId, trackingCode: res.trackingCode, invoiceId: res.invoiceId, status: res.status, paymentUrl: res.paymentUrl }
+              : { success: false as const, error: res.success ? undefined : res.error };
+          },
+        },
+        { mode, details, account: clientAccount, paymentMethod, tenantSlug },
+      );
 
-      const result = await createClientBooking(payload);
-
-      if (result.success && result.paymentUrl) {
-        // Card payments are completed on the payment gateway's page.
-        window.location.assign(result.paymentUrl);
-      } else if (result.success && result.trackingCode) {
-        setDepositPaid(result.status === "PAID");
-        setConfirmedInvoiceId(result.invoiceId ?? null);
-        setConfirmedCode(result.trackingCode);
-        onBookingConfirmed(result.trackingCode);
-        toast.success(
-          result.status === "PAID"
-            ? "Booking confirmed! Your slot is officially locked."
-            : "Booking received! The studio will confirm it once your payment is verified."
-        );
-      } else {
-        toast.error(result.error || "Failed to confirm booking.");
+      switch (result.kind) {
+        case "error":
+          setMessage({ text: result.message, tone: "error" });
+          return;
+        case "signIn":
+          setEntryMode("signIn");
+          setDetails((d) => ({ ...d, email: result.email, password: "" }));
+          setMessage({ text: result.message, tone: "note" });
+          return;
+        case "needPhone":
+          router.refresh(); // now signed in: the form shows who they book as, and asks for a phone
+          setErrors({ phone: "Please enter a valid mobile number." });
+          setMessage({ text: result.message, tone: "note" });
+          return;
+        case "bookingFailed":
+          if (result.signedIn) router.refresh(); // their account was made: show "Booking as"
+          // The server's message already says what to do ("…select a time again").
+          setMessage({ text: result.message, tone: "error" });
+          return;
+        case "redirect":
+          window.location.assign(result.url); // card payments are completed on the gateway's page
+          return;
+        case "handoff":
+          handoffNavigate(result.code, result.path);
+          return;
+        case "confirmed":
+          setDepositPaid(result.paid);
+          setConfirmedInvoiceId(result.invoiceId);
+          setPasswordLinkSent(result.passwordLinkSent);
+          setConfirmedCode(result.trackingCode);
+          onBookingConfirmed(result.trackingCode);
+          toast.success(
+            result.paid
+              ? "Booking confirmed! Your slot is officially locked."
+              : "Booking received! The studio will confirm it once your payment is verified."
+          );
       }
     });
   };
 
   return (
-    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-scrim/90 backdrop-blur-md animate-fadeIn" />
+    <>
+      {/* Top Header */}
+      <div className="shrink-0 px-6 py-4 border-b border-line flex items-center justify-between bg-panel">
+        <div className="space-y-0.5">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-ink-amber-400">
+            {categoryName ?? slot.category} · {slotDateStr} · {slot.startTime}
+          </span>
+          <Dialog.Title className="text-base font-bold text-ink tracking-tight">Book your session</Dialog.Title>
+        </div>
 
-        <Dialog.Content
-          aria-describedby={undefined}
-          className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] rounded-2xl border border-line bg-panel overflow-hidden shadow-2xl flex flex-col focus:outline-none"
+        <Dialog.Close
+          aria-label="Close"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line-strong hover:bg-control text-ink-muted hover:text-ink transition-colors sm:min-h-0 sm:min-w-0 sm:p-1.5"
         >
-          {/* Top Header */}
-          <div className="shrink-0 px-6 py-4 border-b border-line flex items-center justify-between bg-panel">
-            <div className="space-y-0.5">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-ink-amber-400">
-                {clientAccount ? "Booking summary" : "Your details"}
-              </span>
-              <Dialog.Title className="text-base font-bold text-ink tracking-tight">
-                Book your session
-              </Dialog.Title>
+          <X className="size-4" aria-hidden="true" />
+        </Dialog.Close>
+      </div>
+
+      {confirmedCode ? (
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+          <div className="p-8 text-center space-y-6">
+            <div className="size-16 rounded-full bg-emerald-500/20 border border-emerald-500 text-ink-emerald-400 flex items-center justify-center mx-auto animate-bounce">
+              <CheckCircle2 className="size-8" />
             </div>
 
-            <Dialog.Close
-              aria-label="Close"
-              className="p-1.5 rounded-lg border border-line-strong hover:bg-control text-ink-muted hover:text-ink transition-colors"
-            >
-              <X className="size-4" aria-hidden="true" />
-            </Dialog.Close>
-          </div>
+            <div className="space-y-2">
+              <h4 className="text-xl font-bold text-ink tracking-tight">{depositPaid ? "Booking confirmed!" : "Booking received"}</h4>
+              <p className="text-xs text-ink-muted max-w-sm mx-auto">
+                {depositPaid
+                  ? "Your session is booked. We've emailed you the details."
+                  : paymentMethod === "QR_CODE"
+                    ? "Your slot is held for 24 hours. Transfer the deposit, then upload the payment slip so the studio can confirm your booking. Without a slip, the slot is released after 24 hours."
+                    : "Your slot is held for 24 hours. Pay the deposit at the studio counter so they can confirm your booking. Unpaid, the slot is released after 24 hours."}
+              </p>
+              {passwordLinkSent && (
+                <p className="text-xs text-ink-mid max-w-sm mx-auto">
+                  We&apos;ve emailed you a link to set your password, so you can see your booking and photos.
+                </p>
+              )}
+            </div>
 
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-            {/* Confirmed State View */}
-            {confirmedCode ? (
-              <div className="p-8 text-center space-y-6">
-                <div className="size-16 rounded-full bg-emerald-500/20 border border-emerald-500 text-ink-emerald-400 flex items-center justify-center mx-auto animate-bounce">
-                  <CheckCircle2 className="size-8" />
-                </div>
-
-                <div className="space-y-2">
-                  <h4 className="text-xl font-bold text-ink tracking-tight">
-                    {depositPaid ? "Booking confirmed!" : "Booking received"}
-                  </h4>
-                  <p className="text-xs text-ink-muted max-w-sm mx-auto">
-                    {depositPaid
-                      ? "Your session is booked. We've emailed you the details."
-                      : formData.paymentMethod === "QR_CODE"
-                      ? "Your slot is held for 24 hours. Transfer the deposit, then upload the payment slip so the studio can confirm your booking. Without a slip, the slot is released after 24 hours."
-                      : "Your slot is held for 24 hours. Pay the deposit at the studio counter so they can confirm your booking. Unpaid, the slot is released after 24 hours."}
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl border border-line bg-raised/60 font-mono text-xs space-y-1.5">
-                  <div className="text-ink-muted uppercase text-[11px]">Booking reference</div>
-                  <div className="text-base font-black text-ink-amber-400 tracking-wider">{confirmedCode}</div>
-                  <div className="text-[11px] text-ink-muted pt-2 border-t border-line">
-                    {slotDateStr} • {slot.startTime} – {slot.endTime}
-                  </div>
-                </div>
-
-                {!depositPaid && (
-                  <a
-                    href={
-                      formData.paymentMethod === "QR_CODE" && confirmedInvoiceId
-                        ? studioPath(tenantSlug, `/checkout?invoiceId=${confirmedInvoiceId}`)
-                        : studioPath(tenantSlug, "/account")
-                    }
-                    className="block w-full py-3 rounded-lg bg-amber-500 text-on-accent font-bold text-xs uppercase tracking-wider hover:bg-amber-400 text-center"
-                  >
-                    {formData.paymentMethod === "QR_CODE" ? "Upload Payment Slip" : "Go to My Account"}
-                  </a>
-                )}
-                <button
-                  onClick={onClose}
-                  className={`w-full py-3 rounded-lg font-bold text-xs uppercase tracking-wider ${
-                    depositPaid
-                      ? "bg-amber-500 text-on-accent hover:bg-amber-400"
-                      : "border border-line-strong text-ink-mid hover:bg-control"
-                  }`}
-                >
-                  Return to Calendar
-                </button>
+            <div className="p-4 rounded-xl border border-line bg-raised/60 font-mono text-xs space-y-1.5">
+              <div className="text-ink-muted uppercase text-[11px]">Booking reference</div>
+              <div className="text-base font-black text-ink-amber-400 tracking-wider">{confirmedCode}</div>
+              <div className="text-[11px] text-ink-muted pt-2 border-t border-line">
+                {slotDateStr} • {slot.startTime} – {slot.endTime}
               </div>
-            ) : (
-              /* Intake Form */
-              <div className="p-6 space-y-5">
-                {/* Slot Summary Pill */}
-                <div className="p-3 rounded-xl border border-line bg-panel flex items-center justify-between text-xs font-mono">
-                  <div className="space-y-0.5">
-                    <div className="text-ink-muted text-[11px] uppercase">{categoryName ?? slot.category}</div>
-                    <div className="text-ink font-bold">
-                      {slotDateStr} • {slot.startTime}
-                    </div>
-                  </div>
+            </div>
 
-                  <div className="text-right">
-                    <div className="text-ink-muted text-[11px] uppercase">Deposit due now</div>
-                    <div className="text-ink-amber-400 font-bold tabular-nums">
-                      {depositDue === null
-                        ? "Choose a package"
-                        : formatMoney(currency, depositDue)}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Account */}
-                <div className="space-y-3.5">
-                  {clientAccount ? (
-                    <div className="p-3 rounded-xl border border-line bg-panel flex items-center justify-between gap-3 text-xs">
-                      <div className="min-w-0 space-y-0.5">
-                        <div className="text-ink-muted text-[11px] uppercase font-mono">Booking as</div>
-                        <div className="text-ink font-semibold truncate">{clientAccount.name}</div>
-                        <div className="text-ink-muted truncate">{clientAccount.email}</div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          await logoutAction();
-                          router.refresh();
-                        }}
-                        className="text-[11px] font-mono text-ink-muted hover:text-ink underline underline-offset-2 flex-shrink-0"
-                      >
-                        Not you?
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="space-y-2">
-                      <p className="text-xs text-ink-muted">
-                        Create a quick account (name, email, phone, password) to book, track your session and
-                        see your photos and invoices in your own dashboard.
-                      </p>
-                      <ClientAuthPanel
-                        tenantSlug={tenantSlug}
-                        onSuccess={() => {
-                          toast.success("You're signed in.");
-                          router.refresh();
-                        }}
-                        returnHere
-                      />
-                    </div>
-                  )}
-
-                  <PackagePicker packages={offered} value={chosen?.id ?? null} onChange={setPackageId} currency={currency} />
-
-                  {/* Optional Field 4: Brief */}
-                  <div className="space-y-1">
-                    <label htmlFor="booking-brief" className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                      Notes for the studio (optional)
-                    </label>
-                    <textarea
-                      id="booking-brief"
-                      rows={2}
-                      placeholder="Concept, wardrobe, number of people, references…"
-                      value={formData.creativeBrief}
-                      onChange={(e) => setFormData((prev) => ({ ...prev, creativeBrief: e.target.value }))}
-                      className="w-full px-3 py-2 rounded-lg border border-line-strong bg-raised text-ink text-xs focus:outline-none focus:border-amber-500 resize-none"
-                    />
-                  </div>
-
-                  {/* Payment Method Selector */}
-                  <div className="space-y-1.5 pt-1">
-                    <span id="booking-payment-label" className="block text-xs font-semibold uppercase tracking-wider text-ink-mid">
-                      Payment Method
-                    </span>
-                    <div role="group" aria-labelledby="booking-payment-label" className="grid grid-cols-3 gap-2">
-                      {[
-                        { id: "CARD", label: "Card" },
-                        { id: "QR_CODE", label: "QR transfer" },
-                        { id: "CASH", label: "Cash at studio" },
-                      ].map((p) => (
-                        <button
-                          type="button"
-                          key={p.id}
-                          aria-pressed={formData.paymentMethod === p.id}
-                          onClick={() => setFormData((prev) => ({ ...prev, paymentMethod: p.id as typeof prev.paymentMethod }))}
-                          className={`py-2 px-2 rounded-lg border text-[11px] font-mono font-bold transition-all ${
-                            formData.paymentMethod === p.id
-                              ? "bg-amber-500 text-on-accent border-amber-500"
-                              : "bg-raised border-line text-ink-muted hover:border-line-strong"
-                          }`}
-                        >
-                          {p.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* One finish button: card goes on to the payment page; QR and cash hold the slot
-                    for 24 hours, and the next screen says how to pay. */}
-                <div className="pt-3 space-y-2">
-                  <button
-                    type="button"
-                    onClick={handleSubmit}
-                    disabled={isPending || !clientAccount}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-on-accent font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 disabled:opacity-50 transition-all cursor-pointer"
-                  >
-                    {isPending ? (
-                      <>
-                        <Loader2 className="size-4 animate-spin" />
-                        Booking...
-                      </>
-                    ) : (
-                      <>
-                        <Calendar className="size-4" />
-                        Confirm booking
-                      </>
-                    )}
-                  </button>
-
-                </div>
-              </div>
+            {!depositPaid && (
+              <a
+                href={
+                  paymentMethod === "QR_CODE" && confirmedInvoiceId
+                    ? studioPath(tenantSlug, `/checkout?invoiceId=${confirmedInvoiceId}`)
+                    : studioPath(tenantSlug, "/account")
+                }
+                className="block w-full py-3 rounded-lg bg-amber-500 text-on-accent font-bold text-xs uppercase tracking-wider hover:bg-amber-400 text-center"
+              >
+                {paymentMethod === "QR_CODE" ? "Upload Payment Slip" : "Go to My Account"}
+              </a>
             )}
+            <button
+              onClick={onClose}
+              className={`w-full py-3 rounded-lg font-bold text-xs uppercase tracking-wider ${
+                depositPaid ? "bg-amber-500 text-on-accent hover:bg-amber-400" : "border border-line-strong text-ink-mid hover:bg-control"
+              }`}
+            >
+              Return to Calendar
+            </button>
           </div>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+        </div>
+      ) : (
+        <>
+          <div data-booking-scroll className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+            <div className="p-6 space-y-6">
+              <div>
+                <PackagePicker packages={offered} value={chosen?.id ?? null} onChange={setPackageId} currency={currency} label="Your package" />
+                {errors.package && <p className="mt-1 text-[11px] text-ink-red-400">{errors.package}</p>}
+              </div>
+
+              <BookingDetailsSection
+                mode={mode}
+                onModeChange={(next) => {
+                  setEntryMode(next);
+                  setErrors({});
+                  setMessage(null);
+                }}
+                details={details}
+                onChange={setDetails}
+                errors={errors}
+                account={clientAccount}
+                needsPhone={needsPhone}
+                onNotYou={async () => {
+                  await logoutAction();
+                  setEntryMode("register");
+                  setDetails(EMPTY);
+                  router.refresh();
+                }}
+              />
+
+              <div className="space-y-1.5">
+                <span id="booking-payment-label" className="block text-xs font-semibold uppercase tracking-wider text-ink-mid">
+                  Payment
+                </span>
+                <div role="group" aria-labelledby="booking-payment-label" className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: "CARD", label: "Card" },
+                    { id: "QR_CODE", label: "QR transfer" },
+                    { id: "CASH", label: "Cash at studio" },
+                  ].map((p) => (
+                    <button
+                      type="button"
+                      key={p.id}
+                      aria-pressed={paymentMethod === p.id}
+                      onClick={() => setPaymentMethod(p.id as typeof paymentMethod)}
+                      className={`py-2 px-2 max-sm:min-h-11 rounded-lg border text-[11px] font-mono font-bold transition-all ${
+                        paymentMethod === p.id ? "bg-amber-500 text-on-accent border-amber-500" : "bg-raised border-line text-ink-muted hover:border-line-strong"
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="booking-brief" className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  Notes for the studio (optional)
+                </label>
+                <textarea
+                  id="booking-brief"
+                  rows={2}
+                  placeholder="Concept, wardrobe, number of people, references…"
+                  value={creativeBrief}
+                  onChange={(e) => setCreativeBrief(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-line-strong bg-raised text-ink text-xs focus:outline-none focus:border-amber-500 resize-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Always in view: what's due now and the one button. */}
+          <div data-booking-footer className="shrink-0 border-t border-line bg-panel px-6 py-4 space-y-3">
+            {message && (
+              <p role="alert" className={`text-xs ${message.tone === "error" ? "text-ink-red-400" : "text-ink-mid"}`}>
+                {message.text}
+              </p>
+            )}
+            <div className="flex items-center justify-between gap-3">
+              <div className="text-xs font-mono">
+                <div className="text-ink-muted text-[11px] uppercase">Deposit due now</div>
+                <div className="text-ink-amber-400 font-bold tabular-nums">
+                  {depositDue === null ? "Choose a package" : formatMoney(currency, depositDue)}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleConfirm}
+                disabled={isPending}
+                aria-busy={isPending || undefined}
+                className="inline-flex min-h-11 items-center justify-center gap-2 px-5 rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-on-accent font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 disabled:opacity-50 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-amber-400"
+              >
+                {isPending ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Calendar className="size-4" aria-hidden="true" />}
+                {isPending ? "Booking..." : "Confirm booking"}
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+    </>
   );
 }

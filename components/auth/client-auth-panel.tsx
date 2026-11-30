@@ -48,9 +48,12 @@ function Field({
   icon: Icon,
   className = "",
   type,
+  id: givenId,
   ...input
 }: { label: string; icon: ComponentType<{ className?: string }> } & InputHTMLAttributes<HTMLInputElement>) {
-  const id = useId();
+  const autoId = useId();
+  // A given id (to bring the field into view) must be the one the label points to.
+  const id = givenId ?? autoId;
   const isPassword = type === "password";
   const [showPassword, setShowPassword] = useState(false);
   return (
@@ -73,6 +76,9 @@ function Field({
     </div>
   );
 }
+
+/** The same labelled field, for other forms that ask for account details (the booking form). */
+export { Field as AuthField };
 
 export function ClientAuthPanel({
   tenantSlug,
