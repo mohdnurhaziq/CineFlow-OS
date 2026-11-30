@@ -9,7 +9,7 @@ interface ManualPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Manual | Studio Admin",
+  title: "Manual",
   description: "How the studio's system works and how to use it. For the studio's team only.",
 };
 

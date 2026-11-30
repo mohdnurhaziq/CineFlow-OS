@@ -9,7 +9,7 @@ import { NoAccess } from "@/components/admin/no-access";
 import { ServicesDashboard } from "@/components/admin/services/services-dashboard";
 import type { PackageRow } from "@/components/admin/services/package-dialog";
 import type { CategoryRow } from "@/components/admin/services/category-dialog";
-import { studioAdminName } from "@/lib/labels";
+import { staffTabName } from "@/lib/auth/tab-name";
 
 interface ServicesPageProps {
   params: Promise<{
@@ -25,7 +25,7 @@ export async function generateMetadata({
   if (!tenant) return { title: "Services Not Found" };
 
   return {
-    title: `Services | ${studioAdminName(tenant.name)}`,
+    title: `Services | ${await staffTabName(tenant.name)}`,
     description: "Manage service packages, pricing, deliverables, and campaign categories.",
   };
 }

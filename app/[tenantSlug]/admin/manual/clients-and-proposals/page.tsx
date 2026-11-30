@@ -20,7 +20,7 @@ interface ClientsManualPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Clients and proposals | Manual | Studio Admin",
+  title: "Clients and proposals | Manual",
   description: "The client directory, client accounts, and quoting larger jobs with proposals the client signs online.",
 };
 

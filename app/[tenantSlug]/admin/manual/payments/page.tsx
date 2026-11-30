@@ -23,7 +23,7 @@ interface PaymentsManualPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Payments, invoices and verification | Manual | Studio Admin",
+  title: "Payments, invoices and verification | Manual",
   description: "How clients pay, how the studio confirms a payment, and how invoices work.",
 };
 

@@ -10,7 +10,7 @@ import { ProposalAdminDashboard } from "@/components/admin/proposals/proposal-ad
 import type { ProposalAddOnTemplateRow } from "@/components/admin/proposals/addon-template-dialog";
 import type { ProposalRow } from "@/components/admin/proposals/proposals-list";
 import { PlanPanel } from "@/components/billing/plan-panel";
-import { studioAdminName } from "@/lib/labels";
+import { staffTabName } from "@/lib/auth/tab-name";
 
 interface ProposalsPageProps {
   params: Promise<{
@@ -26,7 +26,7 @@ export async function generateMetadata({
   if (!tenant) return { title: "Proposals Not Found" };
 
   return {
-    title: `Proposals | ${studioAdminName(tenant.name)}`,
+    title: `Proposals | ${await staffTabName(tenant.name)}`,
     description: "Manage proposal add-on options, pricing units, and monitor client quote status.",
   };
 }

@@ -413,7 +413,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
 
   return (
     <div className="w-full">
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
         {banner}
 
         {/* Client Welcome Heading */}
@@ -1698,7 +1698,7 @@ export function ClientDashboard({ tenant, client, bookings, invoices, proposals,
             Need to change something? Contact the studio.
           </p>
         </footer>
-      </main>
+      </div>
     </div>
   );
 }

@@ -10,6 +10,9 @@ import { ToastAnchor } from "@/components/ui/toast-anchor";
 import { studioPath } from "@/lib/domain-name";
 import type { SwitcherEntry } from "@/lib/auth/switcher";
 import { brandVars } from "@/lib/theme/brand";
+import { FOCUS_OUTLINE, FOCUS_OUTLINE_OVER_BUTTON } from "@/lib/ui/focus";
+import { cn } from "@/lib/utils";
+import { SkipLink } from "@/components/ui/skip-link";
 
 interface ClientAccountHeaderProps {
   tenant: {
@@ -40,6 +43,7 @@ export function ClientAccountHeader({ tenant, client, badges, switcher = [] }: C
   return (
     <header className="border-b border-line bg-panel/95 backdrop-blur-md sticky top-0 z-40 print:hidden">
       <ToastAnchor />
+      <SkipLink />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Tier 1: Studio Brand & Client Identity Bar */}
         <div className="h-16 flex items-center justify-between border-b border-line/60 gap-3">
@@ -47,7 +51,7 @@ export function ClientAccountHeader({ tenant, client, badges, switcher = [] }: C
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <Link
               href={studioPath(tenant.slug, "/account")}
-              className="flex items-center gap-2.5 group text-ink-muted hover:text-ink transition-colors min-w-0"
+              className={`flex items-center gap-2.5 max-sm:min-h-11 group rounded-lg text-ink-muted hover:text-ink transition-colors min-w-0 ${FOCUS_OUTLINE}`}
               title="Client Hub Overview"
             >
               <div
@@ -78,7 +82,7 @@ export function ClientAccountHeader({ tenant, client, badges, switcher = [] }: C
             <Link
               href={studioPath(tenant.slug, "/book")}
               data-tour="client-book"
-              className={buttonVariants({ size: "sm" })}
+              className={cn(buttonVariants({ size: "sm" }), "max-sm:min-h-11 max-sm:min-w-11", FOCUS_OUTLINE_OVER_BUTTON)}
             >
               <CalendarPlus className="hidden size-3.5 sm:block" />
               <span className="hidden sm:inline">Book Session</span>

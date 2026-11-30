@@ -140,10 +140,95 @@ export async function runTier24TeamAccessTests(harness: TestHarness) {
       renderToStaticMarkup(await asPage(createElement(ClientAccountMenu, { tenantSlug: "lumina-cine", staff: { name: "Sam", role } }), "/lumina-cine"));
     for (const role of ["STUDIO_OWNER", "SUPER_ADMIN"]) {
       const out = await button(role);
-      harness.assert(out.includes("· Studio admin") && out.includes('aria-label="Studio admin (signed in as Sam)"') && !/Studio team/i.test(out), `${role}: Studio admin`, out);
+      harness.assert(out.includes("· Studio admin") && out.includes('aria-label="Sam · Studio admin (signed in)"') && !/Studio team/i.test(out), `${role}: Studio admin`, out);
     }
     const team = await button("PHOTOGRAPHER");
-    harness.assert(team.includes("· Studio team") && team.includes('aria-label="Studio team (signed in as Sam)"') && !/Studio admin|>Admin</i.test(team), "A photographer: Studio team, on phones too", team);
+    harness.assert(team.includes("· Studio team") && team.includes('aria-label="Sam · Studio team (signed in)"') && !/Studio admin|>Admin</i.test(team), "A photographer: Studio team, on phones too", team);
+  });
+
+  await harness.test("T24-NAV-01: on a phone the studio website's top bar keeps room for its main buttons", async () => {
+    await provideReactGlobal();
+    const { ShowcaseNav } = await import("@/components/showcase/showcase-nav");
+    const tenant = { name: "Lumina CineWorks", slug: "lumina-cine", discipline: "HYBRID" };
+    const draw = async (who: object) => renderToStaticMarkup(await asPage(createElement(ShowcaseNav, { tenant, ...who }), "/lumina-cine"));
+    /** The classes of the link or button with this name. */
+    const classes = (out: string, label: string) => {
+      const tag = out.match(new RegExp(`<(?:a|button) [^>]*aria-label="${label}[^"]*"[^>]*>`))?.[0] ?? "";
+      return (tag.match(/ class="([^"]*)"/)?.[1] ?? "").split(" ");
+    };
+    const visitor = await draw({});
+    harness.assert(classes(visitor, "Inquire with").includes("inline-flex") && !classes(visitor, "Inquire with").includes("hidden"), "A visitor has WhatsApp on a phone");
+    harness.assert(["max-sm:min-h-11", "max-sm:min-w-11"].every((c) => classes(visitor, "Sign in").includes(c)), "Sign in is 44px on a phone", classes(visitor, "Sign in").join(" "));
+    for (const who of [{ client: { name: "Elena", email: "e@example.com" } }, { staff: { name: "Sam", role: "PHOTOGRAPHER" } }]) {
+      const out = await draw(who);
+      const whatsapp = classes(out, "Inquire with");
+      harness.assert(whatsapp.includes("hidden") && whatsapp.includes("sm:inline-flex"), `Signed in (${Object.keys(who)[0]}): WhatsApp waits for a wider screen`, whatsapp.join(" "));
+    }
+  });
+
+  await harness.test("T24-TAB-01: a team member's browser tab says 'Studio Team', the owner's 'Studio Admin'", async () => {
+    const studio = await db.tenant.findUniqueOrThrow({ where: { slug: "lumina-cine" } });
+    const params = Promise.resolve({ tenantSlug: "lumina-cine" });
+    const pages = {
+      Overview: (await import("@/app/[tenantSlug]/admin/page")).generateMetadata,
+      "My schedule": (await import("@/app/[tenantSlug]/admin/schedule/page")).generateMetadata,
+      Proposals: (await import("@/app/[tenantSlug]/admin/proposals/page")).generateMetadata,
+    };
+    for (const [email, area] of [["alex@luminacine.com", "Studio Admin"], ["sarah@luminacine.com", "Studio Team"]] as const) {
+      const row = await db.user.findFirstOrThrow({ where: { tenantId: studio.id, email } });
+      const user = { id: row.id, email: row.email, name: row.name, role: row.role, tenantId: row.tenantId, tenantSlug: "lumina-cine" };
+      for (const [name, metadata] of Object.entries(pages)) {
+        const { title } = await withSession(user, () => (metadata as (p: object) => Promise<{ title?: unknown }>)({ params, searchParams: Promise.resolve({}) }));
+        harness.assertEqual(String(title), `${name} | Lumina CineWorks ${area}`, `${email}: ${name}`);
+      }
+    }
+    // Every admin page asks who is looking, and the manual's titles name neither.
+    const files: string[] = [];
+    const walk = async (dir: string): Promise<void> => {
+      for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) await walk(full);
+        else if (entry.name === "page.tsx") files.push(full);
+      }
+    };
+    await walk(path.join(process.cwd(), "app", "[tenantSlug]", "admin"));
+    const fixed: string[] = [];
+    for (const file of files) {
+      const source = await fs.readFile(file, "utf8");
+      if (source.includes("studioAdminName(") || source.includes("Studio Admin")) fixed.push(path.relative(process.cwd(), file));
+    }
+    harness.assert(files.length > 25, "The admin pages were read", String(files.length));
+    harness.assertDeepEqual(fixed, [], "No admin page names the area without asking who is looking");
+  });
+
+  await harness.test("T24-MENU-06: on a phone the admin menu is one row that swipes", async () => {
+    await provideReactGlobal();
+    const { AdminNavBar } = await import("@/components/admin/admin-nav-bar");
+    const { scrollLeftToShow, moreToScroll } = await import("@/lib/ui/side-scroll");
+    const bar = createElement(AdminNavBar, { tenantSlug: "lumina-cine", access: FULL_ACCESS, isOwner: true, pendingVerificationCount: 0 });
+    const out = renderToStaticMarkup(await asPage(bar, "/lumina-cine/admin/invoices"));
+    const nav = out.match(/<nav aria-label="Studio admin sections" class="([^"]*)"/)?.[1] ?? "";
+    for (const name of ["max-sm:flex-nowrap", "max-sm:overflow-x-auto", "sm:flex-wrap"]) harness.assert(nav.split(" ").includes(name), `The menu row has ${name}`, nav);
+    const items = [...out.slice(0, out.indexOf("</nav>")).matchAll(/<(?:a|button) [^>]*class="([^"]*)"/g)].map((m) => m[1]!.split(" "));
+    harness.assert(items.length === 9 && items.every((c) => c.includes("shrink-0")), "No item is squeezed to fit", String(items.length));
+    harness.assert(/<button [^>]*data-active="true"[^>]*>.*?Finance/.test(out), "The menu knows which group is open, to bring it into view");
+
+    // 300 wide over 800 of menu.
+    const show = (itemLeft: number, scrollLeft: number) => scrollLeftToShow({ itemLeft, itemWidth: 100, viewWidth: 300, scrollLeft, scrollWidth: 800 });
+    harness.assertEqual(show(50, 0), 0, "Already in view: stays");
+    harness.assertEqual(show(500, 0), 400, "Further along: brought to the middle");
+    harness.assertEqual(show(700, 0), 500, "The last item: no further than the end");
+    harness.assertEqual(show(0, 400), 0, "Back at the start");
+    harness.assertEqual(show(250, 0), 150, "Half hidden counts as hidden");
+    // With a 32 fade on each side that has more.
+    const faded = (itemLeft: number, scrollLeft: number) => scrollLeftToShow({ itemLeft, itemWidth: 100, viewWidth: 300, scrollLeft, scrollWidth: 800, fade: 32 });
+    harness.assertEqual(faded(190, 0), 90, "Under the right fade counts as hidden");
+    harness.assertEqual(faded(210, 200), 110, "So does under the left one");
+    harness.assertEqual(faded(0, 0), 0, "No fade at the start, so the first item stays");
+    harness.assertEqual(faded(700, 500), 500, "None at the end either");    harness.assertDeepEqual(moreToScroll({ scrollLeft: 0, viewWidth: 300, scrollWidth: 800 }), { before: false, after: true }, "At the start: more to the right");
+    harness.assertDeepEqual(moreToScroll({ scrollLeft: 200, viewWidth: 300, scrollWidth: 800 }), { before: true, after: true }, "In the middle: both ways");
+    harness.assertDeepEqual(moreToScroll({ scrollLeft: 499.5, viewWidth: 300, scrollWidth: 800 }), { before: true, after: false }, "At the end, give or take a pixel");
+    harness.assertDeepEqual(moreToScroll({ scrollLeft: 0, viewWidth: 800, scrollWidth: 800 }), { before: false, after: false }, "It all fits: neither");
   });
 
   await harness.test("T24-NOTE-01: the Proposals page says why there is no New proposal button", async () => {

@@ -20,7 +20,7 @@ interface ProductionManualPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Shoot days, crew and gear | Manual | Studio Admin",
+  title: "Shoot days, crew and gear | Manual",
   description: "Planning a production: shoot days and call sheets, the shot list, release forms and equipment.",
 };
 

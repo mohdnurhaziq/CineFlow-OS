@@ -19,7 +19,7 @@ interface SettingsManualPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Settings and your team | Manual | Studio Admin",
+  title: "Settings and your team | Manual",
   description: "Every setting explained, who can sign in, and who can do what.",
 };
 

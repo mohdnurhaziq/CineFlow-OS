@@ -20,7 +20,7 @@ interface GalleriesManualPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Galleries and photo delivery | Manual | Studio Admin",
+  title: "Galleries and photo delivery | Manual",
   description: "Uploading a client's photos, telling them they are ready, and what the client can do with them.",
 };
 

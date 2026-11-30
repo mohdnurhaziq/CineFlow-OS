@@ -9,6 +9,8 @@ import { signedOutHref } from "@/lib/auth/signed-out";
 import { signOutNavigate } from "@/lib/auth/handoff-client";
 import { studioPath } from "@/lib/domain-name";
 import { staffAreaName } from "@/lib/labels";
+import { FOCUS_OUTLINE, FOCUS_OUTLINE_OVER_BUTTON } from "@/lib/ui/focus";
+import { cn } from "@/lib/utils";
 import { SessionMenu } from "@/components/auth/session-menu";
 import type { SwitcherEntry } from "@/lib/auth/switcher";
 
@@ -44,13 +46,13 @@ export function ClientAccountMenu({ tenantSlug, client, staff, returnTo, switche
         <Link
           href={studioPath(tenantSlug, "/admin")}
           title={`Signed in as ${staff.name}`}
-          aria-label={`${area} (signed in as ${staff.name})`}
-          className="inline-flex items-center gap-1.5 pl-2.5 pr-2.5 sm:pr-3 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 rounded-l-lg text-xs font-semibold text-ink-amber-300 hover:text-ink-amber-200 hover:bg-amber-500/15 transition-colors"
+          aria-label={`${staff.name} · ${area} (signed in)`}
+          className={`inline-flex items-center gap-1.5 pl-2.5 pr-2.5 sm:pr-3 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 rounded-l-lg text-xs font-semibold text-ink-amber-300 hover:text-ink-amber-200 hover:bg-amber-500/15 transition-colors ${FOCUS_OUTLINE}`}
         >
-          <ShieldCheck className="size-3.5 text-ink-amber-400" />
-          <span className="hidden sm:inline max-w-[10rem] truncate">{staff.name}</span>
-          <span className="hidden sm:inline text-ink-amber-400/80">{`· ${area}`}</span>
-          <span className="sm:hidden font-mono text-[11px]">{isOwner ? "Admin" : "Team"}</span>
+          <ShieldCheck className="hidden size-3.5 text-ink-amber-400 sm:block" />
+          <span className="hidden lg:inline max-w-[10rem] truncate">{staff.name}</span>
+          <span className="hidden lg:inline text-ink-amber-400">{`· ${area}`}</span>
+          <span className="lg:hidden font-mono text-[11px]">{isOwner ? "Admin" : "Team"}</span>
         </Link>
         <SessionMenu tenantSlug={tenantSlug} entries={switcher} />
         <button
@@ -66,7 +68,7 @@ export function ClientAccountMenu({ tenantSlug, client, staff, returnTo, switche
           }
           title="Sign out"
           aria-label="Sign out"
-          className="inline-flex items-center justify-center px-2 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 self-stretch border-l border-amber-500/20 rounded-r-lg text-ink-amber-400/80 hover:text-ink hover:bg-amber-500/20 disabled:opacity-50 transition-colors"
+          className={`inline-flex items-center justify-center px-2 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 self-stretch border-l border-amber-500/20 rounded-r-lg text-ink-amber-400/80 hover:text-ink hover:bg-amber-500/20 disabled:opacity-50 transition-colors ${FOCUS_OUTLINE}`}
         >
           <LogOut className="size-3.5" />
         </button>
@@ -85,7 +87,7 @@ export function ClientAccountMenu({ tenantSlug, client, staff, returnTo, switche
       <Link
         href={loginHref}
         aria-label="Sign in"
-        className={buttonVariants({ variant: "secondary", size: "sm" })}
+        className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "max-sm:min-h-11 max-sm:min-w-11", FOCUS_OUTLINE_OVER_BUTTON)}
       >
         <LogIn className="size-3.5 text-ink-amber-400" />
         <span className="hidden sm:inline">Sign in</span>
@@ -98,8 +100,8 @@ export function ClientAccountMenu({ tenantSlug, client, staff, returnTo, switche
       <Link
         href={studioPath(tenantSlug, "/account")}
         title={`Signed in as ${client.email}`}
-        aria-label={`My account (signed in as ${client.name})`}
-        className="inline-flex items-center gap-2 pl-1.5 pr-1.5 sm:pr-3 py-1 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 rounded-l-lg text-xs font-semibold text-ink-soft hover:text-ink hover:bg-control/60 transition-colors"
+        aria-label={`${client.name} · My account (signed in)`}
+        className={`inline-flex items-center gap-2 pl-1.5 pr-1.5 sm:pr-3 py-1 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 rounded-l-lg text-xs font-semibold text-ink-soft hover:text-ink hover:bg-control/60 transition-colors ${FOCUS_OUTLINE}`}
       >
         <span
           aria-hidden
@@ -107,8 +109,8 @@ export function ClientAccountMenu({ tenantSlug, client, staff, returnTo, switche
         >
           {initials(client.name)}
         </span>
-        <span className="hidden sm:inline max-w-[10rem] truncate">{client.name}</span>
-        <span className="hidden sm:inline text-ink-muted">· My account</span>
+        <span className="hidden lg:inline max-w-[10rem] truncate">{client.name}</span>
+        <span className="hidden lg:inline text-ink-muted">· My account</span>
       </Link>
       <SessionMenu tenantSlug={tenantSlug} entries={switcher} />
       <button
@@ -124,7 +126,7 @@ export function ClientAccountMenu({ tenantSlug, client, staff, returnTo, switche
         }
         title="Sign out"
         aria-label="Sign out"
-        className="inline-flex items-center justify-center px-2 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 self-stretch border-l border-line rounded-r-lg text-ink-muted hover:text-ink hover:bg-control/60 disabled:opacity-50 transition-colors"
+        className={`inline-flex items-center justify-center px-2 py-1.5 min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 self-stretch border-l border-line rounded-r-lg text-ink-muted hover:text-ink hover:bg-control/60 disabled:opacity-50 transition-colors ${FOCUS_OUTLINE}`}
       >
         <LogOut className="size-3.5" />
       </button>

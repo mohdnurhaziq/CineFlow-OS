@@ -11,6 +11,9 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { studioPath } from "@/lib/domain-name";
+import { FOCUS_OUTLINE } from "@/lib/ui/focus";
+import { currentPortalTab } from "@/lib/portal-tabs";
+import { showFocusedItem } from "@/lib/ui/side-scroll";
 
 interface ClientNavBarProps {
   tenantSlug: string;
@@ -25,10 +28,7 @@ interface ClientNavBarProps {
 export function ClientNavBar({ tenantSlug, badges }: ClientNavBarProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const currentTab = searchParams.get("tab");
-
-  const isInvoiceSubPage = pathname.startsWith(studioPath(tenantSlug, "/account/invoices"));
-  const isBaseAccount = pathname === studioPath(tenantSlug, "/account");
+  const current = currentPortalTab(tenantSlug, pathname, searchParams.get("tab"));
 
   const tabs = [
     {
@@ -36,7 +36,7 @@ export function ClientNavBar({ tenantSlug, badges }: ClientNavBarProps) {
       label: "Overview",
       href: studioPath(tenantSlug, "/account"),
       icon: LayoutDashboard,
-      isActive: isBaseAccount && (!currentTab || currentTab === "overview"),
+      isActive: current === "overview",
       badge: null,
       badgeVariant: "default" as const,
     },
@@ -45,7 +45,7 @@ export function ClientNavBar({ tenantSlug, badges }: ClientNavBarProps) {
       label: "Galleries",
       href: studioPath(tenantSlug, "/account?tab=projects"),
       icon: FolderLock,
-      isActive: isBaseAccount && currentTab === "projects",
+      isActive: current === "projects",
       badge: badges.projects > 0 ? badges.projects : null,
       badgeVariant: "default" as const,
     },
@@ -54,7 +54,7 @@ export function ClientNavBar({ tenantSlug, badges }: ClientNavBarProps) {
       label: "My Bookings",
       href: studioPath(tenantSlug, "/account?tab=bookings"),
       icon: CalendarClock,
-      isActive: isBaseAccount && currentTab === "bookings",
+      isActive: current === "bookings",
       badge: badges.activeBookings > 0 ? `${badges.activeBookings}` : null,
       badgeVariant: "default" as const,
     },
@@ -63,7 +63,7 @@ export function ClientNavBar({ tenantSlug, badges }: ClientNavBarProps) {
       label: "Invoices & Receipts",
       href: studioPath(tenantSlug, "/account?tab=invoices"),
       icon: Receipt,
-      isActive: isInvoiceSubPage || (isBaseAccount && currentTab === "invoices"),
+      isActive: current === "invoices",
       badge: badges.unpaidInvoices > 0 ? `${badges.unpaidInvoices} Due` : null,
       badgeVariant: "action" as const,
     },
@@ -74,7 +74,7 @@ export function ClientNavBar({ tenantSlug, badges }: ClientNavBarProps) {
             label: "Proposals",
             href: studioPath(tenantSlug, "/account?tab=proposals"),
             icon: FileText,
-            isActive: isBaseAccount && currentTab === "proposals",
+            isActive: current === "proposals",
             badge: badges.proposals,
             badgeVariant: "default" as const,
           },
@@ -83,7 +83,11 @@ export function ClientNavBar({ tenantSlug, badges }: ClientNavBarProps) {
   ];
 
   return (
-    <nav aria-label="Client portal navigation" className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-1">
+    <nav
+      aria-label="Client portal navigation"
+      className="relative flex items-center gap-1.5 overflow-x-auto scrollbar-none p-1 -mx-1"
+      onFocus={(event) => showFocusedItem(event.currentTarget, event.target as HTMLElement)}
+    >
       {tabs.map((tab) => {
         const Icon = tab.icon;
         const isActive = tab.isActive;
@@ -95,7 +99,8 @@ export function ClientNavBar({ tenantSlug, badges }: ClientNavBarProps) {
             data-tour={`client-tab-${tab.id}`}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono transition-all border whitespace-nowrap",
+              "flex items-center gap-2 px-3 py-1.5 max-sm:min-h-11 rounded-lg text-xs font-mono transition-all border whitespace-nowrap",
+              FOCUS_OUTLINE,
               isActive
                 ? "bg-amber-500/15 text-ink-amber-400 border-amber-500/30 font-semibold shadow-sm shadow-amber-500/10"
                 : "text-ink-muted hover:text-ink hover:bg-control/60 border-transparent"

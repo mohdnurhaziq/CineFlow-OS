@@ -21,7 +21,7 @@ interface TeamManualPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Team, roles and assigning shoots | Manual | Studio Admin",
+  title: "Team, roles and assigning shoots | Manual",
   description: "Inviting team members, roles and access, removing people, assigning shoots and the My schedule page.",
 };
 

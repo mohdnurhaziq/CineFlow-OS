@@ -14,7 +14,7 @@ import { loadAssignableFor } from "@/lib/team/members";
 import { bookingActionPowers } from "@/lib/auth/page-powers";
 import { BookingDetailView } from "@/components/admin/bookings/booking-detail-view";
 import { studioPath } from "@/lib/domain-name";
-import { studioAdminName } from "@/lib/labels";
+import { staffTabName } from "@/lib/auth/tab-name";
 
 interface BookingPageProps {
   params: Promise<{ tenantSlug: string; bookingId: string }>;
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: BookingPageProps): Promise<Me
     select: { trackingCode: true, clientName: true, tenant: { select: { name: true } } },
   });
   return {
-    title: booking ? `${booking.trackingCode} · ${booking.clientName} | ${studioAdminName(booking.tenant.name)}` : "Booking",
+    title: booking ? `${booking.trackingCode} · ${booking.clientName} | ${await staffTabName(booking.tenant.name)}` : "Booking",
   };
 }
 

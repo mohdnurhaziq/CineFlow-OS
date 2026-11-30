@@ -23,7 +23,7 @@ interface SlotHoldManualPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Slot holds | Manual | Studio Admin",
+  title: "Slot holds | Manual",
   description: "How the calendar prevents double bookings, and what the studio's team sees and can do.",
 };
 

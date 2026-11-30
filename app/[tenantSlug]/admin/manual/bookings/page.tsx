@@ -22,7 +22,7 @@ interface BookingsManualPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Bookings and the Calendar | Manual | Studio Admin",
+  title: "Bookings and the Calendar | Manual",
   description: "Opening times for clients, taking bookings, and looking after a booking until the session is done.",
 };
 

@@ -1,12 +1,13 @@
 "use client";
 
-import { useTransition } from "react";
+import { useTransition, type ReactNode } from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { ArrowLeftRight, Check, LogOut } from "lucide-react";
 import { signOutEverywhere } from "@/lib/actions/one-login";
 import { signedOutHref } from "@/lib/auth/signed-out";
 import { studioPath } from "@/lib/domain-name";
 import type { SwitcherEntry } from "@/lib/auth/switcher";
+import { FOCUS_OUTLINE } from "@/lib/ui/focus";
 
 /** One studio in the list: its name, the person's role there, and a mark on the one they are in. */
 export function SwitcherRow({ entry }: { entry: SwitcherEntry }) {
@@ -26,13 +27,15 @@ export function SwitcherRow({ entry }: { entry: SwitcherEntry }) {
   );
 }
 
-const item = "flex cursor-pointer items-center rounded-lg px-3 py-2.5 outline-none data-[highlighted]:bg-control/80";
+/** One row of the menu, 44px high. */
+export const sessionMenuItem = "flex min-h-11 cursor-pointer items-center rounded-lg px-3 py-2.5 outline-none data-[highlighted]:bg-control/80";
 
 /**
  * The account menu's studios and sign-out part: "Switch studio" when the person belongs to more than
  * one (a link per studio, the current one marked), and "Sign out everywhere" for everyone signed in.
+ * `phoneActions` are extra rows for a phone, whose top bar has no room for their own buttons.
  */
-export function SessionMenu({ tenantSlug, entries }: { tenantSlug: string; entries: SwitcherEntry[] }) {
+export function SessionMenu({ tenantSlug, entries, phoneActions }: { tenantSlug: string; entries: SwitcherEntry[]; phoneActions?: ReactNode }) {
   const [pending, startTransition] = useTransition();
 
   const signOutAll = () =>
@@ -45,7 +48,7 @@ export function SessionMenu({ tenantSlug, entries }: { tenantSlug: string; entri
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
         aria-label="Studios and sign out"
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-ink-muted outline-none transition-colors hover:bg-control hover:text-ink focus-visible:ring-2 focus-visible:ring-amber-500 sm:min-h-8 sm:min-w-8"
+        className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-control hover:text-ink sm:min-h-8 sm:min-w-8 ${FOCUS_OUTLINE}`}
       >
         <ArrowLeftRight className="size-3.5" aria-hidden="true" />
       </DropdownMenu.Trigger>
@@ -60,7 +63,7 @@ export function SessionMenu({ tenantSlug, entries }: { tenantSlug: string; entri
               <DropdownMenu.Label className="px-3 pb-1 pt-2 text-[11px] font-mono uppercase tracking-widest text-ink-muted">Switch studio</DropdownMenu.Label>
               {entries.map((entry) => (
                 <DropdownMenu.Item key={entry.tenantSlug} asChild>
-                  <a href={entry.href} aria-current={entry.current ? "true" : undefined} className={item}>
+                  <a href={entry.href} aria-current={entry.current ? "true" : undefined} className={sessionMenuItem}>
                     <SwitcherRow entry={entry} />
                   </a>
                 </DropdownMenu.Item>
@@ -68,7 +71,8 @@ export function SessionMenu({ tenantSlug, entries }: { tenantSlug: string; entri
               <DropdownMenu.Separator className="my-1 h-px bg-control" />
             </>
           )}
-          <DropdownMenu.Item disabled={pending} onSelect={signOutAll} className={`${item} gap-2 text-sm text-ink-soft`}>
+          {phoneActions}
+          <DropdownMenu.Item disabled={pending} onSelect={signOutAll} className={`${sessionMenuItem} gap-2 text-sm text-ink-soft`}>
             <LogOut className="size-3.5 text-ink-muted" aria-hidden="true" />
             Sign out everywhere
           </DropdownMenu.Item>

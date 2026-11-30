@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import {
   ChevronDown,
@@ -22,6 +22,8 @@ import { studioPath } from "@/lib/domain-name";
 import { SessionMenu } from "@/components/auth/session-menu";
 import { ThemeSwitch } from "@/components/theme/theme-switch";
 import type { SwitcherEntry } from "@/lib/auth/switcher";
+import { FOCUS_OUTLINE } from "@/lib/ui/focus";
+import { currentPortalTab, type PortalTab } from "@/lib/portal-tabs";
 
 interface ClientUserNavProps {
   tenantSlug: string;
@@ -61,6 +63,9 @@ export function ClientUserNav({ tenantSlug, client, switcher = [] }: ClientUserN
   };
 
   const clientInitials = initials(client.name);
+  const here = currentPortalTab(tenantSlug, usePathname() ?? "", useSearchParams()?.get("tab") ?? null);
+  /** Marks the menu's row for the part of the portal that is open. */
+  const currentAs = (tab: PortalTab) => (here === tab ? ("page" as const) : undefined);
 
   return (
     <div className="flex items-center sm:gap-1">
@@ -68,8 +73,8 @@ export function ClientUserNav({ tenantSlug, client, switcher = [] }: ClientUserN
       <SessionMenu tenantSlug={tenantSlug} entries={switcher} />
       <DropdownMenu.Root open={open} onOpenChange={setOpen}>
         <DropdownMenu.Trigger
-          aria-label={`Client account menu for ${client.name}`}
-          className="group flex items-center gap-2 p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl border border-line hover:border-line-strong bg-raised/60 hover:bg-control/60 transition-colors outline-none cursor-pointer"
+          aria-label={`${client.name} · Client account menu`}
+          className={`group flex items-center justify-center gap-2 p-1.5 sm:px-2.5 sm:py-1.5 max-sm:min-h-11 max-sm:min-w-11 rounded-xl border border-line hover:border-line-strong bg-raised/60 hover:bg-control/60 transition-colors cursor-pointer ${FOCUS_OUTLINE}`}
         >
           <div className="size-7 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-ink-amber-400 text-xs font-bold font-mono tracking-tight group-hover:scale-105 transition-transform">
             {clientInitials}
@@ -112,8 +117,9 @@ export function ClientUserNav({ tenantSlug, client, switcher = [] }: ClientUserN
               <DropdownMenu.Item asChild>
                 <Link
                   href={studioPath(tenantSlug, "/account")}
+                  aria-current={currentAs("overview")}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-ink-mid hover:text-ink hover:bg-control/80 cursor-pointer outline-none transition-colors"
+                  className="flex max-sm:min-h-11 items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-ink-mid hover:text-ink hover:bg-control/80 cursor-pointer outline-none transition-colors"
                 >
                   <LayoutDashboard className="size-3.5 text-ink-muted" />
                   <span>Portal Overview</span>
@@ -123,8 +129,9 @@ export function ClientUserNav({ tenantSlug, client, switcher = [] }: ClientUserN
               <DropdownMenu.Item asChild>
                 <Link
                   href={studioPath(tenantSlug, "/account?tab=projects")}
+                  aria-current={currentAs("projects")}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-ink-mid hover:text-ink hover:bg-control/80 cursor-pointer outline-none transition-colors"
+                  className="flex max-sm:min-h-11 items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-ink-mid hover:text-ink hover:bg-control/80 cursor-pointer outline-none transition-colors"
                 >
                   <FolderLock className="size-3.5 text-ink-muted" />
                   <span>Galleries</span>
@@ -134,8 +141,9 @@ export function ClientUserNav({ tenantSlug, client, switcher = [] }: ClientUserN
               <DropdownMenu.Item asChild>
                 <Link
                   href={studioPath(tenantSlug, "/account?tab=bookings")}
+                  aria-current={currentAs("bookings")}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-ink-mid hover:text-ink hover:bg-control/80 cursor-pointer outline-none transition-colors"
+                  className="flex max-sm:min-h-11 items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-ink-mid hover:text-ink hover:bg-control/80 cursor-pointer outline-none transition-colors"
                 >
                   <CalendarClock className="size-3.5 text-ink-muted" />
                   <span>My Bookings</span>
@@ -145,8 +153,9 @@ export function ClientUserNav({ tenantSlug, client, switcher = [] }: ClientUserN
               <DropdownMenu.Item asChild>
                 <Link
                   href={studioPath(tenantSlug, "/account?tab=invoices")}
+                  aria-current={currentAs("invoices")}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-ink-mid hover:text-ink hover:bg-control/80 cursor-pointer outline-none transition-colors"
+                  className="flex max-sm:min-h-11 items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-ink-mid hover:text-ink hover:bg-control/80 cursor-pointer outline-none transition-colors"
                 >
                   <Receipt className="size-3.5 text-ink-muted" />
                   <span>Billing & Invoices</span>
@@ -161,7 +170,7 @@ export function ClientUserNav({ tenantSlug, client, switcher = [] }: ClientUserN
               <Link
                 href={studioPath(tenantSlug)}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between px-2.5 py-2 rounded-lg text-xs text-ink-mid hover:text-ink hover:bg-control/80 cursor-pointer outline-none transition-colors"
+                className="flex max-sm:min-h-11 items-center justify-between px-2.5 py-2 rounded-lg text-xs text-ink-mid hover:text-ink hover:bg-control/80 cursor-pointer outline-none transition-colors"
               >
                 <span className="flex items-center gap-2.5">
                   <Globe className="size-3.5 text-ink-muted" />
@@ -176,7 +185,7 @@ export function ClientUserNav({ tenantSlug, client, switcher = [] }: ClientUserN
               <Link
                 href={studioPath(tenantSlug, "/account?tour=1")}
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-ink-mid hover:text-ink hover:bg-control/80 cursor-pointer outline-none transition-colors"
+                className="flex max-sm:min-h-11 items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-ink-mid hover:text-ink hover:bg-control/80 cursor-pointer outline-none transition-colors"
               >
                 <PlayCircle className="size-3.5 text-ink-muted" />
                 <span>Take the tour</span>
@@ -191,7 +200,7 @@ export function ClientUserNav({ tenantSlug, client, switcher = [] }: ClientUserN
                 type="button"
                 disabled={isPending}
                 onClick={handleLogout}
-                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-ink-rose-400 hover:text-ink-rose-300 hover:bg-rose-500/10 cursor-pointer outline-none transition-colors disabled:opacity-50"
+                className="w-full flex max-sm:min-h-11 items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-ink-rose-400 hover:text-ink-rose-300 hover:bg-rose-500/10 cursor-pointer outline-none transition-colors disabled:opacity-50"
               >
                 <LogOut className="size-3.5 text-ink-rose-400" />
                 <span>{isPending ? "Signing out..." : "Sign out"}</span>

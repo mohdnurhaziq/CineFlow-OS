@@ -50,7 +50,7 @@ const STOPS: TourStop[] = [
   {
     anchor: "account",
     title: "Your account",
-    description: "Switch between your studios or sign out from the arrows button. The play button replays this tour any time.",
+    description: "Switch between your studios or sign out from the arrows button. The play button replays this tour any time (on a phone, it is in the arrows menu).",
   },
   {
     anchor: "checklist",

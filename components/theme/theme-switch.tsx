@@ -7,6 +7,7 @@ import { Check, Monitor, Moon, Sun, SunMoon } from "lucide-react";
 import { useThemeChoice } from "./area-theme-marker";
 import { themeChoiceFrom, themeCookieString, type ThemeChoice } from "@/lib/theme/choice";
 import { applyThemeChoice } from "@/lib/theme/apply";
+import { FOCUS_OUTLINE } from "@/lib/ui/focus";
 
 const OPTIONS = [
   { value: "dark", label: "Dark", icon: Moon },
@@ -49,7 +50,7 @@ function ThemeButton() {
       <DropdownMenu.Trigger
         aria-label={`Theme: ${label}`}
         title="Theme"
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-ink-muted outline-none transition-colors hover:bg-control hover:text-ink focus-visible:ring-2 focus-visible:ring-amber-500 sm:min-h-8 sm:min-w-8"
+        className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-control hover:text-ink sm:min-h-8 sm:min-w-8 ${FOCUS_OUTLINE}`}
       >
         <Icon className="size-3.5" aria-hidden="true" />
       </DropdownMenu.Trigger>
@@ -79,7 +80,7 @@ export function ThemeMenuChoices({ setting }: { setting?: ReturnType<typeof useT
           <DropdownMenu.RadioItem
             key={value}
             value={value}
-            className="flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-soft outline-none data-[highlighted]:bg-control/80"
+            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-soft outline-none data-[highlighted]:bg-control/80"
           >
             <Icon className="size-3.5 text-ink-muted" aria-hidden="true" />
             <span className="flex-1">{label}</span>

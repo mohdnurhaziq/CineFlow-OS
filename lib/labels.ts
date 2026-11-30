@@ -104,9 +104,14 @@ export function staffAreaName(isOwner: boolean): "Studio admin" | "Studio team" 
   return isOwner ? "Studio admin" : "Studio team";
 }
 
-/** The studio's admin, for a browser tab: "Lumina CineWorks Studio Admin", and "Haz Studio Admin" rather than "Haz Studio Studio Admin". */
-export function studioAdminName(name: string | undefined): string {
+/**
+ * The studio's staff side, for a browser tab: "Lumina CineWorks Studio Admin", and "Haz Studio Admin"
+ * rather than "Haz Studio Studio Admin". "… Team" for someone who isn't its owner. Pages ask through
+ * staffTabName (lib/auth/tab-name.ts), which knows who is looking.
+ */
+export function studioAdminName(name: string | null | undefined, isOwner = true): string {
   const studio = name?.trim();
-  if (!studio) return "Studio Admin";
-  return /\bstudios?$/i.test(studio) ? `${studio} Admin` : `${studio} Studio Admin`;
+  const area = isOwner ? "Admin" : "Team";
+  if (!studio) return `Studio ${area}`;
+  return /\bstudios?$/i.test(studio) ? `${studio} ${area}` : `${studio} Studio ${area}`;
 }

@@ -20,7 +20,7 @@ interface PrintsManualPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Framed prints and wall art | Manual | Studio Admin",
+  title: "Framed prints and wall art | Manual",
   description: "Setting up frames and sizes, including prints in a package, and fulfilling a client's print order.",
 };
 

@@ -5,6 +5,8 @@ import { AdminNavBar } from "@/components/admin/admin-nav-bar";
 import { AdminUserNav } from "@/components/admin/admin-user-nav";
 import { disciplineLabel, staffAreaName } from "@/lib/labels";
 import { ToastAnchor } from "@/components/ui/toast-anchor";
+import { FOCUS_OUTLINE } from "@/lib/ui/focus";
+import { SkipLink } from "@/components/ui/skip-link";
 import type { SessionUser } from "@/lib/auth/session";
 import { levelAtLeast, loadAccess } from "@/lib/auth/access";
 import { isStudioOwner } from "@/lib/auth/admin-page";
@@ -51,6 +53,7 @@ export async function AdminHeader({ tenant, user }: AdminHeaderProps) {
   return (
     <header className="border-b border-line bg-panel/95 backdrop-blur-md sticky top-0 z-40 print:hidden">
       <ToastAnchor />
+      <SkipLink />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Brand Bar */}
         <div className="h-16 flex items-center justify-between gap-2 border-b border-line/60">
@@ -59,7 +62,7 @@ export async function AdminHeader({ tenant, user }: AdminHeaderProps) {
             <Link
               href={studioPath(tenant.slug, "/admin")}
               title={isOwner ? "Admin dashboard" : "Studio dashboard"}
-              className="flex min-w-0 items-center gap-2 group text-ink-muted hover:text-ink transition-colors"
+              className={`flex min-w-0 max-sm:min-h-11 items-center gap-2 group rounded-lg text-ink-muted hover:text-ink transition-colors ${FOCUS_OUTLINE}`}
             >
               <div className="size-8 shrink-0 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-ink-amber-400 group-hover:scale-105 transition-transform">
                 <Film className="size-4" />
@@ -83,7 +86,7 @@ export async function AdminHeader({ tenant, user }: AdminHeaderProps) {
               href={studioPath(tenant.slug)}
               aria-label="View studio website"
               title="View studio website"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-ink-muted hover:text-ink hover:bg-control/80 transition-colors"
+              className={`flex items-center justify-center gap-1.5 px-3 py-1.5 max-sm:min-h-11 max-sm:min-w-11 rounded-lg text-xs font-mono text-ink-muted hover:text-ink hover:bg-control/80 transition-colors ${FOCUS_OUTLINE}`}
             >
               <Globe className="size-3.5 text-ink-amber-400" />
               <span className="hidden lg:inline">View studio website</span>

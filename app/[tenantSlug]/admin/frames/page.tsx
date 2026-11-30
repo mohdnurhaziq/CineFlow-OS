@@ -11,7 +11,7 @@ import { NoAccess } from "@/components/admin/no-access";
 import { parseZoneStates } from "@/lib/prints/zones";
 import type { FramesTab } from "@/components/admin/frames/frames-manager";
 import { PlanPanel } from "@/components/billing/plan-panel";
-import { studioAdminName } from "@/lib/labels";
+import { staffTabName } from "@/lib/auth/tab-name";
 
 interface FramesPageProps {
   params: Promise<{
@@ -28,7 +28,7 @@ export async function generateMetadata({
   if (!tenant) return { title: "Frames Not Found" };
 
   return {
-    title: `Frames & Prints | ${studioAdminName(tenant.name)}`,
+    title: `Frames & Prints | ${await staffTabName(tenant.name)}`,
     description: "Manage custom frame moldings, dimensions, and wall art visualizer options.",
   };
 }

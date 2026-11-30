@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
@@ -10,6 +10,8 @@ import type { AccessMap } from "@/lib/auth/access";
 import type { PlanFeature } from "@/lib/billing/plans";
 import { visibleNavItems, type AdminNavEntry, type NavBadge } from "@/components/admin/admin-nav-items";
 import { studioPath } from "@/lib/domain-name";
+import { bringIntoView, moreToScroll, showFocusedItem } from "@/lib/ui/side-scroll";
+import { FOCUS_OUTLINE } from "@/lib/ui/focus";
 
 interface AdminNavBarProps {
   tenantSlug: string;
@@ -26,9 +28,13 @@ interface AdminNavBarProps {
 
 type NavGroup = Extract<AdminNavEntry, { kind: "group" }>;
 
+/** How far in from an edge the swiping row fades, in pixels (2rem in the gradient below). */
+const FADE = 32;
+
 const topLinkClass = (active: boolean) =>
   cn(
-    "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all border whitespace-nowrap",
+    "flex shrink-0 items-center gap-1.5 px-3 py-1.5 max-sm:min-h-11 rounded-lg text-xs font-mono transition-all border whitespace-nowrap",
+    FOCUS_OUTLINE,
     active
       ? "bg-amber-500/15 text-ink-amber-400 border-amber-500/30 font-semibold shadow-sm shadow-amber-500/10"
       : "text-ink-muted hover:text-ink hover:bg-control/60 border-transparent"
@@ -51,14 +57,47 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
   };
   const isActive = (href: string, exact = false) => pathname === href || (!exact && pathname.startsWith(href + "/"));
 
+  /** What a sub-menu link says to screen readers: the page itself, or the section the page is in. */
+  const currentAs = (href: string) => (pathname === href ? "page" : isActive(href) ? "true" : undefined);
+
   // The group the current page belongs to, for the one-click bar below the menu.
   const activeDomain =
     entries.find((e): e is NavGroup => e.kind === "group" && e.items.some((item) => isActive(item.href))) ?? null;
 
+  // On a phone the menu is one row that swipes: bring the open page into view, and note which
+  // sides have more, to fade them.
+  const rowRef = useRef<HTMLElement>(null);
+  const [more, setMore] = useState({ before: false, after: false });
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const measure = () => {
+      const next = moreToScroll({ scrollLeft: row.scrollLeft, viewWidth: row.clientWidth, scrollWidth: row.scrollWidth });
+      setMore((was) => (was.before === next.before && was.after === next.after ? was : next));
+    };
+    const open = row.querySelector<HTMLElement>('[aria-current="page"], [data-active="true"]');
+    if (open) bringIntoView(row, open, FADE);
+    measure();
+    row.addEventListener("scroll", measure, { passive: true });
+    const resized = new ResizeObserver(measure);
+    resized.observe(row);
+    return () => {
+      row.removeEventListener("scroll", measure);
+      resized.disconnect();
+    };
+  }, [pathname, entries]);
+  const fade = more.before || more.after ? `linear-gradient(to right, ${more.before ? "transparent, black 2rem" : "black"}, ${more.after ? "black calc(100% - 2rem), transparent" : "black"})` : undefined;
+
   return (
     <div className="space-y-2">
-      {/* Primary Clean Navigation Bar */}
-      <nav aria-label="Studio admin sections" className="flex items-center gap-1.5 flex-wrap">
+      {/* Primary Clean Navigation Bar. The padding on a phone keeps focus outlines inside the scrolling row. */}
+      <nav
+        ref={rowRef}
+        aria-label="Studio admin sections"
+        className="relative flex items-center gap-1.5 sm:flex-wrap max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:-mx-1 max-sm:p-1 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
+        style={fade ? { maskImage: fade, WebkitMaskImage: fade } : undefined}
+        onFocus={(event) => showFocusedItem(event.currentTarget, event.target as HTMLElement, FADE)}
+      >
         {entries.map((entry) => {
           if (entry.kind === "link") {
             // The team also sees this menu on a single proposal, which lives outside the console.
@@ -94,11 +133,13 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
             >
               <DropdownMenu.Trigger
                 data-tour={`nav-${domain.id}`}
+                data-active={isDomainActive ? "true" : undefined}
                 className={cn(
-                  "group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all border outline-none select-none whitespace-nowrap",
+                  "group flex shrink-0 items-center gap-1.5 px-3 py-1.5 max-sm:min-h-11 rounded-lg text-xs font-mono transition-all border select-none whitespace-nowrap",
+                  FOCUS_OUTLINE,
                   isDomainActive
                     ? "bg-amber-500/15 text-ink-amber-400 border-amber-500/30 font-semibold shadow-sm shadow-amber-500/10"
-                    : "text-ink-muted hover:text-ink hover:bg-control/60 border-transparent focus-visible:border-line-strong"
+                    : "text-ink-muted hover:text-ink hover:bg-control/60 border-transparent"
                 )}
               >
                 <DomainIcon className={cn("size-3.5", isDomainActive ? "text-ink-amber-400" : "text-ink-muted")} />
@@ -137,6 +178,7 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
                         <DropdownMenu.Item asChild key={sub.href}>
                           <Link
                             href={sub.href}
+                            aria-current={currentAs(sub.href)}
                             onClick={() => setOpenDropdown(null)}
                             className={cn(
                               "flex items-start gap-2.5 px-2.5 py-2 rounded-lg text-xs transition-colors cursor-pointer outline-none",
@@ -183,7 +225,7 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
 
       {/* Contextual Sub-Domain 1-Click Bar (Shown when inside Production, Finance, or Catalog) */}
       {activeDomain && (
-        <div className="flex items-center gap-1 pt-1.5 pb-0.5 border-t border-line/50 overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-1 py-1 px-1 -mx-1 border-t border-line/50 overflow-x-auto scrollbar-none">
           <span className="text-[11px] font-mono uppercase tracking-wider text-ink-muted mr-1.5 flex-shrink-0">
             {activeDomain.label}:
           </span>
@@ -197,8 +239,10 @@ export function AdminNavBar({ tenantSlug, access, isOwner, pendingVerificationCo
                 <Link
                   key={sub.href}
                   href={sub.href}
+                  aria-current={currentAs(sub.href)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono transition-all border whitespace-nowrap",
+                    "inline-flex items-center gap-1.5 px-2.5 py-1 max-sm:min-h-11 rounded-md text-xs font-mono transition-all border whitespace-nowrap",
+                    FOCUS_OUTLINE,
                     isSubActive
                       ? "bg-control text-ink-amber-400 border-line-strong font-semibold shadow-xs"
                       : "text-ink-muted hover:text-ink-soft hover:bg-raised border-transparent"

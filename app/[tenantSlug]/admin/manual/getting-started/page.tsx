@@ -20,7 +20,7 @@ interface GettingStartedManualPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Start here | Manual | Studio Admin",
+  title: "Start here | Manual",
   description: "How the whole system fits together: the client's journey, the admin menu, and a daily routine.",
 };
 

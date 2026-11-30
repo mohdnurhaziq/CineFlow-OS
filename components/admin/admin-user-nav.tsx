@@ -7,8 +7,10 @@ import { logoutAction, type SessionUser } from "@/lib/auth/session";
 import { signedOutHref } from "@/lib/auth/signed-out";
 import { signOutNavigate } from "@/lib/auth/handoff-client";
 import { studioPath } from "@/lib/domain-name";
-import { SessionMenu } from "@/components/auth/session-menu";
+import { SessionMenu, sessionMenuItem } from "@/components/auth/session-menu";
 import { ThemeSwitch } from "@/components/theme/theme-switch";
+import { FOCUS_OUTLINE } from "@/lib/ui/focus";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import type { SwitcherEntry } from "@/lib/auth/switcher";
 
 interface AdminUserNavProps {
@@ -73,20 +75,39 @@ export function AdminUserNav({ tenantSlug, user, roleLabel, switcher = [] }: Adm
         href={studioPath(tenantSlug, "/admin?tour=1")}
         title="Take the tour"
         aria-label="Take the tour"
-        className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-control transition-colors"
+        className={`hidden sm:inline-flex p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-control transition-colors ${FOCUS_OUTLINE}`}
       >
         <PlayCircle className="size-3.5" />
       </Link>
 
       <ThemeSwitch variant="button" />
 
-      <SessionMenu tenantSlug={tenantSlug} entries={switcher} />
+      {/* On a phone, the tour and sign out move into the arrows menu, so every button can be 44px. */}
+      <SessionMenu
+        tenantSlug={tenantSlug}
+        entries={switcher}
+        phoneActions={
+          <>
+            <DropdownMenu.Item asChild>
+              <Link href={studioPath(tenantSlug, "/admin?tour=1")} className={`${sessionMenuItem} gap-2 text-sm text-ink-soft sm:hidden`}>
+                <PlayCircle className="size-3.5 text-ink-muted" aria-hidden="true" />
+                Take the tour
+              </Link>
+            </DropdownMenu.Item>
+            <DropdownMenu.Item onSelect={handleLogout} className={`${sessionMenuItem} gap-2 text-sm text-ink-soft sm:hidden`}>
+              <LogOut className="size-3.5 text-ink-muted" aria-hidden="true" />
+              Sign out
+            </DropdownMenu.Item>
+          </>
+        }
+      />
 
       <button
         type="button"
         onClick={handleLogout}
-        title="Sign Out"
-        className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-control transition-colors"
+        title="Sign out"
+        aria-label="Sign out"
+        className={`hidden sm:inline-flex p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-control transition-colors ${FOCUS_OUTLINE}`}
       >
         <LogOut className="size-3.5" />
       </button>

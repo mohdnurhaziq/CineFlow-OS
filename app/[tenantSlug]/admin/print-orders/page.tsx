@@ -8,7 +8,7 @@ import { levelAtLeast } from "@/lib/auth/access";
 import { adminPageAccess } from "@/lib/auth/admin-page";
 import { NoAccess } from "@/components/admin/no-access";
 import { PlanPanel } from "@/components/billing/plan-panel";
-import { studioAdminName } from "@/lib/labels";
+import { staffTabName } from "@/lib/auth/tab-name";
 
 interface PrintOrdersPageProps {
   params: Promise<{ tenantSlug: string }>;
@@ -17,7 +17,7 @@ interface PrintOrdersPageProps {
 export async function generateMetadata({ params }: PrintOrdersPageProps): Promise<Metadata> {
   const { tenantSlug } = await params;
   const tenant = await db.tenant.findUnique({ where: { slug: tenantSlug }, select: { name: true } });
-  return { title: tenant ? `Print orders | ${studioAdminName(tenant.name)}` : "Print orders" };
+  return { title: tenant ? `Print orders | ${await staffTabName(tenant.name)}` : "Print orders" };
 }
 
 // Print orders VIEW.

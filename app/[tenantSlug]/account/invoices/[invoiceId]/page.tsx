@@ -53,7 +53,7 @@ export default async function ClientInvoicePage({ params, searchParams }: Client
 
   return (
     <div className="w-full">
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 print:p-0 print:max-w-none print:space-y-0">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 print:p-0 print:max-w-none print:space-y-0">
         {confirmation && (
           <PaymentConfirmationBanner
             tenantSlug={tenant.slug}
@@ -86,7 +86,7 @@ export default async function ClientInvoicePage({ params, searchParams }: Client
             </>
           }
         />
-      </main>
+      </div>
     </div>
   );
 }

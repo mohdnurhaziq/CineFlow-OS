@@ -20,7 +20,7 @@ interface ServicesManualPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Services and your website | Manual | Studio Admin",
+  title: "Services and your website | Manual",
   description: "Categories, packages and prices, and the work shown on your public studio page.",
 };
 
