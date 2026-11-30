@@ -570,9 +570,9 @@
     "semantic_hash": ""
   },
   "components/booking/booking-intake-modal.tsx": {
-    "mtime": 1796061988.607399,
-    "seen": 1796062010.4337904,
-    "ast_hash": "263a57f4a50d1a525e36ababa3742eed",
+    "mtime": 1796062624.0178778,
+    "seen": 1796063011.8018463,
+    "ast_hash": "26f7222ae4feb01722320efff129b0a7",
     "semantic_hash": ""
   },
   "components/booking/cinema-booking-shell.tsx": {
@@ -5250,21 +5250,15 @@
     "semantic_hash": ""
   },
   "lib/bookings/confirm-booking.ts": {
-    "mtime": 1796060949.9052331,
-    "seen": 1796062010.4779615,
-    "ast_hash": "0ed7f228a7f8c8626f1af3a3fb4ac89a",
-    "semantic_hash": ""
-  },
-  "tests/e2e/.t56-only.ts": {
-    "mtime": 1796060846.1023848,
-    "seen": 1796062010.5156991,
-    "ast_hash": "1f6da9d38e837daa994bb91024aa91d8",
+    "mtime": 1796062535.8723369,
+    "seen": 1796063011.8430529,
+    "ast_hash": "e1ba5d6281ca739c0522ab76f611689f",
     "semantic_hash": ""
   },
   "tests/e2e/tier56-one-step-booking.test.ts": {
-    "mtime": 1796061193.37436,
-    "seen": 1796062010.5338972,
-    "ast_hash": "b0858642136a2894f283a7da452b1c81",
+    "mtime": 1796062603.3414483,
+    "seen": 1796063011.8942668,
+    "ast_hash": "5e5318a82345c20ccad43c91ebefbf48",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-01-one-step-booking.md": {

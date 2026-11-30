@@ -57,6 +57,8 @@ export interface ConfirmDeps {
     handoffCode?: string;
   }>;
   logout(): Promise<unknown>;
+  /** Joins this studio with the CineFlow sign-in just made (it had no account here yet). */
+  join(): Promise<{ success: true; name: string; handoffCode?: string } | { success: false; message: string }>;
   /** The signed-in client's own details, read after signing in. */
   contact(): Promise<{ name: string; email: string; phone: string } | null>;
   book(i: { clientName: string; clientEmail: string; clientPhone: string }): Promise<
@@ -68,11 +70,34 @@ export interface ConfirmDeps {
 export type ConfirmResult =
   | { kind: "error"; message: string }
   | { kind: "signIn"; email: string; message: string }
-  | { kind: "needPhone"; message: string }
-  | { kind: "bookingFailed"; message: string; signedIn: boolean }
+  | { kind: "needPhone"; message: string; handoffCode?: string }
+  | { kind: "bookingFailed"; message: string; signedIn: boolean; handoffCode?: string }
   | { kind: "redirect"; url: string }
   | { kind: "handoff"; code: string; path: string }
-  | { kind: "confirmed"; trackingCode: string; paid: boolean; invoiceId: string | null; passwordLinkSent: boolean };
+  | { kind: "confirmed"; trackingCode: string; paid: boolean; invoiceId: string | null; passwordLinkSent: boolean; signedInNow: boolean };
+
+/**
+ * `createClientBooking`'s answer, as `ConfirmDeps.book` gives it: a refusal's words rather than its
+ * code (BOOKINGS_CLOSED comes with a message), and no booking without its reference.
+ */
+export function toBookResult(res: {
+  success: boolean;
+  bookingId?: string;
+  trackingCode?: string;
+  invoiceId?: string;
+  status?: string;
+  paymentUrl?: string;
+  error?: string;
+  message?: string;
+}): Awaited<ReturnType<ConfirmDeps["book"]>> {
+  if (res.success && res.bookingId && res.trackingCode) {
+    return { success: true, bookingId: res.bookingId, trackingCode: res.trackingCode, invoiceId: res.invoiceId, status: res.status, paymentUrl: res.paymentUrl };
+  }
+  return { success: false, error: res.success ? undefined : res.message || res.error };
+}
+
+/** A code-carrying result, with the code only when there is one. */
+const withCode = <T extends object>(result: T, code: string | undefined): T & { handoffCode?: string } => (code ? { ...result, handoffCode: code } : result);
 
 export async function confirmBooking(
   deps: ConfirmDeps,
@@ -82,12 +107,15 @@ export async function confirmBooking(
     account: { name: string; email: string; phone: string } | null;
     paymentMethod: "CARD" | "QR_CODE" | "CASH";
     tenantSlug: string;
+    /** A carry-over code from an earlier confirm whose booking didn't go through. */
+    handoffCode?: string;
   },
 ): Promise<ConfirmResult> {
   const { details: d } = input;
   let who = { clientName: d.name.trim(), clientEmail: d.email.trim(), clientPhone: d.phone.trim() };
-  let handoffCode: string | undefined;
+  let handoffCode: string | undefined = input.handoffCode;
   let signedIn = true;
+  let signedInNow = false;
   let passwordLinkSent = false;
 
   if (input.mode === "signedIn" && input.account) {
@@ -95,19 +123,32 @@ export async function confirmBooking(
     who = { clientName: input.account.name, clientEmail: input.account.email, clientPhone: phone };
   } else if (input.mode === "signIn") {
     const res = await deps.login(d.email.trim(), d.password);
-    if (!res.success || !res.user) return { kind: "error", message: signInErrorMessage(res.error) };
-    if (res.user.role !== "CLIENT") {
-      await deps.logout();
-      return { kind: "error", message: "That is a studio staff account. Please use Studio Login instead." };
+    let fallback = { name: res.user?.name ?? "", email: res.user?.email ?? d.email.trim() };
+    if (res.success && res.user) {
+      if (res.user.role !== "CLIENT") {
+        await deps.logout();
+        return { kind: "error", message: "That is a studio staff account. Please use Studio Login instead." };
+      }
+      handoffCode = res.handoffCode ?? handoffCode;
+    } else if (res.error === "NO_ACCOUNT_HERE") {
+      // The password is right, for a CineFlow sign-in with no account at this studio yet: join it,
+      // as the sign-in panel's "Continue as a client of this studio" does.
+      const joined = await deps.join();
+      if (!joined.success) return { kind: "error", message: joined.message };
+      fallback = { name: joined.name, email: d.email.trim() };
+      handoffCode = joined.handoffCode ?? handoffCode;
+    } else {
+      return { kind: "error", message: signInErrorMessage(res.error) };
     }
-    const contact = (await deps.contact()) ?? { name: res.user.name, email: res.user.email, phone: "" };
-    if (!hasPhone(contact.phone)) return { kind: "needPhone", message: "Add a mobile number so the studio can reach you, then confirm." };
+    signedInNow = true;
+    const contact = (await deps.contact()) ?? { ...fallback, phone: "" };
+    if (!hasPhone(contact.phone)) return withCode({ kind: "needPhone" as const, message: "Add a mobile number so the studio can reach you, then confirm." }, handoffCode);
     who = { clientName: contact.name, clientEmail: contact.email, clientPhone: contact.phone };
-    handoffCode = res.handoffCode;
   } else {
     const res = await deps.register({ name: d.name.trim(), email: d.email.trim(), phone: d.phone.trim(), password: d.password });
     if (res.success) {
-      handoffCode = res.handoffCode;
+      handoffCode = res.handoffCode ?? handoffCode;
+      signedInNow = true;
     } else if (res.error === "EMAIL_EXISTS") {
       return { kind: "signIn", email: d.email.trim(), message: "You already have an account with this email. Enter its password to book." };
     } else if (res.error === "CHECK_EMAIL") {
@@ -122,7 +163,7 @@ export async function confirmBooking(
 
   const booked = await deps.book(who);
   if (!booked.success) {
-    return { kind: "bookingFailed", message: booked.error || "We couldn't make the booking. Please try again.", signedIn };
+    return withCode({ kind: "bookingFailed" as const, message: booked.error || "We couldn't make the booking. Please try again.", signedIn }, handoffCode);
   }
 
   if (handoffCode) {
@@ -140,5 +181,6 @@ export async function confirmBooking(
     paid: booked.status === "PAID",
     invoiceId: booked.invoiceId ?? null,
     passwordLinkSent,
+    signedInNow,
   };
 }

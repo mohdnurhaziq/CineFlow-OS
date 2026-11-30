@@ -39,6 +39,14 @@ export async function runTier56OneStepBookingTests(harness: TestHarness) {
             ] as never,
             categoryName: "Commercial",
             onBookingConfirmed: () => {},
+            draft: {
+              details: { name: "", email: "", phone: "", password: "" }, setDetails: () => {},
+              entryMode: "register", setEntryMode: () => {},
+              creativeBrief: "", setCreativeBrief: () => {},
+              paymentMethod: "CARD", setPaymentMethod: () => {},
+              packageId: null, setPackageId: () => {},
+              pendingHandoff: undefined, setPendingHandoff: () => {},
+            },
           }),
         ),
         "/lumina-cine/book",
@@ -49,7 +57,7 @@ export async function runTier56OneStepBookingTests(harness: TestHarness) {
   const account = { name: "Elena Rostova", email: "elena@example.com", phone: "+1 555 876 5432" };
 
   /** Fake server calls that record their order and what booking was given. */
-  function fakes(over: Partial<Record<"register" | "login" | "book" | "contact", unknown>> = {}) {
+  function fakes(over: Partial<Record<"register" | "login" | "book" | "contact" | "join", unknown>> = {}) {
     const calls: string[] = [];
     let booked: unknown = null;
     const deps: Deps = {
@@ -63,6 +71,10 @@ export async function runTier56OneStepBookingTests(harness: TestHarness) {
       },
       logout: async () => {
         calls.push("logout");
+      },
+      join: async () => {
+        calls.push("join");
+        return (over.join ?? { success: true, name: account.name }) as never;
       },
       contact: async () => {
         calls.push("contact");
@@ -123,7 +135,7 @@ export async function runTier56OneStepBookingTests(harness: TestHarness) {
   await harness.test("T56-FLOW-02: signing in within the form", async () => {
     const ok = fakes();
     const res = await confirmBooking(ok.deps, input({ mode: "signIn", paymentMethod: "QR_CODE" }));
-    harness.assertDeepEqual(res, { kind: "confirmed", trackingCode: "BK-1", paid: false, invoiceId: "inv1", passwordLinkSent: false }, "Booked and confirmed");
+    harness.assertDeepEqual(res, { kind: "confirmed", trackingCode: "BK-1", paid: false, invoiceId: "inv1", passwordLinkSent: false, signedInNow: true }, "Booked and confirmed");
     harness.assertDeepEqual(ok.calls, ["login", "contact", "book"], "Sign in, read the account's details, then book");
     harness.assertDeepEqual(ok.booked(), { clientName: account.name, clientEmail: account.email, clientPhone: account.phone }, "With the account's details");
 
@@ -149,7 +161,7 @@ export async function runTier56OneStepBookingTests(harness: TestHarness) {
   await harness.test("T56-FLOW-04: an account with no password yet: booked anyway, with the link emailed", async () => {
     const check = { success: false, error: "CHECK_EMAIL", message: "This email already has an account with us. We've emailed you a link to set your password." };
     const f = fakes({ register: check });
-    harness.assertDeepEqual(await confirmBooking(f.deps, input()), { kind: "confirmed", trackingCode: "BK-1", paid: false, invoiceId: "inv1", passwordLinkSent: true }, "Booked; the link is mentioned");
+    harness.assertDeepEqual(await confirmBooking(f.deps, input()), { kind: "confirmed", trackingCode: "BK-1", paid: false, invoiceId: "inv1", passwordLinkSent: true, signedInNow: false }, "Booked; the link is mentioned");
     harness.assertDeepEqual(f.booked(), { clientName: typed.name, clientEmail: typed.email, clientPhone: typed.phone }, "With what they typed");
     const failed = fakes({ register: check, book: { success: false, error: "This slot was just taken" } });
     harness.assertDeepEqual(await confirmBooking(failed.deps, input()), { kind: "bookingFailed", message: "This slot was just taken", signedIn: false }, "If that booking fails: not signed in");
@@ -249,5 +261,51 @@ export async function runTier56OneStepBookingTests(harness: TestHarness) {
     harness.assert(!words.includes("Password") && !words.includes("Mobile number (WhatsApp)"), "No password, no phone");
     const noPhone = (await drawForm({ ...account, phone: "" })).replace(/<[^>]+>/g, " ");
     harness.assert(noPhone.includes("Mobile number (WhatsApp)") && !noPhone.includes("Password"), "No phone on the account: asks for one");
+  });
+
+  await harness.test("T56-REVIEW-01: a CineFlow sign-in with no account at this studio joins it, then books", async () => {
+    const f = fakes({ login: { success: false, error: "NO_ACCOUNT_HERE" }, join: { success: true, name: account.name, handoffCode: "hc9" } });
+    harness.assertDeepEqual(await confirmBooking(f.deps, input({ mode: "signIn" })), { kind: "handoff", code: "hc9", path: "/lumina-cine/account/bookings/b1" }, "Joined, booked, carried over");
+    harness.assertDeepEqual(f.calls, ["login", "join", "contact", "book"], "Sign in, join this studio, read details, book");
+    const refused = fakes({ login: { success: false, error: "NO_ACCOUNT_HERE" }, join: { success: false, message: "Please sign in first." } });
+    harness.assertDeepEqual(await confirmBooking(refused.deps, input({ mode: "signIn" })), { kind: "error", message: "Please sign in first." }, "Joining refused: its message");
+  });
+
+  await harness.test("T56-REVIEW-02: signing in during this confirm is reported, and its carry-over is never dropped", async () => {
+    const already = await confirmBooking(fakes().deps, input({ mode: "signedIn", account }));
+    harness.assert(already.kind === "confirmed" && already.signedInNow === false, "Already signed in: nothing new to show", JSON.stringify(already));
+    const fresh = await confirmBooking(fakes().deps, input());
+    harness.assert(fresh.kind === "confirmed" && fresh.signedInNow === true, "Signed up just now: the page should show it", JSON.stringify(fresh));
+
+    const failed = fakes({ register: { success: true, user: { name: typed.name, email: typed.email }, handoffCode: "hc3" }, book: { success: false, error: "This slot was just taken" } });
+    harness.assertDeepEqual(await confirmBooking(failed.deps, input()), { kind: "bookingFailed", message: "This slot was just taken", signedIn: true, handoffCode: "hc3" }, "A failed booking keeps the code");
+    const phone = fakes({ login: { success: true, user: { ...account, role: "CLIENT" }, handoffCode: "hc4" }, contact: { ...account, phone: "" } });
+    harness.assertDeepEqual(await confirmBooking(phone.deps, input({ mode: "signIn" })), { kind: "needPhone", message: "Add a mobile number so the studio can reach you, then confirm.", handoffCode: "hc4" }, "So does asking for a phone");
+    const next = fakes();
+    harness.assertDeepEqual(await confirmBooking(next.deps, input({ mode: "signedIn", account, handoffCode: "hc3" })), { kind: "handoff", code: "hc3", path: "/lumina-cine/account/bookings/b1" }, "…and the next confirm uses it");
+  });
+
+  await harness.test("T56-REVIEW-03: a booking refusal shows its words, not its code", async () => {
+    const { toBookResult } = await import("@/lib/bookings/confirm-booking");
+    harness.assertDeepEqual(toBookResult({ success: false, error: "BOOKINGS_CLOSED", message: "This studio isn't taking bookings right now." }), { success: false, error: "This studio isn't taking bookings right now." }, "The message, not BOOKINGS_CLOSED");
+    harness.assertDeepEqual(toBookResult({ success: false, error: "This slot was just taken" }), { success: false, error: "This slot was just taken" }, "An error that is already words");
+    harness.assertDeepEqual(toBookResult({ success: true, bookingId: "b1" }), { success: false, error: undefined }, "Success without a reference is not a booking");
+    harness.assertDeepEqual(
+      toBookResult({ success: true, bookingId: "b1", trackingCode: "BK-1", invoiceId: "i", status: "PENDING" }),
+      { success: true, bookingId: "b1", trackingCode: "BK-1", invoiceId: "i", status: "PENDING", paymentUrl: undefined },
+      "A booking",
+    );
+  });
+
+  await harness.test("T56-REVIEW-04: what was typed survives closing the form; leaving the page locks the button", async () => {
+    const modal = read("components/booking/booking-intake-modal.tsx");
+    const wrapper = modal.slice(modal.indexOf("export function BookingIntakeModal"), modal.indexOf("export function BookingIntakeContent"));
+    const content = modal.slice(modal.indexOf("export function BookingIntakeContent"));
+    for (const kept of ["details", "entryMode", "creativeBrief", "paymentMethod", "packageId"])
+      harness.assert(wrapper.includes("const [" + kept + ", set") && !content.includes("const [" + kept + ", set"), kept + " is kept by the part that stays while the form is closed");
+    harness.assert(content.includes("const [confirmedCode, set"), "The confirmation still belongs to the open form");
+    harness.assert(/setLeaving\(true\)/.test(content) && /disabled=\{isPending \|\| leaving\}/.test(content), "After sending the browser on, Confirm stays off");
+    harness.assert(/case "confirmed":[\s\S]*?if \(result\.signedInNow\) router\.refresh\(\)/.test(content), "A new sign-in shows on the page after booking");
+    harness.assert(content.includes("join: () => continueAsClient(tenantSlug)"), "Joining uses the existing step");
   });
 }

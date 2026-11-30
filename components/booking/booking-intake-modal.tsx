@@ -10,7 +10,8 @@ import { signedInClientContact } from "@/lib/actions/booking-contact";
 import { registerClient } from "@/lib/actions/client-auth";
 import { loginWithCredentials, logoutAction } from "@/lib/auth/session";
 import { handoffNavigate } from "@/lib/auth/handoff-client";
-import { confirmBooking, missingBookingFields, type BookingDetails, type DetailField } from "@/lib/bookings/confirm-booking";
+import { confirmBooking, missingBookingFields, toBookResult, type BookingDetails, type DetailField } from "@/lib/bookings/confirm-booking";
+import { continueAsClient } from "@/lib/actions/one-login";
 import { formatSlotDate } from "@/lib/slot-time";
 import { PackagePicker, packagesFor, type BookingPackageOption } from "./package-picker";
 import { BookingDetailsSection, detailFieldId } from "./booking-details-section";
@@ -42,14 +43,45 @@ interface BookingIntakeContentProps {
   /** Package pre-selected from the showcase ("Book this package"). */
   initialPackageId?: string;
   onBookingConfirmed: (trackingCode: string) => void;
+  /** What has been typed and chosen, kept while the form is closed. */
+  draft: BookingDraft;
 }
 
-interface BookingIntakeModalProps extends Omit<BookingIntakeContentProps, "slot"> {
+interface BookingIntakeModalProps extends Omit<BookingIntakeContentProps, "slot" | "draft"> {
   isOpen: boolean;
   slot: BookingIntakeContentProps["slot"] | null;
 }
 
+/** What the client has typed and chosen. Kept here, so closing the form to pick another time loses none of it. */
+export interface BookingDraft {
+  details: BookingDetails;
+  setDetails: (next: BookingDetails | ((d: BookingDetails) => BookingDetails)) => void;
+  entryMode: "register" | "signIn";
+  setEntryMode: (mode: "register" | "signIn") => void;
+  creativeBrief: string;
+  setCreativeBrief: (brief: string) => void;
+  paymentMethod: "CARD" | "QR_CODE" | "CASH";
+  setPaymentMethod: (method: "CARD" | "QR_CODE" | "CASH") => void;
+  packageId: string | null;
+  setPackageId: (id: string | null) => void;
+  /** A sign-in carry-over code from a confirm whose booking didn't go through; used by the next one. */
+  pendingHandoff: string | undefined;
+  setPendingHandoff: (code: string | undefined) => void;
+}
+
 export function BookingIntakeModal({ isOpen, slot, ...rest }: BookingIntakeModalProps) {
+  // This part stays mounted while the form is closed (it renders nothing then), so the draft survives.
+  const [details, setDetails] = useState<BookingDetails>(EMPTY);
+  const [entryMode, setEntryMode] = useState<"register" | "signIn">("register");
+  const [creativeBrief, setCreativeBrief] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<"CARD" | "QR_CODE" | "CASH">("CARD");
+  const [packageId, setPackageId] = useState<string | null>(rest.initialPackageId ?? null);
+  const [pendingHandoff, setPendingHandoff] = useState<string | undefined>(undefined);
+  const draft: BookingDraft = {
+    details, setDetails, entryMode, setEntryMode, creativeBrief, setCreativeBrief,
+    paymentMethod, setPaymentMethod, packageId, setPackageId, pendingHandoff, setPendingHandoff,
+  };
+
   if (!isOpen || !slot) return null;
   return (
     <Dialog.Root open onOpenChange={(open) => !open && rest.onClose()}>
@@ -59,7 +91,7 @@ export function BookingIntakeModal({ isOpen, slot, ...rest }: BookingIntakeModal
           aria-describedby={undefined}
           className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] rounded-2xl border border-line bg-panel overflow-hidden shadow-2xl flex flex-col focus:outline-none"
         >
-          <BookingIntakeContent {...rest} slot={slot} />
+          <BookingIntakeContent {...rest} slot={slot} draft={draft} />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
@@ -82,24 +114,23 @@ export function BookingIntakeContent({
   clientAccount = null,
   packages = [],
   categoryName,
-  initialPackageId,
   onBookingConfirmed,
+  draft,
 }: BookingIntakeContentProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const { details, setDetails, entryMode, setEntryMode, creativeBrief, setCreativeBrief, paymentMethod, setPaymentMethod, packageId, setPackageId } = draft;
 
-  const [details, setDetails] = useState<BookingDetails>(EMPTY);
-  const [entryMode, setEntryMode] = useState<"register" | "signIn">("register");
   const [errors, setErrors] = useState<Partial<Record<DetailField, string>>>({});
   const [message, setMessage] = useState<{ text: string; tone: "error" | "note" } | null>(null);
-  const [creativeBrief, setCreativeBrief] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<"CARD" | "QR_CODE" | "CASH">("CARD");
+  // The browser is on its way to another page: Confirm stays off.
+  const [leaving, setLeaving] = useState(false);
 
+  // The confirmation belongs to this opening of the form: a new time never shows the last one.
   const [confirmedCode, setConfirmedCode] = useState<string | null>(null);
   const [depositPaid, setDepositPaid] = useState(false);
   const [confirmedInvoiceId, setConfirmedInvoiceId] = useState<string | null>(null);
   const [passwordLinkSent, setPasswordLinkSent] = useState(false);
-  const [packageId, setPackageId] = useState<string | null>(initialPackageId ?? null);
 
   const mode = clientAccount ? "signedIn" : entryMode;
   const needsPhone = Boolean(clientAccount) && (clientAccount?.phone ?? "").trim().length < 6;
@@ -139,26 +170,25 @@ export function BookingIntakeContent({
             registerClient({ tenantSlug, ...i, next: `${window.location.pathname}${window.location.search}` }),
           login: (email, password) => loginWithCredentials(email, password, tenantSlug),
           logout: () => logoutAction(),
+          join: () => continueAsClient(tenantSlug),
           contact: () => signedInClientContact(tenantId),
-          book: async (who) => {
-            const res = await createClientBooking({
-              tenantId,
-              slotId: slot.id,
-              sessionId,
-              ...who,
-              creativeBrief: creativeBrief.trim() || undefined,
-              serviceTier: "STANDARD",
-              discipline: "PHOTOGRAPHY",
-              category: slot.category,
-              paymentMethod,
-              packageId: chosen?.id,
-            });
-            return res.success && res.bookingId && res.trackingCode
-              ? { success: true as const, bookingId: res.bookingId, trackingCode: res.trackingCode, invoiceId: res.invoiceId, status: res.status, paymentUrl: res.paymentUrl }
-              : { success: false as const, error: res.success ? undefined : res.error };
-          },
+          book: async (who) =>
+            toBookResult(
+              await createClientBooking({
+                tenantId,
+                slotId: slot.id,
+                sessionId,
+                ...who,
+                creativeBrief: creativeBrief.trim() || undefined,
+                serviceTier: "STANDARD",
+                discipline: "PHOTOGRAPHY",
+                category: slot.category,
+                paymentMethod,
+                packageId: chosen?.id,
+              }),
+            ),
         },
-        { mode, details, account: clientAccount, paymentMethod, tenantSlug },
+        { mode, details, account: clientAccount, paymentMethod, tenantSlug, handoffCode: draft.pendingHandoff },
       );
 
       switch (result.kind) {
@@ -171,22 +201,29 @@ export function BookingIntakeContent({
           setMessage({ text: result.message, tone: "note" });
           return;
         case "needPhone":
+          if (result.handoffCode) draft.setPendingHandoff(result.handoffCode); // carried over once booked
           router.refresh(); // now signed in: the form shows who they book as, and asks for a phone
           setErrors({ phone: "Please enter a valid mobile number." });
           setMessage({ text: result.message, tone: "note" });
           return;
         case "bookingFailed":
+          if (result.handoffCode) draft.setPendingHandoff(result.handoffCode); // carried over once booked
           if (result.signedIn) router.refresh(); // their account was made: show "Booking as"
           // The server's message already says what to do ("…select a time again").
           setMessage({ text: result.message, tone: "error" });
           return;
         case "redirect":
+          setLeaving(true);
           window.location.assign(result.url); // card payments are completed on the gateway's page
           return;
         case "handoff":
+          setLeaving(true);
           handoffNavigate(result.code, result.path);
           return;
         case "confirmed":
+          if (result.signedInNow) router.refresh(); // signed up or in just now: the page should show it
+          draft.setPendingHandoff(undefined);
+          setCreativeBrief(""); // the notes were for this booking
           setDepositPaid(result.paid);
           setConfirmedInvoiceId(result.invoiceId);
           setPasswordLinkSent(result.passwordLinkSent);
@@ -360,12 +397,12 @@ export function BookingIntakeContent({
               <button
                 type="button"
                 onClick={handleConfirm}
-                disabled={isPending}
-                aria-busy={isPending || undefined}
+                disabled={isPending || leaving}
+                aria-busy={isPending || leaving || undefined}
                 className="inline-flex min-h-11 items-center justify-center gap-2 px-5 rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-on-accent font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 disabled:opacity-50 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-amber-400"
               >
-                {isPending ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Calendar className="size-4" aria-hidden="true" />}
-                {isPending ? "Booking..." : "Confirm booking"}
+                {isPending || leaving ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Calendar className="size-4" aria-hidden="true" />}
+                {isPending || leaving ? "Booking..." : "Confirm booking"}
               </button>
             </div>
           </div>
